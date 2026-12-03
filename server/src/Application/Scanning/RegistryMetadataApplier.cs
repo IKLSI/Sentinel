@@ -5,6 +5,9 @@ namespace Sentinel.Application.Scanning;
 
 public class RegistryMetadataApplier(IDependencyRegistryClient registry)
 {
+    private const int PublisherMaxLength = 500;
+    private const int LicenseMaxLength = 500;
+
     public async Task ApplyAsync(IReadOnlyList<Dependency> dependencies, CancellationToken cancellationToken)
     {
         if (dependencies.Count == 0) return;
@@ -30,10 +33,13 @@ public class RegistryMetadataApplier(IDependencyRegistryClient registry)
     private static void Apply(Dependency dependency, RegistryPackageMetadata package)
     {
         dependency.LatestVersion = package.LatestVersion;
-        dependency.Publisher = package.Publisher ?? NamespacePublisher(dependency);
-        dependency.License = package.License;
+        dependency.Publisher = Truncate(package.Publisher ?? NamespacePublisher(dependency), PublisherMaxLength);
+        dependency.License = Truncate(package.License, LicenseMaxLength);
         dependency.IsDeprecated = package.IsDeprecated;
     }
+
+    private static string? Truncate(string? value, int maxLength) =>
+        value is { } text && text.Length > maxLength ? text[..maxLength] : value;
 
     private static string? NamespacePublisher(Dependency dependency) => dependency.Ecosystem switch
     {

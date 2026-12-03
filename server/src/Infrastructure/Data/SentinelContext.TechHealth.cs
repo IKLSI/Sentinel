@@ -12,12 +12,13 @@ public partial class SentinelContext
             entity.HasKey(e => e.Id);
             entity.Property<uint>("xmin").HasColumnName("xmin").HasColumnType("xid").ValueGeneratedOnAddOrUpdate().IsConcurrencyToken();
             entity.Property(e => e.Name).HasMaxLength(200).IsRequired();
-            entity.Property(e => e.RepositoryType).HasConversion<string>();
-            entity.Property(e => e.ScanFrequency).HasConversion<string>();
-            entity.Property(e => e.Coverage).HasConversion<string>();
+            entity.Property(e => e.RepositoryType).HasConversion<string>().HasMaxLength(30);
+            entity.Property(e => e.ScanFrequency).HasConversion<string>().HasMaxLength(30);
+            entity.Property(e => e.Coverage).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.HealthGrade).HasMaxLength(2);
             entity.Property(e => e.LastScannedCommitSha).HasMaxLength(64);
             entity.Property(e => e.Branch).HasMaxLength(255);
+            entity.Property(e => e.RepositoryUrl).HasMaxLength(500);
             entity.Property(e => e.RootPath).HasMaxLength(500);
             entity.Property(e => e.LastScanErrorDetail).HasMaxLength(500);
             entity.Property(e => e.BadgeToken).HasMaxLength(64);
@@ -44,11 +45,11 @@ public partial class SentinelContext
             entity.Property(e => e.CurrentVersion).HasMaxLength(100).IsRequired();
             entity.Property(e => e.LatestVersion).HasMaxLength(100);
             entity.Property(e => e.ManifestPath).HasMaxLength(1000);
-            entity.Property(e => e.Publisher);
-            entity.Property(e => e.License);
-            entity.Property(e => e.Type).HasConversion<string>();
-            entity.Property(e => e.Ecosystem).HasConversion<string>();
-            entity.Property(e => e.Status).HasConversion<string>();
+            entity.Property(e => e.Publisher).HasMaxLength(500);
+            entity.Property(e => e.License).HasMaxLength(500);
+            entity.Property(e => e.Type).HasConversion<string>().HasMaxLength(30);
+            entity.Property(e => e.Ecosystem).HasConversion<string>().HasMaxLength(30);
+            entity.Property(e => e.Status).HasConversion<string>().HasMaxLength(30);
             entity.HasIndex(e => e.OrganizationId);
             entity.HasAlternateKey(e => new { e.Id, e.OrganizationId });
 
@@ -70,7 +71,9 @@ public partial class SentinelContext
             entity.Property(e => e.CvssScore).HasPrecision(4, 1);
             entity.Property(e => e.EpssScore).HasPrecision(6, 5);
             entity.Property(e => e.EpssPercentile).HasPrecision(6, 5);
-            entity.Property(e => e.Severity).HasConversion<string>();
+            entity.Property(e => e.Severity).HasConversion<string>().HasMaxLength(30);
+            entity.Property(e => e.PackageName).HasMaxLength(200);
+            entity.Property(e => e.FixedVersion).HasMaxLength(100);
             entity.HasIndex(e => new { e.Severity, e.DependencyId });
             entity.HasIndex(e => new { e.OrganizationId, e.DetectedAt });
             entity.HasIndex(e => new { e.OrganizationId, e.Severity });

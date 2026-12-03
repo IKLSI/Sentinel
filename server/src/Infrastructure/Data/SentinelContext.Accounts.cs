@@ -41,8 +41,11 @@ public partial class SentinelContext
             entity.Property(e => e.Email).HasMaxLength(255).IsRequired();
             entity.Property(e => e.FirstName).HasMaxLength(100).IsRequired();
             entity.Property(e => e.LastName).HasMaxLength(100).IsRequired();
-            entity.Property(e => e.PasswordHash).IsRequired();
-            entity.Property(e => e.Role).HasConversion<string>();
+            entity.Property(e => e.PasswordHash).HasMaxLength(255).IsRequired();
+            entity.Property(e => e.Role).HasConversion<string>().HasMaxLength(30);
+            entity.Property(e => e.Language).HasMaxLength(10);
+            entity.Property(e => e.RefreshToken).HasMaxLength(128);
+            entity.Property(e => e.PreviousRefreshTokenHash).HasMaxLength(128);
             entity.Property(e => e.AccessStatus).HasConversion<string>().HasMaxLength(20).IsRequired();
             entity.Property(e => e.Theme).HasConversion(
                 v => v.ToString().ToLowerInvariant(),
@@ -67,7 +70,7 @@ public partial class SentinelContext
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Email).HasMaxLength(255).IsRequired();
             entity.Property(e => e.TokenHash).HasMaxLength(128).IsRequired();
-            entity.Property(e => e.Role).HasConversion<string>();
+            entity.Property(e => e.Role).HasConversion<string>().HasMaxLength(30);
             entity.HasIndex(e => e.TokenHash).IsUnique();
             entity.HasIndex(e => e.OrganizationId);
             entity.HasIndex(e => e.Email);

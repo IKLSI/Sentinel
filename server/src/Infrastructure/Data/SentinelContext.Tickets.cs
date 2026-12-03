@@ -18,7 +18,7 @@ public partial class SentinelContext
             entity.Property(e => e.Priority).HasConversion<string>();
             entity.Property(e => e.PriorityRank)
                 .HasComputedColumnSql(TicketPriorityRankSql, stored: true);
-            entity.Property(e => e.Type).HasConversion<string>();
+            entity.Property(e => e.Type).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
             entity.Property(e => e.FindingKind).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.FindingKey).HasMaxLength(500);

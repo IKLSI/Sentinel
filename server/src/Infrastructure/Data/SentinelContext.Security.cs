@@ -15,6 +15,7 @@ public partial class SentinelContext
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Action)
                 .HasConversion(action => action.ToString(), stored => AuditActionFromStorage(stored))
+                .HasMaxLength(50)
                 .IsRequired();
             entity.Property(e => e.EntityType).HasMaxLength(100).IsRequired();
             entity.Property(e => e.Jti).HasMaxLength(36);
