@@ -27,7 +27,7 @@ public class SettingsValidationTests
         ["Support:Email"] = "support@example.fr"
     };
 
-    private static IReadOnlyList<string> ValidationFailures(string environmentName, Dictionary<string, string?> values)
+    private static async Task<IReadOnlyList<string>> ValidationFailures(string environmentName, Dictionary<string, string?> values)
     {
         IConfiguration configuration = new ConfigurationBuilder()
             .AddInMemoryCollection(values)
@@ -36,11 +36,11 @@ public class SettingsValidationTests
         ServiceCollection services = new ServiceCollection();
         services.AddSettings(configuration, new StubEnvironment { EnvironmentName = environmentName });
 
-        IStartupValidator validator = services.BuildServiceProvider().GetRequiredService<IStartupValidator>();
+        IAsyncStartupValidator validator = services.BuildServiceProvider().GetRequiredService<IAsyncStartupValidator>();
 
         try
         {
-            validator.Validate();
+            await validator.ValidateAsync(CancellationToken.None);
             return [];
         }
         catch (AggregateException aggregate)
@@ -54,60 +54,60 @@ public class SettingsValidationTests
     }
 
     [Fact]
-    public void Production_WithEmptyConfiguration_ReportsMissingSecrets()
+    public async Task Production_WithEmptyConfiguration_ReportsMissingSecrets()
     {
-        IReadOnlyList<string> failures = ValidationFailures(Environments.Production, []);
+        IReadOnlyList<string> failures = await ValidationFailures(Environments.Production, []);
 
         failures.Should().Contain(failure => failure.Contains("Email:Host is required in the configuration"));
     }
 
     [Fact]
-    public void Production_WithoutSupportEmail_DoesNotBlockStartup()
+    public async Task Production_WithoutSupportEmail_DoesNotBlockStartup()
     {
         Dictionary<string, string?> values = CompleteConfiguration();
         values.Remove("Support:Email");
 
-        ValidationFailures(Environments.Production, values).Should().BeEmpty();
+        (await ValidationFailures(Environments.Production, values)).Should().BeEmpty();
     }
 
     [Fact]
-    public void MalformedSupportEmail_IsRejected()
+    public async Task MalformedSupportEmail_IsRejected()
     {
         Dictionary<string, string?> values = CompleteConfiguration();
         values["Support:Email"] = "pas-une-adresse";
 
-        ValidationFailures(Environments.Production, values)
+        (await ValidationFailures(Environments.Production, values))
             .Should().Contain(failure => failure.Contains("Support:Email must be a valid email address"));
     }
 
     [Fact]
-    public void Development_WithEmptyConfiguration_ReportsNothing()
+    public async Task Development_WithEmptyConfiguration_ReportsNothing()
     {
-        ValidationFailures(Environments.Development, []).Should().BeEmpty();
+        (await ValidationFailures(Environments.Development, [])).Should().BeEmpty();
     }
 
     [Fact]
-    public void Production_WithCompleteConfiguration_ReportsNothing()
+    public async Task Production_WithCompleteConfiguration_ReportsNothing()
     {
-        ValidationFailures(Environments.Production, CompleteConfiguration()).Should().BeEmpty();
+        (await ValidationFailures(Environments.Production, CompleteConfiguration())).Should().BeEmpty();
     }
 
     [Fact]
-    public void Production_WithLoopbackFrontendUrl_IsRejected()
+    public async Task Production_WithLoopbackFrontendUrl_IsRejected()
     {
         Dictionary<string, string?> values = CompleteConfiguration();
         values["Frontend:BaseUrl"] = "http://localhost:3000";
 
-        ValidationFailures(Environments.Production, values)
+        (await ValidationFailures(Environments.Production, values))
             .Should().Contain(failure => failure.Contains("Frontend:BaseUrl is required outside development"));
     }
 
     [Fact]
-    public void Development_WithOutOfRangeTokenExpiration_IsStillRejected()
+    public async Task Development_WithOutOfRangeTokenExpiration_IsStillRejected()
     {
         Dictionary<string, string?> values = new() { ["Jwt:AccessTokenExpirationMinutes"] = "0" };
 
-        ValidationFailures(Environments.Development, values)
+        (await ValidationFailures(Environments.Development, values))
             .Should().Contain(failure => failure.Contains("Jwt:AccessTokenExpirationMinutes"));
     }
 }

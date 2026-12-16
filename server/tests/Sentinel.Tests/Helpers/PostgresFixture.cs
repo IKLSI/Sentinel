@@ -8,7 +8,7 @@ namespace Sentinel.Tests.Helpers;
 
 public sealed class PostgresFixture : IAsyncLifetime
 {
-    private const string Image = "postgres:17-alpine";
+    private const string Image = "postgres:18-alpine";
     private const string ExternalDatabaseVariable = "SENTINEL_TEST_POSTGRES";
     private const string AppRole = "sentinel_app";
     private const string AppRolePassword = "sentinel_app";

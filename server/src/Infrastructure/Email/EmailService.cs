@@ -318,7 +318,7 @@ public partial class EmailService : IEmailService
         if (!string.IsNullOrEmpty(_settings.Username))
             await client.AuthenticateAsync(_settings.Username, _settings.Password, cancellationToken);
 
-        await client.SendAsync(message, cancellationToken);
+        await client.SendAsync(new SmtpSendRequest(message), cancellationToken);
         await client.DisconnectAsync(true, cancellationToken);
     }
 

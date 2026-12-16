@@ -17,7 +17,7 @@ public class CvssVectorTests
     [InlineData("CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N", 3.7)]
     public void TryComputeBaseScore_MatchesThePublishedScore(string vector, double expected)
     {
-        CvssVector.TryComputeBaseScore(vector).Should().Be((decimal)expected);
+        CvssVector.TryComputeBaseScore(vector).Should().Be(Math.Round((decimal)expected, 1));
     }
 
     [Theory]
