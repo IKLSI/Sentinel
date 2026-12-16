@@ -47,4 +47,4 @@ Un seul process en prod. Rate limiting, `IMemoryCache` (état de compte auth, da
 
 ## Tests
 
-- Backend `server/tests/Sentinel.Tests` : xunit.v3 + FluentAssertions + Testcontainers + EFCore.InMemory. `Helpers/PostgresFixture.cs` lance `postgres:17-alpine` (ou `SENTINEL_TEST_POSTGRES`), migre, crée le rôle restreint `sentinel_app` pour tester la RLS ; `EnsureAvailable()` skippe en local si Postgres manque, échoue si `CI` est défini
+- Backend `server/tests/Sentinel.Tests` : xunit.v3 + FluentAssertions + Testcontainers + EFCore.InMemory. `Helpers/PostgresFixture.cs` lance `postgres:18-alpine` (ou `SENTINEL_TEST_POSTGRES`), migre, crée le rôle restreint `sentinel_app` pour tester la RLS ; `EnsureAvailable()` skippe en local si Postgres manque, échoue si `CI` est défini

@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/IKLSI/Sentinel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/IKLSI/Sentinel/actions/workflows/ci.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-blue.svg"></a>
-  <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512bd4.svg">
+  <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-512bd4.svg">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca.svg">
   <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-RLS-336791.svg">
 </p>
@@ -28,7 +28,7 @@ Sentinel lit les manifestes de dépendances de vos dépôts, les croise avec [OS
 
 ```mermaid
 flowchart LR
-    Web["SPA React<br/>(Vercel)"] -->|HTTPS + SignalR| API["API ASP.NET Core<br/>(.NET 10)"]
+    Web["SPA React<br/>(Vercel)"] -->|HTTPS + SignalR| API["API ASP.NET Core<br/>(.NET 11)"]
     API --> DB[("PostgreSQL<br/>Row Level Security")]
     API --> Jobs["Hangfire<br/>scans planifiés"]
     Jobs --> DB
@@ -40,12 +40,12 @@ flowchart LR
 
 Couches : `Domain` ← `Application` ← `Infrastructure` / `API`. Toute sortie réseau passe par un port défini dans `Domain`.
 
-**Stack** : .NET 10, EF Core 10 + Npgsql, Hangfire, SignalR, Serilog · React 19, TypeScript 7, Vite 8, TanStack Router/Query, MUI 9 · PostgreSQL.
+**Stack** : .NET 11, EF Core 11 + Npgsql, Hangfire, SignalR, Serilog · React 19, TypeScript 7, Vite 8, TanStack Router/Query, MUI 9 · PostgreSQL.
 
 ## Prérequis
 
 - [.NET SDK 10](https://dotnet.microsoft.com/download)
-- Node.js 24 et pnpm 12 (`corepack enable` ou `npm i -g pnpm`)
+- Node.js 26 et pnpm 12 (`corepack enable` ou `npm i -g pnpm`)
 - Une base PostgreSQL accessible (locale ou distante)
 - Docker, uniquement pour lancer les tests d'intégration en local
 
