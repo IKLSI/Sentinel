@@ -95,6 +95,9 @@ jobs:
       - name: Build
         run: dotnet build Sentinel.slnx --no-restore --configuration Release
 
+      - name: Docker Hub anonymous pull
+        run: docker logout
+
       - name: Test + Coverage
         run: >
           dotnet run --project server/tests/Sentinel.Tests/Sentinel.Tests.csproj
