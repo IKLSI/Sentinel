@@ -133,6 +133,17 @@ Déroulé : l'API déclenche le workflow (`workflow_dispatch`), le run récupèr
 
 Limites : GitHub et gitlab.com uniquement (pas d'instance GitLab auto-hébergée), dépendances directes avec version corrective connue, pas de registries privés ; les minutes GitHub Actions gratuites (2 000/mois sur un dépôt privé) sont partagées par toutes les organisations.
 
+## Notifications Teams
+
+Chaque projet peut poster une carte dans sa propre conversation Teams à chaque alerte de sécurité : nouvelles vulnérabilités au-dessus du seuil de l'organisation, plus, quel que soit le seuil, les failles exploitées (KEV) et les paquets malveillants (`MAL-`). Aucune variable d'environnement : tout se règle par projet.
+
+1. Dans Teams, ouvrir le canal ou la conversation cible, menu **⋯ → Workflows**, puis choisir le modèle **Publier dans un canal quand une requête webhook est reçue** (ou son équivalent pour une conversation de groupe).
+2. Valider la création : Teams affiche une **URL** à copier. Elle contient un secret, à ne pas partager.
+3. Dans Sentinel, **Projets → paramètres du projet** (rôle `Admin`), coller l'URL dans **Webhook Teams** et enregistrer. L'URL est chiffrée en base et n'est plus jamais réaffichée.
+4. **Envoyer un test** vérifie la liaison ; **Supprimer** désactive les notifications du projet.
+
+Un workflow par conversation : chaque projet pointe vers l'URL de son propre workflow, donc vers sa propre conversation. Seules les URL en `https` sur `*.logic.azure.com`, `*.webhook.office.com` ou `*.powerplatform.com` sont acceptées ; l'envoi échoue sur toute adresse privée. Les alertes par email aux administrateurs continuent en parallèle.
+
 <br>
 
 <div align="center">
