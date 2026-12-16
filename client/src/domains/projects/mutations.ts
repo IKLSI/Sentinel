@@ -4,6 +4,7 @@ import {
   useDeleteMutation,
   usePatchMutation,
   usePostMutation,
+  usePutMutation,
 } from "@/domains/helpers";
 import type { ScanFrequency } from "@/enums";
 import { projectKeys } from "@/domains/projects/constants";
@@ -14,6 +15,8 @@ import type {
   ProjectScanSettings,
   ProjectSummary,
   Remediation,
+  TeamsWebhookStatus,
+  UpdateTeamsWebhook,
   SuppressVulnerability,
   UpdateProject,
   VulnerabilitySuppression,
@@ -74,6 +77,27 @@ export const useUpdateProjectSettingsMutation = () =>
         ),
       ),
   });
+
+export const useUpdateTeamsWebhookMutation = () =>
+  usePutMutation<
+    TeamsWebhookStatus,
+    TeamsWebhookStatus,
+    { id: string; data: UpdateTeamsWebhook }
+  >(ROUTES_API.api.techHealth.projects[":id"].teamsWebhook.__path, {
+    onSuccess: (result, { id }) =>
+      updateCachedProjects((projects) =>
+        projects.map((project) =>
+          project.id === id
+            ? { ...project, teamsWebhookConfigured: result.configured }
+            : project,
+        ),
+      ),
+  });
+
+export const useTestTeamsWebhookMutation = () =>
+  usePostMutation<void, void, { id: string }>(
+    ROUTES_API.api.techHealth.projects[":id"].teamsWebhook.test.__path,
+  );
 
 export const useSuppressVulnerabilityMutation = () =>
   usePostMutation<

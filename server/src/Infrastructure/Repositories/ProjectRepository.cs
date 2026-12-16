@@ -54,7 +54,8 @@ public class ProjectRepository : CrudEntityWithIdRepository<Project>, IProjectRe
             project.InventoryCounts.CriticalVulnerabilities,
             project.InventoryCounts.Vulnerabilities,
             project.InventoryCounts.KnownExploitedVulnerabilities,
-            project.Tickets.Count);
+            project.Tickets.Count,
+            project.TeamsWebhookUrl != null);
 
     public async Task<IReadOnlyList<string?>> ListRepositoryUrlsAsync(Guid organizationId,
         CancellationToken cancellationToken) =>

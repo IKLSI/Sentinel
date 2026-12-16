@@ -40,6 +40,8 @@ public static class ErrorCodes
     public const string ApiKeyEndpointNotAllowed = "errors.api_keys.endpoint_not_allowed";
 
     public const string ProjectNotFound = "errors.projects.not_found";
+    public const string TeamsWebhookNotConfigured = "errors.projects.teams_webhook_not_configured";
+    public const string TeamsDeliveryFailed = "errors.projects.teams_delivery_failed";
     public const string VulnerabilityNotFound = "errors.projects.vulnerability_not_found";
     public const string SuppressionNotFound = "errors.projects.suppression_not_found";
     public const string RemediationUnavailable = "errors.remediation.unavailable";

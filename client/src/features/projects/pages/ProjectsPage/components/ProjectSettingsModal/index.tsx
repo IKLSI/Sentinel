@@ -9,11 +9,16 @@ import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
 import { useT } from "@/contexts/I18nContext";
-import { useUpdateProjectSettingsMutation } from "@/domains/projects/mutations";
+import {
+  useUpdateProjectSettingsMutation,
+  useUpdateTeamsWebhookMutation,
+} from "@/domains/projects/mutations";
 import { useProjectRepositoryOptionsQuery } from "@/domains/projects/queries";
 import type { ProjectSummary } from "@/domains/projects/types";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useToast } from "@/hooks/useToast";
 import { useUndoToast } from "@/hooks/useUndoToast";
+import { TeamsWebhookSection } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal/components/TeamsWebhookSection";
 import { ScopeAutocomplete } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal/components/ScopeAutocomplete";
 import {
   type ProjectSettingsFormValues,
@@ -64,21 +69,30 @@ interface Props {
 export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
   const t = useT();
   const updateSettingsMutation = useUpdateProjectSettingsMutation();
-  const saving = updateSettingsMutation.isPending;
+  const updateWebhookMutation = useUpdateTeamsWebhookMutation();
+  const saving =
+    updateSettingsMutation.isPending || updateWebhookMutation.isPending;
   const onSaveError = useApiErrorToast("projects.modal.frequency_error");
   const showUndoToast = useUndoToast();
+  const { showToast } = useToast();
 
-  const { control, handleSubmit } = useForm<ProjectSettingsFormValues>({
-    resolver: zodResolver(projectSettingsSchema),
-    defaultValues: {
-      scanFrequency: project.scanFrequency,
-      branch: project.branch ?? "",
-      rootPath: project.rootPath ?? "",
-    },
-  });
+  const { control, handleSubmit, formState } =
+    useForm<ProjectSettingsFormValues>({
+      resolver: zodResolver(projectSettingsSchema),
+      defaultValues: {
+        scanFrequency: project.scanFrequency,
+        branch: project.branch ?? "",
+        rootPath: project.rootPath ?? "",
+        teamsWebhookUrl: "",
+      },
+    });
 
   const { field: branchField } = useController({ control, name: "branch" });
   const { field: rootPathField } = useController({ control, name: "rootPath" });
+  const { field: webhookField } = useController({
+    control,
+    name: "teamsWebhookUrl",
+  });
   const scopeChanged =
     emptyToNull(branchField.value) !== (project.branch ?? null) ||
     emptyToNull(rootPathField.value) !== (project.rootPath ?? null);
@@ -106,9 +120,24 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
   const defaultBranchLabel = (name: string) =>
     t("projects.modal.branch_default", { branch: name });
 
+  const saveWebhook = (url: string) =>
+    updateWebhookMutation.mutateAsync({ id: project.id, data: { url } });
+
   const onSubmit = handleSubmit((values) => {
-    if (values.scanFrequency === project.scanFrequency && !scopeChanged) {
+    const webhookChanged = values.teamsWebhookUrl !== "";
+    const settingsChanged =
+      values.scanFrequency !== project.scanFrequency || scopeChanged;
+
+    if (!settingsChanged && !webhookChanged) {
       onClose();
+      return;
+    }
+
+    if (!settingsChanged) {
+      saveWebhook(values.teamsWebhookUrl).then(() => {
+        onClose();
+        showToast(t("projects.teams.saved"), "success");
+      }, onSaveError);
       return;
     }
 
@@ -123,6 +152,9 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
       },
       {
         onSuccess: () => {
+          if (webhookChanged) {
+            saveWebhook(values.teamsWebhookUrl).catch(onSaveError);
+          }
           onClose();
           showUndoToast(
             t("projects.toast.settings_updated", { name: project.name }),
@@ -181,13 +213,7 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
             />
           </Box>
         </Box>
-        <Box
-          sx={{
-            ...sectionSx,
-            pt: "20px",
-            borderTop: "1px solid var(--border)",
-          }}
-        >
+        <Box sx={sectionSx}>
           <ScopeAutocomplete
             id="project-scope-branch"
             label={t("projects.modal.branch_label")}
@@ -228,6 +254,14 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
               <span>{t("projects.modal.scope_help")}</span>
             </Box>
           )}
+          <TeamsWebhookSection
+            projectId={project.id}
+            configured={project.teamsWebhookConfigured}
+            value={webhookField.value}
+            onChange={webhookField.onChange}
+            error={formState.errors.teamsWebhookUrl?.message}
+            disabled={saving}
+          />
         </Box>
       </Box>
     </AppModal>

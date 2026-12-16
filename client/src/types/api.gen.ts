@@ -781,6 +781,47 @@ export interface paths {
       };
     };
   };
+  "/api/tech-health/projects/{id}/teams-webhook": {
+    put: {
+      parameters: {
+        path: {
+          id: string;
+        };
+      };
+      requestBody?: {
+        content: {
+          "application/*+json": components["schemas"]["UpdateTeamsWebhookDto"];
+          "application/json": components["schemas"]["UpdateTeamsWebhookDto"];
+          "text/json": components["schemas"]["UpdateTeamsWebhookDto"];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          content: {
+            "application/json": components["schemas"]["TeamsWebhookStatusDto"];
+            "text/json": components["schemas"]["TeamsWebhookStatusDto"];
+            "text/plain": components["schemas"]["TeamsWebhookStatusDto"];
+          };
+        };
+      };
+    };
+  };
+  "/api/tech-health/projects/{id}/teams-webhook/test": {
+    post: {
+      parameters: {
+        path: {
+          id: string;
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
+  };
   "/api/tech-health/projects/available-repos": {
     get: {
       responses: {
@@ -1655,6 +1696,7 @@ export interface components {
       runtimes: components["schemas"]["RuntimeDto"][];
       /** @enum {string} */
       scanFrequency: "Daily" | "Weekly" | "Monthly" | "Manual";
+      teamsWebhookConfigured: boolean;
       /** Format: int32 */
       totalDependencies: number;
       /** Format: int32 */
@@ -1729,6 +1771,7 @@ export interface components {
       runtimes: components["schemas"]["RuntimeDto"][];
       /** @enum {string} */
       scanFrequency: "Daily" | "Weekly" | "Monthly" | "Manual";
+      teamsWebhookConfigured: boolean;
       /** Format: int32 */
       totalDependencies: number;
       /** Format: int32 */
@@ -1783,6 +1826,7 @@ export interface components {
       rootPath: string | null;
       /** @enum {string} */
       scanFrequency: "Daily" | "Weekly" | "Monthly" | "Manual";
+      teamsWebhookConfigured: boolean;
       /** Format: int32 */
       totalDependencies: number;
       /** Format: int32 */
@@ -2002,6 +2046,9 @@ export interface components {
       findingKey: string;
       reason: string;
     };
+    TeamsWebhookStatusDto: {
+      configured: boolean;
+    };
     TicketAttachmentDto: {
       /** Format: date-time */
       createdAt: string;
@@ -2107,6 +2154,9 @@ export interface components {
       branch?: string | null;
       rootPath?: string | null;
       scanFrequency: string;
+    };
+    UpdateTeamsWebhookDto: {
+      url?: string | null;
     };
     UpdateTicketDto: {
       /** Format: uuid */

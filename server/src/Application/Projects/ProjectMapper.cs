@@ -66,6 +66,7 @@ public static class ProjectMapper
             HealthGrade = project.HealthGrade,
             Coverage = project.Coverage.ToString(),
             ScanFrequency = project.ScanFrequency.ToString(),
+            TeamsWebhookConfigured = project.TeamsWebhookUrl != null,
             RemediationAvailable = context.RemediationAvailable,
             RemediableVulnerabilities = remediableFindings.Count,
             RemediationIncludesMajorUpgrade = remediableFindings

@@ -5,6 +5,12 @@ export const projectSettingsSchema = z.object({
   scanFrequency: z.enum(ScanFrequency),
   branch: z.string(),
   rootPath: z.string(),
+  teamsWebhookUrl: z
+    .string()
+    .trim()
+    .refine((value) => value === "" || value.startsWith("https://"), {
+      message: "projects.teams.url_https",
+    }),
 });
 export type ProjectSettingsFormValues = z.infer<typeof projectSettingsSchema>;
 

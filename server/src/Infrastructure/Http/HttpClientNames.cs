@@ -8,5 +8,6 @@ public static class HttpClientNames
     public const string EolDate = "EolDate";
     public const string Epss = "Epss";
     public const string Kev = "Kev";
+    public const string Teams = "Teams";
     public const string RemediationRunner = "RemediationRunner";
 }

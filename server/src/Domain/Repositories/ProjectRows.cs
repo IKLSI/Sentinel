@@ -19,7 +19,8 @@ public sealed record ProjectSummaryRow(
     int CriticalVulnerabilities,
     int TotalVulnerabilities,
     int KnownExploitedVulnerabilities,
-    int TotalTickets);
+    int TotalTickets,
+    bool TeamsWebhookConfigured);
 
 public sealed record ProjectOptionRow(Guid Id, string Name);
 

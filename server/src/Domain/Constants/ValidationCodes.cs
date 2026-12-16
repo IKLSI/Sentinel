@@ -39,6 +39,7 @@ public static class ValidationCodes
     public const string ProjectScanFrequencyInvalid = "validation.project.scan_frequency_invalid";
     public const string ProjectBranchInvalid = "validation.project.branch_invalid";
     public const string ProjectRootPathInvalid = "validation.project.root_path_invalid";
+    public const string ProjectTeamsWebhookInvalid = "validation.project.teams_webhook_invalid";
 
     public const string DeploymentReferenceRequired = "validation.deployment.reference_required";
     public const string DeploymentReferencesIdentical = "validation.deployment.references_identical";

@@ -18,7 +18,9 @@ using Sentinel.Application.Projects.ListDependencies;
 using Sentinel.Application.Projects.Options;
 using Sentinel.Application.Projects.RepositoryOptions;
 using Sentinel.Application.Projects.Search;
+using Sentinel.Application.Projects.TestTeamsWebhook;
 using Sentinel.Application.Projects.Update;
+using Sentinel.Application.Projects.UpdateTeamsWebhook;
 using Sentinel.Application.Sbom;
 using Sentinel.Domain.Entities;
 
@@ -135,6 +137,23 @@ public class ProjectsController : BaseController
         [FromServices] ProjectUpdateService service,
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(id, dto, cancellationToken));
+
+    [HttpPut("projects/{id:guid}/teams-webhook")]
+    [AuthorizeRoles(UserRole.Admin)]
+    public async Task<ActionResult<TeamsWebhookStatusDto>> UpdateTeamsWebhook(
+        Guid id,
+        [FromBody] UpdateTeamsWebhookDto dto,
+        [FromServices] TeamsWebhookUpdateService service,
+        CancellationToken cancellationToken) =>
+        ToActionResult(await service.ExecuteAsync(id, dto, cancellationToken));
+
+    [HttpPost("projects/{id:guid}/teams-webhook/test")]
+    [AuthorizeRoles(UserRole.Admin)]
+    public async Task<ActionResult> TestTeamsWebhook(
+        Guid id,
+        [FromServices] TeamsWebhookTestService service,
+        CancellationToken cancellationToken) =>
+        ToActionResult(await service.ExecuteAsync(id, cancellationToken));
 
     [SkipConnectionScope]
     [HttpGet("projects/{id:guid}/repository-options")]

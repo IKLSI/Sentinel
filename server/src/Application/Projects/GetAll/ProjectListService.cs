@@ -38,6 +38,7 @@ public class ProjectListService(
         CriticalVulnerabilities = project.CriticalVulnerabilities,
         TotalVulnerabilities = project.TotalVulnerabilities,
         KnownExploitedVulnerabilities = project.KnownExploitedVulnerabilities,
-        TotalTickets = project.TotalTickets
+        TotalTickets = project.TotalTickets,
+        TeamsWebhookConfigured = project.TeamsWebhookConfigured
     };
 }

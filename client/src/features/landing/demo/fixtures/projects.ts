@@ -59,6 +59,7 @@ const storefront: Project = {
   totalDependencies: 412,
   criticalVulnerabilities: 1,
   knownExploitedVulnerabilities: 1,
+  teamsWebhookConfigured: false,
   totalVulnerabilities: 15,
   dependencies: [
     dependency({
@@ -320,6 +321,7 @@ const payments: Project = {
   totalDependencies: 186,
   criticalVulnerabilities: 2,
   knownExploitedVulnerabilities: 0,
+  teamsWebhookConfigured: false,
   totalVulnerabilities: 4,
   dependencies: [
     dependency({
@@ -451,6 +453,7 @@ const portal: Project = {
   totalDependencies: 238,
   criticalVulnerabilities: 0,
   knownExploitedVulnerabilities: 0,
+  teamsWebhookConfigured: false,
   totalVulnerabilities: 0,
   dependencies: [
     dependency({
@@ -493,6 +496,7 @@ const mobile: Project = {
   totalDependencies: 296,
   criticalVulnerabilities: 0,
   knownExploitedVulnerabilities: 0,
+  teamsWebhookConfigured: false,
   totalVulnerabilities: 0,
   dependencies: [
     dependency({

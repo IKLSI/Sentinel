@@ -170,6 +170,12 @@ export const ROUTES_API = {
                 "/api/tech-health/projects/:id/suppressions/:suppressionId",
             },
           },
+          teamsWebhook: {
+            __path: "/api/tech-health/projects/:id/teams-webhook",
+            test: {
+              __path: "/api/tech-health/projects/:id/teams-webhook/test",
+            },
+          },
         },
       },
     },

@@ -35,6 +35,10 @@ export type ImportProjects = components["schemas"]["ImportProjectsDto"];
 
 export type UpdateProject = components["schemas"]["UpdateProjectDto"];
 
+export type UpdateTeamsWebhook = components["schemas"]["UpdateTeamsWebhookDto"];
+
+export type TeamsWebhookStatus = components["schemas"]["TeamsWebhookStatusDto"];
+
 export type ProjectScanSettings =
   components["schemas"]["ProjectScanSettingsDto"];
 

@@ -108,6 +108,8 @@ public static partial class ServiceCollectionExtensions
         services.AddTransient<SendEmailVerificationJob>();
         services.AddTransient<SendAccountSuspendedEmailJob>();
         services.AddTransient<RemediationRunJob>();
+        services.AddTransient<SendTeamsAlertJob>();
+        services.AddScoped<TeamsAlertMessageBuilder>();
 
         return services;
     }
@@ -123,6 +125,7 @@ public static partial class ServiceCollectionExtensions
         services.AddScoped<IRuntimeLifecycleClient, EndOfLifeRuntimeLifecycleClient>();
         services.AddScoped<IExploitIntelligenceClient, ExploitIntelligenceClient>();
         services.AddScoped<IRemediationRunner, GitHubActionsRemediationRunner>();
+        services.AddScoped<ITeamsNotifier, TeamsNotifier>();
         services.AddScoped<IJobScheduler, HangfireJobScheduler>();
         services.AddSingleton<IRecurringJobMonitor, HangfireRecurringJobMonitor>();
         services.AddSingleton<IScopedServiceRunner, ScopedServiceRunner>();
@@ -177,6 +180,9 @@ public static partial class ServiceCollectionExtensions
 
         services.AddResilientHttpClient(HttpClientNames.Kev, 60, client =>
             client.DefaultRequestHeaders.Add("Accept", "application/json"));
+
+        services.AddResilientHttpClient(HttpClientNames.Teams, 20, client =>
+            client.DefaultRequestHeaders.Add("User-Agent", "Sentinel-Notifier/1.0"), publicNetworkOnly: true);
 
         services.AddHttpClient(HttpClientNames.RemediationRunner, client =>
         {

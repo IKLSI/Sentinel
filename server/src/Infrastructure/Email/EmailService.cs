@@ -258,6 +258,7 @@ public partial class EmailService : IEmailService
         (string color, string bg, string border) = SeverityPalette(v.Severity);
         string severityLabel = SeverityLabel(v.Severity, culture);
         string fixLabel = _localizer.Get(culture, "emails.vuln_alert.fix");
+        string threatBadges = BuildThreatBadges(v, culture);
         string fix = string.IsNullOrEmpty(v.FixedVersion) ? "" : $"""<tr><td style="padding-top:6px;font-size:12px;color:#5c6f90;">&rarr; {WebUtility.HtmlEncode(fixLabel)} : <span style="color:#16a34a;font-weight:700;font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;">{WebUtility.HtmlEncode(v.FixedVersion)}</span></td></tr>""";
         return $"""
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-bottom:8px;background-color:{bg};border:1px solid {border};border-radius:10px;">
@@ -267,7 +268,7 @@ public partial class EmailService : IEmailService
                     <tr>
                       <td>
                         <span style="display:inline-block;padding:3px 8px;border-radius:6px;background-color:#ffffff;border:1px solid {border};color:{color};font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;margin-right:8px;">{WebUtility.HtmlEncode(severityLabel)}</span>
-                        <span style="color:#0e1220;font-weight:700;font-size:13px;">{WebUtility.HtmlEncode(v.PackageName)}</span>
+                        <span style="color:#0e1220;font-weight:700;font-size:13px;">{WebUtility.HtmlEncode(v.PackageName)}</span>{threatBadges}
                       </td>
                       <td align="right" style="font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;font-size:11.5px;color:#5c6f90;white-space:nowrap;">{WebUtility.HtmlEncode(v.CveId)} &middot; CVSS {v.CvssScore.ToString("F1", CultureInfo.InvariantCulture)}</td>
                     </tr>
@@ -277,6 +278,17 @@ public partial class EmailService : IEmailService
               </tr>
             </table>
             """;
+    }
+
+    private string BuildThreatBadges(VulnerabilityAlertEntry entry, string culture)
+    {
+        List<string> labels = [];
+
+        if (entry.IsMaliciousPackage) labels.Add(_localizer.Get(culture, "emails.vuln_alert.malicious"));
+        if (entry.IsKnownExploited) labels.Add(_localizer.Get(culture, "emails.vuln_alert.exploited"));
+
+        return string.Concat(labels.Select(label =>
+            $"""<span style="display:inline-block;margin-left:6px;padding:3px 8px;border-radius:6px;background-color:#b91c1c;color:#ffffff;font-size:10px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;font-family:'JetBrains Mono','SF Mono',Menlo,Consolas,monospace;">{WebUtility.HtmlEncode(label)}</span>"""));
     }
 
     private static (string Color, string Background, string Border) SeverityPalette(string severity) => severity switch

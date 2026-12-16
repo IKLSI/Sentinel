@@ -24,4 +24,5 @@ public class ProjectSummaryDto
     public int TotalVulnerabilities { get; set; }
     public int KnownExploitedVulnerabilities { get; set; }
     public int TotalTickets { get; set; }
+    public bool TeamsWebhookConfigured { get; set; }
 }

@@ -33,6 +33,7 @@ public class ProjectHeaderDto
     public int CriticalVulnerabilities { get; set; }
     public int TotalVulnerabilities { get; set; }
     public int KnownExploitedVulnerabilities { get; set; }
+    public bool TeamsWebhookConfigured { get; set; }
     public bool RemediationAvailable { get; set; }
     public int RemediableVulnerabilities { get; set; }
     public bool RemediationIncludesMajorUpgrade { get; set; }

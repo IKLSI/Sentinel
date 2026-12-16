@@ -22,6 +22,7 @@ public partial class SentinelContext
             entity.Property(e => e.RootPath).HasMaxLength(500);
             entity.Property(e => e.LastScanErrorDetail).HasMaxLength(500);
             entity.Property(e => e.BadgeToken).HasMaxLength(64);
+            entity.Property(e => e.TeamsWebhookUrl).HasMaxLength(4096);
             entity.HasIndex(e => e.BadgeToken).IsUnique().HasFilter("\"BadgeToken\" IS NOT NULL");
             entity.HasIndex(e => e.OrganizationId);
             entity.HasAlternateKey(e => new { e.Id, e.OrganizationId });

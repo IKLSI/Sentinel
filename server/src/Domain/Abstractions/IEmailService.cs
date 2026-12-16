@@ -7,7 +7,9 @@ public record VulnerabilityAlertEntry(
     string PackageName,
     string Severity,
     decimal CvssScore,
-    string? FixedVersion);
+    string? FixedVersion,
+    bool IsKnownExploited = false,
+    bool IsMaliciousPackage = false);
 
 public record EmailRecipient(string Email, string Culture);
 
