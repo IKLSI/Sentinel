@@ -42,3 +42,10 @@ export interface NoteGroup {
   category: string;
   titles: string[];
 }
+
+export type DependencyListRow = VersionRow & { ecosystem: string | null };
+
+export interface ReleaseVerdict {
+  level: "Blocking" | "Warning" | "Clear";
+  count: number;
+}

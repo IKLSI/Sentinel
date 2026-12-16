@@ -7,7 +7,7 @@ import RocketLaunchOutlined from "@mui/icons-material/RocketLaunchOutlined";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import { DeploymentSkeleton } from "@/features/deployments/components/DeploymentSkeleton";
-import { DeploymentToolbar } from "@/features/deployments/components/DeploymentToolbar";
+import { ReleaseHeader } from "@/features/deployments/components/ReleaseHeader";
 import { ReleaseReview } from "@/features/deployments/components/ReleaseReview";
 import { useDeploymentSelection } from "@/features/deployments/hooks";
 import { useApiError } from "@/hooks/useApiError";
@@ -92,23 +92,18 @@ export const DeploymentsTab: React.FC<Props> = ({ projectId }) => {
         minHeight: 0,
         display: "flex",
         flexDirection: "column",
+        overflowY: "auto",
+        overflowX: "hidden",
       }}
     >
-      <DeploymentToolbar
+      <ReleaseHeader
         refs={refsQuery.data}
         base={base}
         head={head}
+        comparison={comparisonQuery.isError ? undefined : comparison}
         onCompare={compare}
       />
-      <Box
-        sx={{
-          flex: 1,
-          minHeight: 0,
-          display: "flex",
-          flexDirection: "column",
-          overflowY: { xs: "auto", lg: "visible" },
-        }}
-      >
+      <Box sx={{ flex: "1 0 auto", display: "flex", flexDirection: "column" }}>
         {renderContent()}
       </Box>
     </Box>

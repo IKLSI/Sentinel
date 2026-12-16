@@ -7,28 +7,17 @@ import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import NotesOutlined from "@mui/icons-material/NotesOutlined";
 import WarningAmberOutlined from "@mui/icons-material/WarningAmberOutlined";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { CardHeader } from "@/components/ui/common/CardHeader";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import type { ReleaseComparison } from "@/domains/deployments/types";
-import {
-  GitmojiSection,
-  timelineItemSx,
-  timelineListSx,
-} from "@/features/deployments/components/GitmojiSection";
-import {
-  NOTE_CATEGORY_GITMOJI,
-  NOTE_CATEGORY_STYLES,
-  PANEL_BODY_SX,
-  PANEL_SX,
-} from "@/features/deployments/constants";
+import { SectionCard } from "@/features/deployments/components/SectionCard";
+import { NOTE_CATEGORY_STYLES } from "@/features/deployments/constants";
 import {
   notesByCategory,
   releaseNotesHtml,
   releaseNotesText,
 } from "@/features/deployments/helpers";
 import { useCopyText } from "@/features/deployments/hooks";
-import { CARD_SX } from "@/helpers/cardSx";
 import { iconPop, REDUCED_MOTION } from "@/styles/keyframes";
 
 const COPIED_DURATION_MS = 1800;
@@ -50,96 +39,126 @@ export const ReleaseNotesPanel: React.FC<Props> = ({ comparison }) => {
   }, [copied]);
 
   return (
-    <Box component="section" sx={{ ...CARD_SX, ...PANEL_SX }}>
-      <CardHeader
-        label={t("deployments.notes.title")}
-        action={
-          groups.length > 0 && (
-            <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              {comparison.summary.historyTruncated && (
-                <AppTooltip
-                  title={t("deployments.checks.gap.historyTruncated.detail")}
-                >
-                  <WarningAmberOutlined
-                    tabIndex={0}
-                    aria-label={t(
-                      "deployments.checks.gap.historyTruncated.title",
-                    )}
-                    sx={{ fontSize: 16, color: "var(--orange)" }}
-                  />
-                </AppTooltip>
-              )}
-              <Button
-                size="small"
-                color="inherit"
-                startIcon={
-                  copied ? (
-                    <CheckRounded
-                      sx={{
-                        fontSize: 14,
-                        animation: `${iconPop} 0.35s ease-out`,
-                        [REDUCED_MOTION]: { animation: "none" },
-                      }}
-                    />
-                  ) : (
-                    <ContentCopyOutlined sx={{ fontSize: 14 }} />
-                  )
-                }
-                onClick={async () => {
-                  const done = await copyText(
-                    releaseNotesText(groups, comparison.headReference, t),
-                    releaseNotesHtml(groups, comparison.headReference, t),
-                  );
-                  if (done) setCopied(true);
-                }}
-                sx={{
-                  mr: "-8px",
-                  transition: "color 0.2s",
-                  ...(copied && { color: "var(--green)" }),
-                }}
+    <SectionCard
+      title={t("deployments.notes.title")}
+      action={
+        groups.length > 0 && (
+          <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+            {comparison.summary.historyTruncated && (
+              <AppTooltip
+                title={t("deployments.checks.gap.historyTruncated.detail")}
               >
-                {t(
-                  copied
-                    ? "deployments.notes.copy_done"
-                    : "deployments.notes.copy",
-                )}
-              </Button>
-            </Box>
-          )
-        }
-      />
+                <WarningAmberOutlined
+                  tabIndex={0}
+                  aria-label={t(
+                    "deployments.checks.gap.historyTruncated.title",
+                  )}
+                  sx={{ fontSize: 16, color: "var(--orange)" }}
+                />
+              </AppTooltip>
+            )}
+            <Button
+              size="small"
+              color="inherit"
+              startIcon={
+                copied ? (
+                  <CheckRounded
+                    sx={{
+                      fontSize: 14,
+                      animation: `${iconPop} 0.35s ease-out`,
+                      [REDUCED_MOTION]: { animation: "none" },
+                    }}
+                  />
+                ) : (
+                  <ContentCopyOutlined sx={{ fontSize: 14 }} />
+                )
+              }
+              onClick={async () => {
+                const done = await copyText(
+                  releaseNotesText(groups, comparison.headReference, t),
+                  releaseNotesHtml(groups, comparison.headReference, t),
+                );
+                if (done) setCopied(true);
+              }}
+              sx={{
+                mr: "-8px",
+                transition: "color 0.2s",
+                ...(copied && { color: "var(--green)" }),
+              }}
+            >
+              {t(
+                copied
+                  ? "deployments.notes.copy_done"
+                  : "deployments.notes.copy",
+              )}
+            </Button>
+          </Box>
+        )
+      }
+    >
       {groups.length === 0 ? (
-        <EmptyState
-          icon={NotesOutlined}
-          title={t("deployments.notes.empty")}
-          sx={{ flex: 1, justifyContent: "center" }}
-        />
+        <EmptyState icon={NotesOutlined} title={t("deployments.notes.empty")} />
       ) : (
-        <Box component="article" sx={PANEL_BODY_SX}>
+        <Box
+          component="article"
+          sx={{
+            px: "20px",
+            pt: 0,
+            pb: "18px",
+            "& > section:first-of-type": { mt: "12px" },
+          }}
+        >
           {groups.map((group) => {
             const tone =
               NOTE_CATEGORY_STYLES[group.category]?.tone ?? "var(--muted2)";
 
             return (
-              <GitmojiSection
-                key={group.category}
-                gitmoji={NOTE_CATEGORY_GITMOJI[group.category] ?? ""}
-                title={t(`deployments.notes.category.${group.category}`)}
-                count={group.titles.length}
-                tone={tone}
-              >
-                <Box component="ul" sx={timelineListSx(tone)}>
+              <Box component="section" key={group.category} sx={{ mt: "18px" }}>
+                <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <Box
+                    component="h4"
+                    sx={{ m: 0, fontSize: "13.5px", fontWeight: 700 }}
+                  >
+                    {t(`deployments.notes.category.${group.category}`)}
+                  </Box>
+                  <Box
+                    component="span"
+                    sx={{
+                      px: "7px",
+                      borderRadius: "999px",
+                      fontSize: "11px",
+                      fontWeight: 700,
+                      lineHeight: "18px",
+                      color: tone,
+                      background: `color-mix(in srgb, ${tone} 12%, transparent)`,
+                    }}
+                  >
+                    {group.titles.length}
+                  </Box>
+                </Box>
+                <Box
+                  component="ul"
+                  sx={{
+                    m: 0,
+                    mt: "6px",
+                    pl: "18px",
+                    fontSize: "13px",
+                    lineHeight: 1.5,
+                    "& li": {
+                      py: "2px",
+                      "&::marker": { color: "var(--muted)" },
+                    },
+                  }}
+                >
                   {group.titles.map((title) => (
-                    <Box component="li" key={title} sx={timelineItemSx(tone)}>
-                      {title}
-                    </Box>
+                    <li key={title}>{title}</li>
                   ))}
                 </Box>
-              </GitmojiSection>
+              </Box>
             );
           })}
         </Box>
       )}
-    </Box>
+    </SectionCard>
   );
 };

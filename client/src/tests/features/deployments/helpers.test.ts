@@ -5,6 +5,8 @@ import type {
 } from "@/domains/deployments/types";
 import {
   dependencyGroups,
+  dependencyListRows,
+  releaseVerdict,
   releaseCheckSteps,
   releaseDataGaps,
   notesByCategory,
@@ -240,5 +242,46 @@ describe("sanitizeProjectDetailSearch", () => {
         head: "x".repeat(256),
       }),
     ).toEqual({ tab: undefined, base: undefined, head: undefined });
+  });
+});
+
+describe("releaseVerdict", () => {
+  it("returns Clear without any step", () => {
+    expect(releaseVerdict([])).toEqual({ level: "Clear", count: 0 });
+  });
+
+  it("counts blocking blocks when a step is blocking", () => {
+    const steps = releaseCheckSteps(comparison, translate);
+    const verdict = releaseVerdict(steps);
+    expect(verdict.level).toBe("Blocking");
+    expect(verdict.count).toBeGreaterThan(0);
+  });
+
+  it("returns Warning when no step is blocking", () => {
+    const steps = releaseCheckSteps(comparison, translate).map((step) => ({
+      ...step,
+      severity: "Warning" as const,
+    }));
+    expect(releaseVerdict(steps).level).toBe("Warning");
+  });
+});
+
+describe("dependencyListRows", () => {
+  it("filters on one group and sorts vulnerable rows first", () => {
+    const groups = dependencyGroups(comparison);
+    const all = dependencyListRows(groups, null);
+    expect(all.length).toBe(groups.reduce((n, g) => n + g.rows.length, 0));
+    const first = groups[0];
+    if (!first) throw new Error("no group");
+    const filtered = dependencyListRows(groups, first.key);
+    expect(filtered).toHaveLength(first.rows.length);
+    const vulnerableFirst = all.findIndex(
+      (row) => row.vulnerabilities.length > 0,
+    );
+    const lastVulnerable = all
+      .map((row) => row.vulnerabilities.length > 0)
+      .lastIndexOf(true);
+    if (vulnerableFirst >= 0) expect(vulnerableFirst).toBe(0);
+    expect(lastVulnerable).toBeGreaterThanOrEqual(vulnerableFirst);
   });
 });

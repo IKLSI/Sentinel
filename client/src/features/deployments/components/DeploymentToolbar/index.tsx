@@ -26,12 +26,13 @@ const CAPTION_SX = {
   display: "flex",
   alignItems: "center",
   gap: "6px",
-  typography: "monoCaption",
+  fontSize: "12px",
+  fontWeight: 500,
   color: "var(--muted)",
   whiteSpace: "nowrap",
 } as const;
 
-const SELECT_SX = { width: { xs: "100%", sm: "220px" } } as const;
+const SELECT_SX = { width: { xs: "100%", sm: "180px" } } as const;
 
 export const DeploymentToolbar: React.FC<Props> = ({
   refs,
@@ -83,14 +84,8 @@ export const DeploymentToolbar: React.FC<Props> = ({
         alignItems: "flex-end",
         flexWrap: "wrap",
         gap: "12px 20px",
-        mb: "16px",
-        flexShrink: 0,
         px: "20px",
         py: "14px",
-        borderRadius: "var(--r-lg)",
-        border: "1px solid var(--border)",
-        boxShadow: "var(--sh-1)",
-        background: "var(--s1)",
       }}
     >
       <Box
@@ -124,11 +119,7 @@ export const DeploymentToolbar: React.FC<Props> = ({
               aria-label={t("deployments.selector.swap")}
               disabled={disabled || !selectedBase || !selectedHead}
               onClick={() => onCompare(selectedHead, selectedBase)}
-              sx={{
-                mb: "3px",
-                border: "1px solid var(--border)",
-                background: "var(--s2)",
-              }}
+              sx={{ mb: "3px" }}
             >
               <SwapHorizOutlined sx={{ fontSize: 18 }} />
             </IconButton>

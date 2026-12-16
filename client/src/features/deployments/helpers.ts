@@ -17,6 +17,8 @@ import {
 } from "@/features/deployments/constants";
 import type {
   DependencyGroup,
+  DependencyListRow,
+  ReleaseVerdict,
   VersionRow,
   NoteGroup,
   ReleaseCheckBlock,
@@ -210,6 +212,30 @@ export const dependencyGroups = (
       };
     }),
   ];
+};
+
+export const dependencyListRows = (
+  groups: DependencyGroup[],
+  groupKey: string | null,
+): DependencyListRow[] =>
+  groups
+    .filter((group) => groupKey === null || group.key === groupKey)
+    .flatMap((group) =>
+      group.rows.map((row) => ({ ...row, ecosystem: group.ecosystem })),
+    )
+    .sort(byImportance);
+
+export const releaseVerdict = (steps: ReleaseCheckStep[]): ReleaseVerdict => {
+  const blocking = steps.filter(
+    (step) => step.severity === ReleaseItemSeverity.Blocking,
+  );
+  const level =
+    blocking.length > 0 ? "Blocking" : steps.length > 0 ? "Warning" : "Clear";
+  const concerned = level === "Blocking" ? blocking : steps;
+  return {
+    level,
+    count: concerned.reduce((total, step) => total + step.blocks.length, 0),
+  };
 };
 
 export const notesByCategory = (comparison: ReleaseComparison): NoteGroup[] =>

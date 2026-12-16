@@ -2,6 +2,9 @@ import type { SvgIconComponent } from "@mui/icons-material";
 import AutoAwesomeOutlined from "@mui/icons-material/AutoAwesomeOutlined";
 import BugReportOutlined from "@mui/icons-material/BugReportOutlined";
 import BuildOutlined from "@mui/icons-material/BuildOutlined";
+import CheckCircleOutlined from "@mui/icons-material/CheckCircleOutlined";
+import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
+import WarningAmberOutlined from "@mui/icons-material/WarningAmberOutlined";
 import { ReleaseCommitCategory, ReleaseItemSeverity } from "@/enums";
 
 export const DependencyChangeKind = {
@@ -11,7 +14,7 @@ export const DependencyChangeKind = {
   Removed: "Removed",
 } as const;
 
-export const GROUP_PREVIEW_SIZE = 5;
+export const DEPENDENCY_PREVIEW_SIZE = 20;
 
 export const NOTE_CATEGORIES = [
   ReleaseCommitCategory.Feature,
@@ -61,25 +64,12 @@ export const CHECK_SEVERITY_TONES: Record<ReleaseItemSeverity, string> = {
 };
 
 export const REVIEW_GRID_COLUMNS = {
-  xs: "1fr",
-  lg: "repeat(3, minmax(0, 1fr))",
+  xs: "minmax(0, 1fr)",
+  lg: "minmax(0, 2fr) minmax(0, 1fr)",
 } as const;
 
-const SCROLL_SX = {
-  flex: 1,
-  minHeight: 0,
-  overflowY: "auto",
-} as const;
-
-export const PANEL_SX = {
-  display: "flex",
-  flexDirection: "column",
-  minHeight: { xs: "320px", lg: 0 },
-} as const;
-
-export const PANEL_BODY_SX = {
-  ...SCROLL_SX,
-  px: "24px",
-  pt: "4px",
-  pb: "20px",
+export const VERDICT_STYLES = {
+  Blocking: { Icon: ErrorOutlineOutlined, tone: "var(--red)" },
+  Warning: { Icon: WarningAmberOutlined, tone: "var(--orange)" },
+  Clear: { Icon: CheckCircleOutlined, tone: "var(--green)" },
 } as const;
