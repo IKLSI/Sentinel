@@ -11,12 +11,7 @@ import {
 } from "@/components/ui/common/feedback/skeletonShapes";
 
 export type SkeletonCell =
-  | "title"
-  | "avatar"
-  | "chip"
-  | "text"
-  | "count"
-  | "empty";
+  "title" | "avatar" | "chip" | "text" | "count" | "empty";
 
 interface Props {
   cells: readonly SkeletonCell[];

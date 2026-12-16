@@ -20,9 +20,7 @@ interface Props {
 }
 
 type PopoverState =
-  | { step: "closed" }
-  | { step: "field" }
-  | { step: "value"; field: string };
+  { step: "closed" } | { step: "field" } | { step: "value"; field: string };
 
 const CLOSED: PopoverState = { step: "closed" };
 

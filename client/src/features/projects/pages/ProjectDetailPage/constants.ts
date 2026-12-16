@@ -8,13 +8,7 @@ import {
 import { PANEL_SX } from "@/helpers/cardSx";
 
 type StatusVariant =
-  | "green"
-  | "blue"
-  | "orange"
-  | "red"
-  | "gray"
-  | "yellow"
-  | "slate";
+  "green" | "blue" | "orange" | "red" | "gray" | "yellow" | "slate";
 
 export const GRID_ROW_HEIGHT = 40;
 
