@@ -80,10 +80,9 @@ export const DemoShell: React.FC = () => {
               key={group.groupKey}
               sx={{ display: "flex", flexDirection: "column", gap: "4px" }}
             >
-              <SectionHeader
-                label={t(group.headerKey)}
-                mt={group.groupKey === ADMIN_GROUP ? "12px" : 0}
-              />
+              {group.headerKey && (
+                <SectionHeader label={t(group.headerKey)} mt="12px" />
+              )}
               {sectionsOf(group.groupKey).map((section) => {
                 if (group.groupKey !== ADMIN_GROUP)
                   return (

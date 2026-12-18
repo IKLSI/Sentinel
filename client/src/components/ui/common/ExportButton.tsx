@@ -20,8 +20,8 @@ export const ExportButton: React.FC<Props> = ({
   sx,
 }) => (
   <Button
-    variant="contained"
-    color="secondary"
+    variant="outlined"
+    color="inherit"
     size="small"
     disabled={exporting}
     sx={[
@@ -35,7 +35,7 @@ export const ExportButton: React.FC<Props> = ({
     ]}
     onClick={onClick}
   >
-    {exporting && <CircularProgress size={12} sx={{ color: "#fff" }} />}
+    {exporting && <CircularProgress size={12} color="inherit" />}
     {!exporting && showIcon && <FileDownloadOutlined sx={{ fontSize: 14 }} />}
     {label}
   </Button>

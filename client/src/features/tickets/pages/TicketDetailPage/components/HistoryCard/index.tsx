@@ -96,7 +96,7 @@ export const HistoryCard: React.FC<Props> = ({ ticket }) => {
                   </Box>
                   <Box
                     sx={{
-                      fontFamily: "var(--font-mono)",
+                      fontVariantNumeric: "tabular-nums",
                       fontSize: "10px",
                       color: DETAIL_PALETTE.historySub,
                       mt: "4px",

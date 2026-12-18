@@ -1,4 +1,5 @@
 import type React from "react";
+import { nextActionLabel } from "@/helpers/nextAction";
 import Box from "@mui/material/Box";
 import FolderOutlined from "@mui/icons-material/FolderOutlined";
 import ButtonBase from "@mui/material/ButtonBase";
@@ -18,10 +19,7 @@ import {
   RING_SIZE,
   RING_THICKNESS,
 } from "@/features/dashboard/pages/DashboardPage/constants";
-import {
-  gradeMeta,
-  nextActionLabel,
-} from "@/features/dashboard/pages/DashboardPage/helpers";
+import { gradeMeta } from "@/features/dashboard/pages/DashboardPage/helpers";
 
 interface Props {
   projects: ProjectHealth[];
@@ -45,7 +43,7 @@ export const ProjectsSection: React.FC<Props> = ({ projects }) => {
       title={t("dashboard.projects.title")}
       action={
         <CardLink
-          label={t("dashboard.projects.see_all")}
+          label={t("dashboard.tickets.see_all")}
           onClick={() => navigate({ to: "/projects" })}
         />
       }
@@ -97,9 +95,10 @@ export const ProjectsSection: React.FC<Props> = ({ projects }) => {
                     title={actionLabel}
                     sx={{
                       ...DASHBOARD_ROW_SUBTITLE_SX,
+                      fontWeight: 500,
                       color: project.hasScanError
-                        ? "var(--yellow)"
-                        : "var(--muted2)",
+                        ? "color-mix(in srgb, var(--yellow) 72%, var(--text))"
+                        : "var(--text-secondary)",
                       ...TEXT_ELLIPSIS_SX,
                     }}
                   >

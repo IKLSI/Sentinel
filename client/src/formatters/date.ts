@@ -41,6 +41,26 @@ export function formatElapsed(iso: string, culture: Language): string {
   }).format(Math.abs(value));
 }
 
+export function formatElapsedParts(
+  iso: string,
+  culture: Language,
+): { value: string; unit: string } {
+  const { unit, value } = largestUnit(iso);
+  const parts = new Intl.NumberFormat(culture, {
+    style: "unit",
+    unit,
+    unitDisplay: "long",
+  }).formatToParts(Math.abs(value));
+  const join = (types: Intl.NumberFormatPartTypes[]) =>
+    parts
+      .filter((part) => types.includes(part.type))
+      .map((part) => part.value)
+      .join("")
+      .trim();
+
+  return { value: join(["integer", "group"]), unit: join(["unit"]) };
+}
+
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
 export function toLocalIsoDate(date: Date): string {
@@ -74,6 +94,20 @@ export function formatShortDateTime(iso: string, locale: string): string {
   return new Date(iso).toLocaleDateString(locale, {
     day: "2-digit",
     month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}
+
+export function formatShortDay(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
+    day: "numeric",
+    month: "short",
+  });
+}
+
+export function formatTime(iso: string, locale: string): string {
+  return new Date(iso).toLocaleTimeString(locale, {
     hour: "2-digit",
     minute: "2-digit",
   });

@@ -11,6 +11,7 @@ import { refreshSession } from "@/configs/apiClient";
 import {
   endSession,
   hasPersistedSession,
+  markSessionExpired,
   startSession,
 } from "@/configs/session";
 import { useI18n } from "@/contexts/I18nContext";
@@ -21,6 +22,8 @@ import {
 } from "@/domains/auth/mutations";
 import type { AuthUser } from "@/domains/auth/types";
 import { Language } from "@/enums";
+
+const HTTP_UNAUTHORIZED = 401;
 
 const SUPPORTED_LANGUAGES: string[] = Object.values(Language);
 
@@ -79,7 +82,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     refreshSession(null)
       .then(({ user: renewedUser }) => renewedUser ?? fetchMe({}))
       .then(applyUser)
-      .catch(endSession)
+      .catch((error: unknown) => {
+        if (
+          (error as { response?: { status?: number } })?.response?.status ===
+          HTTP_UNAUTHORIZED
+        )
+          markSessionExpired();
+        endSession();
+      })
       .finally(() => setLoading(false));
   }, [fetchMe, applyUser]);
 

@@ -8,6 +8,7 @@ import { API_BASE_URL } from "@/configs/env";
 import { CONTENT_TYPES, HTTP_HEADERS, bearerToken } from "@/constants/http";
 import {
   endSession,
+  markSessionExpired,
   getAccessToken,
   startSession,
   subjectOf,
@@ -111,6 +112,7 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         console.error("Token refresh failed:", refreshError);
+        markSessionExpired();
         endSession();
         window.location.href = ROUTES.LOGIN;
         return Promise.reject(refreshError);

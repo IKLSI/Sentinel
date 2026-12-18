@@ -1,10 +1,43 @@
 import { NO_GRADE_TONE, gradeToneOf } from "@/constants/grades";
-import type { ActivityItem, NextAction } from "@/domains/dashboard/types";
-import { SCORE_DELTA_NEUTRAL } from "@/features/dashboard/pages/DashboardPage/constants";
+import type { ActivityItem } from "@/domains/dashboard/types";
+import {
+  SCORE_AXIS_PADDING,
+  SCORE_DELTA_NEUTRAL,
+  SCORE_MAX,
+  SCORE_MIN,
+  SCORE_TICK_STEP,
+} from "@/features/dashboard/pages/DashboardPage/constants";
 import type { Translate } from "@/contexts/I18nContext";
 
 export const gradeMeta = (grade?: string | null) =>
   gradeToneOf(grade) ?? NO_GRADE_TONE;
+
+export const scoreAxis = (scores: number[]) => {
+  if (scores.length === 0)
+    return { domain: [SCORE_MIN, SCORE_MAX] as [number, number], ticks: [] };
+  const min = Math.max(
+    SCORE_MIN,
+    Math.floor((Math.min(...scores) - SCORE_AXIS_PADDING) / SCORE_TICK_STEP) *
+      SCORE_TICK_STEP,
+  );
+  const max = Math.min(
+    SCORE_MAX,
+    Math.ceil((Math.max(...scores) + SCORE_AXIS_PADDING) / SCORE_TICK_STEP) *
+      SCORE_TICK_STEP,
+  );
+  const ticks = Array.from(
+    { length: (max - min) / SCORE_TICK_STEP + 1 },
+    (_, index) => min + index * SCORE_TICK_STEP,
+  );
+  return { domain: [min, max] as [number, number], ticks };
+};
+
+export const latestScanAt = (projects: { lastScanAt: string | null }[]) =>
+  projects
+    .map((project) => project.lastScanAt)
+    .filter((date): date is string => date !== null)
+    .sort()
+    .pop();
 
 export const formatDayLabel = (isoDate: string, locale: string) =>
   new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }).format(
@@ -48,19 +81,6 @@ export const arcPath = (
 };
 
 export const arcPoint = toPoint;
-
-export const nextActionLabel = (t: Translate, action: NextAction) => {
-  if (action.kind === "UpdateDependency" && !action.version)
-    return t("dashboard.next_action.UpdateDependency_without_version", {
-      target: action.target ?? "",
-    });
-
-  return t(`dashboard.next_action.${action.kind}`, {
-    target: action.target ?? "",
-    version: action.version ?? "",
-    reference: action.ticketReference ?? "",
-  });
-};
 
 const CVSS_DECIMALS = 1;
 

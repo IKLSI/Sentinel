@@ -3,41 +3,84 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import PlayArrowOutlined from "@mui/icons-material/PlayArrowOutlined";
+import CheckCircleOutlineRounded from "@mui/icons-material/CheckCircleOutlineRounded";
+import ErrorOutlineRounded from "@mui/icons-material/ErrorOutlineRounded";
+import ScheduleRounded from "@mui/icons-material/ScheduleRounded";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { StatusChip } from "@/components/ui/common/StatusChip";
 import { type Translate, useI18n } from "@/contexts/I18nContext";
 import type { RecurringJobStatus } from "@/domains/jobs/types";
 import { JobState } from "@/enums";
 import { formatDateTime } from "@/formatters/date";
 import {
   JOB_CARD_SX,
-  JOB_SCHEDULE_SLOT_SX,
-  JOB_SCHEDULE_SX,
+  JOB_LAST_RUN_SX,
 } from "@/features/settings/pages/SettingsPage/constants";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+
+const DISPLAY_FONT =
+  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
+
+const TITLE_SX = {
+  fontFamily: DISPLAY_FONT,
+  fontSize: "15.5px",
+  fontWeight: 650,
+  letterSpacing: "-0.02em",
+  lineHeight: 1.25,
+  color: "var(--text)",
+} as const;
+
+const DESCRIPTION_SX = {
+  mt: "4px",
+  fontSize: "12.5px",
+  lineHeight: 1.5,
+  color: "var(--muted2)",
+} as const;
+
+const LAST_RUN_LABEL_SX = {
+  fontSize: "10px",
+  fontWeight: 700,
+  letterSpacing: "0.09em",
+  textTransform: "uppercase",
+  color: "var(--muted2)",
+  whiteSpace: "nowrap",
+} as const;
+
+const LAST_RUN_VALUE_SX = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "7px",
+  minWidth: 0,
+  fontSize: "13px",
+  fontWeight: 600,
+  color: "var(--text)",
+  fontVariantNumeric: "tabular-nums",
+  "& svg": { fontSize: 16, flexShrink: 0 },
+} as const;
 
 interface Props {
   job: RecurringJobStatus;
   name: string;
+  description?: string;
   onTrigger: () => void;
-  canTrigger: boolean;
   triggering?: boolean;
 }
 
-const STATUS_VARIANTS: Partial<
-  Record<JobState, "green" | "red" | "blue" | "yellow">
+const STATE_VISUALS: Partial<
+  Record<JobState, { icon: React.ReactElement; color: string }>
 > = {
-  [JobState.Succeeded]: "green",
-  [JobState.Failed]: "red",
-  [JobState.Processing]: "blue",
-  [JobState.Enqueued]: "yellow",
+  [JobState.Succeeded]: {
+    icon: <CheckCircleOutlineRounded />,
+    color: "var(--green)",
+  },
+  [JobState.Failed]: { icon: <ErrorOutlineRounded />, color: "var(--red)" },
+  [JobState.Processing]: { icon: <ScheduleRounded />, color: "var(--accent)" },
+  [JobState.Enqueued]: { icon: <ScheduleRounded />, color: "var(--yellow)" },
 };
 
 const capitalize = (value: string) =>
   value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
 
-const jobStatusVariant = (state: string | null | undefined) =>
-  (state && STATUS_VARIANTS[capitalize(state) as JobState]) || "gray";
+const stateVisual = (state: string | null | undefined) =>
+  state ? STATE_VISUALS[capitalize(state) as JobState] : undefined;
 
 const jobStatusLabel = (t: Translate, state: string | null | undefined) => {
   const labelKey = state
@@ -50,102 +93,57 @@ const jobStatusLabel = (t: Translate, state: string | null | undefined) => {
 export const JobCard: React.FC<Props> = ({
   job,
   name,
+  description,
   onTrigger,
-  canTrigger,
   triggering = false,
 }) => {
   const { t, culture } = useI18n();
-
-  const statusVariant = jobStatusVariant(job.lastJobState);
+  const visual = stateVisual(job.lastJobState);
   const statusLabel = jobStatusLabel(t, job.lastJobState);
-
-  const schedule = [
-    { label: t("settings.jobs.col_last_run"), value: job.lastExecution },
-    { label: t("settings.jobs.col_next_run"), value: job.nextExecution },
-  ];
+  const statusTooltip = job.error
+    ? `${statusLabel} : ${job.error}`
+    : statusLabel;
 
   return (
-    <Box sx={{ ...JOB_CARD_SX, boxShadow: "0 1px 2px rgba(0, 0, 0, 0.04)" }}>
+    <Box sx={JOB_CARD_SX}>
       <Box>
-        <Box
-          sx={{
-            fontSize: "15px",
-            fontWeight: 700,
-            color: "var(--text)",
-            letterSpacing: "-0.01em",
-            lineHeight: 1.3,
-            mb: "8px",
-          }}
-        >
-          {name}
-        </Box>
-        <Box sx={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
-          <Box sx={{ flexShrink: 0 }}>
-            <StatusChip variant={statusVariant}>{statusLabel}</StatusChip>
-          </Box>
-          {job.error && (
-            <AppTooltip title={job.error}>
+        <Box sx={TITLE_SX}>{name}</Box>
+        {description && <Box sx={DESCRIPTION_SX}>{description}</Box>}
+      </Box>
+
+      <Box sx={JOB_LAST_RUN_SX}>
+        <Box sx={LAST_RUN_LABEL_SX}>{t("settings.jobs.col_last_run")}</Box>
+        <Box sx={LAST_RUN_VALUE_SX}>
+          {visual && (
+            <AppTooltip title={statusTooltip}>
               <Box
-                sx={{
-                  fontSize: "12px",
-                  lineHeight: 1.5,
-                  color: "var(--text-secondary)",
-                  overflow: "hidden",
-                  display: "-webkit-box",
-                  WebkitLineClamp: 2,
-                  WebkitBoxOrient: "vertical",
-                  wordBreak: "break-word",
-                  cursor: "help",
-                }}
+                component="span"
+                tabIndex={0}
+                aria-label={statusTooltip}
+                sx={{ display: "inline-flex", color: visual.color }}
               >
-                {job.error}
+                {visual.icon}
               </Box>
             </AppTooltip>
           )}
+          {job.lastExecution ? (
+            formatDateTime(job.lastExecution, culture)
+          ) : (
+            <Box
+              component="span"
+              sx={{ color: "var(--muted)", fontWeight: 500 }}
+            >
+              {statusLabel}
+            </Box>
+          )}
         </Box>
-      </Box>
-
-      <Box sx={JOB_SCHEDULE_SX}>
-        {schedule.map(({ label, value }) => (
-          <Box
-            key={label}
-            sx={{
-              ...JOB_SCHEDULE_SLOT_SX,
-              textAlign: "center",
-              minWidth: 0,
-            }}
-          >
-            <Box
-              sx={{
-                fontSize: "11px",
-                fontWeight: 600,
-                color: "var(--accent)",
-                letterSpacing: "0.01em",
-                mb: "4px",
-              }}
-            >
-              {label}
-            </Box>
-            <Box
-              sx={{
-                fontSize: "13px",
-                fontWeight: 500,
-                color: value ? "var(--text)" : "var(--muted)",
-                fontVariantNumeric: "tabular-nums",
-                ...TEXT_ELLIPSIS_SX,
-              }}
-            >
-              {value ? formatDateTime(value, culture) : "—"}
-            </Box>
-          </Box>
-        ))}
       </Box>
 
       <Button
         variant="contained"
         fullWidth
         onClick={onTrigger}
-        disabled={!canTrigger || triggering}
+        disabled={triggering}
         startIcon={
           triggering ? (
             <CircularProgress size={12} sx={{ color: "inherit" }} />
@@ -153,7 +151,7 @@ export const JobCard: React.FC<Props> = ({
             <PlayArrowOutlined sx={{ fontSize: 17 }} />
           )
         }
-        sx={{ mt: "auto", height: "38px" }}
+        sx={{ height: "38px" }}
       >
         {t("settings.jobs.trigger")}
       </Button>

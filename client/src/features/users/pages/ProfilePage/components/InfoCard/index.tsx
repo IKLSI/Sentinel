@@ -10,18 +10,14 @@ import { useUpdateMyProfileMutation } from "@/domains/users/mutations";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useT } from "@/contexts/I18nContext";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-import { UserRole } from "@/enums";
+import type { UserRole } from "@/enums";
+import { ROLE_LABEL_KEYS } from "@/constants/roles";
 import { CARD_SX } from "@/features/users/pages/ProfilePage/constants";
 import { CardHeader } from "@/components/ui/common/CardHeader";
 import {
   profileInfoSchema,
   type ProfileInfoFormValues,
 } from "@/features/users/schemas";
-
-const ROLE_LABEL_KEYS: Record<UserRole, string> = {
-  [UserRole.Admin]: "profile.role.admin",
-  [UserRole.Developer]: "profile.role.developer",
-};
 
 export const InfoCard: React.FC = () => {
   const { user, setUser } = useAuth();
@@ -67,7 +63,7 @@ export const InfoCard: React.FC = () => {
 
   return (
     <Box sx={CARD_SX}>
-      <CardHeader label={t("profile.section.info")} />
+      <CardHeader label={t("profile.section.info")} display />
 
       <Box
         sx={{

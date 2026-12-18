@@ -111,7 +111,7 @@ export const OrganizationIdentityCard: React.FC = () => {
 
   return (
     <Box sx={CARD_SX}>
-      <CardHeader label={t("settings.org.identity")} />
+      <CardHeader label={t("settings.org.identity")} display />
       {organizationQuery.isLoading ? (
         <LoadingRegion label={t("settings.org.loading")}>
           <Box sx={ORGANIZATION_FIELDS_SX}>

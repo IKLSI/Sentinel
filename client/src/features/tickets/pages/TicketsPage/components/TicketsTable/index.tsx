@@ -23,6 +23,7 @@ import {
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
 import { TicketRow } from "@/features/tickets/pages/TicketsPage/components/TicketsTable/components/TicketRow";
+import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 
 export interface SortState {
   col: TicketSortField;
@@ -153,7 +154,7 @@ const TicketsTableComponent: React.FC<Props> = ({
       >
         <Table sx={TICKETS_TABLE_SX}>
           {COL_GROUP}
-          <TableHead>
+          <TableHead sx={COLUMN_HEAD_SX}>
             <TableRow>
               {columns.map(({ col, label }) => {
                 const sortable = isSortableColumn(col);

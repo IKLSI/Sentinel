@@ -1,4 +1,5 @@
 import type React from "react";
+import { ecosystemLabel } from "@/constants/ecosystems";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -70,8 +71,9 @@ const DependencyRowView: React.FC<{
   const added = row.change === DependencyChangeKind.Added;
   const tone = rowStatus(row)?.tone;
   const risky = tone === "var(--red)" || tone === "var(--orange)";
-  const ecosystemLabel =
-    row.ecosystem ?? t("deployments.dependencies.group.runtimes");
+  const groupLabel = row.ecosystem
+    ? ecosystemLabel(row.ecosystem)
+    : t("deployments.dependencies.group.runtimes");
 
   return (
     <TableRow hover>
@@ -97,7 +99,7 @@ const DependencyRowView: React.FC<{
             </Box>
             {showEcosystem && (
               <Box sx={{ fontSize: "11px", color: "var(--muted)" }}>
-                {ecosystemLabel}
+                {groupLabel}
               </Box>
             )}
           </Box>

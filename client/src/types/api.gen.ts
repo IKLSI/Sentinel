@@ -398,6 +398,14 @@ export interface paths {
         };
       };
     };
+    delete: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
   };
   "/api/settings/integrations/gitlab": {
     post: {
@@ -408,6 +416,14 @@ export interface paths {
           "text/json": components["schemas"]["ConnectIntegrationDto"];
         };
       };
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
+    delete: {
       responses: {
         /** @description OK */
         200: {
@@ -1326,6 +1342,45 @@ export interface paths {
       };
     };
   };
+  "/api/users/me/sessions": {
+    get: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: {
+            "application/json": components["schemas"]["UserSessionDto"][];
+            "text/json": components["schemas"]["UserSessionDto"][];
+            "text/plain": components["schemas"]["UserSessionDto"][];
+          };
+        };
+      };
+    };
+  };
+  "/api/users/me/sessions/{id}": {
+    delete: {
+      parameters: {
+        path: {
+          id: string;
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
+  };
+  "/api/users/me/sessions/others": {
+    delete: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
+  };
   "/api/users/options": {
     get: {
       responses: {
@@ -1583,7 +1638,9 @@ export interface components {
       projects: components["schemas"]["CreateProjectDto"][];
     };
     IntegrationSettingsDto: {
+      githubTokenHint: string | null;
       gitlabBaseUrl: string;
+      gitlabTokenHint: string | null;
       hasGithubToken: boolean;
       hasGitlabToken: boolean;
     };
@@ -1759,6 +1816,7 @@ export interface components {
       lastScanError: string | null;
       lastScanErrorDetail: string | null;
       name: string;
+      nextAction: components["schemas"]["NextActionDto"];
       /** Format: int32 */
       remediableVulnerabilities: number;
       remediation: components["schemas"]["RemediationDto"];
@@ -1820,6 +1878,7 @@ export interface components {
       lastScanAt: string | null;
       lastScanError: string | null;
       name: string;
+      nextAction: components["schemas"]["NextActionDto"];
       /** @enum {string} */
       repositoryType: "GitHub" | "GitLab";
       repositoryUrl: string | null;
@@ -2079,6 +2138,7 @@ export interface components {
       createdAt: string;
       createdByName: string;
       description: string;
+      finding: components["schemas"]["TicketFindingDto"];
       findingKey: string | null;
       findingKind: string | null;
       history: components["schemas"]["TicketHistoryDto"][];
@@ -2114,6 +2174,40 @@ export interface components {
       totalCount: number;
       /** Format: int32 */
       totalPages: number;
+    };
+    TicketFindingDto: {
+      /** Format: double */
+      cvssScore: number | null;
+      dependencyName: string;
+      /** @enum {string} */
+      dependencyType: "Prod" | "Dev";
+      /** @enum {string} */
+      ecosystem:
+        | "Npm"
+        | "PyPI"
+        | "Composer"
+        | "Gem"
+        | "Maven"
+        | "NuGet"
+        | "Go"
+        | "Cargo"
+        | "Hex"
+        | "Pub"
+        | "Swift"
+        | "CocoaPods"
+        | "GitHubActions";
+      /** Format: double */
+      epssScore: number | null;
+      fixedVersion: string | null;
+      installedVersion: string;
+      isDirect: boolean;
+      isKnownExploited: boolean;
+      latestVersion: string | null;
+      reference: string | null;
+      referenceUrl: string | null;
+      /** @enum {string|null} */
+      severity: "Critical" | "High" | "Medium" | "Low" | null;
+      summary: string | null;
     };
     TicketHistoryDto: {
       /** Format: date-time */
@@ -2240,6 +2334,16 @@ export interface components {
       lastName: string;
       role: string;
       theme: string;
+    };
+    UserSessionDto: {
+      /** Format: date-time */
+      createdAt: string;
+      deviceLabel: string | null;
+      /** Format: uuid */
+      id: string;
+      isCurrent: boolean;
+      /** Format: date-time */
+      lastUsedAt: string;
     };
     /** @enum {string} */
     UserSortField: "Member" | "Role" | "Status" | "LastLogin";

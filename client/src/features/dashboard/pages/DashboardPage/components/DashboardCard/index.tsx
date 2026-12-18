@@ -1,6 +1,8 @@
 import type React from "react";
 import Box from "@mui/material/Box";
 
+const TITLE_FONT = '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
+
 interface Props {
   title: string;
   action?: React.ReactNode;
@@ -34,12 +36,13 @@ export const DashboardCard: React.FC<Props> = ({
       sx={{
         display: "flex",
         justifyContent: "space-between",
-        alignItems: "baseline",
+        alignItems: "center",
         gap: "12px",
+        minHeight: "43px",
         mx: "-20px",
         px: "20px",
-        pb: "12px",
-        mb: "10px",
+        pb: "14px",
+        mb: "12px",
         borderBottom: "1px solid var(--border)",
         flexShrink: 0,
       }}
@@ -49,7 +52,11 @@ export const DashboardCard: React.FC<Props> = ({
         sx={{
           m: 0,
           minWidth: 0,
-          typography: "cardTitle",
+          fontFamily: TITLE_FONT,
+          fontSize: "15.5px",
+          fontWeight: 650,
+          letterSpacing: "-0.02em",
+          lineHeight: 1.2,
           color: "var(--text)",
         }}
       >

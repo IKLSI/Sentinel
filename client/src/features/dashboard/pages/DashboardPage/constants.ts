@@ -25,6 +25,10 @@ export const RESPONSIVE_CHART_MIN_HEIGHT = { xs: CHART_MIN_HEIGHT, lg: 0 };
 
 export const SCORE_AXIS_PADDING = 5;
 
+export const SCORE_TICK_STEP = 10;
+
+export const CHART_AXIS_TICK = { fontSize: 10.5, fill: "var(--muted)" };
+
 export const SCORE_MIN = 0;
 
 export const SCORE_MAX = 100;
@@ -60,7 +64,7 @@ export const DASHBOARD_LAYOUT_SX = {
   display: "grid",
   gridTemplateRows: {
     xs: "auto",
-    lg: "auto minmax(0, 1fr) minmax(0, 1fr)",
+    lg: "auto auto minmax(0, 1fr) minmax(0, 1fr)",
   },
   gap: "14px",
 } as const;
@@ -91,16 +95,16 @@ export const FLOW_SERIES = [
 ] as const;
 
 export const DASHBOARD_ROW_TITLE_SX = {
-  fontSize: "12px",
+  fontSize: "13px",
   fontWeight: 600,
-  lineHeight: 1.4,
+  lineHeight: 1.35,
   letterSpacing: "-0.01em",
   color: "var(--text)",
 } as const;
 
 export const DASHBOARD_ROW_SUBTITLE_SX = {
-  mt: "2px",
-  fontSize: "10px",
+  mt: "3px",
+  fontSize: "11.5px",
   lineHeight: 1.4,
   color: "var(--muted2)",
 } as const;
@@ -112,8 +116,21 @@ export const DASHBOARD_ROW_SX = {
   textAlign: "left",
   borderRadius: "var(--r-md)",
   "&:hover": {
-    background: "var(--accent-subtle)",
-    boxShadow: "inset 0 0 0 1.5px var(--accent-border)",
+    background: "color-mix(in srgb, var(--accent) 4%, var(--s1))",
+    boxShadow: "inset 0 0 0 1px var(--accent-border)",
   },
   "&.Mui-focusVisible": { outline: "2px solid var(--accent)" },
 } as const;
+
+export const dashboardIconTileSx = (tone: string) =>
+  ({
+    width: 36,
+    height: 36,
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    borderRadius: "10px",
+    color: tone,
+    background: `color-mix(in srgb, ${tone} 10%, var(--s1))`,
+    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 14%, transparent)`,
+  }) as const;

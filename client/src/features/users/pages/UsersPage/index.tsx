@@ -10,7 +10,7 @@ import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { SearchInput } from "@/components/ui/forms/SearchInput";
+import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { useI18n } from "@/contexts/I18nContext";
 import { InviteModal } from "@/features/users/pages/UsersPage/components/InviteModal";
 import { MemberAccessConfirmModal } from "@/features/users/pages/UsersPage/components/MemberAccessConfirmModal";
@@ -34,11 +34,16 @@ const routeApi = getRouteApi("/_authenticated/_admin/users");
 const TOOLBAR_SX = {
   display: "flex",
   alignItems: "center",
-  gap: "8px",
+  gap: "10px",
+  flexWrap: "wrap",
+  p: "8px",
   mb: "12px",
   flexShrink: 0,
   position: "relative",
   zIndex: 2,
+  background: "var(--s1)",
+  border: "1px solid var(--border)",
+  borderRadius: "14px",
 } as const;
 
 const PANEL_BODY_SX = {
@@ -99,12 +104,18 @@ export const UsersPage: React.FC = () => {
     <>
       <PageContainer>
         <Box sx={TOOLBAR_SX}>
-          <SearchInput
+          <HelpSearchField
             value={memberSearch}
             onChange={handleSearchChange}
-            placeholder={t("settings.members.search_placeholder")}
-            width="240px"
-            sx={{ flex: "0 0 240px" }}
+            placeholder={t("users.search.placeholder")}
+            helpLabel={t("users.search.help.label")}
+            helpTitle={t("users.search.help.title")}
+            helpItems={[
+              t("users.search.help.first_name"),
+              t("users.search.help.last_name"),
+              t("users.search.help.email"),
+            ]}
+            width="320px"
           />
           <FilterBuilder
             fields={buildUserFilterFields(t)}
@@ -117,9 +128,8 @@ export const UsersPage: React.FC = () => {
             variant="contained"
             size="small"
             onClick={() => setInviteOpen(true)}
-            startIcon={
-              <PersonAddOutlined sx={{ fontSize: "13px !important" }} />
-            }
+            startIcon={<PersonAddOutlined sx={{ fontSize: 14 }} />}
+            sx={{ height: "34px", px: "14px", flexShrink: 0 }}
           >
             {t("settings.members.add_member")}
           </Button>

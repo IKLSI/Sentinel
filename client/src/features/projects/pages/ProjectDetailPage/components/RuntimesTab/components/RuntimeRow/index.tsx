@@ -51,7 +51,7 @@ const meterFillStyle = {
 } as const;
 
 const daysLabelSx = {
-  fontFamily: "var(--font-mono)",
+  fontVariantNumeric: "tabular-nums",
   fontSize: "11px",
   whiteSpace: "nowrap",
 } as const;

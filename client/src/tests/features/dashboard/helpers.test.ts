@@ -4,9 +4,9 @@ import {
   deltaColor,
   formatDelta,
   gradeMeta,
-  nextActionLabel,
 } from "@/features/dashboard/pages/DashboardPage/helpers";
 import { pluralKey } from "@/helpers/plural";
+import { nextActionLabel } from "@/helpers/nextAction";
 
 const EMPTY_ACTION = {
   target: null,

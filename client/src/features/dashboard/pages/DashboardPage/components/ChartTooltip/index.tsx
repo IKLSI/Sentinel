@@ -39,7 +39,7 @@ export const ChartTooltip: React.FC<Props> = ({
         px: "12px",
         py: "9px",
         minWidth: 120,
-        fontFamily: "var(--font-mono)",
+        fontVariantNumeric: "tabular-nums",
       }}
     >
       <Box
@@ -69,7 +69,6 @@ export const ChartTooltip: React.FC<Props> = ({
         >
           <Box
             sx={{
-              fontFamily: "var(--font-mono)",
               fontSize: "14px",
               fontWeight: 700,
               color: entry.color ?? "var(--text)",

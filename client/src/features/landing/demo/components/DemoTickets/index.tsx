@@ -52,9 +52,6 @@ export const DemoTickets: React.FC = () => {
         onCriterionChange={setCriterion}
         users={DEMO_USERS}
         projects={DEMO_PROJECT_OPTIONS}
-        onCreate={noop}
-        onExport={noop}
-        exporting={false}
       />
 
       <Box

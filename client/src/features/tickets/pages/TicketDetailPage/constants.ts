@@ -64,8 +64,8 @@ export const typeLabelKeys: Record<string, string> = {
 
 export const HISTORY_TONES = {
   created: {
-    dot: "var(--red)",
-    ring: "color-mix(in srgb, var(--red) 20%, transparent)",
+    dot: "var(--accent)",
+    ring: "color-mix(in srgb, var(--accent) 20%, transparent)",
   },
   status: {
     dot: "var(--yellow)",

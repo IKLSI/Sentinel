@@ -3,7 +3,6 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
-import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import { useT } from "@/contexts/I18nContext";
 import { FormField } from "@/components/ui/forms/FormField";
 
@@ -22,6 +21,9 @@ interface Props {
   onTokenChange: (value: string) => void;
   onConnect: () => void;
   connecting: boolean;
+  tokenHint?: string | null;
+  onDisconnect?: () => void;
+  disconnecting?: boolean;
   children?: React.ReactNode;
 }
 
@@ -40,10 +42,16 @@ export const IntegrationRow: React.FC<Props> = ({
   onTokenChange,
   onConnect,
   connecting,
+  tokenHint,
+  onDisconnect,
+  disconnecting = false,
   children,
 }) => {
   const t = useT();
   const tokenId = React.useId();
+  const connectedText = tokenHint
+    ? t("settings.integrations.token_hint", { hint: tokenHint })
+    : connectedLabel;
   return (
     <Box
       sx={{ background: "var(--s1)", display: "flex", flexDirection: "column" }}
@@ -101,13 +109,10 @@ export const IntegrationRow: React.FC<Props> = ({
               flexWrap: "wrap",
             }}
           >
-            <InfoOutlined
-              sx={{ fontSize: 13, color: "var(--muted)", flexShrink: 0 }}
-            />
             <Box
               sx={{ fontSize: "12px", color: "var(--muted)", lineHeight: 1.5 }}
             >
-              {isConnected ? connectedLabel : helpInstructions}
+              {isConnected ? connectedText : helpInstructions}
             </Box>
             {!isConnected && (
               <Box sx={{ display: "flex", gap: "5px", flexWrap: "wrap" }}>
@@ -195,6 +200,18 @@ export const IntegrationRow: React.FC<Props> = ({
                 ? t("settings.integrations.importing")
                 : t("settings.integrations.connect")}
             </Button>
+            {isConnected && onDisconnect && (
+              <Button
+                variant="contained"
+                size="small"
+                color="error"
+                onClick={onDisconnect}
+                disabled={disconnecting}
+                sx={{ flexShrink: 0, minWidth: "110px" }}
+              >
+                {t("settings.integrations.disconnect")}
+              </Button>
+            )}
           </Box>
         </FormField>
       </Box>

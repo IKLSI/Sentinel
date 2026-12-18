@@ -2,6 +2,9 @@ import type React from "react";
 import { useCallback, useEffect, useMemo } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import AddOutlined from "@mui/icons-material/AddOutlined";
+import { ExportButton } from "@/components/ui/common/ExportButton";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -88,9 +91,25 @@ export const TicketsPage: React.FC = () => {
           onCriterionChange={listing.handleCriterionChange}
           users={users}
           projects={projects}
-          onCreate={openCreateDialog}
-          onExport={listing.handleExport}
-          exporting={listing.exporting}
+          actions={
+            <>
+              <ExportButton
+                onClick={listing.handleExport}
+                exporting={listing.exporting}
+                label={t("tickets.list.export")}
+                sx={{ height: "34px", px: "12px" }}
+              />
+              <Button
+                variant="contained"
+                size="small"
+                startIcon={<AddOutlined sx={{ fontSize: 14 }} />}
+                sx={{ height: "34px", px: "14px" }}
+                onClick={openCreateDialog}
+              >
+                {t("tickets.list.new_ticket")}
+              </Button>
+            </>
+          }
         />
 
         {!initialLoading && error && !tickets ? (

@@ -1,11 +1,11 @@
 import type React from "react";
 import Box from "@mui/material/Box";
-import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import ButtonBase from "@mui/material/ButtonBase";
 import BoltOutlined from "@mui/icons-material/BoltOutlined";
 import BugReportOutlined from "@mui/icons-material/BugReportOutlined";
 import PersonOffOutlined from "@mui/icons-material/PersonOffOutlined";
 import SecurityOutlined from "@mui/icons-material/SecurityOutlined";
+import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import { useNavigate } from "@tanstack/react-router";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
@@ -16,9 +16,8 @@ import type { UrgentTicket } from "@/domains/dashboard/types";
 import { CardLink } from "@/features/dashboard/pages/DashboardPage/components/CardLink";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
 import {
-  DASHBOARD_ROW_SUBTITLE_SX,
   DASHBOARD_ROW_SX,
-  DASHBOARD_ROW_TITLE_SX,
+  dashboardIconTileSx,
 } from "@/features/dashboard/pages/DashboardPage/constants";
 
 interface Props {
@@ -42,9 +41,71 @@ const initials = (name: string) =>
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
 
-const avatarSx = {
-  width: 28,
-  height: 28,
+const LIST_SX = {
+  display: "flex",
+  flexDirection: "column",
+  gap: "8px",
+} as const;
+
+const ROW_SX = {
+  ...DASHBOARD_ROW_SX,
+  display: "grid",
+  gridTemplateColumns: "auto minmax(0, 1fr) auto",
+  alignItems: "center",
+  gap: "12px",
+} as const;
+
+const TITLE_SX = {
+  fontSize: "13px",
+  fontWeight: 600,
+  lineHeight: 1.35,
+  letterSpacing: "-0.01em",
+  color: "var(--text)",
+  ...TEXT_ELLIPSIS_SX,
+} as const;
+
+const META_SX = {
+  mt: "3px",
+  display: "flex",
+  alignItems: "center",
+  gap: "6px",
+  minWidth: 0,
+  fontSize: "11.5px",
+  color: "var(--muted2)",
+  whiteSpace: "nowrap",
+} as const;
+
+const badgeSx = (tone: string) =>
+  ({
+    display: "inline-flex",
+    alignItems: "center",
+    height: "17px",
+    px: "6px",
+    borderRadius: "5px",
+    flexShrink: 0,
+    fontSize: "10.5px",
+    fontWeight: 650,
+    letterSpacing: "0.01em",
+    color: tone,
+    background: `color-mix(in srgb, ${tone} 10%, transparent)`,
+    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 18%, transparent)`,
+  }) as const;
+
+const SEPARATOR_SX = {
+  color: "var(--muted)",
+  fontWeight: 700,
+  flexShrink: 0,
+} as const;
+
+const REFERENCE_SX = {
+  fontFamily: "var(--font-mono)",
+  fontSize: "10.5px",
+  flexShrink: 0,
+} as const;
+
+const AVATAR_SX = {
+  width: 26,
+  height: 26,
   borderRadius: "50%",
   display: "grid",
   placeItems: "center",
@@ -75,8 +136,9 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
           sx={{ flex: 1 }}
         />
       ) : (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
+        <Box sx={LIST_SX}>
           {tickets.map((ticket) => {
+            const tone = PRIORITY_TONES[ticket.priority];
             const { Icon, color: iconColor } =
               TYPE_ICONS[ticket.type as keyof typeof TYPE_ICONS] ??
               DEFAULT_TYPE_ICON;
@@ -87,49 +149,35 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
                 onClick={() =>
                   navigate({ to: "/tickets/$id", params: { id: ticket.id } })
                 }
-                sx={{
-                  ...DASHBOARD_ROW_SX,
-                  display: "grid",
-                  gridTemplateColumns: "auto minmax(0, 1fr) auto",
-                  alignItems: "center",
-                  gap: "8px",
-                }}
+                sx={ROW_SX}
               >
-                <Icon sx={{ fontSize: 16, color: iconColor, flexShrink: 0 }} />
-                <Box sx={{ minWidth: 0, overflow: "hidden" }}>
-                  <Box
-                    sx={{
-                      ...DASHBOARD_ROW_TITLE_SX,
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "6px",
-                      minWidth: 0,
-                      overflow: "hidden",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    <Box component="span" sx={{ flexShrink: 0 }}>
+                <Box sx={dashboardIconTileSx(iconColor)}>
+                  <Icon sx={{ fontSize: 18 }} />
+                </Box>
+                <Box sx={{ minWidth: 0 }}>
+                  <Box sx={TITLE_SX} title={ticket.title}>
+                    {ticket.title}
+                  </Box>
+                  <Box sx={META_SX}>
+                    <Box component="span" sx={badgeSx(tone)}>
+                      {t(`dashboard.tickets.priority.${ticket.priority}`)}
+                    </Box>
+                    <Box component="span" aria-hidden sx={SEPARATOR_SX}>
+                      ·
+                    </Box>
+                    <Box component="span" sx={REFERENCE_SX}>
                       {ticket.reference}
                     </Box>
-                    <Box
-                      component="span"
-                      sx={{
-                        flexShrink: 0,
-                        textTransform: "uppercase",
-                        color: PRIORITY_TONES[ticket.priority],
-                      }}
-                    >
-                      • {t(`dashboard.tickets.priority.${ticket.priority}`)}
-                    </Box>
-                  </Box>
-                  <Box
-                    sx={{
-                      ...DASHBOARD_ROW_SUBTITLE_SX,
-                      ...TEXT_ELLIPSIS_SX,
-                    }}
-                    title={ticket.title}
-                  >
-                    {ticket.projectName ?? ticket.title}
+                    {ticket.projectName && (
+                      <>
+                        <Box component="span" aria-hidden sx={SEPARATOR_SX}>
+                          ·
+                        </Box>
+                        <Box component="span" sx={TEXT_ELLIPSIS_SX}>
+                          {ticket.projectName}
+                        </Box>
+                      </>
+                    )}
                   </Box>
                 </Box>
                 <AppTooltip
@@ -140,11 +188,11 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
                   {ticket.assignedToName ? (
                     <Box
                       sx={{
-                        ...avatarSx,
+                        ...AVATAR_SX,
                         background: "var(--accent-subtle)",
                         color: "var(--accent)",
                         fontWeight: 700,
-                        fontSize: "10px",
+                        fontSize: "10.5px",
                       }}
                     >
                       {initials(ticket.assignedToName)}
@@ -152,12 +200,12 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
                   ) : (
                     <Box
                       sx={{
-                        ...avatarSx,
+                        ...AVATAR_SX,
                         border: "1.5px dashed var(--border2)",
                         color: "var(--muted2)",
                       }}
                     >
-                      <PersonOffOutlined sx={{ fontSize: 14 }} />
+                      <PersonOffOutlined sx={{ fontSize: 13 }} />
                     </Box>
                   )}
                 </AppTooltip>

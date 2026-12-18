@@ -23,6 +23,7 @@ import { VulnerabilitiesTab } from "@/features/projects/pages/ProjectDetailPage/
 import { ProjectDependencies } from "@/features/projects/pages/ProjectDetailPage/components/ProjectDependencies";
 import { RuntimesTab } from "@/features/projects/pages/ProjectDetailPage/components/RuntimesTab";
 import { ProjectTab } from "@/features/projects/pages/ProjectDetailPage/searchParams";
+import { useRescanProject } from "@/features/projects/pages/ProjectDetailPage/hooks";
 import { DeploymentsTab } from "@/features/deployments/components/DeploymentsTab";
 
 const routeApi = getRouteApi("/_authenticated/projects/$id");
@@ -39,6 +40,8 @@ export const ProjectDetailPage: React.FC = () => {
   const project = projectQuery.data ?? null;
   const loading = projectQuery.isLoading;
   const error = projectQuery.isError;
+
+  const { rescan, rescanning } = useRescanProject(id, project?.name ?? "");
 
   useQueryErrorToast(error, "tech_health.error.load_failed");
 
@@ -63,16 +66,21 @@ export const ProjectDetailPage: React.FC = () => {
       tab: ProjectTab.Vulnerabilities,
       icon: <GppBadOutlined sx={{ fontSize: 16 }} />,
       label: t("tech_health.tab.vulnerabilities"),
+      count: allVulns.length,
+      countTone: allVulns.length > 0 ? "danger" : "neutral",
     },
     {
       tab: ProjectTab.Dependencies,
       icon: <InventoryOutlined sx={{ fontSize: 16 }} />,
       label: t("tech_health.tab.dependencies"),
+      count: project.totalDependencies,
     },
     {
       tab: ProjectTab.Runtimes,
       icon: <StorageOutlined sx={{ fontSize: 16 }} />,
       label: t("tech_health.tab.runtimes"),
+      count: project.runtimes.length,
+      countTone: eolRuntimes > 0 ? "danger" : "neutral",
     },
     ...(project.repositoryUrl
       ? [
@@ -94,6 +102,8 @@ export const ProjectDetailPage: React.FC = () => {
         project={project}
         eolRuntimes={eolRuntimes}
         action={<ProjectActions projectId={project.id} />}
+        onRescan={rescan}
+        rescanning={rescanning}
       />
 
       <TabBar
@@ -122,6 +132,7 @@ export const ProjectDetailPage: React.FC = () => {
           {activeTab === ProjectTab.Vulnerabilities && (
             <VulnerabilitiesTab
               vulns={allVulns}
+              scanFailed={Boolean(project.lastScanError)}
               toolbarAction={
                 <RemediateAllAction
                   projectId={project.id}

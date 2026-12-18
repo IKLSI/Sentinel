@@ -16,6 +16,14 @@ export const statusLabelKeys: Record<TicketStatus, string> = {
   [TicketStatus.Closed]: "tickets.status.closed",
 };
 
+export const STATUS_TONES: Record<TicketStatus, string> = {
+  [TicketStatus.New]: "var(--accent)",
+  [TicketStatus.InProgress]: "var(--yellow)",
+  [TicketStatus.Testing]: "var(--cyan)",
+  [TicketStatus.Resolved]: "var(--green)",
+  [TicketStatus.Closed]: "var(--muted2)",
+};
+
 export const statusLabel = (
   t: (key: string) => string,
   status?: string | null,

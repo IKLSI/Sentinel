@@ -17,8 +17,14 @@ import { useTicketComments } from "@/features/tickets/pages/TicketDetailPage/hoo
 import { SectionDivider } from "@/features/tickets/pages/TicketDetailPage/components/SectionDivider";
 import { CommentItem } from "@/features/tickets/pages/TicketDetailPage/components/CommentItem";
 import { CommentComposer } from "@/features/tickets/pages/TicketDetailPage/components/CommentComposer";
+import { FindingDetails } from "@/features/tickets/pages/TicketDetailPage/components/FindingDetails";
 import { PropertiesCard } from "@/features/tickets/pages/TicketDetailPage/components/PropertiesCard";
 import { HistoryCard } from "@/features/tickets/pages/TicketDetailPage/components/HistoryCard";
+import { TicketHeader } from "@/features/tickets/pages/TicketDetailPage/components/TicketHeader";
+import { EditTicketModal } from "@/features/tickets/pages/TicketsPage/components/EditTicketModal";
+import { useEditTicketDialog } from "@/features/tickets/pages/TicketsPage/hooks";
+import { useProjectOptionsQuery } from "@/domains/projects/queries";
+import { useUserOptionsQuery } from "@/domains/users/queries";
 
 const routeApi = getRouteApi("/_authenticated/tickets/$id");
 
@@ -31,6 +37,9 @@ export const TicketDetailPage: React.FC = () => {
   const ticket = ticketQuery.data ?? null;
   const notFound = ticketQuery.isError;
   const comments = useTicketComments(id ?? "", ticket);
+  const editDialog = useEditTicketDialog();
+  const { data: projects = [] } = useProjectOptionsQuery();
+  const { data: users = [] } = useUserOptionsQuery();
 
   useQueryErrorToast(notFound, "tickets.detail.not_found_toast");
 
@@ -114,40 +123,24 @@ export const TicketDetailPage: React.FC = () => {
           <Box
             sx={{
               px: { xs: "24px", md: "40px" },
-              pt: { xs: "24px", md: "36px" },
-              pb: 0,
+              py: { xs: "20px", md: "24px" },
+              borderBottom: "1px solid var(--border)",
             }}
           >
-            <Box
-              component="h1"
-              sx={{
-                m: 0,
-                mt: "4px",
-                mb: "0px",
-                fontSize: { xs: "18px", md: "24px" },
-                lineHeight: 1.2,
-                letterSpacing: "-0.02em",
-                color: DETAIL_PALETTE.title,
-                fontWeight: 700,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                textAlign: "center",
-                gap: "12px",
-                flexWrap: "wrap",
-              }}
-            >
-              {ticket.title}
-            </Box>
+            <TicketHeader
+              ticket={ticket}
+              onEdit={() => editDialog.openDialog(ticket)}
+            />
           </Box>
 
           <Box
             sx={{
               px: { xs: "24px", md: "40px" },
-              pt: { xs: "24px", md: "36px" },
+              pt: { xs: "20px", md: "24px" },
               pb: { xs: "18px", md: "24px" },
             }}
           >
+            {ticket.finding && <FindingDetails finding={ticket.finding} />}
             {ticket.description && (
               <>
                 <SectionDivider
@@ -158,10 +151,10 @@ export const TicketDetailPage: React.FC = () => {
                 <Box>
                   <Box
                     sx={{
-                      fontSize: "13px",
+                      fontSize: "13.5px",
                       color: DETAIL_PALETTE.bodyText,
                       whiteSpace: "pre-wrap",
-                      lineHeight: 1.6,
+                      lineHeight: 1.65,
                     }}
                   >
                     {ticket.description}
@@ -173,7 +166,7 @@ export const TicketDetailPage: React.FC = () => {
             <SectionDivider
               icon={<ForumOutlined sx={{ fontSize: 13 }} />}
               label={t("tickets.detail.section_conversation")}
-              my="28px"
+              spaced
             />
 
             <Box sx={{ position: "relative" }}>
@@ -242,6 +235,17 @@ export const TicketDetailPage: React.FC = () => {
           <HistoryCard ticket={ticket} />
         </Box>
       </PageContainer>
+
+      <EditTicketModal
+        open={editDialog.open}
+        onClose={editDialog.closeDialog}
+        register={editDialog.register}
+        errors={editDialog.errors}
+        projects={projects}
+        users={users}
+        saving={editDialog.saving}
+        onSubmit={editDialog.submit}
+      />
 
       <DeleteModal
         open={!!comments.deleteCommentTarget}

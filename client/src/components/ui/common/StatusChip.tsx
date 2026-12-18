@@ -63,11 +63,10 @@ export const StatusChip: React.FC<StatusChipProps> = ({
       }
       size="small"
       sx={{
-        height: "18px",
-        fontSize: "10px",
-        fontWeight: 700,
-        fontFamily: "var(--font-mono)",
-        letterSpacing: "0.04em",
+        height: "20px",
+        fontSize: "12px",
+        fontWeight: 600,
+        fontVariantNumeric: "tabular-nums",
         backgroundColor: "transparent",
         color: COLORS[variant],
         border: "none",

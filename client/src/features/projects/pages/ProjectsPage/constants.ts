@@ -5,6 +5,7 @@ interface ProjectColumn {
   width: string;
   labelKey: string | null;
   align: CellAlign;
+  sortable?: boolean;
 }
 
 export const PROJECT_COLUMNS: readonly ProjectColumn[] = [
@@ -37,6 +38,13 @@ export const PROJECT_COLUMNS: readonly ProjectColumn[] = [
     width: "100px",
     labelKey: "projects.table.tickets",
     align: "center",
+  },
+  {
+    id: "nextAction",
+    width: "30%",
+    labelKey: "projects.table.next_action",
+    align: "left",
+    sortable: false,
   },
   { id: "actions", width: "110px", labelKey: null, align: "left" },
 ];

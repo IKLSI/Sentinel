@@ -18,6 +18,8 @@ import { SectionLink } from "@/components/layout/Sidebar/components/SectionLink"
 import {
   NAV_GROUPS,
   NAV_SECTIONS,
+  ITEM_SX,
+  navItemStateSx,
 } from "@/components/layout/Sidebar/constants";
 import type { NavItem } from "@/components/layout/Sidebar/types";
 
@@ -81,7 +83,7 @@ export const Sidebar: React.FC = () => {
 
       <Box
         sx={{
-          width: collapsed ? "56px" : "200px",
+          width: collapsed ? "56px" : "220px",
           flexShrink: 0,
           height: isMobile ? "100vh" : "calc(100vh - 40px)",
           background: "var(--s1)",
@@ -117,7 +119,7 @@ export const Sidebar: React.FC = () => {
             p: "8px",
             display: "flex",
             flexDirection: "column",
-            gap: "4px",
+            gap: "2px",
           }}
         >
           {collapsed
@@ -134,33 +136,17 @@ export const Sidebar: React.FC = () => {
                     <ButtonBase
                       onClick={() => navigate({ to: item.to })}
                       sx={{
+                        ...ITEM_SX,
+                        ...navItemStateSx(sectionActive),
                         font: "inherit",
-                        textAlign: "inherit",
-                        height: "34px",
                         width: "100%",
-                        boxSizing: "border-box",
-                        display: "flex",
-                        alignItems: "center",
                         justifyContent: "center",
-                        borderRadius: "var(--r)",
-                        transition: "background 0.12s",
-                        position: "relative",
-                        background: sectionActive
-                          ? "var(--accent-subtle)"
-                          : "transparent",
-                        "&:hover": !sectionActive
-                          ? { background: "var(--s3)" }
-                          : {},
+                        px: 0,
                       }}
                     >
                       <ItemIcon
-                        sx={{
-                          fontSize: 16,
-                          color: sectionActive
-                            ? "var(--accent)"
-                            : "var(--muted)",
-                          transition: "color 0.12s",
-                        }}
+                        className="nav-icon"
+                        sx={{ fontSize: 18, transition: "color 0.15s" }}
                       />
                     </ButtonBase>
                   </AppTooltip>
@@ -173,10 +159,9 @@ export const Sidebar: React.FC = () => {
                 if (groupSections.length === 0) return null;
                 return (
                   <Fragment key={group.groupKey}>
-                    <SectionHeader
-                      label={t(group.headerKey)}
-                      mt={group.groupKey === "admin" ? "12px" : 0}
-                    />
+                    {group.headerKey && (
+                      <SectionHeader label={t(group.headerKey)} mt="12px" />
+                    )}
                     {groupSections.map((section) => (
                       <SectionLink key={section.titleKey} section={section} />
                     ))}
@@ -188,14 +173,18 @@ export const Sidebar: React.FC = () => {
         <Box
           sx={{
             flexShrink: 0,
-            borderTop: "1px solid var(--border)",
-            px: collapsed ? "0" : "10px",
-            py: "10px",
+            m: "8px",
+            p: collapsed ? "8px 0" : "8px",
+            borderRadius: "14px",
+            background:
+              "linear-gradient(180deg, var(--s1), color-mix(in srgb, var(--accent) 3%, var(--s1)))",
+            border: "1px solid var(--border)",
+            boxShadow: "0 1px 2px rgba(16, 24, 40, 0.04)",
             display: "flex",
             flexDirection: collapsed ? "column" : "row",
             alignItems: "center",
             justifyContent: collapsed ? "center" : "flex-start",
-            gap: collapsed ? "4px" : "8px",
+            gap: collapsed ? "6px" : "8px",
           }}
         >
           <ProfileButton collapsed={collapsed} />
@@ -214,19 +203,19 @@ export const Sidebar: React.FC = () => {
                 onClick={handleLogout}
                 sx={{
                   p: 0,
-                  width: 26,
-                  height: 26,
+                  width: 28,
+                  height: 28,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  borderRadius: "var(--r-sm)",
-                  color: "var(--muted)",
+                  borderRadius: "9px",
+                  color: "var(--red)",
                   flexShrink: 0,
-                  transition: "color 0.12s, background 0.12s",
-                  "&:hover": { color: "var(--red)" },
+                  transition: "opacity 0.15s",
+                  "&:hover": { background: "transparent", opacity: 0.7 },
                 }}
               >
-                <LogoutOutlined sx={{ fontSize: 14 }} />
+                <LogoutOutlined sx={{ fontSize: 15 }} />
               </IconButton>
             </AppTooltip>
           </Box>

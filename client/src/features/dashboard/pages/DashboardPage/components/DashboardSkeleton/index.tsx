@@ -36,6 +36,17 @@ export const DashboardSkeleton: React.FC = () => {
       <LoadingStatus label={t("dashboard.loading")} />
       <Box
         sx={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          minHeight: "34px",
+        }}
+      >
+        <Skeleton variant="text" width={260} height={34} />
+        <Skeleton variant="rounded" width={210} height={30} />
+      </Box>
+      <Box
+        sx={{
           borderRadius: "var(--r-lg)",
           background: "var(--s1)",
           border: "1px solid var(--border)",

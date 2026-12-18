@@ -86,7 +86,22 @@ export const priorityLabelKeyOf = (priority: string): string =>
 export const typeTooltipKeyOf = (type: string): string =>
   typeTooltipKeys[type as TicketType] ?? type;
 
-export const typeBadgeStyleOf = (type: string) =>
+export const typeTileSx = (type: string, size: number) => {
+  const style = typeBadgeStyleOf(type);
+  return {
+    width: size,
+    height: size,
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    borderRadius: `${Math.round(size * 0.28)}px`,
+    color: style.color,
+    background: style.bg,
+    "& svg": { fontSize: Math.round(size * 0.53) },
+  } as const;
+};
+
+const typeBadgeStyleOf = (type: string) =>
   typeBadgeStyle[type as TicketType] ?? FALLBACK_BADGE_STYLE;
 
 export const typeIconOf = (type: string): React.ReactElement | null =>

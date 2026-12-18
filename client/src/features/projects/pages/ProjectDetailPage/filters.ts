@@ -1,4 +1,5 @@
 import type { FilterBuilderLabels } from "@/components/ui/forms/FilterBuilder/types";
+import { ecosystemLabel } from "@/constants/ecosystems";
 import type { GridFilterField } from "@/hooks/useGridControls";
 import type {
   Dependency,
@@ -24,6 +25,7 @@ import type { Translate } from "@/contexts/I18nContext";
 export type VulnerabilityRow = Vulnerability & {
   dependencyName: string;
   dependencyType: string;
+  dependencyVersion: string;
 };
 
 const vulnerabilityRowCache = new WeakMap<Vulnerability, VulnerabilityRow>();
@@ -35,7 +37,8 @@ const toVulnerabilityRow = (
   const cached = vulnerabilityRowCache.get(vulnerability);
   if (
     cached?.dependencyName === dependency.name &&
-    cached.dependencyType === dependency.type
+    cached.dependencyType === dependency.type &&
+    cached.dependencyVersion === dependency.currentVersion
   ) {
     return cached;
   }
@@ -44,6 +47,7 @@ const toVulnerabilityRow = (
     ...vulnerability,
     dependencyName: dependency.name,
     dependencyType: dependency.type,
+    dependencyVersion: dependency.currentVersion,
   };
   vulnerabilityRowCache.set(vulnerability, row);
   return row;
@@ -165,7 +169,7 @@ export const buildDependencyFilterFields = (
     label: t("tech_health.table.dep.ecosystem"),
     options: distinctOptions(
       dependencies.map((dependency) => dependency.ecosystem),
-    ),
+    ).map((option) => ({ ...option, label: ecosystemLabel(option.value) })),
     valueOf: (dependency) => dependency.ecosystem,
   },
   {

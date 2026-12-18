@@ -14,9 +14,10 @@ import CloudDownloadOutlined from "@mui/icons-material/CloudDownloadOutlined";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { ExportButton } from "@/components/ui/common/ExportButton";
-import { SearchInput } from "@/components/ui/forms/SearchInput";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { useSortState } from "@/hooks/useSortState";
+import { SortDirection } from "@/enums";
 import { useToast } from "@/hooks/useToast";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectSummary, ScanProgress } from "@/domains/projects/types";
@@ -24,6 +25,13 @@ import { ProjectsSection } from "@/features/projects/pages/ProjectsPage/componen
 import { ProjectsSkeleton } from "@/features/projects/pages/ProjectsPage/components/ProjectsSkeleton";
 import { ProjectSettingsModal } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal";
 import { SyncProjectModal } from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal";
+import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
+import { GradeFilter } from "@/features/projects/pages/ProjectsPage/components/GradeFilter";
+import {
+  groupProjectsBySection,
+  SECTION_ORDER,
+  type SectionKey,
+} from "@/features/projects/pages/ProjectsPage/helpers";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import {
   useDeleteProjectDialog,
@@ -33,6 +41,21 @@ import {
 } from "@/features/projects/pages/ProjectsPage/hooks";
 
 const routeApi = getRouteApi("/_authenticated/projects/");
+
+const TOOLBAR_CONTROL_HEIGHT = "34px";
+
+const TOOLBAR_SX = {
+  display: "flex",
+  alignItems: "center",
+  gap: "10px",
+  flexWrap: "wrap",
+  p: "8px",
+  mb: "12px",
+  flexShrink: 0,
+  background: "var(--s1)",
+  border: "1px solid var(--border)",
+  borderRadius: "14px",
+} as const;
 
 export const ProjectsPage: React.FC = () => {
   const { showToast } = useToast();
@@ -55,6 +78,7 @@ export const ProjectsPage: React.FC = () => {
   const deleteDialog = useDeleteProjectDialog();
   const [editTarget, setEditTarget] = useState<ProjectSummary | null>(null);
   const [showSyncModal, setShowSyncModal] = useState(() => !!openImport);
+  const [gradeFilter, setGradeFilter] = useState<SectionKey | null>(null);
 
   useEffect(() => {
     if (openImport)
@@ -75,6 +99,11 @@ export const ProjectsPage: React.FC = () => {
   const { grouped, visibleSections, collapsedSections, toggleSection } =
     useProjectSections(filtered, loading);
 
+  const [sort, toggleSort] = useSortState<string>({
+    col: "critical",
+    dir: SortDirection.Desc,
+  });
+
   const { data: scanProgress } = useScanProgressQuery();
   const progressById = useMemo(
     () =>
@@ -83,6 +112,20 @@ export const ProjectsPage: React.FC = () => {
       ),
     [scanProgress],
   );
+
+  const projectsByGrade = useMemo(
+    () => groupProjectsBySection(projects),
+    [projects],
+  );
+  const availableGrades = SECTION_ORDER.filter(
+    (grade) => projectsByGrade[grade].length > 0,
+  );
+  const gradeCounts = Object.fromEntries(
+    SECTION_ORDER.map((grade) => [grade, projectsByGrade[grade].length]),
+  ) as Record<SectionKey, number>;
+  const displayedSections = gradeFilter
+    ? visibleSections.filter((grade) => grade === gradeFilter)
+    : visibleSections;
 
   const emptyContent =
     projects.length > 0
@@ -114,7 +157,7 @@ export const ProjectsPage: React.FC = () => {
           pb: "2px",
         }}
       >
-        {filtered.length === 0 ? (
+        {displayedSections.length === 0 ? (
           <Box
             sx={{
               height: "100%",
@@ -131,7 +174,7 @@ export const ProjectsPage: React.FC = () => {
           </Box>
         ) : (
           <Box sx={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-            {visibleSections.map((grade) => (
+            {displayedSections.map((grade) => (
               <ProjectsSection
                 key={grade}
                 grade={grade}
@@ -145,6 +188,8 @@ export const ProjectsPage: React.FC = () => {
                 onDelete={deleteDialog.setTarget}
                 onScan={handleScan}
                 onCancelScan={handleCancelScan}
+                sort={sort}
+                onToggleSort={toggleSort}
               />
             ))}
           </Box>
@@ -158,48 +203,50 @@ export const ProjectsPage: React.FC = () => {
       <PageContainer
         sx={{ maxHeight: "100vh", boxSizing: "border-box", minHeight: 0 }}
       >
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            mb: "16px",
-            flexShrink: 0,
-            gap: "10px",
-            flexWrap: "wrap",
-          }}
-        >
-          <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <SearchInput
-              value={search}
-              onChange={setSearch}
-              placeholder={t("projects.search_placeholder")}
-              sx={{ maxWidth: "52vw" }}
+        <Box sx={TOOLBAR_SX}>
+          <HelpSearchField
+            value={search}
+            onChange={setSearch}
+            placeholder={t("projects.search.placeholder")}
+            helpLabel={t("projects.search.help.label")}
+            helpTitle={t("projects.search.help.title")}
+            helpItems={[
+              t("projects.search.help.project_name"),
+              t("projects.search.help.dependency_name"),
+            ]}
+          />
+          {projects.length > 0 && (
+            <GradeFilter
+              grades={availableGrades}
+              counts={gradeCounts}
+              total={projects.length}
+              value={gradeFilter}
+              onChange={setGradeFilter}
             />
-          </Box>
-          <Box sx={{ display: "flex", alignItems: "center", gap: "8px" }}>
-            <Button
-              variant="contained"
-              size="small"
-              sx={{
-                display: "flex",
-                alignItems: "center",
-                gap: "6px",
-                flexShrink: 0,
-                height: "32px",
-                px: "14px",
-              }}
-              onClick={() => setShowSyncModal(true)}
-            >
-              <CloudDownloadOutlined sx={{ fontSize: 14 }} />
-              {t("projects.import_repos")}
-            </Button>
-            <ExportButton
-              onClick={handleExport}
-              exporting={exportProjectsMutation.isPending}
-              label={t("projects.export")}
-            />
-          </Box>
+          )}
+          <Box sx={{ flex: 1 }} />
+          <ExportButton
+            onClick={handleExport}
+            exporting={exportProjectsMutation.isPending}
+            label={t("projects.export")}
+            sx={{ height: TOOLBAR_CONTROL_HEIGHT, px: "12px" }}
+          />
+          <Button
+            variant="contained"
+            size="small"
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              flexShrink: 0,
+              height: TOOLBAR_CONTROL_HEIGHT,
+              px: "14px",
+            }}
+            onClick={() => setShowSyncModal(true)}
+          >
+            <CloudDownloadOutlined sx={{ fontSize: 14 }} />
+            {t("projects.import_repos")}
+          </Button>
         </Box>
         {renderContent()}
       </PageContainer>

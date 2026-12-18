@@ -27,7 +27,7 @@ interface Props {
 const captionSx = {
   fontSize: "11px",
   color: "var(--muted)",
-  fontFamily: "var(--font-mono)",
+  fontVariantNumeric: "tabular-nums",
   letterSpacing: "0.04em",
   whiteSpace: "nowrap",
 } as const;

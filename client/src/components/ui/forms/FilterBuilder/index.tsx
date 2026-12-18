@@ -134,6 +134,7 @@ export const FilterBuilder: React.FC<Props> = ({
           labels={labels}
           onEditField={openField}
           onEditValues={openValues}
+          open={popover.step !== "closed"}
           onClear={() => {
             close();
             onChange(null);
