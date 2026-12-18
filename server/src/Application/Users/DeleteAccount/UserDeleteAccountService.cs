@@ -17,6 +17,7 @@ public class UserDeleteAccountService(
     IPasswordHasher passwordHasher,
     IAuditLogRepository auditLogRepository,
     IApiKeyRepository apiKeyRepository,
+    IUserSessionRepository sessionRepository,
     IPasswordResetTokenRepository passwordResetTokenRepository,
     ICommitScopeFactory commitScopeFactory,
     IAuditLogService auditLog,
@@ -56,6 +57,7 @@ public class UserDeleteAccountService(
 
             await auditLogRepository.DetachUserAsync(currentUserId, token);
             await apiKeyRepository.RevokeAllForUserAsync(currentUserId, token);
+            await sessionRepository.DeleteAllForUserAsync(currentUserId, token);
             await passwordResetTokenRepository.InvalidatePendingForUserAsync(currentUserId, token);
 
             Anonymize(tracked);
@@ -85,7 +87,6 @@ public class UserDeleteAccountService(
         user.FirstName = "Utilisateur";
         user.LastName = "Supprimé";
         user.PasswordHash = string.Empty;
-        user.PreviousRefreshTokenHash = null;
         user.AccessStatus = UserAccessStatus.Suspended;
         user.RevokeSessions();
     }

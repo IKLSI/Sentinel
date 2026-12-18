@@ -5,7 +5,6 @@ using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
-using Sentinel.Domain.TechHealth;
 
 namespace Sentinel.Application.Tickets.CreateFromFinding;
 
@@ -92,36 +91,17 @@ public class TicketCreateFromFindingService(
     }
 
     private static FindingTicketDraft? BuildDraft(Project project, FindingKind kind, string findingKey,
-        FindingTicketDraftBuilder builder)
+        FindingTicketDraftBuilder builder) => kind switch
     {
-        switch (kind)
-        {
-            case FindingKind.Vulnerability:
-                foreach (Dependency dependency in project.Dependencies)
-                {
-                    Vulnerability? vulnerability = dependency.Vulnerabilities.FirstOrDefault(candidate =>
-                        FindingKeys.ForVulnerability(dependency, candidate) == findingKey);
-
-                    if (vulnerability != null) return builder.ForVulnerability(dependency, vulnerability);
-                }
-
-                return null;
-
-            case FindingKind.OutdatedDependency:
-                Dependency? outdated = project.Dependencies.FirstOrDefault(dependency =>
-                    FindingKeys.ForDependency(dependency.Ecosystem, dependency.Name) == findingKey
-                    && FindingRules.IsOutdated(dependency));
-
-                return outdated == null ? null : builder.ForDependency(outdated);
-
-            case FindingKind.EolRuntime:
-                RuntimeGroup? runtime = RuntimeGrouping.ByName(project.Runtimes).FirstOrDefault(group =>
-                    FindingKeys.ForRuntime(group.MostAtRisk.Name) == findingKey && FindingRules.IsEol(group));
-
-                return runtime == null ? null : builder.ForRuntime(runtime);
-
-            default:
-                return null;
-        }
-    }
+        FindingKind.Vulnerability => FindingLocator.FindVulnerability(project, findingKey) is { } finding
+            ? builder.ForVulnerability(finding.Dependency, finding.Vulnerability)
+            : null,
+        FindingKind.OutdatedDependency => FindingLocator.FindOutdatedDependency(project, findingKey) is { } dependency
+            ? builder.ForDependency(dependency)
+            : null,
+        FindingKind.EolRuntime => FindingLocator.FindEolRuntime(project, findingKey) is { } runtime
+            ? builder.ForRuntime(runtime)
+            : null,
+        _ => null
+    };
 }

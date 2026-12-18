@@ -1,3 +1,4 @@
+using Sentinel.Application.Dashboard.GetStats;
 using Sentinel.Application.Common.Contracts;
 using Sentinel.Domain.Entities;
 namespace Sentinel.Application.Projects.GetAll;
@@ -25,4 +26,5 @@ public class ProjectSummaryDto
     public int KnownExploitedVulnerabilities { get; set; }
     public int TotalTickets { get; set; }
     public bool TeamsWebhookConfigured { get; set; }
+    public NextActionDto? NextAction { get; set; }
 }

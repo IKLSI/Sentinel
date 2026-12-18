@@ -41,7 +41,7 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
 
     Task<bool> ExistsInOrganizationAsync(Guid projectId, Guid organizationId, CancellationToken cancellationToken);
 
-    Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, DateTime scannedAt,
+    Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, string? errorDetail, DateTime scannedAt,
         CancellationToken cancellationToken);
 
     Task<int> UpdateInventoryCountsAsync(Guid projectId, ProjectInventoryCounts inventoryCounts,

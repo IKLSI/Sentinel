@@ -19,6 +19,8 @@ export type AcceptInvitation = components["schemas"]["AcceptInvitationDto"];
 
 export type DeleteAccount = components["schemas"]["DeleteAccountDto"];
 
+export type UserSession = components["schemas"]["UserSessionDto"];
+
 export type UserCriteriaFilters = {
   role?: string[];
   status?: string[];

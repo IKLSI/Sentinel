@@ -17,6 +17,7 @@ public class AuthResetPasswordService(
     IPasswordHasher passwordHasher,
     IPasswordResetTokenRepository tokenRepository,
     IApiKeyRepository apiKeyRepository,
+    IUserSessionRepository sessionRepository,
     ICommitScopeFactory commitScopeFactory,
     ISystemScope systemScope,
     IAuditLogService auditLog,
@@ -56,6 +57,7 @@ public class AuthResetPasswordService(
             resetToken.IsUsed = true;
 
             await apiKeyRepository.RevokeAllForUserAsync(user.Id, cancellationToken);
+            await sessionRepository.DeleteAllForUserAsync(user.Id, cancellationToken);
             await commitScope.CommitAsync(cancellationToken);
 
             await userSessionCache.InvalidateAsync(user.Id, cancellationToken);

@@ -27,3 +27,5 @@ export const SBOM_FORMAT = {
 } as const;
 
 export type SbomFormat = (typeof SBOM_FORMAT)[keyof typeof SBOM_FORMAT];
+
+export const SCAN_FAILED_ERROR_CODE = "errors.scan.failed";

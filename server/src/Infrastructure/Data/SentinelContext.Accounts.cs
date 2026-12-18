@@ -44,8 +44,6 @@ public partial class SentinelContext
             entity.Property(e => e.PasswordHash).HasMaxLength(255).IsRequired();
             entity.Property(e => e.Role).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.Language).HasMaxLength(10);
-            entity.Property(e => e.RefreshToken).HasMaxLength(128);
-            entity.Property(e => e.PreviousRefreshTokenHash).HasMaxLength(128);
             entity.Property(e => e.AccessStatus).HasConversion<string>().HasMaxLength(20).IsRequired();
             entity.Property(e => e.Theme).HasConversion(
                 v => v.ToString().ToLowerInvariant(),
@@ -53,12 +51,31 @@ public partial class SentinelContext
             ).HasMaxLength(10);
             entity.HasIndex(e => new { e.OrganizationId, e.Email }).IsUnique();
             entity.HasIndex(e => e.Email).IsUnique();
-            entity.HasIndex(e => e.RefreshToken).HasFilter("\"RefreshToken\" IS NOT NULL");
-            entity.HasIndex(e => e.PreviousRefreshTokenHash).HasFilter("\"PreviousRefreshTokenHash\" IS NOT NULL");
 
             entity.HasOne(e => e.Organization)
                 .WithMany(o => o.Users)
                 .HasForeignKey(e => e.OrganizationId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+    }
+
+    private static void ConfigureUserSession(ModelBuilder modelBuilder)
+    {
+        modelBuilder.Entity<UserSession>(entity =>
+        {
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.RefreshTokenHash).HasMaxLength(128).IsRequired();
+            entity.Property(e => e.PreviousRefreshTokenHash).HasMaxLength(128);
+            entity.Property(e => e.UserAgent).HasMaxLength(512);
+            entity.Property(e => e.IpAddress).HasMaxLength(64);
+            entity.HasIndex(e => e.RefreshTokenHash).IsUnique();
+            entity.HasIndex(e => e.PreviousRefreshTokenHash).HasFilter("\"PreviousRefreshTokenHash\" IS NOT NULL");
+            entity.HasIndex(e => e.UserId);
+            entity.HasIndex(e => e.OrganizationId);
+
+            entity.HasOne(e => e.User)
+                .WithMany(u => u.Sessions)
+                .HasForeignKey(e => e.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }

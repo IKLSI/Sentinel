@@ -9,6 +9,7 @@ using Sentinel.Application.Auth.Login;
 using Sentinel.Application.Auth;
 using Sentinel.Application.Compliance;
 using Sentinel.Application.Dashboard;
+using Sentinel.Application.Dashboard.GetStats;
 using Sentinel.Application.Deployments;
 using Sentinel.Application.Deployments.Compare;
 using Sentinel.Application.Exports;
@@ -40,6 +41,7 @@ public static partial class ServiceCollectionExtensions
         services.AddHttpContextAccessor();
         services.AddScoped<ITenantContext, TenantContext>();
         services.AddScoped<IClientAddressProvider, ClientAddressProvider>();
+        services.AddScoped<ICurrentSessionProvider, CurrentSessionProvider>();
         services.AddSingleton<IContentPathProvider, ContentPathProvider>();
         services.AddScoped<IRefreshTokenStore, RefreshTokenCookie>();
 
@@ -96,6 +98,7 @@ public static partial class ServiceCollectionExtensions
         services.AddScoped<ComplianceReportService>();
         services.AddScoped<ProjectHealthRecalculator>();
         services.AddScoped<ProjectDetailContextLoader>();
+        services.AddScoped<ProjectNextActionLoader>();
         services.AddScoped<ReleaseRepositoryLoader>();
         services.AddScoped<ReleaseSnapshotReader>();
         services.AddScoped<ReleaseVulnerabilityAssessor>();

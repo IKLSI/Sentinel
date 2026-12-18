@@ -40,20 +40,6 @@ public class UserRepository : CrudEntityWithIdRepository<User>, IUserRepository
         Query(tracking)
             .FirstOrDefaultAsync(u => u.Id == userId && u.OrganizationId == organizationId, cancellationToken);
 
-    public Task<User?> GetOrDefaultByRefreshTokenHashAsync(string tokenHash, CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
-            .FirstOrDefaultAsync(u =>
-                u.RefreshToken == tokenHash
-                && u.RefreshTokenExpiry > DateTime.UtcNow
-                && u.AccessStatus == UserAccessStatus.Active, cancellationToken);
-
-    public Task<User?> GetOrDefaultByPreviousRefreshTokenHashAsync(string tokenHash,
-        CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
-            .FirstOrDefaultAsync(
-                u => u.PreviousRefreshTokenHash == tokenHash && u.AccessStatus == UserAccessStatus.Active,
-                cancellationToken);
-
     public async Task<IReadOnlyList<User>> ListActiveByEmailAsync(string email, QueryTracking tracking,
         CancellationToken cancellationToken) =>
         await Query(tracking)

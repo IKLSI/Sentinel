@@ -13,7 +13,7 @@ namespace Sentinel.Application.Scanning;
 public sealed record InventoryGap(string Code, string? Detail = null);
 
 public record ScanOutcome(List<Dependency> Dependencies, List<Runtime> Runtimes, string? Error, int ManifestsRead = 0,
-    InventoryGap? Gap = null)
+    InventoryGap? Gap = null, string? ErrorDetail = null)
 {
     public bool IsComplete => Gap == null;
 }
@@ -93,7 +93,7 @@ public class RepositoryScannerService(
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
             logger.LogWarning(ex, "Repository {RepoUrl} scan failed", repoUrl);
-            return FailedScan(ErrorCodes.ScanFailed);
+            return FailedScan(ErrorCodes.ScanFailed, ScanFailureCauses.Of(ex));
         }
     }
 
@@ -139,8 +139,8 @@ public class RepositoryScannerService(
         return (parsedManifests.OfType<ParsedManifest>().ToList(), gap);
     }
 
-    private static ScanOutcome FailedScan(string errorCode) =>
-        new(new List<Dependency>(), new List<Runtime>(), errorCode);
+    private static ScanOutcome FailedScan(string errorCode, string? errorDetail = null) =>
+        new(new List<Dependency>(), new List<Runtime>(), errorCode, ErrorDetail: errorDetail);
 
     private static List<ManifestFile> DiscoverManifests(RepositoryFileListing listing, string? rootPath) =>
         listing.Files

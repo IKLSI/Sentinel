@@ -35,7 +35,7 @@ public class FindingTicketDraftBuilderTests
         draft.Priority.Should().Be(expected);
         draft.Type.Should().Be(TicketType.Security);
         draft.Title.Should().Be("Fix CVE-2026-1234 in lodash 1.0.0");
-        draft.Description.Should().Contain("1.0.1").And.Contain("9.8").And.Contain("Prototype pollution");
+        draft.Description.Should().Be("Prototype pollution");
     }
 
     [Theory]

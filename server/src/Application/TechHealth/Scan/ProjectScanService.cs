@@ -69,9 +69,9 @@ public class ProjectScanService(
         {
             await RunScanAsync(project, cancellationToken);
         }
-        catch (Exception) when (!cancellationToken.IsCancellationRequested)
+        catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
         {
-            await MarkScanFailedAsync(projectId);
+            await MarkScanFailedAsync(projectId, ScanFailureCauses.Of(exception));
             await RefreshInventoryCountsAsync(projectId);
             await NotifyProjectChangedAsync(project.OrganizationId, projectId);
             throw;
@@ -159,7 +159,9 @@ public class ProjectScanService(
         project.LastScanError = acquisition.ScanError
             ?? acquisition.Gap?.Code
             ?? (vulnerabilityDataComplete ? null : ErrorCodes.ScanVulnerabilityDataIncomplete);
-        project.LastScanErrorDetail = acquisition.ScanError == null ? acquisition.Gap?.Detail : null;
+        project.LastScanErrorDetail = acquisition.ScanError == null
+            ? acquisition.Gap?.Detail
+            : acquisition.ScanErrorDetail;
 
         return scannedAt;
     }
@@ -179,12 +181,12 @@ public class ProjectScanService(
             new(project.HealthScore, project.HealthGrade, project.Coverage, project.LastScanError);
     }
 
-    private async Task MarkScanFailedAsync(Guid projectId)
+    private async Task MarkScanFailedAsync(Guid projectId, string failureCause)
     {
         try
         {
-            await projectRepository.MarkScanFailedAsync(projectId, ErrorCodes.ScanFailed, DateTime.UtcNow,
-                CancellationToken.None);
+            await projectRepository.MarkScanFailedAsync(projectId, ErrorCodes.ScanFailed, failureCause,
+                DateTime.UtcNow, CancellationToken.None);
         }
         catch (Exception exception)
         {

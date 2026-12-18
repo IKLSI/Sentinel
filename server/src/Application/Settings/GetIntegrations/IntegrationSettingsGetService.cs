@@ -1,5 +1,6 @@
 using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
+using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
@@ -7,7 +8,10 @@ using Sentinel.Domain.Repositories;
 
 namespace Sentinel.Application.Settings.GetIntegrations;
 
-public class IntegrationSettingsGetService(IOrganizationRepository organizationRepository, ITenantContext tenant) : IService
+public class IntegrationSettingsGetService(
+    IOrganizationRepository organizationRepository,
+    TokenProtector tokenProtector,
+    ITenantContext tenant) : IService
 {
     public async Task<Result<IntegrationSettingsDto>> ExecuteAsync(CancellationToken cancellationToken)
     {
@@ -23,7 +27,9 @@ public class IntegrationSettingsGetService(IOrganizationRepository organizationR
         return new IntegrationSettingsDto
         {
             HasGithubToken = !string.IsNullOrEmpty(organization.GithubToken),
+            GithubTokenHint = TokenHint.Of(tokenProtector.Unprotect(organization.GithubToken)),
             HasGitlabToken = !string.IsNullOrEmpty(organization.GitlabToken),
+            GitlabTokenHint = TokenHint.Of(tokenProtector.Unprotect(organization.GitlabToken)),
             GitlabBaseUrl = organization.ToGitLabInstance().BaseUrl,
         };
     }

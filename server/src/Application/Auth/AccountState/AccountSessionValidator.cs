@@ -6,13 +6,45 @@ using Sentinel.Domain.Repositories;
 
 namespace Sentinel.Application.Auth.AccountState;
 
-public class AccountSessionValidator(IUserRepository userRepository, ISystemScope systemScope, IMemoryCache cache)
+public class AccountSessionValidator(
+    IUserRepository userRepository,
+    IUserSessionRepository sessionRepository,
+    ISystemScope systemScope,
+    IMemoryCache cache)
 {
-    public async Task<bool> IsSessionValidAsync(Guid userId, int tokenVersion, CancellationToken cancellationToken)
+    public async Task<bool> IsSessionValidAsync(Guid userId, int tokenVersion, Guid sessionId,
+        CancellationToken cancellationToken)
     {
         UserAccountStateRow? account = await GetAccountStateAsync(userId, cancellationToken);
 
-        return account is { AccessStatus: UserAccessStatus.Active } && account.TokenVersion == tokenVersion;
+        return account is { AccessStatus: UserAccessStatus.Active }
+            && account.TokenVersion == tokenVersion
+            && await IsSessionActiveAsync(userId, sessionId, cancellationToken);
+    }
+
+    private async Task<bool> IsSessionActiveAsync(Guid userId, Guid sessionId, CancellationToken cancellationToken)
+    {
+        string cacheKey = CacheKeys.AuthSession(sessionId);
+
+        if (cache.TryGetValue(cacheKey, out Guid cachedUserId)) return cachedUserId == userId;
+
+        bool isActive;
+
+        using (systemScope.Enter())
+        {
+            isActive = await sessionRepository.IsActiveAsync(sessionId, userId, DateTime.UtcNow, cancellationToken);
+        }
+
+        if (!isActive) return false;
+
+        cache.Set(cacheKey, userId, new MemoryCacheEntryOptions
+        {
+            AbsoluteExpirationRelativeToNow = CacheKeys.AuthAccountTtl,
+            Priority = CacheItemPriority.High,
+            Size = 1
+        });
+
+        return true;
     }
 
     private async Task<UserAccountStateRow?> GetAccountStateAsync(Guid userId, CancellationToken cancellationToken)

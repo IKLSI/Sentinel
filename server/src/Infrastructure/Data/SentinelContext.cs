@@ -33,6 +33,7 @@ public partial class SentinelContext : DbContext, IDataProtectionKeyContext
     public DbSet<Vulnerability> Vulnerabilities => Set<Vulnerability>();
     public DbSet<Runtime> Runtimes => Set<Runtime>();
     public DbSet<UserInvitation> UserInvitations => Set<UserInvitation>();
+    public DbSet<UserSession> UserSessions => Set<UserSession>();
     public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
     public DbSet<EmailVerificationToken> EmailVerificationTokens => Set<EmailVerificationToken>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
@@ -52,6 +53,7 @@ public partial class SentinelContext : DbContext, IDataProtectionKeyContext
 
         ConfigureOrganization(modelBuilder);
         ConfigureUser(modelBuilder);
+        ConfigureUserSession(modelBuilder);
         ConfigureUserInvitation(modelBuilder);
         ConfigurePasswordResetToken(modelBuilder);
         ConfigureEmailVerificationToken(modelBuilder);
@@ -79,6 +81,9 @@ public partial class SentinelContext : DbContext, IDataProtectionKeyContext
             .HasQueryFilter(o => BypassTenantFilter || o.Id == CurrentOrganizationId);
 
         modelBuilder.Entity<User>()
+            .HasQueryFilter(e => BypassTenantFilter || e.OrganizationId == CurrentOrganizationId);
+
+        modelBuilder.Entity<UserSession>()
             .HasQueryFilter(e => BypassTenantFilter || e.OrganizationId == CurrentOrganizationId);
 
         modelBuilder.Entity<UserInvitation>()

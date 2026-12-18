@@ -32,6 +32,7 @@ public static class ErrorCodes
     public const string UserCannotChangeOwnAccess = "errors.users.cannot_change_own_access";
     public const string UserCannotDeleteLastAdmin = "errors.users.cannot_delete_last_admin";
     public const string UserWrongPassword = "errors.users.wrong_password";
+    public const string UserSessionNotFound = "errors.users.session_not_found";
 
     public const string ApiKeyNameRequired = "errors.api_keys.name_required";
     public const string ApiKeyNameTooLong = "errors.api_keys.name_too_long";
@@ -81,6 +82,11 @@ public static class ErrorCodes
     public const string ScanInvalidRepositoryUrl = "errors.scan.invalid_repository_url";
     public const string ScanNoAccessibleFiles = "errors.scan.no_accessible_files";
     public const string ScanFailed = "errors.scan.failed";
+    public const string ScanFailureTimeout = "errors.scan.failure.timeout";
+    public const string ScanFailureNetwork = "errors.scan.failure.network";
+    public const string ScanFailureStorage = "errors.scan.failure.storage";
+    public const string ScanFailureUnreadableData = "errors.scan.failure.unreadable_data";
+    public const string ScanFailureInternal = "errors.scan.failure.internal";
     public const string ScanVulnerabilityDataIncomplete = "errors.scan.vulnerability_data_incomplete";
     public const string ScanInventoryIncomplete = "errors.scan.inventory_incomplete";
     public const string ScanInventoryTruncated = "errors.scan.inventory_truncated";

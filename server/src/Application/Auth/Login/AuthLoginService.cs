@@ -70,7 +70,7 @@ public class AuthLoginService(
 
             using ICommitScope commitScope = commitScopeFactory.Begin();
 
-            (accessToken, refreshToken) = sessionTokenIssuer.Issue(user);
+            (accessToken, refreshToken) = await sessionTokenIssuer.StartAsync(user, cancellationToken);
             user.LastLoginAt = DateTime.UtcNow;
 
             await commitScope.CommitAsync(cancellationToken);

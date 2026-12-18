@@ -48,7 +48,10 @@ public enum AuditAction
     AccountDeleted,
     VulnerabilitySuppressed,
     VulnerabilitySuppressionRemoved,
-    VulnerabilityRemediationRequested
+    VulnerabilityRemediationRequested,
+    SessionRevoked,
+    GithubIntegrationRemoved,
+    GitlabIntegrationRemoved
 }
 
 public class AuditLog : IEntityWithId

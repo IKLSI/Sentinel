@@ -14,7 +14,7 @@ public class TokenService(IOptions<JwtSettings> options)
 {
     private const int RefreshTokenByteLength = 64;
 
-    public string GenerateAccessToken(User user)
+    public string GenerateAccessToken(User user, Guid sessionId)
     {
         JwtSettings jwt = options.Value;
         SymmetricSecurityKey key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwt.Secret));
@@ -34,6 +34,7 @@ public class TokenService(IOptions<JwtSettings> options)
                 [ClaimNames.OrganizationId] = user.OrganizationId.ToString(),
                 [ClaimNames.UserId] = user.Id.ToString(),
                 [ClaimNames.TokenVersion] = user.TokenVersion.ToString(),
+                [ClaimNames.SessionId] = sessionId.ToString(),
                 [JwtRegisteredClaimNames.Jti] = Guid.NewGuid().ToString()
             }
         };

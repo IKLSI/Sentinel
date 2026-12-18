@@ -23,6 +23,7 @@ public class TicketDto
     public int CommentCount { get; set; }
     public string? FindingKind { get; set; }
     public string? FindingKey { get; set; }
+    public TicketFindingDto? Finding { get; set; }
     public List<TicketCommentDto> Comments { get; set; } = new();
     public List<TicketHistoryDto> History { get; set; } = new();
 }

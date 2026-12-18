@@ -1,7 +1,11 @@
 import type { components } from "@/types/api.gen";
 import type { SortDirection, TicketSortField } from "@/enums";
 
-export type Ticket = components["schemas"]["TicketDto"];
+export type TicketFinding = components["schemas"]["TicketFindingDto"];
+
+export type Ticket = Omit<components["schemas"]["TicketDto"], "finding"> & {
+  finding: TicketFinding | null;
+};
 
 export type TicketComment = components["schemas"]["TicketCommentDto"];
 

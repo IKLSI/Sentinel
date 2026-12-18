@@ -214,14 +214,14 @@ public class ProjectRepository : CrudEntityWithIdRepository<Project>, IProjectRe
         .Include(p => p.Dependencies).ThenInclude(d => d.Vulnerabilities)
         .Include(p => p.Runtimes);
 
-    public Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, DateTime scannedAt,
+    public Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, string? errorDetail, DateTime scannedAt,
         CancellationToken cancellationToken) =>
         Query(QueryTracking.NoTracking)
             .Where(p => p.Id == projectId)
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(p => p.LastScanAt, scannedAt)
                 .SetProperty(p => p.LastScanError, errorCode)
-                .SetProperty(p => p.LastScanErrorDetail, (string?)null), cancellationToken);
+                .SetProperty(p => p.LastScanErrorDetail, errorDetail), cancellationToken);
 
     public Task<int> UpdateInventoryCountsAsync(Guid projectId, ProjectInventoryCounts inventoryCounts,
         CancellationToken cancellationToken) =>

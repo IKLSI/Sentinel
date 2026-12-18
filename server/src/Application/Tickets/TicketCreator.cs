@@ -21,6 +21,8 @@ public class TicketCreator(
 
     public async Task InsertAsync(Ticket ticket, CancellationToken cancellationToken)
     {
+        TicketQueries.RecordCreation(ticket);
+
         await commitScopeFactory.ExecuteInTransactionAsync(async token =>
         {
             ticket.Number = await organizationRepository.AllocateTicketNumbersAsync(ticket.OrganizationId, 1, token);

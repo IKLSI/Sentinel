@@ -2,12 +2,16 @@ import { useMutation } from "@tanstack/react-query";
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { MIME_TYPES, downloadFile } from "@/helpers/download";
 import {
+  invalidateKeys,
   useDeleteMutation,
   usePatchMutation,
   usePostMutation,
   usePutMutation,
 } from "@/domains/helpers";
-import { GDPR_EXPORT_FALLBACK_FILE } from "@/domains/users/constants";
+import {
+  GDPR_EXPORT_FALLBACK_FILE,
+  mySessionsQueryKey,
+} from "@/domains/users/constants";
 import type {
   AcceptInvitation,
   CreateUser,
@@ -44,6 +48,18 @@ export const useUpdateMyProfileMutation = () =>
 export const useUpdatePreferencesMutation = () =>
   usePatchMutation<void, void, { data: UpdatePreferences }>(
     ROUTES_API.api.users.me.preferences.__path,
+  );
+
+export const useRevokeSessionMutation = () =>
+  useDeleteMutation<void, void, { id: string }>(
+    ROUTES_API.api.users.me.sessions[":id"].__path,
+    { onSuccess: () => invalidateKeys([mySessionsQueryKey]) },
+  );
+
+export const useRevokeOtherSessionsMutation = () =>
+  useDeleteMutation<void, void, Record<string, never>>(
+    ROUTES_API.api.users.me.sessions.others.__path,
+    { onSuccess: () => invalidateKeys([mySessionsQueryKey]) },
   );
 
 export const useDeleteMyAccountMutation = () =>
