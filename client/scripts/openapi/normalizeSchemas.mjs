@@ -52,13 +52,6 @@ function collectRequestBodySchemas(document) {
   return expandTransitively(direct, document.components?.schemas ?? {});
 }
 
-/**
- * Swashbuckle ne déclare presque aucune propriété comme "required", ce qui rend
- * chaque champ optionnel côté TypeScript alors que .NET sérialise toujours la clé.
- * On marque donc toutes les propriétés des schémas de réponse comme requises,
- * en laissant "nullable" porter l'absence de valeur. Les schémas utilisés en
- * corps de requête restent inchangés pour ne pas imposer d'envoyer tous les champs.
- */
 export function markResponseSchemasRequired(document) {
   const requestBodySchemas = collectRequestBodySchemas(document);
   const schemas = document.components?.schemas ?? {};
