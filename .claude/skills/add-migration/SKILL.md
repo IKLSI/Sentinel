@@ -10,4 +10,4 @@ description: Create an EF Core migration in Sentinel. Use when the schema or ent
 4. Read the generated migration and the updated model snapshot in `server/src/Infrastructure/Migrations/`. Check there is no unrelated drift.
 5. Never edit a migration already applied; add a new one.
 6. Never rename or change the namespace of a type targeted by Hangfire jobs (names are persisted).
-7. `dotnet build Sentinel.slnx -c Release`, then the backend tests. Migrations are applied at API startup, so do not start the API without telling the user (shared dev database).
+7. `dotnet build server/Sentinel.slnx -c Release`, then the backend tests. Migrations are applied at API startup, so do not start the API without telling the user (shared dev database).

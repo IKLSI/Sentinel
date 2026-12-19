@@ -18,7 +18,7 @@ SaaS multi-tenant de tech health : branche des dépôts GitHub/GitLab, parse leu
 ```bash
 pnpm dev                                          # API + front (racine)
 
-dotnet build Sentinel.slnx -c Release                                     # gate
+dotnet build server/Sentinel.slnx -c Release                              # gate
 dotnet run --project server/tests/Sentinel.Tests/Sentinel.Tests.csproj   # gate
 pnpm --prefix client check && pnpm --prefix client lint:dead          # gate — Biome, knip
 pnpm --prefix client build && pnpm --prefix client test               # gate
