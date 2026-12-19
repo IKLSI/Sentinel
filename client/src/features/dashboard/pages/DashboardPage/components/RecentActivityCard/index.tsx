@@ -45,7 +45,7 @@ const ICONS = {
 const ITEM_SX = {
   ...DASHBOARD_ROW_SX,
   display: "grid",
-  gridTemplateColumns: "36px minmax(0, 1fr) auto",
+  gridTemplateColumns: "32px minmax(0, 1fr) auto",
   alignItems: "center",
   columnGap: "12px",
   "&.Mui-disabled": { opacity: 1 },

@@ -126,12 +126,12 @@ export const DASHBOARD_ROW_SX = {
 
 export const dashboardIconTileSx = (tone: string) =>
   ({
-    width: 36,
-    height: 36,
+    width: 32,
+    height: 32,
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    borderRadius: "10px",
+    borderRadius: "9px",
     color: tone,
     background: `color-mix(in srgb, ${tone} 10%, var(--s1))`,
     boxShadow: `inset 0 0 0 1px ${tint(tone, 14)}`,
