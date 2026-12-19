@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using Sentinel.API.Attributes;
 using Sentinel.Application.ScoringModel;
 
 namespace Sentinel.API.Controllers;
@@ -8,6 +9,7 @@ namespace Sentinel.API.Controllers;
 public class PublicScoringModelController : BaseController
 {
     [HttpGet]
+    [SkipConnectionScope]
     public ActionResult<ScoringModelDto> Get([FromServices] ScoringModelGetService service) =>
         ToActionResult(service.Execute());
 }

@@ -129,10 +129,13 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
         return rows.Select(row => new ScoreSnapshotRow(row.ProjectId, row.Day, row.Score)).ToList();
     }
 
-    public async Task<IReadOnlyList<OpenTicketRow>> GetOpenTicketsAsync(Guid organizationId,
+    public async Task<IReadOnlyList<OpenTicketRow>> ListUnassignedCriticalTicketsAsync(Guid organizationId,
         IReadOnlyCollection<Guid> projectIds, CancellationToken cancellationToken) =>
         await Tickets(organizationId)
-            .Where(t => OpenStatuses.Contains(t.Status) && projectIds.Contains(t.ProjectId!.Value))
+            .Where(t => OpenStatuses.Contains(t.Status)
+                && t.Priority == TicketPriority.Critical
+                && t.AssignedToId == null
+                && projectIds.Contains(t.ProjectId!.Value))
             .Select(t => new OpenTicketRow(
                 t.Id,
                 t.Number,
