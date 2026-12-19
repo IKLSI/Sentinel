@@ -69,9 +69,9 @@ public class UserRepository(SentinelContext context)
             string pattern = SearchPattern.Like(filter.Search);
 
             query = query.Where(u =>
-                EF.Functions.ILike(u.FirstName, pattern) ||
-                EF.Functions.ILike(u.LastName, pattern) ||
-                EF.Functions.ILike(u.Email, pattern));
+                EF.Functions.ILike(u.FirstName, pattern, SearchPattern.EscapeCharacter) ||
+                EF.Functions.ILike(u.LastName, pattern, SearchPattern.EscapeCharacter) ||
+                EF.Functions.ILike(u.Email, pattern, SearchPattern.EscapeCharacter));
         }
 
         return query.ToPagedListAsync(

@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 const BUMPS = ["patch", "minor", "major"];
-const packageJsonPath = path.resolve(import.meta.dirname, "../client/package.json");
+const packageJsonPath = path.resolve(import.meta.dirname, "../package.json");
 
 function git(...args) {
   return execFileSync("git", args, { encoding: "utf-8" }).trim();
@@ -95,7 +95,7 @@ const branch = git("rev-parse", "--abbrev-ref", "HEAD");
 packageJson.version = version;
 writeFileSync(packageJsonPath, `${JSON.stringify(packageJson, null, 2)}\n`);
 
-git("add", "client/package.json");
+git("add", packageJsonPath);
 git("commit", "-m", tag);
 git("tag", "-a", tag, "-m", `Version ${version}`);
 

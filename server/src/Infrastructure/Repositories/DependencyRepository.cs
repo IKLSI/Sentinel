@@ -58,7 +58,7 @@ public class DependencyRepository(SentinelContext context)
         string pattern = SearchPattern.Like(nameTerm);
 
         return Query(QueryTracking.NoTracking)
-            .Where(d => d.OrganizationId == organizationId && EF.Functions.ILike(d.Name, pattern))
+            .Where(d => d.OrganizationId == organizationId && EF.Functions.ILike(d.Name, pattern, SearchPattern.EscapeCharacter))
             .OrderBy(d => d.ProjectId)
             .ThenByDescending(d => d.Status == DependencyStatus.Vulnerable)
             .ThenByDescending(d => d.IsDirect)

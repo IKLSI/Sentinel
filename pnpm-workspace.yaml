@@ -1,3 +1,0 @@
-minimumReleaseAge: 2880
-overrides:
-  shell-quote: ">=1.9.0"

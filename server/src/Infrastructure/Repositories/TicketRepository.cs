@@ -117,9 +117,9 @@ public class TicketRepository(SentinelContext context)
         IQueryable<TicketComment> comments = Context.TicketComments.AsNoTracking();
 
         return query.Where(t =>
-            EF.Functions.ILike(t.Title, pattern) ||
-            EF.Functions.ILike(t.Description, pattern) ||
-            comments.Any(c => c.TicketId == t.Id && EF.Functions.ILike(c.Content, pattern)));
+            EF.Functions.ILike(t.Title, pattern, SearchPattern.EscapeCharacter) ||
+            EF.Functions.ILike(t.Description, pattern, SearchPattern.EscapeCharacter) ||
+            comments.Any(c => c.TicketId == t.Id && EF.Functions.ILike(c.Content, pattern, SearchPattern.EscapeCharacter)));
     }
 
     private static readonly Expression<Func<Ticket, int>> StatusRank = t =>
