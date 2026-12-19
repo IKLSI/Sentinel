@@ -128,8 +128,6 @@
   "auth.login.resend_link": "Renvoyer le lien d'activation",
   "auth.login.submit": "Se connecter",
   "auth.login.unexpected_error": "Connexion impossible pour le moment. Réessayez plus tard.",
-  "auth.login.back_home": "Retour à l'accueil",
-  "auth.login.session_expired": "Votre session a expiré ou a été fermée depuis un autre appareil. Reconnectez-vous pour revenir où vous étiez.",
   "auth.register.email_label": "Adresse email",
   "auth.register.email_placeholder": "utilisateur@entreprise.com",
   "auth.register.error_generic": "Une erreur est survenue. Veuillez réessayer.",
