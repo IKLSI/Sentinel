@@ -28,6 +28,19 @@ public class ProjectSearchServiceTests
     }
 
     [Fact]
+    public void ProjectSearchByName_EchappeLesJokersAvecLAntislash()
+    {
+        using SentinelContext context = new SentinelContext(
+            new DbContextOptionsBuilder<SentinelContext>().UseNpgsql(UnusedConnectionString).Options,
+            new FakeTenantContext(),
+            new FakeSystemScope());
+
+        string sql = new ProjectRepository(context).IdsByHealthRankMatching(Guid.NewGuid(), "n_a", []).ToQueryString();
+
+        sql.Should().Contain("ESCAPE '\\'");
+    }
+
+    [Fact]
     public async Task ExecuteAsync_QuandLaRechercheDepasseLaLimite_RetourneInvalide()
     {
         using TestScope scope = new TestScope();

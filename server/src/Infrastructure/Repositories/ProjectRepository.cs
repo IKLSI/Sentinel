@@ -40,7 +40,7 @@ public class ProjectRepository(SentinelContext context)
 
         return OrderByHealthRank(Query(QueryTracking.NoTracking)
                 .Where(p => p.OrganizationId == organizationId
-                    && (EF.Functions.ILike(p.Name, pattern) || includedProjectIds.Contains(p.Id))))
+                    && (EF.Functions.ILike(p.Name, pattern, SearchPattern.EscapeCharacter) || includedProjectIds.Contains(p.Id))))
             .Select(p => p.Id);
     }
 
