@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   arcPath,
   formatDelta,
+  activityTimeLabel,
 } from "@/features/dashboard/pages/DashboardPage/helpers";
 import { pluralKey } from "@/helpers/plural";
 import { nextActionLabel } from "@/helpers/nextAction";
@@ -73,5 +74,29 @@ describe("arcPath", () => {
 
     expect(path.startsWith("M50,")).toBe(true);
     expect(path.endsWith("A50,50 0 0 1 150,100")).toBe(true);
+  });
+});
+
+describe("activityTimeLabel", () => {
+  const now = new Date(2026, 11, 19, 12, 0);
+
+  it("shows only the time for today's activity", () => {
+    expect(
+      activityTimeLabel(
+        new Date(2026, 11, 19, 9, 12).toISOString(),
+        "fr-FR",
+        now,
+      ),
+    ).toBe("09:12");
+  });
+
+  it("shows the short date for older activity", () => {
+    expect(
+      activityTimeLabel(
+        new Date(2026, 11, 16, 18, 7).toISOString(),
+        "fr-FR",
+        now,
+      ),
+    ).toBe("16 déc.");
   });
 });

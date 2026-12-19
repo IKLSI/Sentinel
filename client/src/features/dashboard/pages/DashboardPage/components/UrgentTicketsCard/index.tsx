@@ -1,97 +1,89 @@
 import type React from "react";
+import { useState } from "react";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import PersonOffOutlined from "@mui/icons-material/PersonOffOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import { useNavigate } from "@tanstack/react-router";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { PRIORITY_TONES } from "@/constants/severities";
+import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { useI18n } from "@/contexts/I18nContext";
 import type { UrgentTicket } from "@/domains/dashboard/types";
-import { TicketType } from "@/enums";
-import { initialsFromName } from "@/formatters/initials";
-import { PRIORITY_LABEL_KEYS, TYPE_ICONS } from "@/constants/tickets";
-import { CardLink } from "@/features/dashboard/pages/DashboardPage/components/CardLink";
+import { TicketPriority } from "@/enums";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
 import {
+  DASHBOARD_CODE_CHIP_SX,
+  DASHBOARD_ITEM_META_SX,
+  DASHBOARD_ITEM_TITLE_SX,
   DASHBOARD_ROW_SX,
-  dashboardIconTileSx,
+  DASHBOARD_TILE_SIZE,
 } from "@/features/dashboard/pages/DashboardPage/constants";
-import { tint } from "@/helpers/tint";
+import { TicketPriorityIcon } from "@/features/dashboard/pages/DashboardPage/components/UrgentTicketsCard/components/TicketPriorityIcon";
+import { initialsFromName } from "@/formatters/initials";
+import { useAuth } from "@/hooks/useAuth";
 
 interface Props {
   tickets: UrgentTicket[];
 }
 
-const TYPE_ICON_COLORS: Partial<Record<TicketType, string>> = {
-  [TicketType.Security]: "var(--red)",
-  [TicketType.Performance]: "var(--yellow)",
+type TicketTab = "urgent" | "unassigned" | "mine";
+
+const TABS: TicketTab[] = ["urgent", "unassigned", "mine"];
+
+const TAB_LABEL_KEYS: Record<TicketTab, string> = {
+  urgent: "dashboard.tickets.tab_urgent",
+  unassigned: "dashboard.tickets.tab_unassigned",
+  mine: "dashboard.tickets.tab_mine",
 };
 
-const DEFAULT_TYPE_ICON_COLOR = "var(--muted2)";
+const TAB_TONES: Record<TicketTab, string> = {
+  urgent: "var(--red)",
+  unassigned: "var(--orange)",
+  mine: "var(--accent)",
+};
+
+const URGENT_PRIORITIES = new Set<UrgentTicket["priority"]>([
+  TicketPriority.Critical,
+  TicketPriority.High,
+]);
+
+const filterTickets = (
+  tickets: UrgentTicket[],
+  tab: TicketTab,
+  userId: string | undefined,
+) => {
+  switch (tab) {
+    case "urgent":
+      return tickets.filter((ticket) => URGENT_PRIORITIES.has(ticket.priority));
+    case "unassigned":
+      return tickets.filter((ticket) => !ticket.assignedToId);
+    case "mine":
+      return tickets.filter(
+        (ticket) => userId !== undefined && ticket.assignedToId === userId,
+      );
+  }
+};
 
 const LIST_SX = {
   display: "flex",
   flexDirection: "column",
-  gap: "8px",
+  gap: "2px",
 } as const;
 
 const ROW_SX = {
   ...DASHBOARD_ROW_SX,
   display: "grid",
-  gridTemplateColumns: "auto minmax(0, 1fr) auto",
+  gridTemplateColumns: `${DASHBOARD_TILE_SIZE}px minmax(0, 1fr) auto`,
   alignItems: "center",
-  gap: "12px",
+  columnGap: "12px",
 } as const;
 
 const TITLE_SX = {
-  fontSize: "13px",
-  fontWeight: 600,
-  lineHeight: 1.35,
-  letterSpacing: "-0.01em",
-  color: "var(--text)",
+  ...DASHBOARD_ITEM_TITLE_SX,
   ...TEXT_ELLIPSIS_SX,
-} as const;
-
-const META_SX = {
-  mt: "3px",
-  display: "flex",
-  alignItems: "center",
-  gap: "6px",
-  minWidth: 0,
-  fontSize: "11.5px",
-  color: "var(--muted2)",
-  whiteSpace: "nowrap",
-} as const;
-
-const badgeSx = (tone: string) =>
-  ({
-    display: "inline-flex",
-    alignItems: "center",
-    height: "17px",
-    px: "6px",
-    borderRadius: "5px",
-    flexShrink: 0,
-    fontSize: "10.5px",
-    fontWeight: 650,
-    letterSpacing: "0.01em",
-    color: tone,
-    background: tint(tone, 10),
-    boxShadow: `inset 0 0 0 1px ${tint(tone, 18)}`,
-  }) as const;
-
-const SEPARATOR_SX = {
-  color: "var(--muted)",
-  fontWeight: 700,
-  flexShrink: 0,
-} as const;
-
-const REFERENCE_SX = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "10.5px",
-  flexShrink: 0,
 } as const;
 
 const AVATAR_SX = {
@@ -103,21 +95,51 @@ const AVATAR_SX = {
   flexShrink: 0,
 } as const;
 
+const ASSIGNEE_SX = {
+  ...AVATAR_SX,
+  background: "var(--accent-subtle)",
+  color: "var(--accent)",
+  fontWeight: 700,
+  fontSize: "10.5px",
+} as const;
+
+const UNASSIGNED_SX = {
+  ...AVATAR_SX,
+  border: "1.5px dashed var(--border2)",
+  color: "var(--muted2)",
+} as const;
+
 export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
   const { t } = useI18n();
+  const { user } = useAuth();
   const navigate = useNavigate();
+  const [tab, setTab] = useState<TicketTab>(
+    () =>
+      TABS.find((item) => filterTickets(tickets, item, user?.id).length > 0) ??
+      "urgent",
+  );
+
+  const visibleTickets = filterTickets(tickets, tab, user?.id);
 
   return (
     <DashboardCard
       title={t("dashboard.tickets.title")}
       action={
-        <CardLink
-          label={t("dashboard.tickets.see_all")}
-          onClick={() => navigate({ to: "/tickets" })}
+        <SegmentedFilter
+          size="small"
+          label={t("dashboard.tickets.filter_label")}
+          value={tab}
+          onChange={setTab}
+          options={TABS.map((item) => ({
+            key: item,
+            label: t(TAB_LABEL_KEYS[item]),
+            count: filterTickets(tickets, item, user?.id).length,
+            tone: TAB_TONES[item],
+          }))}
         />
       }
     >
-      {tickets.length === 0 ? (
+      {visibleTickets.length === 0 ? (
         <EmptyState
           icon={TaskAltOutlined}
           tone="success"
@@ -128,81 +150,47 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
         />
       ) : (
         <Box sx={LIST_SX}>
-          {tickets.map((ticket) => {
-            const tone = PRIORITY_TONES[ticket.priority];
-            const Icon = TYPE_ICONS[ticket.type];
-            const iconColor =
-              TYPE_ICON_COLORS[ticket.type] ?? DEFAULT_TYPE_ICON_COLOR;
-
-            return (
-              <ButtonBase
-                key={ticket.id}
-                onClick={() =>
-                  navigate({ to: "/tickets/$id", params: { id: ticket.id } })
+          {visibleTickets.map((ticket) => (
+            <ButtonBase
+              key={ticket.id}
+              onClick={() =>
+                navigate({ to: "/tickets/$id", params: { id: ticket.id } })
+              }
+              sx={ROW_SX}
+            >
+              <TicketPriorityIcon priority={ticket.priority} />
+              <Box sx={{ minWidth: 0 }}>
+                <Box sx={TITLE_SX} title={ticket.title}>
+                  {ticket.title}
+                </Box>
+                <Box sx={DASHBOARD_ITEM_META_SX}>
+                  <Box component="span" sx={DASHBOARD_CODE_CHIP_SX}>
+                    {ticket.reference}
+                  </Box>
+                  <Box component="span" sx={TEXT_ELLIPSIS_SX}>
+                    {[ticket.projectName, t(TYPE_LABEL_KEYS[ticket.type])]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </Box>
+                </Box>
+              </Box>
+              <AppTooltip
+                title={
+                  ticket.assignedToName ?? t("dashboard.tickets.unassigned")
                 }
-                sx={ROW_SX}
               >
-                <Box sx={dashboardIconTileSx(iconColor)}>
-                  <Icon sx={{ fontSize: 18 }} />
-                </Box>
-                <Box sx={{ minWidth: 0 }}>
-                  <Box sx={TITLE_SX} title={ticket.title}>
-                    {ticket.title}
+                {ticket.assignedToName ? (
+                  <Box sx={ASSIGNEE_SX}>
+                    {initialsFromName(ticket.assignedToName)}
                   </Box>
-                  <Box sx={META_SX}>
-                    <Box component="span" sx={badgeSx(tone)}>
-                      {t(PRIORITY_LABEL_KEYS[ticket.priority])}
-                    </Box>
-                    <Box component="span" aria-hidden sx={SEPARATOR_SX}>
-                      ·
-                    </Box>
-                    <Box component="span" sx={REFERENCE_SX}>
-                      {ticket.reference}
-                    </Box>
-                    {ticket.projectName && (
-                      <>
-                        <Box component="span" aria-hidden sx={SEPARATOR_SX}>
-                          ·
-                        </Box>
-                        <Box component="span" sx={TEXT_ELLIPSIS_SX}>
-                          {ticket.projectName}
-                        </Box>
-                      </>
-                    )}
+                ) : (
+                  <Box sx={UNASSIGNED_SX}>
+                    <PersonOffOutlined sx={{ fontSize: 13 }} />
                   </Box>
-                </Box>
-                <AppTooltip
-                  title={
-                    ticket.assignedToName ?? t("dashboard.tickets.unassigned")
-                  }
-                >
-                  {ticket.assignedToName ? (
-                    <Box
-                      sx={{
-                        ...AVATAR_SX,
-                        background: "var(--accent-subtle)",
-                        color: "var(--accent)",
-                        fontWeight: 700,
-                        fontSize: "10.5px",
-                      }}
-                    >
-                      {initialsFromName(ticket.assignedToName)}
-                    </Box>
-                  ) : (
-                    <Box
-                      sx={{
-                        ...AVATAR_SX,
-                        border: "1.5px dashed var(--border2)",
-                        color: "var(--muted2)",
-                      }}
-                    >
-                      <PersonOffOutlined sx={{ fontSize: 13 }} />
-                    </Box>
-                  )}
-                </AppTooltip>
-              </ButtonBase>
-            );
-          })}
+                )}
+              </AppTooltip>
+            </ButtonBase>
+          ))}
         </Box>
       )}
     </DashboardCard>

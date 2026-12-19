@@ -7,7 +7,10 @@ import { ParkHero } from "@/features/dashboard/pages/DashboardPage/components/Pa
 import { ProjectsSection } from "@/features/dashboard/pages/DashboardPage/components/ProjectsSection";
 import { RecentActivityCard } from "@/features/dashboard/pages/DashboardPage/components/RecentActivityCard";
 import { UrgentTicketsCard } from "@/features/dashboard/pages/DashboardPage/components/UrgentTicketsCard";
-import { DEMO_DASHBOARD } from "@/features/landing/demo/fixtures/dashboard";
+import {
+  DEMO_DASHBOARD,
+  DEMO_GRADE_THRESHOLDS,
+} from "@/features/landing/demo/fixtures/dashboard";
 
 const ScoreTrendCard = lazy(() =>
   import(
@@ -67,7 +70,10 @@ export const DemoDashboard: React.FC = () => {
           minHeight: 0,
         }}
       >
-        <ProjectsSection projects={stats.projects} />
+        <ProjectsSection
+          projects={stats.projects}
+          gradeThresholds={DEMO_GRADE_THRESHOLDS}
+        />
         <Suspense
           fallback={
             <ChartCardSkeleton
