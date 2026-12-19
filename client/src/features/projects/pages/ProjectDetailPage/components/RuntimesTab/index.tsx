@@ -50,10 +50,7 @@ export const RuntimesTab: React.FC<Props> = ({ runtimes }) => {
       fields={fields}
       columns={buildRuntimeColumns(t)}
       getRowId={(runtime) => runtime.id}
-      countKeys={{
-        singular: "tech_health.count.runtimes_singular",
-        plural: "tech_health.count.runtimes_plural",
-      }}
+      countKey="tech_health.count.runtimes"
       renderRow={(runtime, index) => (
         <RuntimeRow
           key={runtime.id}

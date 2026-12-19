@@ -13,6 +13,7 @@ import { Language } from "@/enums";
 import { STORAGE_KEYS } from "@/constants/storage";
 import { readStorage, readStoredValue, writeStorage } from "@/helpers/storage";
 import { buildUrl } from "@/helpers/url";
+import { loadBundledTranslations } from "@/configs/bundledTranslations";
 
 type Translations = Record<string, string>;
 
@@ -131,14 +132,21 @@ export const I18nProvider: React.FC<{
       return;
     }
     const cached = readCachedTranslations(language);
-    if (cached) setTranslations(cached.translations);
     let cancelled = false;
+    if (cached) setTranslations(cached.translations);
+    else
+      void loadBundledTranslations(language).then((bundled) => {
+        if (!cancelled && bundled)
+          setTranslations((previous) => previous ?? bundled);
+      });
     fetchTranslations(language, cached)
       .then((fresh) => {
         if (!cancelled) setTranslations(fresh);
       })
-      .catch(() => {
-        if (!cancelled) setTranslations((previous) => previous ?? {});
+      .catch(async () => {
+        const bundled = await loadBundledTranslations(language);
+        if (!cancelled)
+          setTranslations((previous) => previous ?? bundled ?? {});
       });
     return () => {
       cancelled = true;

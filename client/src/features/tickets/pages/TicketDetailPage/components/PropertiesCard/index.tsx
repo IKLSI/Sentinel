@@ -1,14 +1,21 @@
 import type React from "react";
 import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import { TonePill } from "@/components/ui/common/TonePill";
+import { useAuth } from "@/hooks/useAuth";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useUpdateTicketMutation } from "@/domains/tickets/mutations";
 import { useT } from "@/contexts/I18nContext";
 import type { Ticket } from "@/domains/tickets/types";
 import { FindingKind } from "@/enums";
+import { PRIORITY_TONES } from "@/constants/severities";
+import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";
 import {
-  DETAIL_PALETTE,
-  PRIORITY_CONFIG,
-  typeLabelKeys,
-} from "@/features/tickets/pages/TicketDetailPage/constants";
-import { statusLabel } from "@/features/tickets/constants";
+  STATUS_TONES,
+  PRIORITY_LABEL_KEYS,
+  statusLabel,
+  TYPE_LABEL_KEYS,
+} from "@/constants/tickets";
 
 const findingKindLabelKeys: Record<string, string> = {
   [FindingKind.Vulnerability]: "tickets.finding_kind.vulnerability",
@@ -23,7 +30,7 @@ interface Props {
 interface PropertyRow {
   key: string;
   label: string;
-  value: string | null | undefined;
+  value: React.ReactNode;
 }
 
 const valueSx = {
@@ -36,30 +43,63 @@ const emptyValueSx = { ...valueSx, color: DETAIL_PALETTE.muted };
 
 export const PropertiesCard: React.FC<Props> = ({ ticket }) => {
   const t = useT();
-  const priority = PRIORITY_CONFIG[ticket.priority] ?? PRIORITY_CONFIG.medium;
+  const { user } = useAuth();
+  const updateTicket = useUpdateTicketMutation();
+  const onAssignError = useApiErrorToast("tickets.detail.assign_error");
+
+  const assignToMe = () => {
+    if (!user) return;
+    updateTicket.mutate(
+      {
+        id: ticket.id,
+        data: {
+          assignedToId: user.id,
+          clearAssignee: false,
+          clearProject: false,
+        },
+      },
+      { onError: onAssignError },
+    );
+  };
 
   const rows: PropertyRow[] = [
     {
       key: "status",
       label: t("tickets.detail.field_status"),
-      value: statusLabel(t, ticket.status),
+      value: (
+        <TonePill tone={STATUS_TONES[ticket.status]}>
+          {statusLabel(t, ticket.status)}
+        </TonePill>
+      ),
     },
     {
       key: "priority",
       label: t("tickets.detail.field_priority"),
-      value: t(priority.labelKey),
+      value: (
+        <TonePill tone={PRIORITY_TONES[ticket.priority]} dot>
+          {t(PRIORITY_LABEL_KEYS[ticket.priority])}
+        </TonePill>
+      ),
     },
     {
       key: "type",
       label: t("tickets.detail.field_type"),
-      value: typeLabelKeys[ticket.type]
-        ? t(typeLabelKeys[ticket.type])
-        : ticket.type,
+      value: t(TYPE_LABEL_KEYS[ticket.type]),
     },
     {
       key: "assignee",
       label: t("tickets.detail.field_assignee"),
-      value: ticket.assignedToName,
+      value: ticket.assignedToName ?? (
+        <Button
+          size="small"
+          variant="text"
+          onClick={assignToMe}
+          disabled={!user || updateTicket.isPending}
+          sx={{ px: "6px", minWidth: 0, ml: "-6px" }}
+        >
+          {t("tickets.detail.assign_to_me")}
+        </Button>
+      ),
     },
     {
       key: "project",
@@ -93,7 +133,7 @@ export const PropertiesCard: React.FC<Props> = ({ ticket }) => {
           pt: "4px",
           pb: "6px",
           typography: "label",
-          color: DETAIL_PALETTE.muted,
+          color: "var(--text)",
         }}
       >
         {t("tickets.detail.section_properties")}

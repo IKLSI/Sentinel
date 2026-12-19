@@ -13,6 +13,7 @@ namespace Sentinel.Application.Tickets.Update;
 public class TicketUpdateService(
     ITicketRepository ticketRepository,
     ITicketHistoryRepository ticketHistoryRepository,
+    TicketDetailLoader detailLoader,
     TicketLinkChecker linkChecker,
     ICommitScopeFactory commitScopeFactory,
     IAuditLogService auditLog,
@@ -41,21 +42,10 @@ public class TicketUpdateService(
                 cancellationToken) is { } missingLinkCode)
             return Result<TicketDto>.NotFound(missingLinkCode);
 
-        TicketStatus? newStatus = null;
-
-        if (model.Status != null)
-        {
-            if (!EnumValue.TryParse(model.Status, out TicketStatus parsedStatus))
-                return Result<TicketDto>.Error(ErrorCodes.TicketInvalidStatus);
-
-            newStatus = parsedStatus;
-        }
-
         Guid? previousProjectId = ticket.ProjectId;
-        string oldStatusCode = ticket.Status.ToString().ToLower();
-        string newStatusCode = (newStatus ?? ticket.Status).ToString().ToLower();
+        bool statusChanged = model.Status.HasValue && model.Status.Value != ticket.Status;
 
-        List<TicketHistory> changes = ApplyChanges(ticket, model, newStatus, userId);
+        List<TicketHistory> changes = ApplyChanges(ticket, model, userId);
 
         using (ICommitScope commitScope = commitScopeFactory.Begin())
         {
@@ -69,26 +59,20 @@ public class TicketUpdateService(
             new RealtimeEvent(RealtimeResources.Ticket, ticketId,
                 RealtimeEvent.AffectedProjects(previousProjectId, ticket.ProjectId)));
 
-        bool statusChanged = newStatus.HasValue && oldStatusCode != newStatusCode;
-
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             statusChanged ? AuditAction.TicketStatusChanged : AuditAction.TicketUpdated,
             entityType: AuditEntityTypes.Ticket,
-            organizationId: organizationId,
-            userId: userId,
-            entityId: ticketId,
-            jti: tenant.Jti);
+            entityId: ticketId);
 
-        TicketDetailRow? updated = await ticketRepository.GetOrDefaultDetailAsync(ticketId, cancellationToken);
+        TicketDto? updated = await detailLoader.LoadOrDefaultAsync(ticketId, cancellationToken);
 
-        return Result<TicketDto>.Success(TicketMapper.ToDto(updated!));
+        return Result<TicketDto>.Success(updated!);
     }
 
     private static Guid? RequestedValue(Guid? requested, bool clear, Guid? current) =>
         requested ?? (clear ? null : current);
 
-    private static List<TicketHistory> ApplyChanges(Ticket ticket, UpdateTicketDto model, TicketStatus? newStatus,
-        Guid userId)
+    private static List<TicketHistory> ApplyChanges(Ticket ticket, UpdateTicketDto model, Guid userId)
     {
         List<TicketHistory> changes = [];
 
@@ -100,14 +84,14 @@ public class TicketUpdateService(
 
         if (model.Priority.HasValue && model.Priority.Value != ticket.Priority)
         {
-            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, "Priority",
+            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, TicketHistoryFields.Priority,
                 ticket.Priority.ToString(), model.Priority.Value.ToString()));
             ticket.Priority = model.Priority.Value;
         }
 
         if (model.Type.HasValue && model.Type.Value != ticket.Type)
         {
-            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, "Type",
+            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, TicketHistoryFields.Type,
                 ticket.Type.ToString(), model.Type.Value.ToString()));
             ticket.Type = model.Type.Value;
         }
@@ -125,16 +109,16 @@ public class TicketUpdateService(
 
         if (assignedToId != ticket.AssignedToId)
         {
-            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, "AssignedTo",
+            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, TicketHistoryFields.AssignedTo,
                 ticket.AssignedToId?.ToString(), assignedToId?.ToString()));
             ticket.AssignedToId = assignedToId;
         }
 
-        if (newStatus.HasValue && newStatus.Value != ticket.Status)
+        if (model.Status is TicketStatus newStatus && newStatus != ticket.Status)
         {
-            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, "Status",
-                ticket.Status.ToString().ToLower(), newStatus.Value.ToString().ToLower()));
-            ticket.Status = newStatus.Value;
+            changes.Add(TicketQueries.CreateHistory(ticket.Id, userId, TicketHistoryFields.Status,
+                ticket.Status.ToString(), newStatus.ToString()));
+            ticket.Status = newStatus;
             ticket.AutoResolvedAt = null;
         }
 

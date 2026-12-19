@@ -42,7 +42,7 @@ public class TeamsWebhookTestService(
         string culture = admins.FirstOrDefault()?.Culture ?? LanguageValues.Fr;
 
         TeamsMessage message = messageBuilder.BuildTest(project.Name,
-            $"{frontendOptions.Value.BaseUrl}/projects/{project.Id}", culture);
+            FrontendLinks.Project(frontendOptions.Value.BaseUrl, project.Id), culture);
 
         return await teamsNotifier.SendAsync(webhookUrl, message, cancellationToken)
             ? Result.Success()

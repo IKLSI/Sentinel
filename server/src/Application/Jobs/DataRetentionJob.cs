@@ -25,7 +25,8 @@ public class DataRetentionJob(
         DateTime now = DateTime.UtcNow;
 
         int tokens = await retention.DeleteExpiredPasswordResetTokensAsync(now - TokenRetention, cancellationToken)
-            + await retention.DeleteExpiredEmailVerificationTokensAsync(now - TokenRetention, cancellationToken);
+            + await retention.DeleteExpiredEmailVerificationTokensAsync(now - TokenRetention, cancellationToken)
+            + await retention.DeleteExpiredUserSessionsAsync(now, cancellationToken);
         int invitations = await retention.DeleteExpiredInvitationsAsync(now - InvitationRetention, cancellationToken);
         int unverifiedOrganizations = await retention.DeleteUnverifiedOrganizationsAsync(
             now - UnverifiedAccountRetention, cancellationToken);

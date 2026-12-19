@@ -4,6 +4,7 @@ declare module "@mui/material/styles" {
   interface TypographyVariants {
     label: CSSProperties;
     cardTitle: CSSProperties;
+    displayTitle: CSSProperties;
     monoLabel: CSSProperties;
     monoCaption: CSSProperties;
   }
@@ -11,37 +12,36 @@ declare module "@mui/material/styles" {
   interface TypographyVariantsOptions {
     label?: CSSProperties;
     cardTitle?: CSSProperties;
+    displayTitle?: CSSProperties;
     monoLabel?: CSSProperties;
     monoCaption?: CSSProperties;
   }
 }
 
-const UPPERCASE = { textTransform: "uppercase" } as const;
-
 export const typographyVariants = {
   label: {
-    ...UPPERCASE,
-    fontSize: "10.5px",
-    fontWeight: 700,
-    letterSpacing: "0.07em",
+    fontSize: "12.5px",
+    fontWeight: 600,
+    letterSpacing: "-0.005em",
   },
   cardTitle: {
-    ...UPPERCASE,
-    fontSize: "11px",
-    fontWeight: 700,
-    letterSpacing: "0.08em",
+    fontSize: "13px",
+    fontWeight: 600,
+    letterSpacing: "-0.01em",
+  },
+  displayTitle: {
+    fontFamily: "var(--font-display)",
+    fontSize: "15.5px",
+    fontWeight: 650,
+    letterSpacing: "-0.02em",
+    lineHeight: 1.2,
   },
   monoLabel: {
-    ...UPPERCASE,
-    fontFamily: "var(--font-mono)",
-    fontSize: "10px",
-    fontWeight: 700,
-    letterSpacing: "0.1em",
+    fontSize: "11.5px",
+    fontWeight: 600,
   },
   monoCaption: {
-    ...UPPERCASE,
-    fontFamily: "var(--font-mono)",
-    fontSize: "9px",
-    letterSpacing: "0.1em",
+    fontSize: "11.5px",
+    fontWeight: 500,
   },
 };

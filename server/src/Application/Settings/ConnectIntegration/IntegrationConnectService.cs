@@ -74,13 +74,10 @@ public class IntegrationConnectService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Integrations));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             SavedAction(platform),
             entityType: AuditEntityTypes.Organization,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: organizationId,
-            jti: tenant.Jti);
+            entityId: organizationId);
 
         return Result.NoContent();
     }

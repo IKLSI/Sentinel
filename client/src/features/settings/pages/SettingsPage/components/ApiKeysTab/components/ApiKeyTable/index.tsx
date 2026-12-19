@@ -1,19 +1,19 @@
 import type React from "react";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
+import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import TableRow from "@mui/material/TableRow";
 import TableCell from "@mui/material/TableCell";
 import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
 import { RowActions } from "@/components/ui/common/table/RowActions";
-import { SortableTh } from "@/components/ui/common/table/SortableTh";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
+import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import {
-  type SkeletonCell,
-  TableSkeletonRows,
-} from "@/components/ui/common/table/TableSkeletonRows";
-import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
+  type SortableHeadColumn,
+  SortableHeadRow,
+} from "@/components/ui/common/table/SortableHeadRow";
+import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
 import { useI18n } from "@/contexts/I18nContext";
 import type { SortState } from "@/hooks/useSortState";
 import { ApiKeySortField, SortDirection } from "@/enums";
@@ -22,12 +22,18 @@ import { formatDate as fmtDate } from "@/formatters/date";
 
 interface Props {
   keys: ApiKey[];
-  fetching: boolean;
   sort: SortState<ApiKeySortField>;
   onSort: (col: ApiKeySortField) => void;
   onRevoke: (apiKey: ApiKey) => void;
   loading?: boolean;
 }
+
+const ACTIONS_COLUMN_KEY = "actions";
+
+type ApiKeyColumnKey = ApiKeySortField | typeof ACTIONS_COLUMN_KEY;
+
+const isSortableColumn = (key: ApiKeyColumnKey): key is ApiKeySortField =>
+  key !== ACTIONS_COLUMN_KEY;
 
 const SKELETON_CELLS: readonly SkeletonCell[] = [
   "text",
@@ -41,7 +47,6 @@ const SKELETON_CELLS: readonly SkeletonCell[] = [
 
 export const ApiKeyTable: React.FC<Props> = ({
   keys,
-  fetching,
   sort,
   onSort,
   onRevoke,
@@ -70,50 +75,49 @@ export const ApiKeyTable: React.FC<Props> = ({
     );
   };
 
-  const columns = [
+  const columns: SortableHeadColumn<ApiKeyColumnKey>[] = [
     {
-      col: ApiKeySortField.Name,
-      key: "name",
+      key: ApiKeySortField.Name,
       label: t("settings.api_keys.col_name"),
       width: "auto",
+      sortable: true,
     },
     {
-      col: ApiKeySortField.Prefix,
-      key: "prefix",
+      key: ApiKeySortField.Prefix,
       label: t("settings.api_keys.col_prefix"),
       width: "130px",
+      sortable: true,
     },
     {
-      col: ApiKeySortField.CreatedBy,
-      key: "created_by",
+      key: ApiKeySortField.CreatedBy,
       label: t("settings.api_keys.col_created_by"),
       width: "160px",
+      sortable: true,
     },
     {
-      col: ApiKeySortField.Created,
-      key: "created",
+      key: ApiKeySortField.Created,
       label: t("settings.api_keys.col_created"),
       width: "120px",
+      sortable: true,
     },
     {
-      col: ApiKeySortField.Expires,
-      key: "expires",
+      key: ApiKeySortField.Expires,
       label: t("settings.api_keys.col_expires"),
       width: "120px",
+      sortable: true,
     },
     {
-      col: ApiKeySortField.LastUsed,
-      key: "last_used",
+      key: ApiKeySortField.LastUsed,
       label: t("settings.api_keys.col_last_used"),
       width: "200px",
+      sortable: true,
     },
-    {
-      col: "actions" as const,
-      key: "actions",
-      label: "",
-      width: "48px",
-    },
-  ] as const;
+    { key: ACTIONS_COLUMN_KEY, label: "", width: "48px" },
+  ];
+
+  const handleSort = (key: ApiKeyColumnKey) => {
+    if (isSortableColumn(key)) onSort(key);
+  };
 
   return (
     <Box
@@ -121,96 +125,80 @@ export const ApiKeyTable: React.FC<Props> = ({
         position: "relative",
         flex: 1,
         overflow: loading ? "hidden" : "auto",
-        opacity: fetching && !loading ? 0.6 : 1,
-        transition: "opacity 0.15s",
       }}
     >
       <Table sx={{ fontSize: "12px" }}>
-        <TableHead>
-          <TableRow>
-            {columns.map(({ col, key, label, width }) => {
-              const sortable = col !== "actions";
-              return (
-                <SortableTh
-                  key={key}
-                  width={width}
-                  sortable={sortable}
-                  active={sort.col === col}
-                  ascending={sort.dir === SortDirection.Asc}
-                  onSort={() => sortable && onSort(col)}
-                >
-                  {label}
-                </SortableTh>
-              );
-            })}
-          </TableRow>
+        <TableHead sx={COLUMN_HEAD_SX}>
+          <SortableHeadRow
+            columns={columns}
+            sortKey={sort.col}
+            ascending={sort.dir === SortDirection.Asc}
+            onSort={handleSort}
+          />
         </TableHead>
-        <TableBody
-          aria-busy={loading || undefined}
-          sx={loading ? DELAYED_REVEAL_SX : undefined}
+        <LoadingTableBody
+          loading={loading}
+          skeletonCells={SKELETON_CELLS}
+          skeletonRows={4}
         >
-          {loading ? (
-            <TableSkeletonRows cells={SKELETON_CELLS} rows={4} />
-          ) : (
-            keys.map((apiKey) => (
-              <TableRow key={apiKey.id} hover>
-                <TableCell sx={{ fontWeight: 500, color: "var(--text)" }}>
-                  {apiKey.name}
-                </TableCell>
-                <TableCell>
-                  <Box
-                    component="span"
-                    sx={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      px: "7px",
-                      height: "20px",
-                      borderRadius: "var(--r-xs, 5px)",
-                      background: "var(--s3)",
-                      border: "1px solid var(--border)",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: "11px",
-                      color: "var(--text-secondary)",
-                    }}
-                  >
-                    {apiKey.prefix}…
-                  </Box>
-                </TableCell>
-                <TableCell sx={{ color: "var(--text-secondary)" }}>
-                  {apiKey.createdByName}
-                </TableCell>
-                <TableCell sx={{ color: "var(--text-secondary)" }}>
-                  {fmtDate(apiKey.createdAt, culture)}
-                </TableCell>
-                <TableCell>{renderExpiry(apiKey)}</TableCell>
-                <TableCell
+          {keys.map((apiKey) => (
+            <TableRow key={apiKey.id} hover>
+              <TableCell sx={{ fontWeight: 500, color: "var(--text)" }}>
+                {apiKey.name}
+              </TableCell>
+              <TableCell>
+                <Box
+                  component="span"
                   sx={{
-                    color: apiKey.lastUsedAt
-                      ? "var(--text-secondary)"
-                      : "var(--muted)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    px: "7px",
+                    height: "20px",
+                    borderRadius: "var(--r-xs, 5px)",
+                    background: "var(--s3)",
+                    border: "1px solid var(--border)",
+                    fontFamily: "var(--font-mono)",
                     fontSize: "11px",
+                    color: "var(--text-secondary)",
                   }}
                 >
-                  {apiKey.lastUsedAt
-                    ? fmtDate(apiKey.lastUsedAt, culture)
-                    : t("settings.api_keys.never_used")}
-                </TableCell>
-                <TableCell align="right">
-                  <RowActions
-                    actions={[
-                      {
-                        icon: <DeleteOutlineOutlined sx={{ fontSize: 15 }} />,
-                        label: t("settings.api_keys.revoke"),
-                        onClick: () => onRevoke(apiKey),
-                        color: "red",
-                      },
-                    ]}
-                  />
-                </TableCell>
-              </TableRow>
-            ))
-          )}
-        </TableBody>
+                  {apiKey.prefix}…
+                </Box>
+              </TableCell>
+              <TableCell sx={{ color: "var(--text-secondary)" }}>
+                {apiKey.createdByName}
+              </TableCell>
+              <TableCell sx={{ color: "var(--text-secondary)" }}>
+                {fmtDate(apiKey.createdAt, culture)}
+              </TableCell>
+              <TableCell>{renderExpiry(apiKey)}</TableCell>
+              <TableCell
+                sx={{
+                  color: apiKey.lastUsedAt
+                    ? "var(--text-secondary)"
+                    : "var(--muted)",
+                  fontSize: "11px",
+                }}
+              >
+                {apiKey.lastUsedAt
+                  ? fmtDate(apiKey.lastUsedAt, culture)
+                  : t("settings.api_keys.never_used")}
+              </TableCell>
+              <TableCell align="right">
+                <RowActions
+                  actions={[
+                    {
+                      icon: <DeleteOutlineOutlined sx={{ fontSize: 15 }} />,
+                      label: t("settings.api_keys.revoke"),
+                      onClick: () => onRevoke(apiKey),
+                      color: "red",
+                    },
+                  ]}
+                />
+              </TableCell>
+            </TableRow>
+          ))}
+        </LoadingTableBody>
       </Table>
       {loading && <LoadingStatus label={t("settings.api_keys.loading")} />}
     </Box>

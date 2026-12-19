@@ -216,10 +216,8 @@ export const dependencyGroups = (
 
 export const dependencyListRows = (
   groups: DependencyGroup[],
-  groupKey: string | null,
 ): DependencyListRow[] =>
   groups
-    .filter((group) => groupKey === null || group.key === groupKey)
     .flatMap((group) =>
       group.rows.map((row) => ({ ...row, ecosystem: group.ecosystem })),
     )

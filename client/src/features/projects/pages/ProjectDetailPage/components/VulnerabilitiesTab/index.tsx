@@ -1,5 +1,6 @@
 import type React from "react";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
+import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
 import { useMemo } from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable";
@@ -52,11 +53,13 @@ const searchableValues = (vuln: VulnerabilityRow) => [
 
 interface Props {
   vulns: VulnerabilityRow[];
+  scanFailed?: boolean;
   toolbarAction?: React.ReactNode;
 }
 
 export const VulnerabilitiesTab: React.FC<Props> = ({
   vulns,
+  scanFailed,
   toolbarAction,
 }) => {
   const t = useT();
@@ -74,6 +77,18 @@ export const VulnerabilitiesTab: React.FC<Props> = ({
     defaultSort: DEFAULT_SORT,
   });
 
+  if (vulns.length === 0 && scanFailed) {
+    return (
+      <EmptyState
+        icon={ErrorOutlineOutlined}
+        tone="danger"
+        title={t("tech_health.empty.scan_failed_title")}
+        subtitle={t("tech_health.empty.scan_failed_subtitle")}
+        sx={EMPTY_STATE_SX}
+      />
+    );
+  }
+
   if (vulns.length === 0) {
     return (
       <EmptyState
@@ -90,7 +105,7 @@ export const VulnerabilitiesTab: React.FC<Props> = ({
     {
       key: COLUMN_KEYS.risk,
       label: t("tech_health.table.vuln.risk"),
-      width: "15%",
+      width: "13%",
       sortable: true,
     },
     {
@@ -102,7 +117,7 @@ export const VulnerabilitiesTab: React.FC<Props> = ({
     {
       key: COLUMN_KEYS.description,
       label: t("tech_health.table.vuln.vulnerability"),
-      width: "21%",
+      width: "19%",
       sortable: true,
     },
     {
@@ -127,7 +142,7 @@ export const VulnerabilitiesTab: React.FC<Props> = ({
     {
       key: COLUMN_KEYS.fixedVersion,
       label: t("tech_health.table.vuln.fixed_version"),
-      width: "9%",
+      width: "13%",
     },
     {
       key: COLUMN_KEYS.ticket,
@@ -149,10 +164,7 @@ export const VulnerabilitiesTab: React.FC<Props> = ({
       fields={fields}
       columns={columns}
       getRowId={(vuln) => vuln.id}
-      countKeys={{
-        singular: "tech_health.count.vulns_singular",
-        plural: "tech_health.count.vulns_plural",
-      }}
+      countKey="tech_health.count.vulns"
       action={toolbarAction}
       renderRow={(vuln, index) => (
         <VulnRow key={vuln.id} vuln={vuln} index={index} />

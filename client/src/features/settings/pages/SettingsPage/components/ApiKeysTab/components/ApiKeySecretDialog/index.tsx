@@ -1,5 +1,5 @@
 import type React from "react";
-import { useState } from "react";
+import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
@@ -8,6 +8,9 @@ import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOu
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { useT } from "@/contexts/I18nContext";
 import type { CreatedApiKey } from "@/domains/apiKeys/types";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
+
+const CLOSE_AFTER_COPY_MS = 1200;
 
 interface Props {
   secretKey: CreatedApiKey | null;
@@ -16,18 +19,21 @@ interface Props {
 
 export const ApiKeySecretDialog: React.FC<Props> = ({ secretKey, onClose }) => {
   const t = useT();
-  const [copied, setCopied] = useState(false);
+  const { copy, copied, reset } = useCopyToClipboard();
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  useEffect(() => () => clearTimeout(closeTimerRef.current), []);
 
   const handleClose = () => {
+    clearTimeout(closeTimerRef.current);
     onClose();
-    setCopied(false);
+    reset();
   };
 
   const handleCopy = async () => {
     if (!secretKey) return;
-    await navigator.clipboard.writeText(secretKey.key);
-    setCopied(true);
-    setTimeout(handleClose, 1200);
+    if (await copy(secretKey.key))
+      closeTimerRef.current = setTimeout(handleClose, CLOSE_AFTER_COPY_MS);
   };
 
   return (

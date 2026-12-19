@@ -153,7 +153,7 @@ public class DashboardStatsService(
         IReadOnlyList<ClosedTicketActivityRow> closedTickets = await dashboardRepository
             .GetClosedTicketActivityAsync(organizationId, since, TicketActivityFetchCount, cancellationToken);
 
-        items.AddRange(closedTickets.Select(ticket => TicketActivity("resolved", "accent", ticket.Id, ticket.Number,
+        items.AddRange(closedTickets.Select(ticket => TicketActivity(ActivityTypes.Resolved, ActivityColors.Accent, ticket.Id, ticket.Number,
             ticket.UpdatedAt, ticket.ProjectId, ticket.ProjectName,
             PersonName.Format(ticket.AssigneeFirstName, ticket.AssigneeLastName)
                 ?? PersonName.Format(ticket.CreatedByFirstName, ticket.CreatedByLastName))));
@@ -161,7 +161,7 @@ public class DashboardStatsService(
         IReadOnlyList<CreatedTicketActivityRow> createdTickets = await dashboardRepository
             .GetCreatedTicketActivityAsync(organizationId, since, TicketActivityFetchCount, cancellationToken);
 
-        items.AddRange(createdTickets.Select(ticket => TicketActivity("created", "green", ticket.Id, ticket.Number,
+        items.AddRange(createdTickets.Select(ticket => TicketActivity(ActivityTypes.Created, ActivityColors.Green, ticket.Id, ticket.Number,
             ticket.CreatedAt, ticket.ProjectId, ticket.ProjectName,
             PersonName.Format(ticket.CreatedByFirstName, ticket.CreatedByLastName))));
 
@@ -205,11 +205,11 @@ public class DashboardStatsService(
 
                 return new ActivityItemDto
                 {
-                    Color = "red",
+                    Color = ActivityColors.Red,
                     Timestamp = group.Max(v => v.DetectedAt),
                     ProjectId = group.Key.ToString(),
                     Count = count > 1 ? count : null,
-                    Type = "vuln",
+                    Type = ActivityTypes.Vulnerability,
                     ProjectName = worst.ProjectName,
                     VulnCveId = worst.CveId,
                     VulnOtherCount = count > 1 ? count - 1 : null,

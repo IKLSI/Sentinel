@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { VulnerabilitySeverity } from "@/enums";
 
 export const organizationSchema = z.object({
   name: z.string().trim().min(1, { message: "settings.toast.name_required" }),
   securityAlertsEnabled: z.boolean(),
-  alertMinSeverity: z.string(),
+  alertMinSeverity: z.enum(VulnerabilitySeverity),
 });
 export type OrganizationFormValues = z.infer<typeof organizationSchema>;
 

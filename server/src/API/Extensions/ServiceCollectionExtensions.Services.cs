@@ -9,6 +9,7 @@ using Sentinel.Application.Auth.Login;
 using Sentinel.Application.Auth;
 using Sentinel.Application.Compliance;
 using Sentinel.Application.Dashboard;
+using Sentinel.Application.Dashboard.GetStats;
 using Sentinel.Application.Deployments;
 using Sentinel.Application.Deployments.Compare;
 using Sentinel.Application.Exports;
@@ -40,6 +41,7 @@ public static partial class ServiceCollectionExtensions
         services.AddHttpContextAccessor();
         services.AddScoped<ITenantContext, TenantContext>();
         services.AddScoped<IClientAddressProvider, ClientAddressProvider>();
+        services.AddScoped<ICurrentSessionProvider, CurrentSessionProvider>();
         services.AddSingleton<IContentPathProvider, ContentPathProvider>();
         services.AddScoped<IRefreshTokenStore, RefreshTokenCookie>();
 
@@ -71,6 +73,7 @@ public static partial class ServiceCollectionExtensions
         services.AddScoped<UserSessionCache>();
         services.AddScoped<TicketLinkChecker>();
         services.AddScoped<TicketCreator>();
+        services.AddScoped<TicketDetailLoader>();
         services.AddScoped<LastAdminGuard>();
         services.AddScoped<AccountSessionValidator>();
         services.AddScoped<ManifestParserService>();
@@ -96,6 +99,7 @@ public static partial class ServiceCollectionExtensions
         services.AddScoped<ComplianceReportService>();
         services.AddScoped<ProjectHealthRecalculator>();
         services.AddScoped<ProjectDetailContextLoader>();
+        services.AddScoped<ProjectNextActionLoader>();
         services.AddScoped<ReleaseRepositoryLoader>();
         services.AddScoped<ReleaseSnapshotReader>();
         services.AddScoped<ReleaseVulnerabilityAssessor>();
@@ -164,6 +168,9 @@ public static partial class ServiceCollectionExtensions
         });
 
         services.AddResilientHttpClient(HttpClientNames.Registry, 90, client =>
+            client.DefaultRequestHeaders.Add("User-Agent", "Sentinel-Scanner/1.0"));
+
+        services.AddResilientHttpClient(HttpClientNames.GitHub, 90, client =>
             client.DefaultRequestHeaders.Add("User-Agent", "Sentinel-Scanner/1.0"));
 
         services.AddResilientHttpClient(HttpClientNames.GitLab, 90, client =>

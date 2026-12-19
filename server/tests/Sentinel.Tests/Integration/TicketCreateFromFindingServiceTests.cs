@@ -44,8 +44,8 @@ public class TicketCreateFromFindingServiceTests
         Result<TicketDto> second = await BuildSut(scope).ExecuteAsync(request, CancellationToken.None);
 
         first.IsSuccess.Should().BeTrue();
-        first.Value!.Priority.Should().Be("critical");
-        first.Value.Type.Should().Be("security");
+        first.Value!.Priority.Should().Be(TicketPriority.Critical);
+        first.Value.Type.Should().Be(TicketType.Security);
         first.Value.FindingKind.Should().Be(nameof(FindingKind.Vulnerability));
         second.Value!.Id.Should().Be(first.Value.Id);
     }
@@ -87,6 +87,7 @@ public class TicketCreateFromFindingServiceTests
         TestLocalizer.Create(),
         new TicketCreator(
             scope.Tickets,
+            new TicketDetailLoader(scope.Tickets, scope.Users),
             scope.Organizations,
             scope.CommitScopeFactory,
             new FakeAuditLogService(),

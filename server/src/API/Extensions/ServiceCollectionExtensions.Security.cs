@@ -72,8 +72,10 @@ public static partial class ServiceCollectionExtensions
 
         string? userIdClaim = context.Principal?.FindFirst(ClaimNames.UserId)?.Value;
         string? versionClaim = context.Principal?.FindFirst(ClaimNames.TokenVersion)?.Value;
+        string? sessionClaim = context.Principal?.FindFirst(ClaimNames.SessionId)?.Value;
 
-        if (!Guid.TryParse(userIdClaim, out Guid userId) || !int.TryParse(versionClaim, out int tokenVersion))
+        if (!Guid.TryParse(userIdClaim, out Guid userId) || !int.TryParse(versionClaim, out int tokenVersion)
+            || !Guid.TryParse(sessionClaim, out Guid sessionId))
         {
             context.Fail("Invalid token");
             return;
@@ -81,7 +83,8 @@ public static partial class ServiceCollectionExtensions
 
         AccountSessionValidator sessionValidator = sp.GetRequiredService<AccountSessionValidator>();
 
-        if (!await sessionValidator.IsSessionValidAsync(userId, tokenVersion, context.HttpContext.RequestAborted))
+        if (!await sessionValidator.IsSessionValidAsync(userId, tokenVersion, sessionId,
+                context.HttpContext.RequestAborted))
         {
             context.Fail("Expired session");
             return;

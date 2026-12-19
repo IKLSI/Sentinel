@@ -10,7 +10,7 @@ export const queryClient = new QueryClient({
       staleTime: FALLBACK_STALE_TIME_MS,
       gcTime: GC_TIME_MS,
       refetchOnWindowFocus: false,
-      refetchOnReconnect: "always",
+      refetchOnReconnect: true,
       retry: 1,
     },
     mutations: {

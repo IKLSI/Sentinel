@@ -11,21 +11,21 @@ import { formatRelativeToNow } from "@/formatters/date";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { useI18n } from "@/contexts/I18nContext";
 import type { User } from "@/domains/users/types";
-import { UserAccessStatus, UserRole } from "@/enums";
+import { UserAccessStatus, type UserRole } from "@/enums";
+import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { NO_VALUE } from "@/constants/display";
 
 interface Props {
   member: User;
-  roleLabels: Record<string, string>;
   isCurrentUser: boolean;
   busy: boolean;
   onToggleAccessStatus: (member: User) => void;
-  onRoleChange: (member: User, role: string) => void;
+  onRoleChange: (member: User, role: UserRole) => void;
 }
 
 export const MemberRow: React.FC<Props> = ({
   member,
-  roleLabels,
   isCurrentUser,
   busy,
   onToggleAccessStatus,
@@ -62,7 +62,7 @@ export const MemberRow: React.FC<Props> = ({
       <TableCell sx={{ py: "6px" }}>
         {isCurrentUser ? (
           <Box sx={{ color: "var(--text)", lineHeight: 1.3 }}>
-            {roleLabels[member.role] ?? member.role}
+            {t(ROLE_LABEL_KEYS[member.role])}
           </Box>
         ) : (
           <TextField
@@ -70,16 +70,19 @@ export const MemberRow: React.FC<Props> = ({
             size="small"
             fullWidth
             value={member.role}
-            onChange={(e) => onRoleChange(member, e.target.value)}
+            onChange={(e) => {
+              const role = USER_ROLES.find((r) => r === e.target.value);
+              if (role) onRoleChange(member, role);
+            }}
             disabled={busy}
             slotProps={{
               htmlInput: { "aria-label": t("settings.members.col_role") },
             }}
             sx={{ "& .MuiSelect-select": { fontSize: "12px", py: "4px" } }}
           >
-            {Object.values(UserRole).map((role) => (
+            {USER_ROLES.map((role) => (
               <MenuItem key={role} value={role} sx={{ fontSize: "12px" }}>
-                {roleLabels[role] ?? role}
+                {t(ROLE_LABEL_KEYS[role])}
               </MenuItem>
             ))}
           </TextField>
@@ -101,7 +104,7 @@ export const MemberRow: React.FC<Props> = ({
       <TableCell sx={{ color: "var(--muted2)", fontSize: "11px" }}>
         {member.lastLoginAt
           ? formatRelativeToNow(member.lastLoginAt, culture)
-          : "—"}
+          : NO_VALUE}
       </TableCell>
       <TableCell align="center">
         {!isCurrentUser &&

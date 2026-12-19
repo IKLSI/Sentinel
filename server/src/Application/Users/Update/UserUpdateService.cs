@@ -36,64 +36,39 @@ public class UserUpdateService(
         if (tenant.OrganizationId is not Guid organizationId || tenant.UserId is not Guid currentUserId)
             return Result<UserDto>.Unauthorized();
 
-        User? user = await userRepository.GetOrDefaultInOrganizationAsync(userId, organizationId,
-            QueryTracking.NoTracking, cancellationToken);
-
-        if (user == null)
-            return Result<UserDto>.NotFound(ErrorCodes.UserNotFound);
-
-        UserRole originalRole = user.Role;
-        UserRole? newRole = null;
-
-        if (!string.IsNullOrEmpty(model.Role))
-        {
-            if (!EnumValue.TryParse(model.Role, out UserRole parsedRole))
-                return Result<UserDto>.Error(ErrorCodes.UserInvalidRole);
-
-            newRole = parsedRole;
-        }
-
-        UserAccessStatus? newAccessStatus = null;
-
-        if (!string.IsNullOrEmpty(model.AccessStatus))
-        {
-            if (!EnumValue.TryParse(model.AccessStatus, out UserAccessStatus parsedAccessStatus))
-                return Result<UserDto>.Error(ErrorCodes.UserInvalidAccessStatus);
-
-            newAccessStatus = parsedAccessStatus;
-        }
-
-        bool roleChanges = newRole.HasValue && newRole.Value != originalRole;
-        bool changesAccess = roleChanges
-            || (newAccessStatus.HasValue && newAccessStatus.Value != user.AccessStatus);
-
-        if (userId == currentUserId && changesAccess)
-            return Result<UserDto>.Error(ErrorCodes.UserCannotChangeOwnAccess);
-
-        bool willSuspend = newAccessStatus == UserAccessStatus.Suspended;
-
-        bool suspensionTransition = willSuspend && user.AccessStatus == UserAccessStatus.Active;
-
-        bool invalidatesSessions = roleChanges || willSuspend;
+        UserRole? newRole = EnumValue.ParseOrNull<UserRole>(model.Role);
+        UserAccessStatus? newAccessStatus = EnumValue.ParseOrNull<UserAccessStatus>(model.AccessStatus);
 
         User? updatedUser = null;
-        bool lastAdminBlocked = false;
+        Result<UserDto>? failure = null;
+        AccessChange change = default;
 
         await commitScopeFactory.ExecuteInTransactionAsync(async token =>
         {
+            updatedUser = null;
+            failure = null;
+
             User? tracked = await userRepository.GetOrDefaultInOrganizationAsync(userId, organizationId,
                 QueryTracking.Tracked, token);
 
-            if (tracked == null) return;
+            if (tracked == null)
+            {
+                failure = Result<UserDto>.NotFound(ErrorCodes.UserNotFound);
+                return;
+            }
 
-            bool wasActiveAdmin = tracked.Role == UserRole.Admin && tracked.AccessStatus == UserAccessStatus.Active;
-            bool staysActiveAdmin = (newRole ?? tracked.Role) == UserRole.Admin
-                && (newAccessStatus ?? tracked.AccessStatus) == UserAccessStatus.Active;
+            change = AccessChange.Resolve(tracked, newRole, newAccessStatus);
 
-            if (wasActiveAdmin && !staysActiveAdmin
+            if (userId == currentUserId && change.ChangesAccess)
+            {
+                failure = Result<UserDto>.Error(ErrorCodes.UserCannotChangeOwnAccess);
+                return;
+            }
+
+            if (change.RemovesActiveAdmin
                 && await lastAdminGuard.IsLastActiveAdminAsync(organizationId, userId, token))
             {
-                lastAdminBlocked = true;
+                failure = Result<UserDto>.Error(ErrorCodes.UserLastAdminRequired);
                 return;
             }
 
@@ -101,9 +76,9 @@ public class UserUpdateService(
             if (!string.IsNullOrEmpty(model.LastName)) tracked.LastName = model.LastName;
             if (newAccessStatus.HasValue) tracked.AccessStatus = newAccessStatus.Value;
             if (newRole.HasValue) tracked.Role = newRole.Value;
-            if (invalidatesSessions) tracked.TokenVersion++;
+            if (change.InvalidatesSessions) tracked.TokenVersion++;
 
-            if (willSuspend)
+            if (change.WillSuspend)
             {
                 await apiKeyRepository.RevokeAllForUserAsync(userId, token);
                 await passwordResetTokenRepository.InvalidatePendingForUserAsync(userId, token);
@@ -112,30 +87,52 @@ public class UserUpdateService(
             updatedUser = tracked;
         }, cancellationToken);
 
-        if (lastAdminBlocked)
-            return Result<UserDto>.Error(ErrorCodes.UserLastAdminRequired);
+        if (failure != null)
+            return failure;
 
         if (updatedUser == null)
             return Result<UserDto>.NotFound(ErrorCodes.UserNotFound);
 
-        if (invalidatesSessions)
+        if (change.InvalidatesSessions)
             await userSessionCache.InvalidateAsync(userId, cancellationToken);
 
-        if (suspensionTransition)
+        if (change.SuspensionTransition)
             jobs.Enqueue<SendAccountSuspendedEmailJob>(JobQueues.Emails, j => j.ExecuteAsync(userId,
                 CancellationToken.None));
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Users));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.UserUpdated,
             entityType: AuditEntityTypes.User,
-            organizationId: organizationId,
-            userId: currentUserId,
-            entityId: userId,
-            jti: tenant.Jti);
+            entityId: userId);
 
         return UserMapper.ToDto(updatedUser);
+    }
+
+    private readonly record struct AccessChange(
+        bool ChangesAccess,
+        bool InvalidatesSessions,
+        bool WillSuspend,
+        bool SuspensionTransition,
+        bool RemovesActiveAdmin)
+    {
+        public static AccessChange Resolve(User user, UserRole? newRole, UserAccessStatus? newAccessStatus)
+        {
+            bool roleChanges = newRole.HasValue && newRole.Value != user.Role;
+            bool willSuspend = newAccessStatus == UserAccessStatus.Suspended;
+            bool wasActiveAdmin = user.Role == UserRole.Admin && user.AccessStatus == UserAccessStatus.Active;
+            bool staysActiveAdmin = (newRole ?? user.Role) == UserRole.Admin
+                && (newAccessStatus ?? user.AccessStatus) == UserAccessStatus.Active;
+
+            return new AccessChange(
+                ChangesAccess: roleChanges
+                    || (newAccessStatus.HasValue && newAccessStatus.Value != user.AccessStatus),
+                InvalidatesSessions: roleChanges || willSuspend,
+                WillSuspend: willSuspend,
+                SuspensionTransition: willSuspend && user.AccessStatus == UserAccessStatus.Active,
+                RemovesActiveAdmin: wasActiveAdmin && !staysActiveAdmin);
+        }
     }
 }

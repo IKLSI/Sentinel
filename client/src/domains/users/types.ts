@@ -3,7 +3,7 @@ import type { SortDirection, UserSortField } from "@/enums";
 
 export type User = components["schemas"]["UserDto"];
 
-export type UserList = components["schemas"]["UserListDto"];
+export type UserPagedResult = components["schemas"]["UserDtoPagedResult"];
 
 export type UserOption = components["schemas"]["UserOptionDto"];
 
@@ -18,6 +18,8 @@ export type UpdatePreferences = components["schemas"]["UpdatePreferencesDto"];
 export type AcceptInvitation = components["schemas"]["AcceptInvitationDto"];
 
 export type DeleteAccount = components["schemas"]["DeleteAccountDto"];
+
+export type UserSession = components["schemas"]["UserSessionDto"];
 
 export type UserCriteriaFilters = {
   role?: string[];

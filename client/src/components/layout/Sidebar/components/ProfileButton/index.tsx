@@ -8,6 +8,8 @@ import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { useAuth } from "@/hooks/useAuth";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { ROLE_LABEL_KEYS } from "@/constants/roles";
+import type { UserRole } from "@/enums";
 
 interface Props {
   collapsed: boolean;
@@ -17,6 +19,11 @@ export const ProfileButton: React.FC<Props> = ({ collapsed }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const t = useT();
+  const roleKey = user?.role
+    ? ROLE_LABEL_KEYS[user.role as UserRole]
+    : undefined;
+  const initials =
+    `${user?.firstName?.[0] ?? ""}${user?.lastName?.[0] ?? ""}`.toUpperCase();
 
   return (
     <AppTooltip
@@ -32,29 +39,30 @@ export const ProfileButton: React.FC<Props> = ({ collapsed }) => {
           display: "flex",
           justifyContent: "flex-start",
           alignItems: "center",
-          gap: "8px",
+          gap: "9px",
           overflow: "hidden",
-          transition: "opacity 0.12s",
+          borderRadius: "10px",
           "&:hover": {
-            opacity: 0.7,
             "& .profile-name": { color: "var(--accent)" },
           },
         }}
       >
         <Box
           sx={{
-            width: collapsed ? 24 : 30,
-            height: collapsed ? 24 : 30,
+            width: collapsed ? 30 : 34,
+            height: collapsed ? 30 : 34,
             borderRadius: "50%",
-            background: "var(--s3)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            color: "var(--muted)",
+            background: "var(--accent)",
+            display: "grid",
+            placeItems: "center",
+            color: "#fff",
+            fontSize: collapsed ? "11px" : "12px",
+            fontWeight: 700,
+            letterSpacing: "0.02em",
             flexShrink: 0,
           }}
         >
-          <PersonOutlined sx={{ fontSize: collapsed ? 14 : 18 }} />
+          {initials || <PersonOutlined sx={{ fontSize: 16 }} />}
         </Box>
         {!collapsed && (
           <Box
@@ -68,11 +76,11 @@ export const ProfileButton: React.FC<Props> = ({ collapsed }) => {
             <Box
               className="profile-name"
               sx={{
-                fontSize: "12px",
+                fontSize: "12.5px",
                 fontWeight: 600,
                 color: "var(--text)",
                 letterSpacing: "-0.01em",
-                lineHeight: 1.3,
+                lineHeight: 1.25,
                 ...TEXT_ELLIPSIS_SX,
                 transition: "color 0.12s",
               }}
@@ -81,17 +89,18 @@ export const ProfileButton: React.FC<Props> = ({ collapsed }) => {
             </Box>
             <Box
               sx={{
-                fontSize: "10px",
-                fontWeight: 500,
-                color: "var(--muted)",
-                letterSpacing: "0.04em",
+                mt: "3px",
+                fontSize: "9.5px",
+                fontWeight: 700,
+                letterSpacing: "0.09em",
                 textTransform: "uppercase",
-                lineHeight: 1.3,
+                color: "var(--muted)",
+                lineHeight: 1.2,
                 ...TEXT_ELLIPSIS_SX,
                 transition: "color 0.12s",
               }}
             >
-              {t("sidebar.profile")}
+              {roleKey ? t(roleKey) : t("sidebar.profile")}
             </Box>
           </Box>
         )}

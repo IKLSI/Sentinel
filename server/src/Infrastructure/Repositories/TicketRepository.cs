@@ -7,9 +7,10 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class TicketRepository : CrudEntityWithIdRepository<Ticket>, ITicketRepository
+public class TicketRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<Ticket>(context), ITicketRepository
 {
-    public TicketRepository(SentinelContext context) : base(context) { }
+    private static readonly TicketStatus[] OpenStatuses = TicketStatusRules.Open.ToArray();
 
     public Task<TicketDetailRow?> GetOrDefaultDetailAsync(Guid ticketId, CancellationToken cancellationToken) =>
         Query(QueryTracking.NoTracking)
@@ -18,23 +19,17 @@ public class TicketRepository : CrudEntityWithIdRepository<Ticket>, ITicketRepos
             .Select(ToDetailRow)
             .FirstOrDefaultAsync(cancellationToken);
 
-    public async Task<PagedList<TicketGridRow>> SearchAsync(Guid organizationId, TicketFilter filter,
+    public Task<PagedList<TicketGridRow>> SearchAsync(Guid organizationId, TicketFilter filter,
         TicketSortField sortBy, SortDirection sortDirection, int page, int pageSize,
         CancellationToken cancellationToken)
     {
         IQueryable<Ticket> query = ApplySearch(ApplyFilter(FilteredQuery(organizationId), filter), filter.Search);
 
-        int totalCount = await query.CountAsync(cancellationToken);
-
-        List<TicketGridRow> items = await ApplySort(query, sortBy, sortDirection)
-            .ThenByDescending(t => t.CreatedAt)
-            .ThenBy(t => t.Id)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .Select(ToGridRow)
-            .ToListAsync(cancellationToken);
-
-        return new PagedList<TicketGridRow>(items, totalCount);
+        return query.ToPagedListAsync(
+            sorted => ApplySort(sorted, sortBy, sortDirection)
+                .ThenByDescending(t => t.CreatedAt)
+                .ThenBy(t => t.Id),
+            ToGridRow, page, pageSize, cancellationToken);
     }
 
     public async Task<IReadOnlyList<TicketExportRow>> ListForExportAsync(Guid organizationId, TicketFilter filter,
@@ -69,6 +64,13 @@ public class TicketRepository : CrudEntityWithIdRepository<Ticket>, ITicketRepos
                 t.CreatedAt,
                 t.UpdatedAt))
             .ToListAsync(cancellationToken);
+
+    public Task<int> CountOpenUnassignedCriticalAsync(Guid organizationId, CancellationToken cancellationToken) =>
+        Query(QueryTracking.NoTracking)
+            .CountAsync(t => t.OrganizationId == organizationId
+                && OpenStatuses.Contains(t.Status)
+                && t.Priority == TicketPriority.Critical
+                && t.AssignedToId == null, cancellationToken);
 
     public Task<bool> ExistsInOrganizationAsync(Guid ticketId, Guid organizationId,
         CancellationToken cancellationToken) =>

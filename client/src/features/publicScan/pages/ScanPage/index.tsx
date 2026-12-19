@@ -9,9 +9,11 @@ import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { usePublicScan } from "@/features/publicScan/pages/ScanPage/hooks";
-import { gradeColorOf } from "@/features/landing/helpers";
+import { gradeToneOf } from "@/constants/grades";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { pluralKey } from "@/helpers/plural";
+
+const UNGRADED_TONE = { color: "var(--accent)" };
 
 export const ScanPage: React.FC = () => {
   const t = useT();
@@ -104,7 +106,7 @@ export const ScanPage: React.FC = () => {
                   width: 72,
                   height: 72,
                   borderRadius: "20px",
-                  background: gradeColorOf(result.grade),
+                  background: gradeToneOf(result.grade, UNGRADED_TONE).color,
                   color: "#fff",
                   display: "flex",
                   alignItems: "center",

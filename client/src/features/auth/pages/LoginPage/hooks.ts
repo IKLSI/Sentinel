@@ -3,6 +3,7 @@ import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@tanstack/react-router";
 import { ROUTES } from "@/constants/routes";
+import { clearExpiredSession, expiredSessionReturnTo } from "@/configs/session";
 import { useT } from "@/contexts/I18nContext";
 import { useResendVerificationMutation } from "@/domains/auth/mutations";
 import { loginSchema, type LoginFormValues } from "@/features/auth/schemas";
@@ -55,7 +56,10 @@ export function useLoginForm() {
     setLoading(true);
     try {
       await login(data.email, data.password);
-      navigate({ to: ROUTES.DASHBOARD });
+      const returnTo = expiredSessionReturnTo();
+      clearExpiredSession();
+      if (returnTo && returnTo !== ROUTES.LOGIN) navigate({ href: returnTo });
+      else navigate({ to: ROUTES.DASHBOARD });
     } catch (err) {
       const status = (err as { response?: { status?: number } })?.response
         ?.status;

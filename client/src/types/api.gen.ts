@@ -398,6 +398,14 @@ export interface paths {
         };
       };
     };
+    delete: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
   };
   "/api/settings/integrations/gitlab": {
     post: {
@@ -408,6 +416,14 @@ export interface paths {
           "text/json": components["schemas"]["ConnectIntegrationDto"];
         };
       };
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
+    delete: {
       responses: {
         /** @description OK */
         200: {
@@ -1170,6 +1186,20 @@ export interface paths {
       };
     };
   };
+  "/api/tickets/unassigned-critical-count": {
+    get: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: {
+            "application/json": components["schemas"]["UnassignedCriticalTicketCountDto"];
+            "text/json": components["schemas"]["UnassignedCriticalTicketCountDto"];
+            "text/plain": components["schemas"]["UnassignedCriticalTicketCountDto"];
+          };
+        };
+      };
+    };
+  };
   "/api/users": {
     get: {
       parameters: {
@@ -1189,9 +1219,9 @@ export interface paths {
         /** @description OK */
         200: {
           content: {
-            "application/json": components["schemas"]["UserListDto"];
-            "text/json": components["schemas"]["UserListDto"];
-            "text/plain": components["schemas"]["UserListDto"];
+            "application/json": components["schemas"]["UserDtoPagedResult"];
+            "text/json": components["schemas"]["UserDtoPagedResult"];
+            "text/plain": components["schemas"]["UserDtoPagedResult"];
           };
         };
       };
@@ -1326,6 +1356,45 @@ export interface paths {
       };
     };
   };
+  "/api/users/me/sessions": {
+    get: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: {
+            "application/json": components["schemas"]["UserSessionDto"][];
+            "text/json": components["schemas"]["UserSessionDto"][];
+            "text/plain": components["schemas"]["UserSessionDto"][];
+          };
+        };
+      };
+    };
+  };
+  "/api/users/me/sessions/{id}": {
+    delete: {
+      parameters: {
+        path: {
+          id: string;
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
+  };
+  "/api/users/me/sessions/others": {
+    delete: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: never;
+        };
+      };
+    };
+  };
   "/api/users/options": {
     get: {
       responses: {
@@ -1445,7 +1514,6 @@ export interface components {
     };
     CreateProjectDto: {
       name: string;
-      repositoryType: string;
       repositoryUrl?: string | null;
       scanFrequency: string;
     };
@@ -1563,8 +1631,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       reference: string;
-      /** @enum {string} */
-      status: "new" | "inprogress" | "testing" | "resolved" | "closed";
+      status: components["schemas"]["TicketStatus"];
     };
     ForgotPasswordRequest: {
       email: string;
@@ -1583,7 +1650,9 @@ export interface components {
       projects: components["schemas"]["CreateProjectDto"][];
     };
     IntegrationSettingsDto: {
+      githubTokenHint: string | null;
       gitlabBaseUrl: string;
+      gitlabTokenHint: string | null;
       hasGithubToken: boolean;
       hasGitlabToken: boolean;
     };
@@ -1759,6 +1828,7 @@ export interface components {
       lastScanError: string | null;
       lastScanErrorDetail: string | null;
       name: string;
+      nextAction: components["schemas"]["NextActionDto"];
       /** Format: int32 */
       remediableVulnerabilities: number;
       remediation: components["schemas"]["RemediationDto"];
@@ -1820,6 +1890,7 @@ export interface components {
       lastScanAt: string | null;
       lastScanError: string | null;
       name: string;
+      nextAction: components["schemas"]["NextActionDto"];
       /** @enum {string} */
       repositoryType: "GitHub" | "GitLab";
       repositoryUrl: string | null;
@@ -2079,32 +2150,22 @@ export interface components {
       createdAt: string;
       createdByName: string;
       description: string;
+      finding: components["schemas"]["TicketFindingDto"];
       findingKey: string | null;
       findingKind: string | null;
       history: components["schemas"]["TicketHistoryDto"][];
       /** Format: uuid */
       id: string;
-      /** @enum {string} */
-      priority: "low" | "medium" | "high" | "critical";
+      priority: components["schemas"]["TicketPriority"];
       /** Format: uuid */
       projectId: string | null;
       projectName: string | null;
       reference: string;
-      /** @enum {string} */
-      status: "new" | "inprogress" | "testing" | "resolved" | "closed";
+      status: components["schemas"]["TicketStatus"];
       title: string;
-      /** @enum {string} */
-      type:
-        | "bug"
-        | "feature"
-        | "question"
-        | "security"
-        | "performance"
-        | "maintenance";
+      type: components["schemas"]["TicketType"];
     };
     TicketDtoPagedResult: {
-      hasNextPage: boolean;
-      hasPreviousPage: boolean;
       items: components["schemas"]["TicketDto"][];
       /** Format: int32 */
       page: number;
@@ -2115,20 +2176,73 @@ export interface components {
       /** Format: int32 */
       totalPages: number;
     };
+    TicketFindingDto: {
+      /** Format: double */
+      cvssScore: number | null;
+      dependencyName: string;
+      /** @enum {string} */
+      dependencyType: "Prod" | "Dev";
+      /** @enum {string} */
+      ecosystem:
+        | "Npm"
+        | "PyPI"
+        | "Composer"
+        | "Gem"
+        | "Maven"
+        | "NuGet"
+        | "Go"
+        | "Cargo"
+        | "Hex"
+        | "Pub"
+        | "Swift"
+        | "CocoaPods"
+        | "GitHubActions";
+      /** Format: double */
+      epssScore: number | null;
+      fixedVersion: string | null;
+      installedVersion: string;
+      isDirect: boolean;
+      isKnownExploited: boolean;
+      latestVersion: string | null;
+      reference: string | null;
+      referenceUrl: string | null;
+      /** @enum {string|null} */
+      severity: "Critical" | "High" | "Medium" | "Low" | null;
+      summary: string | null;
+    };
     TicketHistoryDto: {
+      assigneeName: string | null;
       /** Format: date-time */
       createdAt: string;
       field: string;
+      fromPriority: components["schemas"]["TicketPriority"];
+      fromStatus: components["schemas"]["TicketStatus"];
+      fromType: components["schemas"]["TicketType"];
       /** Format: uuid */
       id: string;
+      kind: components["schemas"]["TicketHistoryKind"];
       newValue: string | null;
       oldValue: string | null;
+      toPriority: components["schemas"]["TicketPriority"];
+      toStatus: components["schemas"]["TicketStatus"];
+      toType: components["schemas"]["TicketType"];
       userName: string;
     };
+    /** @enum {string} */
+    TicketHistoryKind:
+      | "Created"
+      | "StatusChanged"
+      | "PriorityChanged"
+      | "TypeChanged"
+      | "Assigned"
+      | "Unassigned"
+      | "FieldChanged";
     /** @enum {string} */
     TicketPriority: "Low" | "Medium" | "High" | "Critical";
     /** @enum {string} */
     TicketSortField: "Title" | "Priority" | "Status" | "Assignee" | "Comments";
+    /** @enum {string} */
+    TicketStatus: "New" | "InProgress" | "Testing" | "Resolved" | "Closed";
     /** @enum {string} */
     TicketType:
       | "Bug"
@@ -2137,6 +2251,10 @@ export interface components {
       | "Security"
       | "Performance"
       | "Maintenance";
+    UnassignedCriticalTicketCountDto: {
+      /** Format: int32 */
+      count: number;
+    };
     UpdateMyProfileDto: {
       firstName?: string | null;
       lastName?: string | null;
@@ -2167,8 +2285,7 @@ export interface components {
       priority?: components["schemas"]["TicketPriority"];
       /** Format: uuid */
       projectId?: string | null;
-      /** @enum {string|null} */
-      status?: "new" | "inprogress" | "testing" | "resolved" | "closed" | null;
+      status?: components["schemas"]["TicketStatus"];
       title?: string | null;
       type?: components["schemas"]["TicketType"];
     };
@@ -2183,19 +2300,11 @@ export interface components {
       /** Format: int32 */
       commentCount: number;
       id: string;
-      /** @enum {string} */
-      priority: "low" | "medium" | "high" | "critical";
+      priority: components["schemas"]["TicketPriority"];
       projectName: string | null;
       reference: string;
       title: string;
-      /** @enum {string} */
-      type:
-        | "bug"
-        | "feature"
-        | "question"
-        | "security"
-        | "performance"
-        | "maintenance";
+      type: components["schemas"]["TicketType"];
     };
     UserDto: {
       /** @enum {string} */
@@ -2215,14 +2324,14 @@ export interface components {
       /** @enum {string} */
       theme: "light" | "dark";
     };
-    UserListDto: {
+    UserDtoPagedResult: {
       items: components["schemas"]["UserDto"][];
       /** Format: int32 */
       page: number;
       /** Format: int32 */
       pageSize: number;
       /** Format: int32 */
-      total: number;
+      totalCount: number;
       /** Format: int32 */
       totalPages: number;
     };
@@ -2240,6 +2349,16 @@ export interface components {
       lastName: string;
       role: string;
       theme: string;
+    };
+    UserSessionDto: {
+      /** Format: date-time */
+      createdAt: string;
+      deviceLabel: string | null;
+      /** Format: uuid */
+      id: string;
+      isCurrent: boolean;
+      /** Format: date-time */
+      lastUsedAt: string;
     };
     /** @enum {string} */
     UserSortField: "Member" | "Role" | "Status" | "LastLogin";

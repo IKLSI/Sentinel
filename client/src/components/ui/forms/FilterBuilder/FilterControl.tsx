@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import ButtonBase from "@mui/material/ButtonBase";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
+import FilterListRounded from "@mui/icons-material/FilterListRounded";
 import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
 import type {
   FilterBuilderLabels,
@@ -18,6 +19,7 @@ interface Props {
   onEditField: () => void;
   onEditValues: () => void;
   onClear: () => void;
+  open: boolean;
 }
 
 const INLINE_VALUES_MAX = 2;
@@ -29,28 +31,50 @@ const segmentSx = {
   alignItems: "center",
   gap: "6px",
   alignSelf: "stretch",
-  px: "10px",
-  fontSize: "12.5px",
+  px: "11px",
+  fontSize: "13px",
   lineHeight: "16px",
-  letterSpacing: "-0.01em",
-  transition: "background 0.12s",
-  "&:hover": { background: "var(--s3)" },
-  "&:focus-visible": { background: "var(--s3)" },
+  transition: "background 0.15s, color 0.15s",
+  "&:focus-visible": {
+    background: "color-mix(in srgb, var(--accent) 8%, transparent)",
+  },
 };
 
-const shellSx = {
+const shellSx = (open: boolean, active: boolean) => ({
   display: "inline-flex",
   alignItems: "center",
   maxWidth: "100%",
-  height: "32px",
+  height: "34px",
   flexShrink: 0,
-  borderRadius: "var(--r)",
+  borderRadius: "10px",
   overflow: "hidden",
-  background: "var(--s1)",
-  border: "1px solid var(--border)",
-  transition: "border-color 0.12s",
-  "&:hover": { borderColor: "var(--border2)" },
-};
+  background: active
+    ? "color-mix(in srgb, var(--accent) 7%, var(--s1))"
+    : "var(--s1)",
+  border: "1px solid",
+  borderColor:
+    open || active
+      ? "color-mix(in srgb, var(--accent) 45%, var(--border))"
+      : "var(--border)",
+  boxShadow: open
+    ? "0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)"
+    : "0 1px 2px color-mix(in srgb, var(--text) 5%, transparent)",
+  transition: "border-color 0.15s, box-shadow 0.15s, background 0.15s",
+  "&:hover": {
+    borderColor:
+      open || active
+        ? "color-mix(in srgb, var(--accent) 45%, var(--border))"
+        : "var(--border2)",
+  },
+});
+
+const chevronSx = (open: boolean) => ({
+  fontSize: 16,
+  flexShrink: 0,
+  opacity: 0.7,
+  transform: open ? "rotate(180deg)" : "none",
+  transition: "transform 0.15s",
+});
 
 const summaryOf = (
   field: FilterFieldDefinition,
@@ -74,24 +98,34 @@ export const FilterControl: React.FC<Props> = ({
   onEditField,
   onEditValues,
   onClear,
+  open,
 }) => {
   if (!field || !criterion?.values.length) {
     return (
-      <Box sx={shellSx}>
+      <Box sx={shellSx(open, false)}>
         <ButtonBase
           type="button"
+          aria-expanded={open}
           onClick={onEditField}
-          sx={{ ...segmentSx, color: "var(--muted2)", fontWeight: 500 }}
+          sx={{
+            ...segmentSx,
+            gap: "7px",
+            pr: "8px",
+            color: open ? "var(--accent)" : "var(--text-secondary)",
+            fontWeight: 600,
+            "&:hover": { color: "var(--accent)" },
+          }}
         >
+          <FilterListRounded sx={{ fontSize: 17 }} />
           {labels.empty}
-          <KeyboardArrowDownOutlined sx={{ fontSize: 14, opacity: 0.8 }} />
+          <KeyboardArrowDownOutlined sx={chevronSx(open)} />
         </ButtonBase>
       </Box>
     );
   }
 
   return (
-    <Box sx={shellSx}>
+    <Box sx={shellSx(open, true)}>
       <ButtonBase
         type="button"
         aria-label={labels.edit(field.label)}
@@ -100,13 +134,14 @@ export const FilterControl: React.FC<Props> = ({
           ...segmentSx,
           pr: 0,
           flexShrink: 0,
-          typography: "monoLabel",
-          color: "var(--muted)",
+          gap: "7px",
+          fontWeight: 500,
+          color: "var(--muted2)",
+          "&:hover": { color: "var(--accent)" },
         }}
       >
-        <Box component="span" sx={{ transform: "translateY(1px)" }}>
-          {`${field.label} :`}
-        </Box>
+        <FilterListRounded sx={{ fontSize: 17, color: "var(--accent)" }} />
+        {`${field.label} :`}
       </ButtonBase>
 
       <ButtonBase
@@ -115,19 +150,18 @@ export const FilterControl: React.FC<Props> = ({
         onClick={onEditValues}
         sx={{
           ...segmentSx,
-          pl: "11px",
-          gap: "5px",
+          pl: "5px",
+          pr: "6px",
+          gap: "4px",
           minWidth: 0,
-          color: "var(--text)",
-          fontWeight: 600,
+          color: "var(--accent)",
+          fontWeight: 650,
         }}
       >
         <Box component="span" sx={TEXT_ELLIPSIS_SX}>
           {summaryOf(field, criterion)}
         </Box>
-        <KeyboardArrowDownOutlined
-          sx={{ fontSize: 14, flexShrink: 0, opacity: 0.7 }}
-        />
+        <KeyboardArrowDownOutlined sx={chevronSx(open)} />
       </ButtonBase>
 
       <IconButton
@@ -138,11 +172,16 @@ export const FilterControl: React.FC<Props> = ({
           ...segmentSx,
           p: 0,
           borderRadius: 0,
-          width: "26px",
+          width: "30px",
           flexShrink: 0,
           justifyContent: "center",
           color: "var(--muted2)",
-          "&:hover": { background: "var(--s3)", color: "var(--text)" },
+          borderLeft:
+            "1px solid color-mix(in srgb, var(--accent) 20%, transparent)",
+          "&:hover": {
+            background: "color-mix(in srgb, var(--accent) 10%, transparent)",
+            color: "var(--accent)",
+          },
         }}
       >
         <CloseOutlined sx={{ fontSize: 13 }} />

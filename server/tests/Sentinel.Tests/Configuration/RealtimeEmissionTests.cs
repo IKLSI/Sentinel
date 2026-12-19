@@ -14,7 +14,7 @@ public class RealtimeEmissionTests
         ["Create", "Update", "Delete", "Revoke", "Invite", "Accept", "Connect", "Add", "Upload"];
 
     private static readonly string[] ExemptedFromBroadcast =
-        ["UserUpdatePreferencesService"];
+        ["UserUpdatePreferencesService", "UserSessionRevokeService", "UserOtherSessionsRevokeService"];
 
     private static readonly string[] BroadcastMethods =
     [

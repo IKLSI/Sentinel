@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Sentinel.API.Attributes;
 using Sentinel.Application.Settings.ConnectIntegration;
+using Sentinel.Application.Settings.DisconnectIntegration;
 using Sentinel.Application.Settings.GetIntegrations;
 using Sentinel.Application.Settings.GetOrganization;
 using Sentinel.Application.Settings.UpdateOrganization;
@@ -35,6 +36,18 @@ public class SettingsController : BaseController
         [FromServices] IntegrationConnectService service,
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(dto, RepositoryType.GitLab, cancellationToken));
+
+    [HttpDelete("integrations/github")]
+    public async Task<IActionResult> DisconnectGithub(
+        [FromServices] IntegrationDisconnectService service,
+        CancellationToken cancellationToken) =>
+        ToActionResult(await service.ExecuteAsync(RepositoryType.GitHub, cancellationToken));
+
+    [HttpDelete("integrations/gitlab")]
+    public async Task<IActionResult> DisconnectGitlab(
+        [FromServices] IntegrationDisconnectService service,
+        CancellationToken cancellationToken) =>
+        ToActionResult(await service.ExecuteAsync(RepositoryType.GitLab, cancellationToken));
 
     [HttpGet("organization")]
     public async Task<ActionResult<OrganizationSettingsDto>> GetOrganizationSettings(

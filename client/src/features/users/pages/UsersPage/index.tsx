@@ -1,16 +1,21 @@
 import type React from "react";
 import { useCallback, useMemo, useState } from "react";
 import { getRouteApi } from "@tanstack/react-router";
-import Box from "@mui/material/Box";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import Button from "@mui/material/Button";
 import PersonAddOutlined from "@mui/icons-material/PersonAddOutlined";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { ListPanel } from "@/components/ui/common/ListPanel";
+import {
+  LIST_TOOLBAR_BUTTON_SX,
+  ListToolbar,
+} from "@/components/ui/common/ListToolbar";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { SearchInput } from "@/components/ui/forms/SearchInput";
+import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { useI18n } from "@/contexts/I18nContext";
 import { InviteModal } from "@/features/users/pages/UsersPage/components/InviteModal";
 import { MemberAccessConfirmModal } from "@/features/users/pages/UsersPage/components/MemberAccessConfirmModal";
@@ -25,29 +30,11 @@ import {
   useMemberAccessChanges,
   useMembersListing,
 } from "@/features/users/pages/UsersPage/hooks";
-import { PANEL_SX } from "@/helpers/cardSx";
+import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
 import { useAuth } from "@/hooks/useAuth";
-import { PAGE_SIZE_OPTIONS } from "@/hooks/usePagination";
+import { pluralKey } from "@/helpers/plural";
 
 const routeApi = getRouteApi("/_authenticated/_admin/users");
-
-const TOOLBAR_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "8px",
-  mb: "12px",
-  flexShrink: 0,
-  position: "relative",
-  zIndex: 2,
-} as const;
-
-const PANEL_BODY_SX = {
-  flex: 1,
-  overflow: "hidden",
-  display: "flex",
-  flexDirection: "column",
-  ...PANEL_SX,
-} as const;
 
 export const UsersPage: React.FC = () => {
   const navigate = routeApi.useNavigate();
@@ -71,14 +58,6 @@ export const UsersPage: React.FC = () => {
     [navigate],
   );
 
-  const roleLabels: Record<string, string> = useMemo(
-    () => ({
-      Admin: t("settings.role.admin"),
-      Developer: t("settings.role.developer"),
-    }),
-    [t],
-  );
-
   const {
     memberSearch,
     handleSearchChange,
@@ -91,20 +70,41 @@ export const UsersPage: React.FC = () => {
   const accessChanges = useMemberAccessChanges();
 
   const members = usersQuery.data?.items ?? [];
-  const totalMembers = usersQuery.data?.total ?? 0;
+  const totalMembers = usersQuery.data?.totalCount ?? 0;
   const totalPages = Math.max(1, usersQuery.data?.totalPages ?? 1);
   const loadingMembers = usersQuery.isLoading;
+  const loadFailed = !!usersQuery.error;
+
+  useQueryErrorToast(loadFailed, "settings.members.load_error");
 
   return (
     <>
       <PageContainer>
-        <Box sx={TOOLBAR_SX}>
-          <SearchInput
+        <ListToolbar
+          actions={
+            <Button
+              variant="contained"
+              size="small"
+              onClick={() => setInviteOpen(true)}
+              startIcon={<PersonAddOutlined sx={{ fontSize: 14 }} />}
+              sx={{ ...LIST_TOOLBAR_BUTTON_SX, flexShrink: 0 }}
+            >
+              {t("settings.members.add_member")}
+            </Button>
+          }
+        >
+          <HelpSearchField
             value={memberSearch}
             onChange={handleSearchChange}
-            placeholder={t("settings.members.search_placeholder")}
-            width="240px"
-            sx={{ flex: "0 0 240px" }}
+            placeholder={t("users.search.placeholder")}
+            helpLabel={t("users.search.help.label")}
+            helpTitle={t("users.search.help.title")}
+            helpItems={[
+              t("users.search.help.first_name"),
+              t("users.search.help.last_name"),
+              t("users.search.help.email"),
+            ]}
+            width="320px"
           />
           <FilterBuilder
             fields={buildUserFilterFields(t)}
@@ -112,70 +112,54 @@ export const UsersPage: React.FC = () => {
             onChange={handleCriterionChange}
             labels={buildUserFilterLabels(t)}
           />
-          <Box sx={{ flex: 1 }} />
-          <Button
-            variant="contained"
-            size="small"
-            onClick={() => setInviteOpen(true)}
-            startIcon={
-              <PersonAddOutlined sx={{ fontSize: "13px !important" }} />
+        </ListToolbar>
+
+        {!loadingMembers && loadFailed && !usersQuery.data ? (
+          <LoadErrorState
+            onRetry={() => usersQuery.refetch()}
+            retrying={usersQuery.isFetching}
+          />
+        ) : (
+          <ListPanel
+            dimmed={usersQuery.isFetching && !loadingMembers}
+            emptyState={
+              !loadingMembers &&
+              members.length === 0 && (
+                <EmptyState
+                  icon={SearchOutlined}
+                  title={t("common.no_results")}
+                  subtitle={t("settings.members.empty_subtitle")}
+                  sx={{ flex: 1 }}
+                />
+              )
             }
           >
-            {t("settings.members.add_member")}
-          </Button>
-        </Box>
-
-        <Box sx={PANEL_BODY_SX}>
-          {!loadingMembers && members.length === 0 ? (
-            <EmptyState
-              icon={SearchOutlined}
-              title={t("common.no_results")}
-              subtitle={t("settings.members.empty_subtitle")}
-              sx={{ flex: 1 }}
+            <MembersTable
+              members={members}
+              loading={loadingMembers}
+              sort={sort}
+              onSort={toggleSort}
+              currentUserId={user?.id}
+              accessChanges={accessChanges}
             />
-          ) : (
-            <Box
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                flex: 1,
-                minHeight: 0,
-                opacity: usersQuery.isFetching && !loadingMembers ? 0.6 : 1,
-                transition: "opacity 0.15s",
-              }}
-            >
-              <MembersTable
-                members={members}
-                loading={loadingMembers}
-                sort={sort}
-                onSort={toggleSort}
-                roleLabels={roleLabels}
-                currentUserId={user?.id}
-                accessChanges={accessChanges}
+            {!loadingMembers && (
+              <Pagination
+                page={pagination.page}
+                totalPages={totalPages}
+                total={totalMembers}
+                onChange={pagination.setPage}
+                pageSize={pagination.pageSize}
+                onPageSizeChange={pagination.setPageSize}
+                countLabel={t(
+                  pluralKey("settings.members.count", totalMembers),
+                )}
               />
-              {!loadingMembers && (
-                <Pagination
-                  page={pagination.page}
-                  totalPages={totalPages}
-                  total={totalMembers}
-                  onChange={pagination.setPage}
-                  pageSize={pagination.pageSize}
-                  pageSizeOptions={PAGE_SIZE_OPTIONS}
-                  onPageSizeChange={pagination.setPageSize}
-                  countLabel={
-                    totalMembers > 1
-                      ? t("settings.members.count_plural")
-                      : t("settings.members.count_singular")
-                  }
-                />
-              )}
-            </Box>
-          )}
-        </Box>
+            )}
+          </ListPanel>
+        )}
 
         <MemberAccessConfirmModal
           change={accessChanges.pendingChange}
-          roleLabels={roleLabels}
           saving={accessChanges.saving}
           onClose={accessChanges.cancelPendingChange}
           onConfirm={accessChanges.confirmPendingChange}

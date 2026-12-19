@@ -19,6 +19,11 @@ public class DataRetentionRepository(SentinelContext context) : IDataRetentionRe
             .Where(token => token.ExpiresAt < expiredBefore)
             .ExecuteDeleteAsync(cancellationToken);
 
+    public Task<int> DeleteExpiredUserSessionsAsync(DateTime expiredBefore, CancellationToken cancellationToken) =>
+        context.Set<UserSession>()
+            .Where(session => session.ExpiresAt < expiredBefore)
+            .ExecuteDeleteAsync(cancellationToken);
+
     public Task<int> DeleteExpiredInvitationsAsync(DateTime expiredBefore, CancellationToken cancellationToken) =>
         context.Set<UserInvitation>()
             .Where(invitation => invitation.ExpiresAt < expiredBefore)

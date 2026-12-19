@@ -2,12 +2,20 @@ import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types"
 
 const VALUE_SEPARATOR = ",";
 
-const readValues = (raw: unknown): string[] => {
+const toCanonical = (value: string, canonicalValues?: readonly string[]) =>
+  canonicalValues?.find(
+    (canonical) => canonical.toLowerCase() === value.toLowerCase(),
+  ) ?? value;
+
+const readValues = (
+  raw: unknown,
+  canonicalValues?: readonly string[],
+): string[] => {
   if (typeof raw !== "string" || raw.length === 0) return [];
 
   const values = raw
     .split(VALUE_SEPARATOR)
-    .map((value) => value.trim())
+    .map((value) => toCanonical(value.trim(), canonicalValues))
     .filter(Boolean);
 
   return [...new Set(values)];
@@ -15,6 +23,7 @@ const readValues = (raw: unknown): string[] => {
 
 export function createFilterSearchParams<TField extends string, TQuery>(
   fields: Readonly<Record<string, TField>>,
+  canonicalValues: Partial<Record<TField, readonly string[]>> = {},
 ) {
   const fieldList = Object.values(fields);
 
@@ -22,7 +31,7 @@ export function createFilterSearchParams<TField extends string, TQuery>(
     search: Record<string, unknown>,
   ): FilterCriterion | null => {
     for (const field of fieldList) {
-      const values = readValues(search[field]);
+      const values = readValues(search[field], canonicalValues[field]);
 
       if (values.length) return { field, values };
     }

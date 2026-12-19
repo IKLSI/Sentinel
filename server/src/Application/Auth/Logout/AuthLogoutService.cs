@@ -3,7 +3,6 @@ using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Audit;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
@@ -11,10 +10,10 @@ using Sentinel.Domain.Repositories;
 namespace Sentinel.Application.Auth.Logout;
 
 public class AuthLogoutService(
-    IUserRepository userRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUserSessionRepository sessionRepository,
     IAuditLogService auditLog,
     IRefreshTokenStore refreshTokenStore,
+    ICurrentSessionProvider currentSession,
     IMemoryCache cache,
     ITenantContext tenant) : IService
 {
@@ -23,29 +22,19 @@ public class AuthLogoutService(
         if (tenant.UserId is not Guid userId || userId == Guid.Empty)
             return Result.Unauthorized();
 
-        User? user = await userRepository.GetOrDefaultAsync(userId,
-            QueryTracking.Tracked, cancellationToken);
-
-        if (user != null)
+        if (currentSession.SessionId is Guid sessionId)
         {
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            await sessionRepository.DeleteForUserAsync(userId, [sessionId], cancellationToken);
 
-            user.RevokeSessions();
-
-            await commitScope.CommitAsync(cancellationToken);
-
-            cache.Remove(CacheKeys.AuthAccount(userId));
+            cache.Remove(CacheKeys.AuthSession(sessionId));
         }
 
         refreshTokenStore.Clear();
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.Logout,
             entityType: AuditEntityTypes.User,
-            organizationId: tenant.OrganizationId,
-            userId: userId,
-            entityId: userId,
-            jti: tenant.Jti);
+            entityId: userId);
 
         return Result.NoContent();
     }

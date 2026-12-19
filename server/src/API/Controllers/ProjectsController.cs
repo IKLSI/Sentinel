@@ -117,9 +117,7 @@ public class ProjectsController : BaseController
     {
         Result<ProjectDto> result = await service.ExecuteAsync(dto, cancellationToken);
 
-        return result.IsSuccess
-            ? CreatedAtAction(nameof(GetProject), new { id = result.Value!.Id }, result.Value)
-            : ToActionResult(result);
+        return ToCreatedResult(result, nameof(GetProject), new { id = result.Value?.Id });
     }
 
     [HttpPost("projects/import")]

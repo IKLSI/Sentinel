@@ -11,7 +11,10 @@ export interface NavItem {
   labelKey: string;
   end?: boolean;
   activeFor?: RegExp;
+  badge?: NavBadge;
 }
+
+export type NavBadge = "urgentTickets";
 
 export interface NavSection {
   titleKey: string;
@@ -22,5 +25,5 @@ export interface NavSection {
 
 export interface NavGroup {
   groupKey: NavGroupKey;
-  headerKey: string;
+  headerKey?: string;
 }

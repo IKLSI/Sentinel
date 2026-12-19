@@ -13,7 +13,7 @@ using Sentinel.Domain.Repositories;
 namespace Sentinel.Application.Auth.Refresh;
 
 public class AuthRefreshService(
-    IUserRepository userRepository,
+    IUserSessionRepository sessionRepository,
     ICommitScopeFactory commitScopeFactory,
     TokenService tokenService,
     SessionTokenIssuer sessionTokenIssuer,
@@ -32,15 +32,16 @@ public class AuthRefreshService(
 
         string tokenHash = tokenService.HashRefreshToken(refreshToken);
 
-        User? user;
+        User user;
         string newAccessToken;
         string newRefreshToken;
 
         using (systemScope.Enter())
         {
-            user = await userRepository.GetOrDefaultByRefreshTokenHashAsync(tokenHash, cancellationToken);
+            UserSession? session = await sessionRepository.GetOrDefaultActiveByRefreshTokenHashAsync(tokenHash,
+                DateTime.UtcNow, cancellationToken);
 
-            if (user == null)
+            if (session == null)
             {
                 await RevokeOnReplayAsync(tokenHash, cancellationToken);
                 refreshTokenStore.Clear();
@@ -50,15 +51,15 @@ public class AuthRefreshService(
 
             using ICommitScope commitScope = commitScopeFactory.Begin();
 
-            user.PreviousRefreshTokenHash = user.RefreshToken;
-            (newAccessToken, newRefreshToken) = sessionTokenIssuer.Issue(user);
+            user = session.User;
+            (newAccessToken, newRefreshToken) = sessionTokenIssuer.Rotate(session);
 
             await commitScope.CommitAsync(cancellationToken);
         }
 
         refreshTokenStore.Write(newRefreshToken);
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.TokenRefreshed,
             entityType: AuditEntityTypes.User,
             organizationId: user.OrganizationId,
@@ -74,13 +75,16 @@ public class AuthRefreshService(
 
     private async Task RevokeOnReplayAsync(string tokenHash, CancellationToken cancellationToken)
     {
-        User? replayUser = await userRepository
+        UserSession? replayedSession = await sessionRepository
             .GetOrDefaultByPreviousRefreshTokenHashAsync(tokenHash, cancellationToken);
 
-        if (replayUser == null) return;
+        if (replayedSession == null) return;
+
+        User replayUser = replayedSession.User;
 
         using ICommitScope commitScope = commitScopeFactory.Begin();
 
+        await sessionRepository.DeleteAllForUserAsync(replayUser.Id, cancellationToken);
         replayUser.RevokeSessions();
 
         await commitScope.CommitAsync(cancellationToken);
@@ -89,7 +93,7 @@ public class AuthRefreshService(
 
         logger.LogWarning("Token replay detected for userId {UserId}", replayUser.Id);
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.RefreshTokenReplayed,
             entityType: AuditEntityTypes.User,
             organizationId: replayUser.OrganizationId,

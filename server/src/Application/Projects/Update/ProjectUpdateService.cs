@@ -36,12 +36,7 @@ public class ProjectUpdateService(
         if (project == null)
             return Result<ProjectScanSettingsDto>.NotFound(ErrorCodes.ProjectNotFound);
 
-        if (!EnumValue.TryParse(model.ScanFrequency, out ScanFrequency scanFrequency))
-        {
-            return Result<ProjectScanSettingsDto>.Error(
-                ErrorCodes.ProjectInvalidScanFrequency,
-                new Dictionary<string, string> { ["values"] = string.Join(", ", Enum.GetNames<ScanFrequency>()) });
-        }
+        ScanFrequency scanFrequency = Enum.Parse<ScanFrequency>(model.ScanFrequency, ignoreCase: true);
 
         using (ICommitScope commitScope = commitScopeFactory.Begin())
         {
@@ -60,13 +55,10 @@ public class ProjectUpdateService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Project, projectId));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ProjectUpdated,
             entityType: AuditEntityTypes.Project,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: projectId,
-            jti: tenant.Jti);
+            entityId: projectId);
 
         return new ProjectScanSettingsDto
         {

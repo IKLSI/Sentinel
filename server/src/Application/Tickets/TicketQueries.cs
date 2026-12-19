@@ -4,6 +4,15 @@ namespace Sentinel.Application.Tickets;
 
 public static class TicketQueries
 {
+    public static void RecordCreation(Ticket ticket) =>
+        ticket.History.Add(new TicketHistory
+        {
+            TicketId = ticket.Id,
+            UserId = ticket.CreatedById,
+            Field = TicketHistoryFields.Created,
+            CreatedAt = ticket.CreatedAt
+        });
+
     public static TicketHistory CreateHistory(Guid ticketId, Guid? userId, string field, string? oldValue, string? newValue) =>
         new()
         {

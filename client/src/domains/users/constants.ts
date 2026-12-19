@@ -8,3 +8,5 @@ export const usersQueryKey = (filters: UsersFilters = {}) =>
   [USERS_QUERY_KEY, filters] as const;
 
 export const userOptionsQueryKey = [USERS_QUERY_KEY, "options"] as const;
+
+export const mySessionsQueryKey = [USERS_QUERY_KEY, "me", "sessions"] as const;

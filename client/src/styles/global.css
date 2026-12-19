@@ -1,22 +1,11 @@
 :root {
   --sky: #38bdf8;
-  --sky-subtle: rgba(56, 189, 248, 0.12);
-  --sky-border: rgba(56, 189, 248, 0.25);
   --violet: #8b5cf6;
-  --violet-subtle: rgba(139, 92, 246, 0.12);
-  --violet-border: rgba(139, 92, 246, 0.25);
   --emerald: #10b981;
-  --emerald-subtle: rgba(16, 185, 129, 0.12);
-  --emerald-border: rgba(16, 185, 129, 0.25);
   --slate: #64748b;
-  --slate-subtle: rgba(100, 116, 139, 0.12);
-  --slate-border: rgba(100, 116, 139, 0.2);
   --rose: #f43f5e;
-  --rose-subtle: rgba(244, 63, 94, 0.12);
-  --rose-border: rgba(244, 63, 94, 0.25);
   --teal: #0d9488;
   --teal-subtle: rgba(13, 148, 136, 0.12);
-  --teal-border: rgba(13, 148, 136, 0.25);
 
   --brand-github: #24292e;
   --brand-gitlab: #fc6d26;
@@ -24,10 +13,6 @@
   --brand-gitlab-3: #fca326;
 
   --cta: #7c6fcd;
-
-  --prio-bg-1: #f6ced5;
-  --prio-bg-2: #eaa8b6;
-  --prio-fg: #8b1c38;
 
   --avatar-peer-1: #fda4af;
   --avatar-peer-2: #fb7185;
@@ -38,12 +23,9 @@
 
   --auth-bg: #f0f1f8;
   --auth-indigo-950: #1e1b6e;
-  --auth-indigo-800: #4338ca;
-  --auth-indigo-700: #4f46e5;
   --auth-indigo-500: #6366f1;
   --auth-indigo-400: #818cf8;
   --auth-indigo-300: #a5b4fc;
-  --auth-indigo-200: #c7d2fe;
   --auth-indigo-50: #eef2ff;
   --auth-violet-400: #a78bfa;
   --auth-pink-300: #f9a8d4;
@@ -52,12 +34,7 @@
   --auth-gray-500: #6b7280;
   --auth-gray-400: #9ca3af;
   --auth-gray-300: #d1d5db;
-  --auth-gray-200: #e5e7eb;
-  --auth-gray-50: #f9fafb;
   --auth-red-600: #dc2626;
-  --auth-red-500: #ef4444;
-  --auth-red-300: #fca5a5;
-  --auth-red-50: #fff5f5;
   --auth-register: #7257e6;
   --auth-register-hover: #5b3fd6;
   --auth-shadow: #5050a0;
@@ -83,31 +60,16 @@
 
 :root[data-theme="dark"] {
   --sky: #7dd3fc;
-  --sky-subtle: rgba(125, 211, 252, 0.16);
-  --sky-border: rgba(125, 211, 252, 0.32);
   --violet: #c4b5fd;
-  --violet-subtle: rgba(196, 181, 253, 0.16);
-  --violet-border: rgba(196, 181, 253, 0.32);
   --emerald: #6ee7b7;
-  --emerald-subtle: rgba(110, 231, 183, 0.16);
-  --emerald-border: rgba(110, 231, 183, 0.32);
   --slate: #a3a3a3;
-  --slate-subtle: rgba(163, 163, 163, 0.16);
-  --slate-border: rgba(163, 163, 163, 0.3);
   --rose: #fda4af;
-  --rose-subtle: rgba(253, 164, 175, 0.16);
-  --rose-border: rgba(253, 164, 175, 0.32);
   --teal: #5eead4;
   --teal-subtle: rgba(94, 234, 212, 0.16);
-  --teal-border: rgba(94, 234, 212, 0.32);
 
   --brand-github: #30363d;
 
   --cta: #6d5fc4;
-
-  --prio-bg-1: #4a1f2e;
-  --prio-bg-2: #5e2438;
-  --prio-fg: #ffb3c5;
 
   --avatar-peer-1: #fb7185;
   --avatar-peer-2: #be123c;
@@ -119,23 +81,15 @@
   --auth-bg: #111111;
   --auth-surface: #181818;
   --auth-indigo-950: #1e1b6e;
-  --auth-indigo-800: #4f46e5;
-  --auth-indigo-700: #5457e8;
   --auth-indigo-500: #818cf8;
   --auth-indigo-400: #a5b4fc;
   --auth-indigo-300: #c7d2fe;
-  --auth-indigo-200: #3a3a3a;
   --auth-indigo-50: rgba(129, 140, 248, 0.14);
   --auth-gray-900: #f2f2f2;
   --auth-gray-500: #a6a6a6;
   --auth-gray-400: #8a8a8a;
   --auth-gray-300: #3a3a3a;
-  --auth-gray-200: #2a2a2a;
-  --auth-gray-50: #1f1f1f;
   --auth-red-600: #f87171;
-  --auth-red-500: #f87171;
-  --auth-red-300: #b91c1c;
-  --auth-red-50: rgba(248, 113, 113, 0.12);
   --auth-register: #a5b4fc;
   --auth-register-hover: #c7d2fe;
   --auth-shadow: #000000;

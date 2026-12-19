@@ -42,6 +42,7 @@ const toTicket = (seed: TicketSeed): Ticket => ({
   reference: DEMO_TICKET_REFERENCES[seed.key],
   title: seed.title,
   description: seed.title,
+  finding: null,
   type: seed.type,
   priority: seed.priority,
   status: seed.status,

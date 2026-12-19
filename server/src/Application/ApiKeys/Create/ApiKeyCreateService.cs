@@ -49,13 +49,10 @@ public class ApiKeyCreateService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.ApiKeys));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ApiKeyCreated,
             entityType: AuditEntityTypes.ApiKey,
-            organizationId: organizationId,
-            userId: userId,
-            entityId: apiKey.Id,
-            jti: tenant.Jti);
+            entityId: apiKey.Id);
 
         return new CreatedApiKeyDto
         {

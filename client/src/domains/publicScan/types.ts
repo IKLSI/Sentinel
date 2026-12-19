@@ -11,16 +11,6 @@ export type RuntimeLifecycles = components["schemas"]["RuntimeLifecyclesDto"];
 export type RuntimeLifecycleItem =
   components["schemas"]["RuntimeLifecycleItemDto"];
 
-export interface PublicScanRequest {
-  repositoryUrl: string;
-}
+export type PublicScanRequest = components["schemas"]["PublicScanRequest"];
 
-export interface PublicScanResponse {
-  grade: string;
-  score: number;
-  dependencyCount: number;
-  vulnerableDependencyCount: number;
-  criticalCount: number;
-  highCount: number;
-  eolRuntimeCount: number;
-}
+export type PublicScanResponse = components["schemas"]["PublicScanResponse"];

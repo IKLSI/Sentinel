@@ -5,11 +5,11 @@ import type {
 } from "@/components/ui/forms/FilterBuilder/types";
 import type { Translate } from "@/contexts/I18nContext";
 import { TicketPriority } from "@/enums";
-import { statusLabelKeys } from "@/features/tickets/constants";
 import {
-  priorityLabelKeys,
-  typeTooltipKeys,
-} from "@/features/tickets/pages/TicketsPage/helpers";
+  PRIORITY_LABEL_KEYS,
+  TYPE_LABEL_KEYS,
+  STATUS_LABEL_KEYS,
+} from "@/constants/tickets";
 
 export const FIELD_GRID_SX = {
   display: "grid",
@@ -38,7 +38,7 @@ const optionsOf = (labelKeys: Record<string, string>, t: Translate) =>
   Object.entries(labelKeys).map(([value, key]) => ({ value, label: t(key) }));
 
 export const priorityOptionsOf = (t: Translate) =>
-  optionsOf(priorityLabelKeys, t);
+  optionsOf(PRIORITY_LABEL_KEYS, t);
 
 export const buildFilterFields = (t: Translate): FilterFieldDefinition[] => [
   {
@@ -49,11 +49,11 @@ export const buildFilterFields = (t: Translate): FilterFieldDefinition[] => [
   {
     key: "status",
     label: t("tickets.list.filter_status"),
-    options: optionsOf(statusLabelKeys, t),
+    options: optionsOf(STATUS_LABEL_KEYS, t),
   },
   {
     key: "type",
     label: t("tickets.list.filter_type"),
-    options: optionsOf(typeTooltipKeys, t),
+    options: optionsOf(TYPE_LABEL_KEYS, t),
   },
 ];

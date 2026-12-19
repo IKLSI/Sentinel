@@ -6,6 +6,7 @@ public static class CacheKeys
 {
     private const string DashboardPrefix = "dashboard";
     private const string AuthAccountPrefix = "auth:account";
+    private const string AuthSessionPrefix = "auth:session";
     private const string LatestVersionPrefix = "registry:latest";
     private const string ApiKeyPrincipalPrefix = "auth:apikey";
     private const string LocalePrefix = "locale";
@@ -47,6 +48,8 @@ public static class CacheKeys
     public static string Dashboard(Guid organizationId) => $"{DashboardPrefix}:{organizationId}";
 
     public static string AuthAccount(Guid userId) => $"{AuthAccountPrefix}:{userId}";
+
+    public static string AuthSession(Guid sessionId) => $"{AuthSessionPrefix}:{sessionId}";
 
     public static string ApiKeyPrincipal(string keyHash) => $"{ApiKeyPrincipalPrefix}:{keyHash}";
 

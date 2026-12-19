@@ -1,5 +1,6 @@
 using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
+using Sentinel.Application.Dashboard.GetStats;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Repositories;
 
@@ -7,6 +8,7 @@ namespace Sentinel.Application.Projects.GetAll;
 
 public class ProjectListService(
     IProjectRepository projectRepository,
+    ProjectNextActionLoader nextActionLoader,
     ITenantContext tenant) : IService
 {
     public async Task<Result<List<ProjectSummaryDto>>> ExecuteAsync(CancellationToken cancellationToken)
@@ -17,10 +19,13 @@ public class ProjectListService(
         IReadOnlyList<ProjectSummaryRow> projects =
             await projectRepository.ListSummariesByHealthRankAsync(organizationId, cancellationToken);
 
-        return projects.Select(ToDto).ToList();
+        IReadOnlyDictionary<Guid, NextActionDto?> nextActions = await nextActionLoader.LoadAsync(organizationId,
+            projects.Select(project => project.Id).ToList(), cancellationToken);
+
+        return projects.Select(project => ToDto(project, nextActions.GetValueOrDefault(project.Id))).ToList();
     }
 
-    private static ProjectSummaryDto ToDto(ProjectSummaryRow project) => new()
+    private static ProjectSummaryDto ToDto(ProjectSummaryRow project, NextActionDto? nextAction) => new()
     {
         Id = project.Id,
         Name = project.Name,
@@ -39,6 +44,7 @@ public class ProjectListService(
         TotalVulnerabilities = project.TotalVulnerabilities,
         KnownExploitedVulnerabilities = project.KnownExploitedVulnerabilities,
         TotalTickets = project.TotalTickets,
-        TeamsWebhookConfigured = project.TeamsWebhookConfigured
+        TeamsWebhookConfigured = project.TeamsWebhookConfigured,
+        NextAction = nextAction
     };
 }

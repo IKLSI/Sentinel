@@ -47,7 +47,7 @@ export const buildDependencyColumns = (t: Translate): VirtualTableColumn[] => [
   {
     key: COLUMN_KEYS.library,
     label: t("tech_health.table.dep.library"),
-    width: "21%",
+    width: "19%",
     sortable: true,
   },
   {
@@ -76,7 +76,7 @@ export const buildDependencyColumns = (t: Translate): VirtualTableColumn[] => [
   {
     key: COLUMN_KEYS.status,
     label: t("tech_health.table.dep.status"),
-    width: "14%",
+    width: "16%",
     sortable: true,
   },
   {

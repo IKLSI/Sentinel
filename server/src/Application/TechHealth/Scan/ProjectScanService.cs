@@ -69,9 +69,9 @@ public class ProjectScanService(
         {
             await RunScanAsync(project, cancellationToken);
         }
-        catch (Exception) when (!cancellationToken.IsCancellationRequested)
+        catch (Exception exception) when (!cancellationToken.IsCancellationRequested)
         {
-            await MarkScanFailedAsync(projectId);
+            await MarkScanFailedAsync(projectId, ScanFailureCauses.Of(exception));
             await RefreshInventoryCountsAsync(projectId);
             await NotifyProjectChangedAsync(project.OrganizationId, projectId);
             throw;
@@ -91,7 +91,6 @@ public class ProjectScanService(
         progress.Report(ScanStage.Repository);
 
         DateTime? alertBaseline = project.LastReliableScanAt;
-        ScanOutcomeSnapshot outcomeBefore = ScanOutcomeSnapshot.Of(project);
 
         Dictionary<string, DateTime> previousDetections =
             await vulnerabilityRepository.GetFirstDetectionsByProjectAsync(projectId, cancellationToken);
@@ -136,11 +135,8 @@ public class ProjectScanService(
 
         await inventoryWriter.SaveAsync(cancellationToken);
 
-        bool projectChanged = HasProjectChanged(project, acquisition, outcomeBefore, previousDetections);
-
         await followUps.RunAsync(project,
-            new ScanFindingsContext(findingsReliable, alertBaseline, suppressedIds,
-                projectChanged),
+            new ScanFindingsContext(findingsReliable, alertBaseline, suppressedIds),
             cancellationToken);
     }
 
@@ -159,32 +155,19 @@ public class ProjectScanService(
         project.LastScanError = acquisition.ScanError
             ?? acquisition.Gap?.Code
             ?? (vulnerabilityDataComplete ? null : ErrorCodes.ScanVulnerabilityDataIncomplete);
-        project.LastScanErrorDetail = acquisition.ScanError == null ? acquisition.Gap?.Detail : null;
+        project.LastScanErrorDetail = acquisition.ScanError == null
+            ? acquisition.Gap?.Detail
+            : acquisition.ScanErrorDetail;
 
         return scannedAt;
     }
 
-    private static bool HasProjectChanged(Project project, InventoryAcquisition acquisition,
-        ScanOutcomeSnapshot outcomeBefore, Dictionary<string, DateTime> previousDetections) =>
-        !acquisition.RepositoryUnchanged
-        || acquisition.InventoryReplaced
-        || outcomeBefore != ScanOutcomeSnapshot.Of(project)
-        || !previousDetections.Keys.ToHashSet().SetEquals(project.Dependencies
-            .SelectMany(dependency => dependency.Vulnerabilities)
-            .Select(VulnerabilityIdentity.Of));
-
-    private sealed record ScanOutcomeSnapshot(int? Score, string? Grade, ScanCoverage Coverage, string? Error)
-    {
-        public static ScanOutcomeSnapshot Of(Project project) =>
-            new(project.HealthScore, project.HealthGrade, project.Coverage, project.LastScanError);
-    }
-
-    private async Task MarkScanFailedAsync(Guid projectId)
+    private async Task MarkScanFailedAsync(Guid projectId, string failureCause)
     {
         try
         {
-            await projectRepository.MarkScanFailedAsync(projectId, ErrorCodes.ScanFailed, DateTime.UtcNow,
-                CancellationToken.None);
+            await projectRepository.MarkScanFailedAsync(projectId, ErrorCodes.ScanFailed, failureCause,
+                DateTime.UtcNow, CancellationToken.None);
         }
         catch (Exception exception)
         {

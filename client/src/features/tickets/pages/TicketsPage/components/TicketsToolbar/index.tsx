@@ -1,13 +1,10 @@
 import type React from "react";
 import { useMemo } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import AddOutlined from "@mui/icons-material/AddOutlined";
 import { useT } from "@/contexts/I18nContext";
-import { SearchInput } from "@/components/ui/forms/SearchInput";
+import { ListToolbar } from "@/components/ui/common/ListToolbar";
+import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { ExportButton } from "@/components/ui/common/ExportButton";
 import type { ProjectOption } from "@/domains/projects/types";
 import type { UserOption } from "@/domains/users/types";
 import {
@@ -22,9 +19,7 @@ interface Props {
   onCriterionChange: (criterion: FilterCriterion | null) => void;
   users: UserOption[];
   projects: ProjectOption[];
-  onCreate: () => void;
-  onExport: () => void;
-  exporting: boolean;
+  actions?: React.ReactNode;
 }
 
 export const TicketsToolbar: React.FC<Props> = ({
@@ -34,9 +29,7 @@ export const TicketsToolbar: React.FC<Props> = ({
   onCriterionChange,
   users,
   projects,
-  onCreate,
-  onExport,
-  exporting,
+  actions,
 }) => {
   const t = useT();
   const filterFields = useMemo(
@@ -46,22 +39,19 @@ export const TicketsToolbar: React.FC<Props> = ({
   const filterLabels = useMemo(() => buildTicketFilterLabels(t), [t]);
 
   return (
-    <Box
-      sx={{
-        display: "flex",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: "8px",
-        mb: "16px",
-        flexShrink: 0,
-        position: "relative",
-        zIndex: 2,
-      }}
-    >
-      <SearchInput
+    <ListToolbar actions={actions}>
+      <HelpSearchField
         value={search}
         onChange={onSearchChange}
-        placeholder={t("tickets.list.search_placeholder")}
+        placeholder={t("tickets.search.placeholder")}
+        width="290px"
+        helpLabel={t("tickets.search.help.label")}
+        helpTitle={t("tickets.search.help.title")}
+        helpItems={[
+          t("tickets.search.help.title_field"),
+          t("tickets.search.help.description"),
+          t("tickets.search.help.comments"),
+        ]}
       />
 
       <FilterBuilder
@@ -70,29 +60,6 @@ export const TicketsToolbar: React.FC<Props> = ({
         onChange={onCriterionChange}
         labels={filterLabels}
       />
-
-      <Box sx={{ flex: 1 }} />
-
-      <Button
-        variant="contained"
-        size="small"
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          gap: "6px",
-          flexShrink: 0,
-        }}
-        onClick={onCreate}
-      >
-        <AddOutlined sx={{ fontSize: 14 }} />
-        {t("tickets.list.new_ticket")}
-      </Button>
-
-      <ExportButton
-        onClick={onExport}
-        exporting={exporting}
-        label={t("tickets.list.export")}
-      />
-    </Box>
+    </ListToolbar>
   );
 };

@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { ecosystemLabel } from "@/constants/ecosystems";
 import Box from "@mui/material/Box";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
@@ -13,7 +14,7 @@ import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/c
 import { NO_VALUE } from "@/constants/display";
 
 const ecosystemSx = {
-  fontFamily: "var(--font-mono)",
+  fontVariantNumeric: "tabular-nums",
   fontSize: "11px",
   color: "var(--muted2)",
   background: "var(--s3)",
@@ -33,7 +34,7 @@ const versionSx = {
 const latestVersionSx = { color: "var(--orange)", fontWeight: 600 } as const;
 
 const vulnCountSx = {
-  fontFamily: "var(--font-mono)",
+  fontVariantNumeric: "tabular-nums",
   fontSize: "11px",
   fontWeight: 700,
   color: "var(--red)",
@@ -70,7 +71,7 @@ export const DependencyRow = memo<Props>(({ dependency, index }) => {
       </TD>
       <TD>
         <Box component="span" sx={ecosystemSx}>
-          {dependency.ecosystem}
+          {ecosystemLabel(dependency.ecosystem)}
         </Box>
       </TD>
       <TD>

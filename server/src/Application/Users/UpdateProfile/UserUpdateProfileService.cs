@@ -45,13 +45,10 @@ public class UserUpdateProfileService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Users));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ProfileUpdated,
             entityType: AuditEntityTypes.User,
-            organizationId: organizationId,
-            userId: currentUserId,
-            entityId: currentUserId,
-            jti: tenant.Jti);
+            entityId: currentUserId);
 
         return UserMapper.ToDto(user);
     }

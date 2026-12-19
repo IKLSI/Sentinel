@@ -21,6 +21,11 @@ type AxiosLikeError = {
   };
 };
 
+const HTTP_NOT_FOUND = 404;
+
+export const isNotFoundError = (err: unknown): boolean =>
+  (err as AxiosLikeError)?.response?.status === HTTP_NOT_FOUND;
+
 export function extractApiErrorCode(err: unknown): ApiErrorTranslation | null {
   const data = (err as AxiosLikeError)?.response?.data;
 

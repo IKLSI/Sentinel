@@ -47,7 +47,8 @@ public class RemediationConfigService(
         if (!RepositoryLocation.TryParse(remediation.Project.RepositoryUrl, out RepositoryLocation location))
             return Result<JsonObject>.Error(ErrorCodes.ProjectInvalidRepositoryUrl);
 
-        IReadOnlyList<RemediationTarget> targets = await TargetsOfAsync(remediation.ProjectId, cancellationToken);
+        IReadOnlyList<RemediationTarget> targets = await TargetsOfAsync(remediation.ProjectId,
+            remediation.OrganizationId, cancellationToken);
 
         if (targets.Count == 0)
             return Result<JsonObject>.Error(ErrorCodes.RemediationNotEligible);
@@ -63,11 +64,11 @@ public class RemediationConfigService(
         return RenovateConfigBuilder.Build(targets, remediation.Project, location, access);
     }
 
-    private async Task<IReadOnlyList<RemediationTarget>> TargetsOfAsync(Guid projectId,
+    private async Task<IReadOnlyList<RemediationTarget>> TargetsOfAsync(Guid projectId, Guid organizationId,
         CancellationToken cancellationToken)
     {
-        Project? project = await projectRepository.GetOrDefaultWithHealthDetailsAsync(projectId,
-            QueryTracking.NoTracking, cancellationToken);
+        Project? project = await projectRepository.GetOrDefaultInOrganizationWithVulnerableDependenciesAsync(
+            projectId, organizationId, cancellationToken);
 
         if (project == null) return [];
 

@@ -51,13 +51,10 @@ public class TicketUpdateCommentService(
             await realtimeNotifier.NotifyOrganizationAsync(organizationId,
                 new RealtimeEvent(RealtimeResources.TicketActivity, ticketId));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.CommentUpdated,
             entityType: AuditEntityTypes.TicketComment,
-            organizationId: tenant.OrganizationId,
-            userId: userId,
-            entityId: commentId,
-            jti: tenant.Jti);
+            entityId: commentId);
 
         return TicketMapper.ToDto(comment);
     }

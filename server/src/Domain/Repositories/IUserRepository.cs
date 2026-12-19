@@ -20,9 +20,7 @@ public interface IUserRepository : ICrudEntityWithIdRepository<User>
     Task<User?> GetOrDefaultInOrganizationAsync(Guid userId, Guid organizationId, QueryTracking tracking,
         CancellationToken cancellationToken);
 
-    Task<User?> GetOrDefaultByRefreshTokenHashAsync(string tokenHash, CancellationToken cancellationToken);
 
-    Task<User?> GetOrDefaultByPreviousRefreshTokenHashAsync(string tokenHash, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<User>> ListActiveByEmailAsync(string email, QueryTracking tracking,
         CancellationToken cancellationToken);
@@ -34,6 +32,9 @@ public interface IUserRepository : ICrudEntityWithIdRepository<User>
     Task<string?> GetLanguageOrDefaultAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<string?> GetFullNameOrDefaultAsync(Guid userId, CancellationToken cancellationToken);
+
+    Task<IReadOnlyDictionary<Guid, string>> GetFullNamesAsync(IReadOnlyCollection<Guid> userIds,
+        CancellationToken cancellationToken);
 
     Task<string?> GetLanguageByEmailOrDefaultAsync(string email, CancellationToken cancellationToken);
 

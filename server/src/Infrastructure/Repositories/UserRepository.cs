@@ -8,10 +8,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class UserRepository : CrudEntityWithIdRepository<User>, IUserRepository
+public class UserRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<User>(context), IUserRepository
 {
-    public UserRepository(SentinelContext context) : base(context) { }
-
     public Task<User?> GetOrDefaultByEmailAsync(string email, QueryTracking tracking,
         CancellationToken cancellationToken) =>
         Query(tracking).FirstOrDefaultAsync(u => u.Email == email.ToLowerInvariant(), cancellationToken);
@@ -40,27 +39,13 @@ public class UserRepository : CrudEntityWithIdRepository<User>, IUserRepository
         Query(tracking)
             .FirstOrDefaultAsync(u => u.Id == userId && u.OrganizationId == organizationId, cancellationToken);
 
-    public Task<User?> GetOrDefaultByRefreshTokenHashAsync(string tokenHash, CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
-            .FirstOrDefaultAsync(u =>
-                u.RefreshToken == tokenHash
-                && u.RefreshTokenExpiry > DateTime.UtcNow
-                && u.AccessStatus == UserAccessStatus.Active, cancellationToken);
-
-    public Task<User?> GetOrDefaultByPreviousRefreshTokenHashAsync(string tokenHash,
-        CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
-            .FirstOrDefaultAsync(
-                u => u.PreviousRefreshTokenHash == tokenHash && u.AccessStatus == UserAccessStatus.Active,
-                cancellationToken);
-
     public async Task<IReadOnlyList<User>> ListActiveByEmailAsync(string email, QueryTracking tracking,
         CancellationToken cancellationToken) =>
         await Query(tracking)
             .Where(u => u.Email == email.ToLowerInvariant() && u.AccessStatus == UserAccessStatus.Active)
             .ToListAsync(cancellationToken);
 
-    public async Task<PagedList<UserGridRow>> SearchInOrganizationAsync(Guid organizationId, UserFilter filter,
+    public Task<PagedList<UserGridRow>> SearchInOrganizationAsync(Guid organizationId, UserFilter filter,
         UserSortField sortBy, SortDirection sortDirection, int page, int pageSize,
         CancellationToken cancellationToken)
     {
@@ -89,16 +74,9 @@ public class UserRepository : CrudEntityWithIdRepository<User>, IUserRepository
                 EF.Functions.ILike(u.Email, pattern));
         }
 
-        int total = await query.CountAsync(cancellationToken);
-
-        List<UserGridRow> users = await ApplySort(query, sortBy, sortDirection)
-            .ThenBy(u => u.Id)
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .Select(ToGridRow)
-            .ToListAsync(cancellationToken);
-
-        return new PagedList<UserGridRow>(users, total);
+        return query.ToPagedListAsync(
+            sorted => ApplySort(sorted, sortBy, sortDirection).ThenBy(u => u.Id),
+            ToGridRow, page, pageSize, cancellationToken);
     }
 
     private static readonly Expression<Func<User, int>> RoleRank = u => u.Role == UserRole.Admin ? 0 : 1;
@@ -141,6 +119,14 @@ public class UserRepository : CrudEntityWithIdRepository<User>, IUserRepository
             .Where(u => u.Id == userId)
             .Select(u => PersonName.Format(u.FirstName, u.LastName))
             .FirstOrDefaultAsync(cancellationToken);
+
+    public async Task<IReadOnlyDictionary<Guid, string>> GetFullNamesAsync(IReadOnlyCollection<Guid> userIds,
+        CancellationToken cancellationToken) =>
+        await Query(QueryTracking.NoTracking)
+            .Where(u => userIds.Contains(u.Id))
+            .Select(u => new { u.Id, u.FirstName, u.LastName })
+            .ToDictionaryAsync(u => u.Id, u => PersonName.Format(u.FirstName, u.LastName) ?? string.Empty,
+                cancellationToken);
 
     public Task<string?> GetLanguageByEmailOrDefaultAsync(string email, CancellationToken cancellationToken) =>
         Query(QueryTracking.NoTracking)

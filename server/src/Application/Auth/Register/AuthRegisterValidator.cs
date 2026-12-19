@@ -12,14 +12,14 @@ public class AuthRegisterValidator : IValidator
             .EmailAddress(nameof(model.Email), model.Email, ValidationCodes.EmailRequired)
             .StrongPassword(nameof(model.Password), model.Password)
             .Required(nameof(model.FirstName), model.FirstName, ValidationCodes.FirstNameRequired)
-            .MaxLength(nameof(model.FirstName), model.FirstName, 100)
+            .MaxLength(nameof(model.FirstName), model.FirstName, FieldLengths.PersonName)
             .Required(nameof(model.LastName), model.LastName, ValidationCodes.LastNameRequired)
-            .MaxLength(nameof(model.LastName), model.LastName, 100)
+            .MaxLength(nameof(model.LastName), model.LastName, FieldLengths.PersonName)
             .Required(nameof(model.OrganizationName), model.OrganizationName,
                 ValidationCodes.OrganizationNameRequired)
             .MinLength(nameof(model.OrganizationName), model.OrganizationName, 2,
                 ValidationCodes.OrganizationNameMinLength)
-            .MaxLength(nameof(model.OrganizationName), model.OrganizationName, 200,
+            .MaxLength(nameof(model.OrganizationName), model.OrganizationName, FieldLengths.OrganizationName,
                 ValidationCodes.OrganizationNameMaxLength);
 
         return Task.FromResult(errors.ToResult());

@@ -48,13 +48,10 @@ public class TeamsWebhookUpdateService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Project, projectId));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ProjectUpdated,
             entityType: AuditEntityTypes.Project,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: projectId,
-            jti: tenant.Jti);
+            entityId: projectId);
 
         return new TeamsWebhookStatusDto { Configured = project.TeamsWebhookUrl != null };
     }

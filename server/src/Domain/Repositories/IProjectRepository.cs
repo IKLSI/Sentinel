@@ -26,10 +26,16 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
     Task<IReadOnlyList<ProjectSummaryRow>> ListSummariesByHealthRankAsync(Guid organizationId,
         CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<Guid>> ListIdsByHealthRankMatchingAsync(Guid organizationId, string nameTerm,
+        IReadOnlyCollection<Guid> includedProjectIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Project>> ListWithHealthDetailsByNameAsync(Guid organizationId, int take,
         CancellationToken cancellationToken);
 
     Task<IReadOnlyList<Project>> ListScoringGraphsByIdsAsync(Guid organizationId,
+        IReadOnlyCollection<Guid> projectIds, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Project>> ListNextActionGraphsByIdsAsync(Guid organizationId,
         IReadOnlyCollection<Guid> projectIds, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<string?>> ListRepositoryUrlsAsync(Guid organizationId, CancellationToken cancellationToken);
@@ -41,7 +47,7 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
 
     Task<bool> ExistsInOrganizationAsync(Guid projectId, Guid organizationId, CancellationToken cancellationToken);
 
-    Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, DateTime scannedAt,
+    Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, string? errorDetail, DateTime scannedAt,
         CancellationToken cancellationToken);
 
     Task<int> UpdateInventoryCountsAsync(Guid projectId, ProjectInventoryCounts inventoryCounts,

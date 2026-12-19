@@ -6,10 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class UserInvitationRepository : CrudEntityWithIdRepository<UserInvitation>, IUserInvitationRepository
+public class UserInvitationRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<UserInvitation>(context), IUserInvitationRepository
 {
-    public UserInvitationRepository(SentinelContext context) : base(context) { }
-
     public Task<UserInvitation?> GetOrDefaultWithOrganizationAndInviterAsync(Guid invitationId,
         CancellationToken cancellationToken) =>
         Query(QueryTracking.NoTracking)

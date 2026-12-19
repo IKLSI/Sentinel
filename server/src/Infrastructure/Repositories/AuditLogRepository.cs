@@ -7,10 +7,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class AuditLogRepository : CrudEntityWithIdRepository<AuditLog>, IAuditLogRepository
+public class AuditLogRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<AuditLog>(context), IAuditLogRepository
 {
-    public AuditLogRepository(SentinelContext context) : base(context) { }
-
     public async Task<IReadOnlyList<UserExportAuditLogRow>> ListForUserExportAsync(Guid userId, int take,
         CancellationToken cancellationToken) =>
         await Query(QueryTracking.NoTracking)

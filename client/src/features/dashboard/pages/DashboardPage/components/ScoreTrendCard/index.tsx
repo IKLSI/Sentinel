@@ -11,17 +11,16 @@ import {
 } from "recharts";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useI18n } from "@/contexts/I18nContext";
+import { formatShortDay } from "@/formatters/date";
 import type { ScorePoint } from "@/domains/dashboard/types";
 import { ChartFrame } from "@/features/dashboard/pages/DashboardPage/components/ChartFrame";
 import { ChartTooltip } from "@/features/dashboard/pages/DashboardPage/components/ChartTooltip";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
 import {
+  CHART_AXIS_TICK,
   CHART_GRADIENT_ID,
-  SCORE_AXIS_PADDING,
-  SCORE_MAX,
-  SCORE_MIN,
 } from "@/features/dashboard/pages/DashboardPage/constants";
-import { formatDayLabel } from "@/features/dashboard/pages/DashboardPage/helpers";
+import { scoreAxis } from "@/features/dashboard/pages/DashboardPage/helpers";
 
 interface Props {
   history: ScorePoint[];
@@ -29,7 +28,6 @@ interface Props {
 
 const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
 const Y_AXIS_WIDTH = 30;
-const AXIS_TICK = { fontSize: 10.5, fill: "var(--muted)" };
 
 const MINIMUM_POINTS = 1;
 const SINGLE_POINT_DOT = {
@@ -44,7 +42,7 @@ export const ScoreTrendCard: React.FC<Props> = ({ history }) => {
 
   const { data, known } = useMemo(() => {
     const data = history.map((point) => ({
-      label: formatDayLabel(point.date, culture),
+      label: formatShortDay(point.date, culture),
       score: point.score ?? null,
     }));
     const known = history
@@ -55,12 +53,7 @@ export const ScoreTrendCard: React.FC<Props> = ({ history }) => {
     return { data, known };
   }, [history, culture]);
 
-  const domain: [number, number] = known.length
-    ? [
-        Math.max(SCORE_MIN, Math.min(...known) - SCORE_AXIS_PADDING),
-        Math.min(SCORE_MAX, Math.max(...known) + SCORE_AXIS_PADDING),
-      ]
-    : [SCORE_MIN, SCORE_MAX];
+  const { domain, ticks } = useMemo(() => scoreAxis(known), [known]);
 
   return (
     <DashboardCard title={t("dashboard.trend.title")} scrollable={false}>
@@ -102,7 +95,7 @@ export const ScoreTrendCard: React.FC<Props> = ({ history }) => {
               tickLine={false}
               interval="preserveStartEnd"
               minTickGap={40}
-              tick={AXIS_TICK}
+              tick={CHART_AXIS_TICK}
               tickMargin={8}
             />
             <YAxis
@@ -111,7 +104,8 @@ export const ScoreTrendCard: React.FC<Props> = ({ history }) => {
               axisLine={false}
               tickLine={false}
               allowDecimals={false}
-              tick={AXIS_TICK}
+              ticks={ticks}
+              tick={CHART_AXIS_TICK}
             />
             <Tooltip
               content={

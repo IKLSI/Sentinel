@@ -12,21 +12,73 @@ import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsC
 import { useT } from "@/contexts/I18nContext";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import type { Ticket } from "@/domains/tickets/types";
-import { statusLabel } from "@/features/tickets/constants";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import {
-  priorityLabelKeyOf,
-  typeBadgeStyleOf,
+  STATUS_TONES,
+  PRIORITY_LABEL_KEYS,
+  statusLabel,
+  TYPE_LABEL_KEYS,
+} from "@/constants/tickets";
+import { TonePill } from "@/components/ui/common/TonePill";
+import { PRIORITY_TONES } from "@/constants/severities";
+import {
   typeIconOf,
-  typeTooltipKeyOf,
+  typeTileSx,
 } from "@/features/tickets/pages/TicketsPage/helpers";
 
-const TICKET_CELL_TEXT_SX = {
-  fontSize: "13px",
-  lineHeight: 1.25,
-  color: "var(--text)",
-  ...TEXT_ELLIPSIS_SX,
+const ASSIGNEE_SX = {
+  display: "flex",
+  alignItems: "center",
+  gap: "8px",
+  minWidth: 0,
 } as const;
+
+const ROW_SX = {
+  cursor: "pointer",
+  "& > td": { py: "8px" },
+} as const;
+
+const TITLE_CELL_SX = {
+  display: "flex",
+  alignItems: "center",
+  gap: "12px",
+  minWidth: 0,
+} as const;
+
+const TITLE_LINK_SX = {
+  display: "block",
+  minWidth: 0,
+  textDecoration: "none",
+  color: "var(--text)",
+  "&:hover": { color: "var(--accent)", textDecoration: "none" },
+} as const;
+
+const META_SX = {
+  display: "flex",
+  alignItems: "center",
+  gap: "6px",
+  mt: "2px",
+  fontSize: "11.5px",
+  color: "var(--muted)",
+  whiteSpace: "nowrap",
+} as const;
+
+const REFERENCE_SX = {
+  fontFamily: "var(--font-mono)",
+  fontSize: "11px",
+  color: "var(--muted2)",
+} as const;
+
+const commentCountSx = (hasComments: boolean) =>
+  ({
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "5px",
+    fontSize: "12.5px",
+    fontWeight: 600,
+    fontVariantNumeric: "tabular-nums",
+    color: hasComments ? "var(--text-secondary)" : "var(--muted)",
+    opacity: hasComments ? 1 : 0.7,
+  }) as const;
 
 interface Props {
   ticket: Ticket;
@@ -71,93 +123,71 @@ const TicketRowComponent: React.FC<Props> = ({ ticket, onEdit, onDelete }) => {
           params: { id: ticket.id },
         })
       }
-      sx={{ cursor: "pointer" }}
+      sx={ROW_SX}
     >
       <TableCell>
-        <Box
-          sx={{ display: "flex", alignItems: "center", gap: "7px", mb: "4px" }}
-        >
-          <AppTooltip title={t(typeTooltipKeyOf(ticket.type))}>
-            <Box
-              sx={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                color: typeBadgeStyleOf(ticket.type).color,
-                flexShrink: 0,
-              }}
-            >
+        <Box sx={TITLE_CELL_SX}>
+          <AppTooltip title={t(TYPE_LABEL_KEYS[ticket.type])}>
+            <Box sx={typeTileSx(ticket.type, 32)}>
               {typeIconOf(ticket.type)}
             </Box>
           </AppTooltip>
-          <Box
-            component={Link}
-            to={`/tickets/${ticket.id}`}
-            onClick={(e: React.MouseEvent) => e.stopPropagation()}
-            sx={{
-              textDecoration: "none",
-              minWidth: 0,
-              color: "var(--text)",
-              "&:hover": { textDecoration: "none" },
-            }}
-          >
-            <TruncatedText text={ticket.title} fontSize="13px" strong />
+          <Box sx={{ minWidth: 0 }}>
+            <Box
+              component={Link}
+              to={`/tickets/${ticket.id}`}
+              onClick={(e: React.MouseEvent) => e.stopPropagation()}
+              sx={TITLE_LINK_SX}
+            >
+              <TruncatedText text={ticket.title} fontSize="13px" strong />
+            </Box>
+            <Box sx={META_SX}>
+              <Box component="span" sx={REFERENCE_SX}>
+                {ticket.reference}
+              </Box>
+              {ticket.projectName && (
+                <>
+                  <Box component="span" sx={{ color: "var(--border2)" }}>
+                    ·
+                  </Box>
+                  <Box component="span" sx={{ minWidth: 0 }}>
+                    {ticket.projectName}
+                  </Box>
+                </>
+              )}
+            </Box>
           </Box>
         </Box>
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: "8px",
-            fontSize: "11px",
-            color: "var(--muted)",
-            fontFamily: "var(--font-mono)",
-          }}
-        >
-          <Box>{ticket.reference}</Box>
-          {ticket.projectName && (
-            <>
-              <Box sx={{ color: "var(--border2)" }}>·</Box>
-              <Box>{ticket.projectName}</Box>
-            </>
-          )}
-        </Box>
       </TableCell>
 
       <TableCell>
-        <Box sx={TICKET_CELL_TEXT_SX}>
-          {t(priorityLabelKeyOf(ticket.priority))}
-        </Box>
+        <TonePill tone={PRIORITY_TONES[ticket.priority]} dot>
+          {t(PRIORITY_LABEL_KEYS[ticket.priority])}
+        </TonePill>
       </TableCell>
 
       <TableCell>
-        <Box sx={TICKET_CELL_TEXT_SX}>{statusLabel(t, ticket.status)}</Box>
+        <TonePill tone={STATUS_TONES[ticket.status]}>
+          {statusLabel(t, ticket.status)}
+        </TonePill>
       </TableCell>
 
       <TableCell>
         {ticket.assignedToName ? (
-          <Box sx={{ lineHeight: 1.25, color: "var(--text)" }}>
+          <Box sx={ASSIGNEE_SX}>
             <TruncatedText text={ticket.assignedToName} fontSize="13px" />
           </Box>
         ) : (
-          <Box
-            sx={{ fontSize: "13px", lineHeight: 1.25, color: "var(--muted2)" }}
-          >
-            —
+          <Box sx={ASSIGNEE_SX}>
+            <Box sx={{ fontSize: "12.5px", color: "var(--muted)" }}>
+              {t("tickets.list.unassigned")}
+            </Box>
           </Box>
         )}
       </TableCell>
 
       <TableCell align="center">
-        <Box
-          sx={{
-            fontSize: "13px",
-            lineHeight: 1.25,
-            fontFamily: "var(--font-mono)",
-            fontWeight: 500,
-            color: ticket.commentCount > 0 ? "var(--text)" : "var(--muted2)",
-          }}
-        >
+        <Box sx={commentCountSx(ticket.commentCount > 0)}>
           {ticket.commentCount}
         </Box>
       </TableCell>

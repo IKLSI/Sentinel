@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Runtime } from "@/domains/projects/types";
 import { RuntimeEolStatus } from "@/enums";
-import {
-  getDaysLabel,
-  getRuntimeProgress,
-  getRuntimeUrgency,
-} from "@/features/projects/pages/ProjectDetailPage/helpers";
+import { getDaysLabel } from "@/features/projects/pages/ProjectDetailPage/helpers";
 
 const t = (key: string, vars?: Record<string, string | number>) =>
   vars ? `${key}:${JSON.stringify(vars)}` : key;
@@ -24,28 +20,6 @@ const runtime = (overrides: Partial<Runtime>): Runtime => ({
   findingKey: "node.js",
   linkedTicket: null as unknown as Runtime["linkedTicket"],
   ...overrides,
-});
-
-describe("getRuntimeUrgency", () => {
-  it("uses the status assessed by the API", () => {
-    expect(
-      getRuntimeUrgency(runtime({ eolStatus: RuntimeEolStatus.Danger })),
-    ).toBe(RuntimeEolStatus.Danger);
-  });
-
-  it("falls back to unknown for an unexpected status", () => {
-    expect(
-      getRuntimeUrgency(
-        runtime({ eolStatus: "Later" as Runtime["eolStatus"] }),
-      ),
-    ).toBe(RuntimeEolStatus.Unknown);
-  });
-});
-
-describe("getRuntimeProgress", () => {
-  it("uses the progress computed by the API", () => {
-    expect(getRuntimeProgress(runtime({ eolProgressPercent: 80 }))).toBe(80);
-  });
 });
 
 describe("getDaysLabel", () => {

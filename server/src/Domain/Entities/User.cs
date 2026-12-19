@@ -39,9 +39,6 @@ public class User : IEntityWithId
     public bool IsEmailVerified { get; set; } = false;
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime? LastLoginAt { get; set; }
-    public string? RefreshToken { get; set; }
-    public DateTime? RefreshTokenExpiry { get; set; }
-    public string? PreviousRefreshTokenHash { get; set; }
     public int TokenVersion { get; set; }
     public ThemeType Theme { get; set; } = ThemeType.Light;
     public string Language { get; set; } = LanguageValues.Fr;
@@ -50,10 +47,7 @@ public class User : IEntityWithId
 
     public string FullName => PersonName.Format(FirstName, LastName) ?? string.Empty;
 
-    public void RevokeSessions()
-    {
-        RefreshToken = null;
-        RefreshTokenExpiry = null;
-        TokenVersion++;
-    }
+    public ICollection<UserSession> Sessions { get; set; } = new List<UserSession>();
+
+    public void RevokeSessions() => TokenVersion++;
 }

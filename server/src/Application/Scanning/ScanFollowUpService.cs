@@ -9,8 +9,7 @@ namespace Sentinel.Application.Scanning;
 public sealed record ScanFindingsContext(
     bool FindingsReliable,
     DateTime? AlertBaseline,
-    HashSet<Guid> SuppressedVulnerabilityIds,
-    bool ProjectChanged = true);
+    HashSet<Guid> SuppressedVulnerabilityIds);
 
 public class ScanFollowUpService(
     FindingTicketSyncService findingTicketSync,
@@ -31,7 +30,7 @@ public class ScanFollowUpService(
             ticketsChanged = sync?.TicketsChanged == true || ticketsCreated;
         }
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.ScanCompleted,
             entityType: AuditEntityTypes.Project,
             organizationId: project.OrganizationId,

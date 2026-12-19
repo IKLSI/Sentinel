@@ -18,6 +18,7 @@ public sealed class TestScope : IDisposable
         Tickets = new TicketRepository(Context);
         Projects = new ProjectRepository(Context);
         Users = new UserRepository(Context);
+        Sessions = new UserSessionRepository(Context);
         Organizations = new OrganizationRepository(Context);
         Invitations = new UserInvitationRepository(Context);
         AuditLogs = new AuditLogRepository(Context);
@@ -33,6 +34,7 @@ public sealed class TestScope : IDisposable
     public TicketRepository Tickets { get; }
     public ProjectRepository Projects { get; }
     public UserRepository Users { get; }
+    public UserSessionRepository Sessions { get; }
     public OrganizationRepository Organizations { get; }
     public UserInvitationRepository Invitations { get; }
     public AuditLogRepository AuditLogs { get; }

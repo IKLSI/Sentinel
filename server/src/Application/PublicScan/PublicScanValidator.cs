@@ -10,7 +10,7 @@ public class PublicScanValidator : IValidator
     {
         ValidationErrors errors = new ValidationErrors()
             .Required(nameof(model.RepositoryUrl), model.RepositoryUrl, ValidationCodes.ProjectRepositoryUrlInvalid)
-            .MaxLength(nameof(model.RepositoryUrl), model.RepositoryUrl, 500)
+            .MaxLength(nameof(model.RepositoryUrl), model.RepositoryUrl, FieldLengths.RepositoryUrl)
             .HttpUrl(nameof(model.RepositoryUrl), model.RepositoryUrl, ValidationCodes.ProjectRepositoryUrlInvalid);
 
         if (errors.HasErrors)

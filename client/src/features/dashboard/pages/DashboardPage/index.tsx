@@ -2,6 +2,9 @@ import type React from "react";
 import { Suspense, lazy } from "react";
 import Box from "@mui/material/Box";
 import { useI18n } from "@/contexts/I18nContext";
+import { useAuth } from "@/hooks/useAuth";
+import { DashboardGreeting } from "@/features/dashboard/pages/DashboardPage/components/DashboardGreeting";
+import { latestScanAt } from "@/features/dashboard/pages/DashboardPage/helpers";
 import { useDashboard } from "@/domains/dashboard/queries";
 import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
@@ -31,6 +34,7 @@ const VulnerabilityFlowCard = lazy(() =>
 
 export const DashboardPage: React.FC = () => {
   const { t } = useI18n();
+  const { user } = useAuth();
   const { data: stats, error, isLoading, isFetching, refetch } = useDashboard();
 
   useQueryErrorToast(!!error, "dashboard.toast.stats_load_error");
@@ -54,6 +58,10 @@ export const DashboardPage: React.FC = () => {
 
   return (
     <Box sx={DASHBOARD_LAYOUT_SX}>
+      <DashboardGreeting
+        firstName={user?.firstName ?? ""}
+        lastScanAt={latestScanAt(stats.projects) ?? null}
+      />
       <ParkHero overview={stats.overview} />
 
       <Box sx={DASHBOARD_TOP_ROW_SX}>

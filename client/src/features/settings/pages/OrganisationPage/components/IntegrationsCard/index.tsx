@@ -1,5 +1,6 @@
 import type React from "react";
-import { useEffect, useId } from "react";
+import { useEffect, useId, useState } from "react";
+import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
@@ -14,7 +15,11 @@ import {
 import {
   useConnectGithubMutation,
   useConnectGitlabMutation,
+  useDisconnectGithubMutation,
+  useDisconnectGitlabMutation,
 } from "@/domains/settings/mutations";
+
+type IntegrationName = "GitHub" | "GitLab";
 import { useIntegrationSettingsQuery } from "@/domains/settings/queries";
 import { CARD_SX } from "@/helpers/cardSx";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
@@ -39,6 +44,38 @@ export const IntegrationsCard: React.FC = () => {
   const integrations = integrationsQuery.data ?? EMPTY_INTEGRATION_SETTINGS;
   const connectGithubMutation = useConnectGithubMutation();
   const connectGitlabMutation = useConnectGitlabMutation();
+  const disconnectGithubMutation = useDisconnectGithubMutation();
+  const disconnectGitlabMutation = useDisconnectGitlabMutation();
+  const onDisconnectError = useApiErrorToast(
+    "settings.toast.integration_disconnect_error",
+  );
+  const [disconnectTarget, setDisconnectTarget] =
+    useState<IntegrationName | null>(null);
+  const disconnecting =
+    disconnectGithubMutation.isPending || disconnectGitlabMutation.isPending;
+
+  const confirmDisconnect = () => {
+    if (!disconnectTarget) return;
+    const mutation =
+      disconnectTarget === "GitHub"
+        ? disconnectGithubMutation
+        : disconnectGitlabMutation;
+    mutation.mutate(
+      {},
+      {
+        onSuccess: () => {
+          showToast(
+            t("settings.toast.integration_disconnected", {
+              name: disconnectTarget,
+            }),
+            "success",
+          );
+          setDisconnectTarget(null);
+        },
+        onError: onDisconnectError,
+      },
+    );
+  };
 
   const githubForm = useForm<GithubIntegrationFormValues>({
     resolver: zodResolver(githubIntegrationSchema),
@@ -86,7 +123,7 @@ export const IntegrationsCard: React.FC = () => {
 
   return (
     <Box sx={CARD_SX}>
-      <CardHeader label={t("settings.integrations.title")} />
+      <CardHeader label={t("settings.integrations.title")} display />
       <Box
         sx={{
           display: "flex",
@@ -116,6 +153,9 @@ export const IntegrationsCard: React.FC = () => {
           onTokenChange={(value) => githubForm.setValue("token", value)}
           onConnect={handleConnectGithub}
           connecting={connectGithubMutation.isPending}
+          tokenHint={integrations.githubTokenHint}
+          onDisconnect={() => setDisconnectTarget("GitHub")}
+          disconnecting={disconnecting}
         />
 
         <IntegrationRow
@@ -158,6 +198,9 @@ export const IntegrationsCard: React.FC = () => {
           }
           onConnect={handleConnectGitlab}
           connecting={connectGitlabMutation.isPending}
+          tokenHint={integrations.gitlabTokenHint}
+          onDisconnect={() => setDisconnectTarget("GitLab")}
+          disconnecting={disconnecting}
         >
           <FormTextField
             id={gitlabUrlId}
@@ -171,6 +214,20 @@ export const IntegrationsCard: React.FC = () => {
           />
         </IntegrationRow>
       </Box>
+      <DeleteModal
+        open={disconnectTarget !== null}
+        onClose={() => setDisconnectTarget(null)}
+        onConfirm={confirmDisconnect}
+        loading={disconnecting}
+        title={t("settings.integrations.disconnect_title", {
+          name: disconnectTarget ?? "",
+        })}
+        confirmLabel={t("settings.integrations.disconnect")}
+      >
+        {t("settings.integrations.disconnect_body", {
+          name: disconnectTarget ?? "",
+        })}
+      </DeleteModal>
     </Box>
   );
 };

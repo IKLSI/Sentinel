@@ -4,6 +4,7 @@ import { version } from "@/../package.json";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { SessionsCard } from "@/features/users/pages/ProfilePage/components/SessionsCard";
 import { CardHeader } from "@/components/ui/common/CardHeader";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { useT } from "@/contexts/I18nContext";
@@ -24,6 +25,13 @@ const SCROLL_AREA_SX = {
   flexDirection: "column",
   gap: "12px",
   pr: "4px",
+} as const;
+
+const LEGAL_LINKS_SX = {
+  position: "absolute",
+  left: 0,
+  right: 0,
+  bottom: "2px",
 } as const;
 
 const GDPR_ACTION_SX = { minWidth: "160px" } as const;
@@ -86,13 +94,14 @@ export const ProfilePage: React.FC = () => {
   ];
 
   return (
-    <PageContainer sx={{ p: "20px 24px" }}>
+    <PageContainer sx={{ p: "20px 24px", position: "relative" }}>
       <Box sx={SCROLL_AREA_SX}>
         <InfoCard />
         <PreferencesCard />
+        <SessionsCard />
 
         <Box sx={CARD_SX}>
-          <CardHeader label={t("profile.section.gdpr")} />
+          <CardHeader label={t("profile.section.gdpr")} display />
           {gdprRows.map((row, index) => (
             <Box
               key={row.key}
@@ -127,9 +136,9 @@ export const ProfilePage: React.FC = () => {
             </Box>
           ))}
         </Box>
-
-        <LegalLinks tone="app" sx={{ mt: "auto", pt: "8px", pb: "4px" }} />
       </Box>
+
+      <LegalLinks tone="app" sx={LEGAL_LINKS_SX} />
 
       <DeleteAccountModal
         open={deleteDialogOpen}

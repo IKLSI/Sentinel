@@ -8,8 +8,8 @@ export const projectKeys = {
   availableRepos: () => [...projectKeys.all, "available-repos"] as const,
   details: () => [...projectKeys.all, "detail"] as const,
   detail: (id: string) => [...projectKeys.details(), id] as const,
-  dependencies: (id: string) =>
-    [...projectKeys.detail(id), "dependencies"] as const,
+  dependencyLists: () => [...projectKeys.all, "dependencies"] as const,
+  dependencies: (id: string) => [...projectKeys.dependencyLists(), id] as const,
   repositoryOptions: (id: string, branch: string | null) =>
     [...projectKeys.all, "repository-options", id, branch] as const,
 };
@@ -27,3 +27,5 @@ export const SBOM_FORMAT = {
 } as const;
 
 export type SbomFormat = (typeof SBOM_FORMAT)[keyof typeof SBOM_FORMAT];
+
+export const SCAN_FAILED_ERROR_CODE = "errors.scan.failed";

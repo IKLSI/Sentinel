@@ -76,7 +76,7 @@ public class TokenServiceTests
             Role = UserRole.Admin
         };
 
-        string token = svc.GenerateAccessToken(user);
+        string token = svc.GenerateAccessToken(user, Guid.NewGuid());
 
         token.Should().NotBeNullOrEmpty();
         token.Split('.').Should().HaveCount(3); // JWT = header.payload.signature
@@ -95,7 +95,9 @@ public class TokenServiceTests
             TokenVersion = 3
         };
 
-        string token = BuildService().GenerateAccessToken(user);
+        Guid sessionId = Guid.NewGuid();
+
+        string token = BuildService().GenerateAccessToken(user, sessionId);
 
         TokenValidationResult result = await new JsonWebTokenHandler().ValidateTokenAsync(token,
             new TokenValidationParameters
@@ -112,6 +114,7 @@ public class TokenServiceTests
         result.Claims.Should().Contain(JwtRegisteredClaimNames.Sub, user.Id.ToString());
         result.Claims.Should().Contain(ClaimNames.OrganizationId, user.OrganizationId.ToString());
         result.Claims.Should().Contain(ClaimNames.TokenVersion, "3");
+        result.Claims.Should().Contain(ClaimNames.SessionId, sessionId.ToString());
         result.Claims.Should().ContainKey(JwtRegisteredClaimNames.Jti);
         result.Claims.Should().ContainKey(JwtRegisteredClaimNames.Exp);
     }

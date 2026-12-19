@@ -2,16 +2,10 @@ using Serilog.Context;
 
 namespace Sentinel.API.Middleware;
 
-public class CorrelationIdMiddleware
+public class CorrelationIdMiddleware(RequestDelegate next)
 {
     internal const string HeaderName = "X-Correlation-Id";
     private const int MaxCorrelationIdLength = 64;
-    private readonly RequestDelegate _next;
-
-    public CorrelationIdMiddleware(RequestDelegate next)
-    {
-        _next = next;
-    }
 
     public async Task InvokeAsync(HttpContext context)
     {
@@ -35,7 +29,7 @@ public class CorrelationIdMiddleware
         using (LogContext.PushProperty("CorrelationId", correlationId))
         using (LogContext.PushProperty("RequestPath", context.Request.Path.Value))
         {
-            await _next(context);
+            await next(context);
         }
     }
 

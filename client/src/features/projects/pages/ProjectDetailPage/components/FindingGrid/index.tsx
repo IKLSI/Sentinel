@@ -10,9 +10,9 @@ import type { FilterFieldDefinition } from "@/components/ui/forms/FilterBuilder/
 import { SearchInput } from "@/components/ui/forms/SearchInput";
 import { useT } from "@/contexts/I18nContext";
 import type { useGridControls } from "@/hooks/useGridControls";
-import { PAGE_SIZE_OPTIONS } from "@/hooks/usePagination";
 import { GRID_ROW_HEIGHT } from "@/features/projects/pages/ProjectDetailPage/constants";
 import { buildGridFilterLabels } from "@/features/projects/pages/ProjectDetailPage/filters";
+import { pluralKey } from "@/helpers/plural";
 
 interface Props<T> {
   controls: ReturnType<typeof useGridControls<T>>;
@@ -20,7 +20,7 @@ interface Props<T> {
   columns: VirtualTableColumn[];
   getRowId: (row: T) => string;
   renderRow: (row: T, index: number) => React.ReactNode;
-  countKeys: { singular: string; plural: string };
+  countKey: string;
   action?: React.ReactNode;
 }
 
@@ -30,7 +30,7 @@ export function FindingGrid<T>({
   columns,
   getRowId,
   renderRow,
-  countKeys,
+  countKey,
   action,
 }: Props<T>) {
   const t = useT();
@@ -102,11 +102,8 @@ export function FindingGrid<T>({
             total={visibleRows.length}
             onChange={pagination.setPage}
             pageSize={pagination.pageSize}
-            pageSizeOptions={PAGE_SIZE_OPTIONS}
             onPageSizeChange={pagination.setPageSize}
-            countLabel={t(
-              visibleRows.length > 1 ? countKeys.plural : countKeys.singular,
-            )}
+            countLabel={t(pluralKey(countKey, visibleRows.length))}
           />
         }
         renderRow={renderRow}

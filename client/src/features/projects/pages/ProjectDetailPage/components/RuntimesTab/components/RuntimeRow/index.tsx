@@ -12,11 +12,7 @@ import {
   EOL_COLOR,
   RUNTIME_STATUS,
 } from "@/features/projects/pages/ProjectDetailPage/constants";
-import {
-  getDaysLabel,
-  getRuntimeProgress,
-  getRuntimeUrgency,
-} from "@/features/projects/pages/ProjectDetailPage/helpers";
+import { getDaysLabel } from "@/features/projects/pages/ProjectDetailPage/helpers";
 import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
 
 const versionSx = { fontFamily: "var(--font-mono)", fontSize: "11px" } as const;
@@ -51,7 +47,7 @@ const meterFillStyle = {
 } as const;
 
 const daysLabelSx = {
-  fontFamily: "var(--font-mono)",
+  fontVariantNumeric: "tabular-nums",
   fontSize: "11px",
   whiteSpace: "nowrap",
 } as const;
@@ -64,7 +60,7 @@ interface Props {
 
 export const RuntimeRow = memo<Props>(({ runtime, index, locale }) => {
   const t = useT();
-  const urgency = getRuntimeUrgency(runtime);
+  const urgency = runtime.eolStatus;
   const colors = EOL_COLOR[urgency];
   const status = RUNTIME_STATUS[urgency];
   const otherVersions = runtime.versions.filter(
@@ -103,7 +99,7 @@ export const RuntimeRow = memo<Props>(({ runtime, index, locale }) => {
             <span
               style={{
                 ...meterFillStyle,
-                width: `${getRuntimeProgress(runtime)}%`,
+                width: `${runtime.eolProgressPercent}%`,
                 background: colors.stripe,
               }}
             />

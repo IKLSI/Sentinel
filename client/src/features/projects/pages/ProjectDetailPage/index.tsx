@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect, useMemo, useTransition } from "react";
+import { useMemo, useTransition } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -7,7 +7,7 @@ import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import GppBadOutlined from "@mui/icons-material/GppBadOutlined";
 import RocketLaunchOutlined from "@mui/icons-material/RocketLaunchOutlined";
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState";
 import { useT } from "@/contexts/I18nContext";
 import { ROUTES } from "@/constants/routes";
 import { useProjectOverviewQuery } from "@/domains/projects/queries";
@@ -23,6 +23,7 @@ import { VulnerabilitiesTab } from "@/features/projects/pages/ProjectDetailPage/
 import { ProjectDependencies } from "@/features/projects/pages/ProjectDetailPage/components/ProjectDependencies";
 import { RuntimesTab } from "@/features/projects/pages/ProjectDetailPage/components/RuntimesTab";
 import { ProjectTab } from "@/features/projects/pages/ProjectDetailPage/searchParams";
+import { useRescanProject } from "@/features/projects/pages/ProjectDetailPage/hooks";
 import { DeploymentsTab } from "@/features/deployments/components/DeploymentsTab";
 
 const routeApi = getRouteApi("/_authenticated/projects/$id");
@@ -37,24 +38,31 @@ export const ProjectDetailPage: React.FC = () => {
 
   const projectQuery = useProjectOverviewQuery(id);
   const project = projectQuery.data ?? null;
-  const loading = projectQuery.isLoading;
-  const error = projectQuery.isError;
 
-  useQueryErrorToast(error, "tech_health.error.load_failed");
-
-  const loadFailed = error && !project;
-
-  useEffect(() => {
-    if (loadFailed) navigate({ to: ROUTES.PROJECTS });
-  }, [loadFailed, navigate]);
+  const { rescan, rescanning } = useRescanProject(id, project?.name ?? "");
 
   const allVulns = useMemo(
     () => toVulnerabilityRows(project?.vulnerableDependencies ?? []),
     [project],
   );
 
-  if (loading) return <ProjectDetailSkeleton />;
-  if (!project) return null;
+  if (projectQuery.isLoading) return <ProjectDetailSkeleton />;
+  if (!project)
+    return (
+      <PageContainer>
+        <QueryErrorState
+          error={projectQuery.error}
+          onRetry={() => void projectQuery.refetch()}
+          retrying={projectQuery.isFetching}
+          notFound={{
+            title: t("tech_health.detail.not_found_title"),
+            subtitle: t("tech_health.detail.not_found_subtitle"),
+            backTo: ROUTES.PROJECTS,
+            backLabel: t("tech_health.detail.back_to_list"),
+          }}
+        />
+      </PageContainer>
+    );
 
   const eolRuntimes = project.runtimes.filter((r) => r.isEol).length;
 
@@ -63,16 +71,21 @@ export const ProjectDetailPage: React.FC = () => {
       tab: ProjectTab.Vulnerabilities,
       icon: <GppBadOutlined sx={{ fontSize: 16 }} />,
       label: t("tech_health.tab.vulnerabilities"),
+      count: allVulns.length,
+      countTone: allVulns.length > 0 ? "danger" : "neutral",
     },
     {
       tab: ProjectTab.Dependencies,
       icon: <InventoryOutlined sx={{ fontSize: 16 }} />,
       label: t("tech_health.tab.dependencies"),
+      count: project.totalDependencies,
     },
     {
       tab: ProjectTab.Runtimes,
       icon: <StorageOutlined sx={{ fontSize: 16 }} />,
       label: t("tech_health.tab.runtimes"),
+      count: project.runtimes.length,
+      countTone: eolRuntimes > 0 ? "danger" : "neutral",
     },
     ...(project.repositoryUrl
       ? [
@@ -94,6 +107,8 @@ export const ProjectDetailPage: React.FC = () => {
         project={project}
         eolRuntimes={eolRuntimes}
         action={<ProjectActions projectId={project.id} />}
+        onRescan={rescan}
+        rescanning={rescanning}
       />
 
       <TabBar
@@ -122,6 +137,7 @@ export const ProjectDetailPage: React.FC = () => {
           {activeTab === ProjectTab.Vulnerabilities && (
             <VulnerabilitiesTab
               vulns={allVulns}
+              scanFailed={Boolean(project.lastScanError)}
               toolbarAction={
                 <RemediateAllAction
                   projectId={project.id}

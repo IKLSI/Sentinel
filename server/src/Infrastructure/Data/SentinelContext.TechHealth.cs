@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Sentinel.Domain.Entities;
+using Sentinel.Domain.Constants;
 
 namespace Sentinel.Infrastructure.Data;
 
@@ -11,14 +12,14 @@ public partial class SentinelContext
         {
             entity.HasKey(e => e.Id);
             entity.Property<uint>("xmin").HasColumnName("xmin").HasColumnType("xid").ValueGeneratedOnAddOrUpdate().IsConcurrencyToken();
-            entity.Property(e => e.Name).HasMaxLength(200).IsRequired();
+            entity.Property(e => e.Name).HasMaxLength(FieldLengths.ProjectName).IsRequired();
             entity.Property(e => e.RepositoryType).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.ScanFrequency).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.Coverage).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.HealthGrade).HasMaxLength(2);
             entity.Property(e => e.LastScannedCommitSha).HasMaxLength(64);
-            entity.Property(e => e.Branch).HasMaxLength(255);
-            entity.Property(e => e.RepositoryUrl).HasMaxLength(500);
+            entity.Property(e => e.Branch).HasMaxLength(FieldLengths.Branch);
+            entity.Property(e => e.RepositoryUrl).HasMaxLength(FieldLengths.RepositoryUrl);
             entity.Property(e => e.RootPath).HasMaxLength(500);
             entity.Property(e => e.LastScanErrorDetail).HasMaxLength(500);
             entity.Property(e => e.BadgeToken).HasMaxLength(64);
@@ -52,6 +53,7 @@ public partial class SentinelContext
             entity.Property(e => e.Ecosystem).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.Status).HasConversion<string>().HasMaxLength(30);
             entity.HasIndex(e => e.OrganizationId);
+            entity.HasIndex(e => e.Name).HasMethod("gin").HasOperators("gin_trgm_ops");
             entity.HasAlternateKey(e => new { e.Id, e.OrganizationId });
 
             entity.HasOne(e => e.Project)
@@ -140,8 +142,9 @@ public partial class SentinelContext
     {
         modelBuilder.Entity<VulnerabilitySuppression>(entity =>
         {
+            entity.ToTable("VulnerabilitySuppressions");
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.FindingKey).HasMaxLength(500).IsRequired();
+            entity.Property(e => e.FindingKey).HasMaxLength(FieldLengths.FindingKey).IsRequired();
             entity.Property(e => e.Reason).HasConversion<string>().HasMaxLength(30).IsRequired();
             entity.HasIndex(e => new { e.ProjectId, e.FindingKey }).IsUnique();
             entity.HasIndex(e => e.OrganizationId);
@@ -157,6 +160,7 @@ public partial class SentinelContext
     {
         modelBuilder.Entity<VulnerabilityRemediation>(entity =>
         {
+            entity.ToTable("VulnerabilityRemediations");
             entity.HasKey(e => e.Id);
             entity.Property(e => e.BranchName).HasMaxLength(250).IsRequired();
             entity.Property(e => e.Status).HasConversion<string>().HasMaxLength(20).IsRequired();

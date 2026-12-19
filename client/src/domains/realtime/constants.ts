@@ -24,7 +24,12 @@ const reportUnhandledResource = (resource: never): QueryKey[] => {
 };
 
 const affectedProjectDetailKeys = (projectIds?: string[]): QueryKey[] =>
-  projectIds ? projectIds.map(projectKeys.detail) : [projectKeys.details()];
+  projectIds
+    ? projectIds.flatMap((projectId) => [
+        projectKeys.detail(projectId),
+        projectKeys.dependencies(projectId),
+      ])
+    : [projectKeys.details(), projectKeys.dependencyLists()];
 
 export const resolveInvalidatedKeys = ({
   resource,
@@ -38,6 +43,8 @@ export const resolveInvalidatedKeys = ({
       return [
         projectKeys.list(),
         projectKeys.details(),
+        projectKeys.dependencyLists(),
+        ticketKeys.unassignedCriticalCount(),
         DASHBOARD_QUERY_KEY,
         projectKeys.availableRepos(),
         projectKeys.options(),
@@ -49,11 +56,12 @@ export const resolveInvalidatedKeys = ({
         DASHBOARD_QUERY_KEY,
         projectKeys.options(),
         projectKeys.searches(),
-        ...(id ? [projectKeys.detail(id)] : []),
+        ...(id ? [projectKeys.detail(id), projectKeys.dependencies(id)] : []),
       ];
     case REALTIME_RESOURCES.Tickets:
       return [
         ticketKeys.lists(),
+        ticketKeys.unassignedCriticalCount(),
         DASHBOARD_QUERY_KEY,
         projectKeys.list(),
         ...affectedProjectDetailKeys(projectIds),
@@ -61,6 +69,7 @@ export const resolveInvalidatedKeys = ({
     case REALTIME_RESOURCES.Ticket:
       return [
         ticketKeys.lists(),
+        ticketKeys.unassignedCriticalCount(),
         DASHBOARD_QUERY_KEY,
         projectKeys.list(),
         ...affectedProjectDetailKeys(projectIds),
@@ -75,7 +84,12 @@ export const resolveInvalidatedKeys = ({
     case REALTIME_RESOURCES.Jobs:
       return [JOBS_QUERY_KEY];
     case REALTIME_RESOURCES.Users:
-      return [[USERS_QUERY_KEY], ticketKeys.lists(), DASHBOARD_QUERY_KEY];
+      return [
+        [USERS_QUERY_KEY],
+        ticketKeys.lists(),
+        ticketKeys.unassignedCriticalCount(),
+        DASHBOARD_QUERY_KEY,
+      ];
     case REALTIME_RESOURCES.ApiKeys:
       return [API_KEYS_QUERY_KEY];
     case REALTIME_RESOURCES.Organization:

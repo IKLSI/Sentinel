@@ -79,7 +79,7 @@ export const FieldStep: React.FC<Props> = ({
                 <Box
                   component="span"
                   sx={{
-                    fontFamily: "var(--font-mono)",
+                    fontVariantNumeric: "tabular-nums",
                     fontSize: "10px",
                     color: "var(--muted)",
                   }}

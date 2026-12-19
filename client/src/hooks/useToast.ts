@@ -18,7 +18,7 @@ interface ToastAction {
   onExpire?: () => void;
 }
 
-interface ToastState {
+export interface ToastState {
   id: number;
   open: boolean;
   message: string;

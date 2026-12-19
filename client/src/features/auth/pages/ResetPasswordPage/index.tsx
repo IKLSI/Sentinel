@@ -8,7 +8,7 @@ import { useResetPasswordMutation } from "@/domains/auth/mutations";
 import { useT } from "@/contexts/I18nContext";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { ROUTES } from "@/constants/routes";
-import { useTokenPageLifecycle } from "@/features/auth/useTokenPageLifecycle";
+import { useTokenPageLifecycle } from "@/features/auth/hooks/useTokenPageLifecycle";
 import { AuthFormHeader } from "@/features/auth/components/AuthFormHeader";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
 import { AuthShowcase } from "@/features/auth/components/AuthShowcase";

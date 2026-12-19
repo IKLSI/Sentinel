@@ -7,22 +7,15 @@ using Sentinel.API.Options;
 
 namespace Sentinel.API.Middleware;
 
-public class DatabaseConnectionScopeMiddleware
+public class DatabaseConnectionScopeMiddleware(RequestDelegate next, IOptions<DatabaseSettings> options)
 {
-    private readonly RequestDelegate _next;
-    private readonly bool _enabled;
-
-    public DatabaseConnectionScopeMiddleware(RequestDelegate next, IOptions<DatabaseSettings> options)
-    {
-        _next = next;
-        _enabled = options.Value.KeepConnectionOpenPerRequest;
-    }
+    private readonly bool _enabled = options.Value.KeepConnectionOpenPerRequest;
 
     public async Task InvokeAsync(HttpContext context, SentinelContext dbContext)
     {
         if (!_enabled || !IsControllerEndpoint(context))
         {
-            await _next(context);
+            await next(context);
             return;
         }
 
@@ -30,7 +23,7 @@ public class DatabaseConnectionScopeMiddleware
 
         try
         {
-            await _next(context);
+            await next(context);
         }
         finally
         {

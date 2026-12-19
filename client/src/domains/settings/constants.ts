@@ -8,4 +8,6 @@ export const EMPTY_INTEGRATION_SETTINGS = {
   gitlabBaseUrl: DEFAULT_GITLAB_BASE_URL,
   hasGithubToken: false,
   hasGitlabToken: false,
+  githubTokenHint: null,
+  gitlabTokenHint: null,
 } as const;

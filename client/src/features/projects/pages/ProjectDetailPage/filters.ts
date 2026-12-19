@@ -1,4 +1,6 @@
+import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import type { FilterBuilderLabels } from "@/components/ui/forms/FilterBuilder/types";
+import { ecosystemLabel } from "@/constants/ecosystems";
 import type { GridFilterField } from "@/hooks/useGridControls";
 import type {
   Dependency,
@@ -17,13 +19,13 @@ import {
   RUNTIME_STATUS,
   SEV_CONFIG,
 } from "@/features/projects/pages/ProjectDetailPage/constants";
-import { getRuntimeUrgency } from "@/features/projects/pages/ProjectDetailPage/helpers";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import type { Translate } from "@/contexts/I18nContext";
 
 export type VulnerabilityRow = Vulnerability & {
   dependencyName: string;
   dependencyType: string;
+  dependencyVersion: string;
 };
 
 const vulnerabilityRowCache = new WeakMap<Vulnerability, VulnerabilityRow>();
@@ -35,7 +37,8 @@ const toVulnerabilityRow = (
   const cached = vulnerabilityRowCache.get(vulnerability);
   if (
     cached?.dependencyName === dependency.name &&
-    cached.dependencyType === dependency.type
+    cached.dependencyType === dependency.type &&
+    cached.dependencyVersion === dependency.currentVersion
   ) {
     return cached;
   }
@@ -44,6 +47,7 @@ const toVulnerabilityRow = (
     ...vulnerability,
     dependencyName: dependency.name,
     dependencyType: dependency.type,
+    dependencyVersion: dependency.currentVersion,
   };
   vulnerabilityRowCache.set(vulnerability, row);
   return row;
@@ -86,12 +90,6 @@ const distinctOptions = (values: string[]) =>
   [...new Set(values)]
     .sort((a, b) => a.localeCompare(b))
     .map((value) => ({ value, label: value }));
-
-const labelledOptions = <T extends string>(
-  t: Translate,
-  values: T[],
-  config: Record<T, { labelKey: string }>,
-) => values.map((value) => ({ value, label: t(config[value].labelKey) }));
 
 const yesNoOptions = (t: Translate) => [
   { value: BOOLEAN_FILTER_VALUES.yes, label: t("tech_health.filter.yes") },
@@ -165,7 +163,7 @@ export const buildDependencyFilterFields = (
     label: t("tech_health.table.dep.ecosystem"),
     options: distinctOptions(
       dependencies.map((dependency) => dependency.ecosystem),
-    ),
+    ).map((option) => ({ ...option, label: ecosystemLabel(option.value) })),
     valueOf: (dependency) => dependency.ecosystem,
   },
   {
@@ -214,7 +212,7 @@ export const buildRuntimeFilterFields = (
       Object.values(RuntimeEolStatus),
       RUNTIME_STATUS,
     ),
-    valueOf: (runtime) => getRuntimeUrgency(runtime),
+    valueOf: (runtime) => runtime.eolStatus,
   },
 ];
 

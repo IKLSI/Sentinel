@@ -267,14 +267,10 @@ describe("releaseVerdict", () => {
 });
 
 describe("dependencyListRows", () => {
-  it("filters on one group and sorts vulnerable rows first", () => {
+  it("flattens every group and sorts vulnerable rows first", () => {
     const groups = dependencyGroups(comparison);
-    const all = dependencyListRows(groups, null);
+    const all = dependencyListRows(groups);
     expect(all.length).toBe(groups.reduce((n, g) => n + g.rows.length, 0));
-    const first = groups[0];
-    if (!first) throw new Error("no group");
-    const filtered = dependencyListRows(groups, first.key);
-    expect(filtered).toHaveLength(first.rows.length);
     const vulnerableFirst = all.findIndex(
       (row) => row.vulnerabilities.length > 0,
     );

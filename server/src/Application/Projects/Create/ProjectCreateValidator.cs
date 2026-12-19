@@ -11,14 +11,10 @@ public class ProjectCreateValidator : IValidator
     {
         ValidationErrors errors = new ValidationErrors()
             .Required(nameof(model.Name), model.Name, ValidationCodes.ProjectNameRequired)
-            .MaxLength(nameof(model.Name), model.Name, 200, ValidationCodes.ProjectNameMaxLength)
-            .MaxLength(nameof(model.RepositoryUrl), model.RepositoryUrl, 500)
+            .MaxLength(nameof(model.Name), model.Name, FieldLengths.ProjectName, ValidationCodes.ProjectNameMaxLength)
+            .MaxLength(nameof(model.RepositoryUrl), model.RepositoryUrl, FieldLengths.RepositoryUrl)
             .HttpUrl(nameof(model.RepositoryUrl), model.RepositoryUrl,
                 ValidationCodes.ProjectRepositoryUrlInvalid)
-            .Required(nameof(model.RepositoryType), model.RepositoryType,
-                ValidationCodes.ProjectRepositoryTypeInvalid)
-            .ParsableEnum<RepositoryType>(nameof(model.RepositoryType), model.RepositoryType,
-                ValidationCodes.ProjectRepositoryTypeInvalid)
             .Required(nameof(model.ScanFrequency), model.ScanFrequency,
                 ValidationCodes.ProjectScanFrequencyInvalid)
             .ParsableEnum<ScanFrequency>(nameof(model.ScanFrequency), model.ScanFrequency,

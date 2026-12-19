@@ -8,10 +8,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class ProjectRepository : CrudEntityWithIdRepository<Project>, IProjectRepository
+public class ProjectRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<Project>(context), IProjectRepository
 {
-    public ProjectRepository(SentinelContext context) : base(context) { }
-
     public Task<Project?> GetOrDefaultInOrganizationAsync(Guid projectId, Guid organizationId,
         QueryTracking tracking, CancellationToken cancellationToken) =>
         Query(tracking)
@@ -30,13 +29,24 @@ public class ProjectRepository : CrudEntityWithIdRepository<Project>, IProjectRe
         CancellationToken cancellationToken) =>
         await SummariesByHealthRank(organizationId).ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Guid>> ListIdsByHealthRankMatchingAsync(Guid organizationId, string nameTerm,
+        IReadOnlyCollection<Guid> includedProjectIds, CancellationToken cancellationToken) =>
+        await IdsByHealthRankMatching(organizationId, nameTerm, includedProjectIds).ToListAsync(cancellationToken);
+
+    internal IQueryable<Guid> IdsByHealthRankMatching(Guid organizationId, string nameTerm,
+        IReadOnlyCollection<Guid> includedProjectIds)
+    {
+        string pattern = SearchPattern.Like(nameTerm);
+
+        return OrderByHealthRank(Query(QueryTracking.NoTracking)
+                .Where(p => p.OrganizationId == organizationId
+                    && (EF.Functions.ILike(p.Name, pattern) || includedProjectIds.Contains(p.Id))))
+            .Select(p => p.Id);
+    }
+
     internal IQueryable<ProjectSummaryRow> SummariesByHealthRank(Guid organizationId) =>
-        from project in Query(QueryTracking.NoTracking)
-        where project.OrganizationId == organizationId
-        orderby project.InventoryCounts.CriticalVulnerabilities > 0 descending,
-            project.Coverage == ScanCoverage.Covered ? 0 : 1,
-            project.HealthScore,
-            project.Name
+        from project in OrderByHealthRank(Query(QueryTracking.NoTracking)
+            .Where(p => p.OrganizationId == organizationId))
         select new ProjectSummaryRow(
             project.Id,
             project.Name,
@@ -56,6 +66,12 @@ public class ProjectRepository : CrudEntityWithIdRepository<Project>, IProjectRe
             project.InventoryCounts.KnownExploitedVulnerabilities,
             project.Tickets.Count,
             project.TeamsWebhookUrl != null);
+
+    private static IOrderedQueryable<Project> OrderByHealthRank(IQueryable<Project> query) => query
+        .OrderByDescending(p => p.InventoryCounts.CriticalVulnerabilities > 0)
+        .ThenBy(p => p.Coverage == ScanCoverage.Covered ? 0 : 1)
+        .ThenBy(p => p.HealthScore)
+        .ThenBy(p => p.Name);
 
     public async Task<IReadOnlyList<string?>> ListRepositoryUrlsAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
@@ -210,18 +226,61 @@ public class ProjectRepository : CrudEntityWithIdRepository<Project>, IProjectRe
             })
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Project>> ListNextActionGraphsByIdsAsync(Guid organizationId,
+        IReadOnlyCollection<Guid> projectIds, CancellationToken cancellationToken) =>
+        await NextActionGraphsByIds(organizationId, projectIds).ToListAsync(cancellationToken);
+
+    internal IQueryable<Project> NextActionGraphsByIds(Guid organizationId, IReadOnlyCollection<Guid> projectIds) =>
+        Query(QueryTracking.NoTracking)
+            .AsSplitQuery()
+            .Where(p => p.OrganizationId == organizationId && projectIds.Contains(p.Id))
+            .Select(p => new Project
+            {
+                Id = p.Id,
+                OrganizationId = p.OrganizationId,
+                Name = p.Name,
+                LastScanError = p.LastScanError,
+                Coverage = p.Coverage,
+                Dependencies = p.Dependencies
+                    .Where(d => d.Vulnerabilities.Any()
+                        || (d.Status == DependencyStatus.MajorUpdate && d.IsDirect && d.Type == DependencyType.Prod))
+                    .Select(d => new Dependency
+                    {
+                        Id = d.Id,
+                        ProjectId = d.ProjectId,
+                        Name = d.Name,
+                        LatestVersion = d.LatestVersion,
+                        Type = d.Type,
+                        IsDirect = d.IsDirect,
+                        Ecosystem = d.Ecosystem,
+                        Status = d.Status,
+                        Vulnerabilities = d.Vulnerabilities.Select(v => new Vulnerability
+                        {
+                            Id = v.Id,
+                            DependencyId = v.DependencyId,
+                            CveId = v.CveId,
+                            CvssScore = v.CvssScore,
+                            PackageName = v.PackageName,
+                            FixedVersion = v.FixedVersion,
+                            Severity = v.Severity,
+                            EpssScore = v.EpssScore,
+                            IsKnownExploited = v.IsKnownExploited
+                        }).ToList()
+                    }).ToList()
+            });
+
     private static IQueryable<Project> WithHealthDetails(IQueryable<Project> query) => query
         .Include(p => p.Dependencies).ThenInclude(d => d.Vulnerabilities)
         .Include(p => p.Runtimes);
 
-    public Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, DateTime scannedAt,
+    public Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, string? errorDetail, DateTime scannedAt,
         CancellationToken cancellationToken) =>
         Query(QueryTracking.NoTracking)
             .Where(p => p.Id == projectId)
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(p => p.LastScanAt, scannedAt)
                 .SetProperty(p => p.LastScanError, errorCode)
-                .SetProperty(p => p.LastScanErrorDetail, (string?)null), cancellationToken);
+                .SetProperty(p => p.LastScanErrorDetail, errorDetail), cancellationToken);
 
     public Task<int> UpdateInventoryCountsAsync(Guid projectId, ProjectInventoryCounts inventoryCounts,
         CancellationToken cancellationToken) =>

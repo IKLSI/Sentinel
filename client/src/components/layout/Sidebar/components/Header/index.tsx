@@ -1,8 +1,8 @@
 import type React from "react";
-import KeyboardDoubleArrowLeftOutlined from "@mui/icons-material/KeyboardDoubleArrowLeftOutlined";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import ButtonBase from "@mui/material/ButtonBase";
+import SvgIcon from "@mui/material/SvgIcon";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { SentinelLogo } from "@/components/layout/SentinelLogo";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
@@ -76,8 +76,8 @@ export const Header: React.FC<Props> = ({
             onClick={onToggleCollapse}
             sx={{
               p: 0,
-              width: 22,
-              height: 22,
+              width: 28,
+              height: 28,
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
@@ -92,7 +92,20 @@ export const Header: React.FC<Props> = ({
               },
             }}
           >
-            <KeyboardDoubleArrowLeftOutlined sx={{ fontSize: 14 }} />
+            <SvgIcon
+              viewBox="0 0 24 24"
+              sx={{
+                fontSize: 17,
+                fill: "none",
+                stroke: "currentColor",
+                strokeWidth: 1.7,
+                strokeLinecap: "round",
+                strokeLinejoin: "round",
+              }}
+            >
+              <rect x="3" y="4" width="18" height="16" rx="3" />
+              <path d="M9 4v16" />
+            </SvgIcon>
           </IconButton>
         </AppTooltip>
       )}

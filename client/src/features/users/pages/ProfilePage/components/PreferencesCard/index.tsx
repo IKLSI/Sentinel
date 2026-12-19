@@ -87,7 +87,7 @@ export const PreferencesCard: React.FC = () => {
 
   return (
     <Box sx={CARD_SX}>
-      <CardHeader label={t("profile.section.preferences")} />
+      <CardHeader label={t("profile.section.preferences")} display />
 
       <Box
         sx={{

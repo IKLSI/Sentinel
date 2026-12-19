@@ -6,10 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class DependencyRepository : CrudEntityWithIdRepository<Dependency>, IDependencyRepository
+public class DependencyRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<Dependency>(context), IDependencyRepository
 {
-    public DependencyRepository(SentinelContext context) : base(context) { }
-
     public async Task<IReadOnlyList<Dependency>> ListTrackedByProjectAsync(Guid projectId,
         CancellationToken cancellationToken) =>
         await Query(QueryTracking.Tracked)
@@ -56,10 +55,10 @@ public class DependencyRepository : CrudEntityWithIdRepository<Dependency>, IDep
 
     internal IQueryable<DependencyMatchRow> SearchByName(Guid organizationId, string nameTerm, int take)
     {
-        string loweredTerm = nameTerm.ToLowerInvariant();
+        string pattern = SearchPattern.Like(nameTerm);
 
         return Query(QueryTracking.NoTracking)
-            .Where(d => d.OrganizationId == organizationId && d.Name.ToLower().Contains(loweredTerm))
+            .Where(d => d.OrganizationId == organizationId && EF.Functions.ILike(d.Name, pattern))
             .OrderBy(d => d.ProjectId)
             .ThenByDescending(d => d.Status == DependencyStatus.Vulnerable)
             .ThenByDescending(d => d.IsDirect)

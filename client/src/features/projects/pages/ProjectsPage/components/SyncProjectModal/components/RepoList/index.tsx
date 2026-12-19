@@ -1,6 +1,7 @@
 import type React from "react";
 import { useRef } from "react";
 import Box from "@mui/material/Box";
+import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
 import FolderOutlined from "@mui/icons-material/FolderOutlined";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import { useT } from "@/contexts/I18nContext";
@@ -63,13 +64,7 @@ export const RepoList: React.FC<Props> = ({
         overflowY: "auto",
         px: "12px",
         pb: "8px",
-        "&::-webkit-scrollbar-thumb": { background: "var(--border)" },
-        "&:hover::-webkit-scrollbar-thumb": { background: "var(--border2)" },
-        "@supports not selector(::-webkit-scrollbar)": {
-          scrollbarWidth: "thin",
-          scrollbarColor: "var(--border) transparent",
-          "&:hover": { scrollbarColor: "var(--border2) transparent" },
-        },
+        ...SUBTLE_SCROLLBAR_SX,
       }}
     >
       {loading ? (

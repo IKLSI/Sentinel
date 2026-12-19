@@ -1,8 +1,4 @@
 import { RUNTIME_STATUS } from "@/features/projects/pages/ProjectDetailPage/constants";
-import {
-  getRuntimeDaysRemaining,
-  getRuntimeUrgency,
-} from "@/features/projects/pages/ProjectDetailPage/helpers";
 import type { Translate } from "@/contexts/I18nContext";
 import type { Runtime } from "@/domains/projects/types";
 import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable";
@@ -24,14 +20,13 @@ export const DEFAULT_SORT = {
 const NEVER_ASSESSED_RANK = Number.MAX_SAFE_INTEGER;
 
 const daysRank = (runtime: Runtime) =>
-  getRuntimeDaysRemaining(runtime) ?? NEVER_ASSESSED_RANK;
+  runtime.daysRemaining ?? NEVER_ASSESSED_RANK;
 
 export const comparators = {
   [COLUMN_KEYS.runtime]: (a: Runtime, b: Runtime) =>
     a.name.localeCompare(b.name),
   [COLUMN_KEYS.status]: (a: Runtime, b: Runtime) =>
-    RUNTIME_STATUS[getRuntimeUrgency(a)].weight -
-    RUNTIME_STATUS[getRuntimeUrgency(b)].weight,
+    RUNTIME_STATUS[a.eolStatus].weight - RUNTIME_STATUS[b.eolStatus].weight,
   [COLUMN_KEYS.deadline]: (a: Runtime, b: Runtime) => daysRank(a) - daysRank(b),
 };
 

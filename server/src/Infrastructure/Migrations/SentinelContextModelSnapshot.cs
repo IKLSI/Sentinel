@@ -16,7 +16,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216193047_AddProjectTeamsWebhook";
+    public override string LastMigrationId => "20261218161224_AddDependencyNameTrigramIndex";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -208,6 +208,11 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .HasColumnType("character varying(30)");
 
                 b.HasKey("Id");
+
+                var index = b.HasIndex("Name");
+
+                NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
+                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
 
                 b.HasIndex("OrganizationId");
 
@@ -785,17 +790,6 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(255)
                     .HasColumnType("character varying(255)");
 
-                b.Property<string>("PreviousRefreshTokenHash")
-                    .HasMaxLength(128)
-                    .HasColumnType("character varying(128)");
-
-                b.Property<string>("RefreshToken")
-                    .HasMaxLength(128)
-                    .HasColumnType("character varying(128)");
-
-                b.Property<DateTime?>("RefreshTokenExpiry")
-                    .HasColumnType("timestamp with time zone");
-
                 b.Property<string>("Role")
                     .IsRequired()
                     .HasMaxLength(30)
@@ -813,12 +807,6 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("Email")
                     .IsUnique();
-
-                b.HasIndex("PreviousRefreshTokenHash")
-                    .HasFilter("\"PreviousRefreshTokenHash\" IS NOT NULL");
-
-                b.HasIndex("RefreshToken")
-                    .HasFilter("\"RefreshToken\" IS NOT NULL");
 
                 b.HasIndex("OrganizationId", "Email")
                     .IsUnique();
@@ -874,6 +862,59 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .IsUnique();
 
                 b.ToTable("UserInvitations");
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.UserSession", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<DateTime>("CreatedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<DateTime>("ExpiresAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<string>("IpAddress")
+                    .HasMaxLength(64)
+                    .HasColumnType("character varying(64)");
+
+                b.Property<DateTime>("LastUsedAt")
+                    .HasColumnType("timestamp with time zone");
+
+                b.Property<Guid>("OrganizationId")
+                    .HasColumnType("uuid");
+
+                b.Property<string>("PreviousRefreshTokenHash")
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<string>("RefreshTokenHash")
+                    .IsRequired()
+                    .HasMaxLength(128)
+                    .HasColumnType("character varying(128)");
+
+                b.Property<string>("UserAgent")
+                    .HasMaxLength(512)
+                    .HasColumnType("character varying(512)");
+
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("Id");
+
+                b.HasIndex("OrganizationId");
+
+                b.HasIndex("PreviousRefreshTokenHash")
+                    .HasFilter("\"PreviousRefreshTokenHash\" IS NOT NULL");
+
+                b.HasIndex("RefreshTokenHash")
+                    .IsUnique();
+
+                b.HasIndex("UserId");
+
+                b.ToTable("UserSessions");
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.Vulnerability", b =>
@@ -1323,6 +1364,17 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 b.Navigation("Organization");
             });
 
+        modelBuilder.Entity("Sentinel.Domain.Entities.UserSession", b =>
+            {
+                b.HasOne("Sentinel.Domain.Entities.User", "User")
+                    .WithMany("Sessions")
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("User");
+            });
+
         modelBuilder.Entity("Sentinel.Domain.Entities.Vulnerability", b =>
             {
                 b.HasOne("Sentinel.Domain.Entities.Dependency", "Dependency")
@@ -1394,6 +1446,11 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 b.Navigation("Comments");
 
                 b.Navigation("History");
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.User", b =>
+            {
+                b.Navigation("Sessions");
             });
 #pragma warning restore 612, 618
     }

@@ -81,7 +81,7 @@ export const CommentItem: React.FC<Props> = React.memo(function CommentItem({
           background:
             "linear-gradient(140deg, var(--avatar-peer-1) 0%, var(--avatar-peer-2) 100%)",
           color: "#fff",
-          fontFamily: "var(--font-mono)",
+          fontVariantNumeric: "tabular-nums",
           fontWeight: 800,
           fontSize: "11px",
           display: "grid",
@@ -110,7 +110,7 @@ export const CommentItem: React.FC<Props> = React.memo(function CommentItem({
           <Box sx={{ color: DETAIL_PALETTE.chevron, fontSize: "11px" }}>·</Box>
           <Box
             sx={{
-              fontFamily: "var(--font-mono)",
+              fontVariantNumeric: "tabular-nums",
               color: DETAIL_PALETTE.commentTime,
               fontSize: "11px",
             }}

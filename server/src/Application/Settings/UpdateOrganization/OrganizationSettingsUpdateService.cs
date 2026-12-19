@@ -48,13 +48,10 @@ public class OrganizationSettingsUpdateService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Organization));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.OrganizationUpdated,
             entityType: AuditEntityTypes.Organization,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: organizationId,
-            jti: tenant.Jti);
+            entityId: organizationId);
 
         return OrganizationSettingsMapper.ToDto(organization);
     }

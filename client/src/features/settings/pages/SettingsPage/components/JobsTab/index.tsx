@@ -14,14 +14,11 @@ import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import {
   JOBS_GRID_SX,
   JOB_CARD_SX,
-  JOB_SCHEDULE_SLOT_SX,
-  JOB_SCHEDULE_SX,
 } from "@/features/settings/pages/SettingsPage/constants";
 import { PANEL_SX } from "@/helpers/cardSx";
 
 const TECH_HEALTH_SCAN_JOB_ID = "tech-health-scan";
-const SKELETON_CARDS = [0, 1, 2];
-const SKELETON_SCHEDULE = ["last", "next"];
+const SKELETON_CARDS = [0];
 
 export const JobsTab: React.FC = () => {
   const { showToast } = useToast();
@@ -29,7 +26,9 @@ export const JobsTab: React.FC = () => {
   const onTriggerError = useApiErrorToast("settings.jobs.trigger_error");
 
   const jobsQuery = useRecurringJobsQuery();
-  const jobs = jobsQuery.data ?? [];
+  const jobs = (jobsQuery.data ?? []).filter(
+    (job) => job.id === TECH_HEALTH_SCAN_JOB_ID,
+  );
   const loading = jobsQuery.isLoading;
   const triggerScan = useTriggerTechHealthScanMutation();
 
@@ -50,6 +49,12 @@ export const JobsTab: React.FC = () => {
     return val === key ? id : val;
   };
 
+  const jobDescription = (id: string) => {
+    const key = `settings.jobs.description.${id}`;
+    const val = t(key);
+    return val === key ? undefined : val;
+  };
+
   if (loading)
     return (
       <LoadingRegion label={t("settings.jobs.loading")}>
@@ -64,30 +69,10 @@ export const JobsTab: React.FC = () => {
                   width={titleWidthAt(position)}
                   height={16}
                 />
-                <Skeleton
-                  variant="rounded"
-                  width={72}
-                  height={20}
-                  sx={{ borderRadius: "999px" }}
-                />
+                <Skeleton variant="rounded" width="90%" height={12} />
               </Box>
-              <Box sx={JOB_SCHEDULE_SX}>
-                {SKELETON_SCHEDULE.map((slot) => (
-                  <Box
-                    key={slot}
-                    sx={{
-                      ...JOB_SCHEDULE_SLOT_SX,
-                      display: "flex",
-                      flexDirection: "column",
-                      alignItems: "center",
-                      gap: "6px",
-                    }}
-                  >
-                    <Skeleton variant="rounded" width={64} height={10} />
-                    <Skeleton variant="rounded" width={96} height={13} />
-                  </Box>
-                ))}
-              </Box>
+              <Skeleton variant="rounded" height={40} />
+              <Skeleton variant="rounded" height={38} />
             </Box>
           ))}
         </Box>
@@ -122,19 +107,16 @@ export const JobsTab: React.FC = () => {
       }}
     >
       <Box sx={JOBS_GRID_SX}>
-        {jobs.map((job) => {
-          const triggerable = job.id === TECH_HEALTH_SCAN_JOB_ID;
-          return (
-            <JobCard
-              key={job.id}
-              job={job}
-              name={jobName(job.id)}
-              onTrigger={handleTrigger}
-              canTrigger={triggerable}
-              triggering={triggerable && triggerScan.isPending}
-            />
-          );
-        })}
+        {jobs.map((job) => (
+          <JobCard
+            key={job.id}
+            job={job}
+            name={jobName(job.id)}
+            description={jobDescription(job.id)}
+            onTrigger={handleTrigger}
+            triggering={triggerScan.isPending}
+          />
+        ))}
       </Box>
     </Box>
   );

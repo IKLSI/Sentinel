@@ -12,6 +12,7 @@ import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsC
 import { ScanProgressBar } from "@/components/ui/common/feedback/ScanProgressBar";
 import { gradeToneOf } from "@/constants/grades";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { nextActionLabel } from "@/helpers/nextAction";
 import { useT } from "@/contexts/I18nContext";
 import type {
   ProjectSearchMatch,
@@ -20,6 +21,8 @@ import type {
 } from "@/domains/projects/types";
 import { DependencyStatus } from "@/enums";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { pluralKey } from "@/helpers/plural";
+import { NO_VALUE } from "@/constants/display";
 
 interface Props {
   project: ProjectSummary;
@@ -40,11 +43,11 @@ const renderMetricCell = (
   <TableCell size="small" align="center">
     <Box
       sx={{
-        color: emphasized ? accent : "var(--muted2)",
+        color: emphasized ? accent : "var(--muted)",
         fontWeight: emphasized ? 700 : 500,
-        fontSize: "13px",
+        fontSize: "13.5px",
         lineHeight: 1.25,
-        fontFamily: "var(--font-mono)",
+        fontVariantNumeric: "tabular-nums",
       }}
     >
       {value}
@@ -73,7 +76,10 @@ export const ProjectRow: React.FC<Props> = React.memo(
     const navigate = useNavigate();
     const router = useRouter();
     const ticketCount = project.totalTickets;
-    const unscanned = !project.lastScanAt || project.totalDependencies === 0;
+    const unscanned =
+      !project.lastScanAt ||
+      project.totalDependencies === 0 ||
+      Boolean(project.lastScanError);
 
     const renderDependencyMatches = (match: ProjectSearchMatch) => {
       const hiddenCount =
@@ -115,12 +121,20 @@ export const ProjectRow: React.FC<Props> = React.memo(
         return <ScanProgressBar progress={scanProgress} width={84} />;
       if (dependencyMatch && dependencyMatch.dependencies.length > 0)
         return renderDependencyMatches(dependencyMatch);
-      if (!project.lastScanAt) return "—";
-      const unit =
-        project.totalDependencies > 1
-          ? t("projects.dependencies_plural")
-          : t("projects.dependency_singular");
-      return `${project.totalDependencies} ${unit}`;
+      if (!project.lastScanAt) return NO_VALUE;
+      const unit = t(
+        pluralKey("projects.dependencies", project.totalDependencies),
+      );
+      const dependencyCount = `${project.totalDependencies} ${unit}`;
+      if (!project.lastScanError) return dependencyCount;
+      return (
+        <>
+          <Box component="span" sx={{ color: "var(--red)", fontWeight: 600 }}>
+            {t("projects.scan_failed")}
+          </Box>
+          {` · ${dependencyCount}`}
+        </>
+      );
     };
 
     return (
@@ -135,7 +149,11 @@ export const ProjectRow: React.FC<Props> = React.memo(
             params: { id: project.id },
           })
         }
-        sx={{ cursor: "pointer", position: "relative" }}
+        sx={{
+          cursor: "pointer",
+          position: "relative",
+          "& > td": { py: "5px" },
+        }}
       >
         <TableCell size="small" sx={{ fontSize: "12px" }}>
           <Box
@@ -155,10 +173,10 @@ export const ProjectRow: React.FC<Props> = React.memo(
                   display: "block",
                   textDecoration: "none",
                   fontFamily: "inherit",
-                  fontWeight: 600,
+                  fontWeight: 650,
                   color: "var(--text)",
                   fontSize: "13px",
-                  lineHeight: 1.25,
+                  lineHeight: 1.2,
                   letterSpacing: "-0.02em",
                   ...TEXT_ELLIPSIS_SX,
                   "&:hover": { textDecoration: "none" },
@@ -168,7 +186,7 @@ export const ProjectRow: React.FC<Props> = React.memo(
               </Box>
               <Box
                 sx={{
-                  mt: "3px",
+                  mt: "1px",
                   color: "var(--muted2)",
                   fontSize: "11px",
                   display: "flex",
@@ -184,21 +202,39 @@ export const ProjectRow: React.FC<Props> = React.memo(
         </TableCell>
 
         {renderMetricCell(
-          project.healthScore ?? "—",
+          project.healthScore ?? NO_VALUE,
           project.healthScore !== null,
-          gradeToneOf(project.healthGrade)?.color,
+          gradeToneOf(project.healthGrade, null)?.color,
         )}
         {renderMetricCell(
-          unscanned ? "—" : project.totalVulnerabilities,
+          unscanned ? NO_VALUE : project.totalVulnerabilities,
           !unscanned && project.totalVulnerabilities !== 0,
           "var(--orange)",
         )}
         {renderMetricCell(
-          unscanned ? "—" : project.criticalVulnerabilities,
+          unscanned ? NO_VALUE : project.criticalVulnerabilities,
           !unscanned && project.criticalVulnerabilities !== 0,
           "var(--red)",
         )}
         {renderMetricCell(ticketCount, ticketCount > 0, "var(--text)")}
+
+        <TableCell size="small">
+          <Box
+            sx={{
+              fontSize: "13px",
+              color: project.nextAction
+                ? "var(--text-secondary)"
+                : "var(--muted)",
+              ...TEXT_ELLIPSIS_SX,
+            }}
+          >
+            {project.nextAction
+              ? nextActionLabel(t, project.nextAction)
+              : unscanned
+                ? NO_VALUE
+                : t("projects.next_action.none")}
+          </Box>
+        </TableCell>
 
         <TableCell
           align="right"

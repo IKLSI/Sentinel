@@ -1,4 +1,5 @@
 import type React from "react";
+import { ecosystemLabel } from "@/constants/ecosystems";
 import { useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
@@ -70,8 +71,9 @@ const DependencyRowView: React.FC<{
   const added = row.change === DependencyChangeKind.Added;
   const tone = rowStatus(row)?.tone;
   const risky = tone === "var(--red)" || tone === "var(--orange)";
-  const ecosystemLabel =
-    row.ecosystem ?? t("deployments.dependencies.group.runtimes");
+  const groupLabel = row.ecosystem
+    ? ecosystemLabel(row.ecosystem)
+    : t("deployments.dependencies.group.runtimes");
 
   return (
     <TableRow hover>
@@ -97,7 +99,7 @@ const DependencyRowView: React.FC<{
             </Box>
             {showEcosystem && (
               <Box sx={{ fontSize: "11px", color: "var(--muted)" }}>
-                {ecosystemLabel}
+                {groupLabel}
               </Box>
             )}
           </Box>
@@ -202,7 +204,7 @@ export const DependenciesPanel: React.FC<Props> = ({ comparison }) => {
   const [closed, setClosed] = useState<Record<string, boolean>>({});
   const toggle = (key: string) =>
     setClosed((current) => ({ ...current, [key]: !current[key] }));
-  const rows = dependencyListRows(groups, null);
+  const rows = dependencyListRows(groups);
   const hidden = rows.length - DEPENDENCY_PREVIEW_SIZE;
   const visible =
     showAll || hidden <= 0 ? rows : rows.slice(0, DEPENDENCY_PREVIEW_SIZE);

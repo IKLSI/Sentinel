@@ -5,7 +5,30 @@ import ButtonBase from "@mui/material/ButtonBase";
 export interface TabBarItem {
   icon: React.ReactNode;
   label: string;
+  count?: number;
+  countTone?: "neutral" | "danger";
 }
+
+const countSx = (active: boolean, tone: TabBarItem["countTone"]) => {
+  const color =
+    tone === "danger"
+      ? "var(--red)"
+      : active
+        ? "var(--accent)"
+        : "var(--muted2)";
+  return {
+    minWidth: 20,
+    px: "6px",
+    borderRadius: "999px",
+    fontSize: "11px",
+    fontWeight: 700,
+    lineHeight: "18px",
+    textAlign: "center",
+    fontVariantNumeric: "tabular-nums",
+    color,
+    background: `color-mix(in srgb, ${color} 10%, transparent)`,
+  } as const;
+};
 
 interface Props {
   tabs: TabBarItem[];
@@ -66,6 +89,11 @@ export const TabBar: React.FC<Props> = ({ tabs, active, onChange }) => (
             {tab.icon}
           </Box>
           {tab.label}
+          {tab.count !== undefined && (
+            <Box component="span" sx={countSx(isActive, tab.countTone)}>
+              {tab.count}
+            </Box>
+          )}
         </ButtonBase>
       );
     })}

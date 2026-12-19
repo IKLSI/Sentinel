@@ -26,6 +26,11 @@ public abstract class BaseController : ControllerBase
         _ => ToErrorResult(result)
     };
 
+    protected ActionResult ToCreatedResult<T>(Result<T> result, string actionName, object routeValues) =>
+        result.IsSuccess
+            ? CreatedAtAction(actionName, routeValues, result.Value)
+            : ToActionResult(result);
+
     protected ActionResult ToFileResult(Result<FileDownload> result) => result.IsSuccess
         ? File(result.Value!.Content, result.Value.ContentType, result.Value.FileName)
         : ToErrorResult(result);
@@ -49,23 +54,19 @@ public abstract class BaseController : ControllerBase
     private ActionResult ToErrorResult(Result result) => result.Status switch
     {
         ResultStatus.Invalid => BadRequest(BuildValidationError(result)),
-        ResultStatus.NotFound => result.Code == null
-            ? NotFound()
-            : NotFound(BuildError(result, StatusCodes.Status404NotFound)),
-        ResultStatus.Unauthorized => result.Code == null
-            ? Unauthorized()
-            : Unauthorized(BuildError(result, StatusCodes.Status401Unauthorized)),
-        ResultStatus.Forbidden => result.Code == null
-            ? Forbid()
-            : StatusCode(StatusCodes.Status403Forbidden, BuildError(result, StatusCodes.Status403Forbidden)),
-        ResultStatus.Conflict => Conflict(BuildError(result, StatusCodes.Status409Conflict)),
+        ResultStatus.NotFound => NotFound(BuildError(result, StatusCodes.Status404NotFound, ErrorCodes.NotFound)),
+        ResultStatus.Unauthorized =>
+            Unauthorized(BuildError(result, StatusCodes.Status401Unauthorized, ErrorCodes.Unauthorized)),
+        ResultStatus.Forbidden => StatusCode(StatusCodes.Status403Forbidden,
+            BuildError(result, StatusCodes.Status403Forbidden, ErrorCodes.Forbidden)),
+        ResultStatus.Conflict => Conflict(BuildError(result, StatusCodes.Status409Conflict, ErrorCodes.Unexpected)),
         _ => result.Code == null
             ? BadRequest()
-            : BadRequest(BuildError(result, StatusCodes.Status400BadRequest))
+            : BadRequest(BuildError(result, StatusCodes.Status400BadRequest, ErrorCodes.Unexpected))
     };
 
-    private static ApiErrorResponse BuildError(Result result, int status) =>
-        new() { Code = result.Code ?? ErrorCodes.Unexpected, Status = status, Params = result.Params };
+    private static ApiErrorResponse BuildError(Result result, int status, string fallbackCode) =>
+        new() { Code = result.Code ?? fallbackCode, Status = status, Params = result.Params };
 
     private static ApiValidationErrorResponse BuildValidationError(Result result) => new()
     {

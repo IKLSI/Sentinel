@@ -49,13 +49,10 @@ public class ProjectCreateService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Projects));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ProjectCreated,
             entityType: AuditEntityTypes.Project,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: project.Id,
-            jti: tenant.Jti);
+            entityId: project.Id);
 
         return Result<ProjectDto>.Success(ProjectMapper.ToDto(project));
     }

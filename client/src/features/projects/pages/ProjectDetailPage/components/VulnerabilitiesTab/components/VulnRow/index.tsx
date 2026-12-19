@@ -8,8 +8,8 @@ import { NO_VALUE } from "@/constants/display";
 import { type Translate, useT } from "@/contexts/I18nContext";
 import { FindingKind } from "@/enums";
 import { SEVERITY_REASON_LABEL_KEYS } from "@/features/projects/pages/ProjectDetailPage/constants";
+import { formatPercent } from "@/formatters/number";
 import {
-  formatPercent,
   riskConfigOf,
   vulnerabilityReferenceUrl,
 } from "@/features/projects/pages/ProjectDetailPage/helpers";
@@ -33,12 +33,25 @@ const referenceSx = {
 } as const;
 
 const scoreSx = {
-  fontFamily: "var(--font-mono)",
+  fontVariantNumeric: "tabular-nums",
   fontSize: "11px",
   color: "var(--text)",
 } as const;
 
 const referencesSx = { display: "flex", alignItems: "center", gap: "6px" };
+
+const versionSx = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "6px",
+  whiteSpace: "nowrap",
+} as const;
+
+const currentVersionSx = { color: "var(--muted)" } as const;
+
+const versionArrowSx = { color: "var(--muted2)" } as const;
+
+const fixedVersionSx = { color: "var(--green)", fontWeight: 600 } as const;
 
 const RISK_LEVELS = [1, 2, 3, 4] as const;
 
@@ -167,8 +180,21 @@ export const VulnRow = memo<{
           </Box>
         </Box>
       </TD>
-      <TD mono muted>
-        {vuln.fixedVersion ?? NO_VALUE}
+      <TD mono>
+        <Box component="span" sx={versionSx}>
+          <Box component="span" sx={currentVersionSx}>
+            {vuln.dependencyVersion}
+          </Box>
+          <Box component="span" sx={versionArrowSx}>
+            →
+          </Box>
+          <Box
+            component="span"
+            sx={vuln.fixedVersion ? fixedVersionSx : currentVersionSx}
+          >
+            {vuln.fixedVersion ?? NO_VALUE}
+          </Box>
+        </Box>
       </TD>
       <TD align="center">
         <FindingTicketCell

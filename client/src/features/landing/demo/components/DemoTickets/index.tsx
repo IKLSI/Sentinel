@@ -1,6 +1,5 @@
 import type React from "react";
 import { useMemo, useState } from "react";
-import Box from "@mui/material/Box";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
@@ -20,7 +19,8 @@ import {
   TicketsTable,
   type SortState,
 } from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
-import { PANEL_SX } from "@/helpers/cardSx";
+import { ListPanel } from "@/components/ui/common/ListPanel";
+import { pluralKey } from "@/helpers/plural";
 
 const FIRST_PAGE = 1;
 
@@ -52,20 +52,9 @@ export const DemoTickets: React.FC = () => {
         onCriterionChange={setCriterion}
         users={DEMO_USERS}
         projects={DEMO_PROJECT_OPTIONS}
-        onCreate={noop}
-        onExport={noop}
-        exporting={false}
       />
 
-      <Box
-        sx={{
-          ...PANEL_SX,
-          overflow: "hidden",
-          flex: 1,
-          display: "flex",
-          flexDirection: "column",
-        }}
-      >
+      <ListPanel>
         <TicketsTable
           tickets={tickets}
           sort={sort}
@@ -80,13 +69,9 @@ export const DemoTickets: React.FC = () => {
           totalPages={hasFiltersApplied ? FIRST_PAGE : DEMO_TICKETS_TOTAL_PAGES}
           total={total}
           onChange={noop}
-          countLabel={
-            total > 1
-              ? t("tickets.list.count_plural")
-              : t("tickets.list.count_singular")
-          }
+          countLabel={t(pluralKey("tickets.list.count", total))}
         />
-      </Box>
+      </ListPanel>
     </PageContainer>
   );
 };

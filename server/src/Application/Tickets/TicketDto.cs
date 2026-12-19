@@ -1,5 +1,4 @@
 using Sentinel.Domain.Entities;
-using Sentinel.Application.Common.Contracts;
 namespace Sentinel.Application.Tickets;
 
 public class TicketDto
@@ -10,12 +9,9 @@ public class TicketDto
     public string? ProjectName { get; set; }
     public string Title { get; set; } = string.Empty;
     public string Description { get; set; } = string.Empty;
-    [EnumValues(typeof(TicketPriority), lowercase: true)]
-    public string Priority { get; set; } = string.Empty;
-    [EnumValues(typeof(TicketType), lowercase: true)]
-    public string Type { get; set; } = string.Empty;
-    [EnumValues(typeof(TicketStatus), lowercase: true)]
-    public string Status { get; set; } = string.Empty;
+    public TicketPriority Priority { get; set; }
+    public TicketType Type { get; set; }
+    public TicketStatus Status { get; set; }
     public Guid? AssignedToId { get; set; }
     public string? AssignedToName { get; set; }
     public string CreatedByName { get; set; } = string.Empty;
@@ -23,6 +19,7 @@ public class TicketDto
     public int CommentCount { get; set; }
     public string? FindingKind { get; set; }
     public string? FindingKey { get; set; }
+    public TicketFindingDto? Finding { get; set; }
     public List<TicketCommentDto> Comments { get; set; } = new();
     public List<TicketHistoryDto> History { get; set; } = new();
 }
@@ -40,6 +37,14 @@ public class TicketHistoryDto
 {
     public Guid Id { get; set; }
     public string UserName { get; set; } = string.Empty;
+    public TicketHistoryKind Kind { get; set; }
+    public TicketStatus? FromStatus { get; set; }
+    public TicketStatus? ToStatus { get; set; }
+    public TicketPriority? FromPriority { get; set; }
+    public TicketPriority? ToPriority { get; set; }
+    public TicketType? FromType { get; set; }
+    public TicketType? ToType { get; set; }
+    public string? AssigneeName { get; set; }
     public string Field { get; set; } = string.Empty;
     public string? OldValue { get; set; }
     public string? NewValue { get; set; }

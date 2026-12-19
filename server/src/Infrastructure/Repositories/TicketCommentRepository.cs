@@ -6,10 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class TicketCommentRepository : CrudEntityWithIdRepository<TicketComment>, ITicketCommentRepository
+public class TicketCommentRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<TicketComment>(context), ITicketCommentRepository
 {
-    public TicketCommentRepository(SentinelContext context) : base(context) { }
-
     public Task<TicketComment?> GetOrDefaultInTicketAsync(Guid commentId, Guid ticketId, QueryTracking tracking,
         CancellationToken cancellationToken) =>
         Query(tracking)

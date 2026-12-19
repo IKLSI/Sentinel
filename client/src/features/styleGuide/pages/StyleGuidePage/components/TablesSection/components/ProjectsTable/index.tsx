@@ -60,7 +60,7 @@ export const ProjectsTable: React.FC = () => {
     {
       key: "score",
       value: project.score,
-      color: gradeToneOf(project.grade)?.color,
+      color: gradeToneOf(project.grade, null)?.color,
     },
     { key: "critical", value: project.critical, color: "var(--red)" },
     { key: "total", value: project.total, color: "var(--orange)" },

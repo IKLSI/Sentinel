@@ -1,5 +1,6 @@
 import type React from "react";
 import Box from "@mui/material/Box";
+import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
 
 interface Props {
   title: string;
@@ -34,12 +35,13 @@ export const DashboardCard: React.FC<Props> = ({
       sx={{
         display: "flex",
         justifyContent: "space-between",
-        alignItems: "baseline",
+        alignItems: "center",
         gap: "12px",
+        minHeight: "43px",
         mx: "-20px",
         px: "20px",
-        pb: "12px",
-        mb: "10px",
+        pb: "14px",
+        mb: "12px",
         borderBottom: "1px solid var(--border)",
         flexShrink: 0,
       }}
@@ -49,7 +51,7 @@ export const DashboardCard: React.FC<Props> = ({
         sx={{
           m: 0,
           minWidth: 0,
-          typography: "cardTitle",
+          typography: "displayTitle",
           color: "var(--text)",
         }}
       >
@@ -67,13 +69,7 @@ export const DashboardCard: React.FC<Props> = ({
         pr: "14px",
         overflowY: scrollable ? "auto" : "hidden",
         overflowX: "hidden",
-        "&::-webkit-scrollbar-thumb": { background: "var(--border)" },
-        "&:hover::-webkit-scrollbar-thumb": { background: "var(--border2)" },
-        "@supports not selector(::-webkit-scrollbar)": {
-          scrollbarWidth: "thin",
-          scrollbarColor: "var(--border) transparent",
-          "&:hover": { scrollbarColor: "var(--border2) transparent" },
-        },
+        ...SUBTLE_SCROLLBAR_SX,
       }}
     >
       {children}

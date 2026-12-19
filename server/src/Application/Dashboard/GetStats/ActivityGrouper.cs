@@ -2,7 +2,7 @@ namespace Sentinel.Application.Dashboard.GetStats;
 
 public static class ActivityGrouper
 {
-    private static readonly string[] GroupableTypes = ["created", "resolved"];
+    private static readonly string[] GroupableTypes = [ActivityTypes.Created, ActivityTypes.Resolved];
 
     public static List<ActivityItemDto> Group(IReadOnlyList<ActivityItemDto> orderedItems)
     {

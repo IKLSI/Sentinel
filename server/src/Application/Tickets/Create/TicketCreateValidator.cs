@@ -10,7 +10,7 @@ public class TicketCreateValidator : IValidator
     {
         ValidationErrors errors = new ValidationErrors()
             .Required(nameof(model.Title), model.Title, ValidationCodes.TicketTitleRequired)
-            .MaxLength(nameof(model.Title), model.Title, 500, ValidationCodes.TicketTitleMaxLength)
+            .MaxLength(nameof(model.Title), model.Title, FieldLengths.TicketTitle, ValidationCodes.TicketTitleMaxLength)
             .MaxLength(nameof(model.Description), model.Description, 10000,
                 ValidationCodes.TicketDescriptionMaxLength)
             .DefinedEnum(nameof(model.Priority), model.Priority, ValidationCodes.TicketPriorityInvalid)

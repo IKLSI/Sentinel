@@ -18,17 +18,12 @@ public sealed class FindingTicketDraftBuilder(ILocalizer localizer, string cultu
         {
             ["reference"] = reference,
             ["package"] = dependency.Name,
-            ["ecosystem"] = dependency.Ecosystem.ToString(),
-            ["version"] = dependency.CurrentVersion,
-            ["fixedVersion"] = vulnerability.FixedVersion ?? Unknown(),
-            ["cvss"] = vulnerability.CvssScore.ToString("0.0", CultureInfo.InvariantCulture),
-            ["severity"] = vulnerability.Severity.ToString(),
-            ["summary"] = vulnerability.Description
+            ["version"] = dependency.CurrentVersion
         };
 
         return new FindingTicketDraft(
             Title("tickets.finding_draft.vulnerability_title", parameters),
-            localizer.Get(culture, "tickets.finding_draft.vulnerability_description", parameters),
+            vulnerability.Description.Trim(),
             VulnerabilityRiskCalculator.IsActivelyThreatened(vulnerability)
                 ? TicketPriority.Critical
                 : PriorityOf(vulnerability.Severity),

@@ -9,14 +9,11 @@ namespace Sentinel.Application.Projects.Update;
 
 public partial class ProjectUpdateValidator : IValidator
 {
-    private const int BranchMaxLength = 255;
-
     public Task<Result> ValidateAsync(UpdateProjectDto model, CancellationToken cancellationToken)
     {
         ValidationErrors errors = new ValidationErrors()
             .Required(nameof(model.ScanFrequency), model.ScanFrequency,
                 ValidationCodes.ProjectScanFrequencyInvalid)
-            .MaxLength(nameof(model.ScanFrequency), model.ScanFrequency, 50)
             .ParsableEnum<ScanFrequency>(nameof(model.ScanFrequency), model.ScanFrequency,
                 ValidationCodes.ProjectScanFrequencyInvalid);
 
@@ -31,7 +28,7 @@ public partial class ProjectUpdateValidator : IValidator
 
     private static bool IsValidBranch(string? branch) =>
         string.IsNullOrWhiteSpace(branch)
-        || (branch.Trim().Length <= BranchMaxLength
+        || (branch.Trim().Length <= FieldLengths.Branch
             && BranchRegex().IsMatch(branch.Trim())
             && !branch.Contains("..", StringComparison.Ordinal));
 

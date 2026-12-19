@@ -15,6 +15,7 @@ import {
 } from "@/features/legal/constants";
 import type { LegalSection } from "@/features/legal/types";
 import { useActiveSection } from "@/hooks/useActiveSection";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useToast } from "@/hooks/useToast";
 
 interface Props {
@@ -30,6 +31,7 @@ export const LegalDocument: React.FC<Props> = ({
 }) => {
   const t = useT();
   const { showToast } = useToast();
+  const { copy } = useCopyToClipboard();
   const sectionIds = useMemo(
     () => sections.map((section) => section.id),
     [sections],
@@ -37,14 +39,11 @@ export const LegalDocument: React.FC<Props> = ({
   const activeId = useActiveSection(sectionIds, LEGAL_SCROLL_OFFSET + 20);
 
   const copyAnchor = useCallback(
-    (id: string) => {
+    async (id: string) => {
       const url = `${window.location.origin}${window.location.pathname}#${id}`;
-      navigator.clipboard
-        ?.writeText(url)
-        .then(() => showToast(t("legal.shell.link_copied"), "success"))
-        .catch(() => undefined);
+      if (await copy(url)) showToast(t("legal.shell.link_copied"), "success");
     },
-    [showToast, t],
+    [copy, showToast, t],
   );
 
   return (

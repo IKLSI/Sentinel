@@ -57,13 +57,10 @@ public class TicketAddCommentService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.TicketActivity, ticketId));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.CommentAdded,
             entityType: AuditEntityTypes.TicketComment,
-            organizationId: organizationId,
-            userId: userId,
-            entityId: comment.Id,
-            jti: tenant.Jti);
+            entityId: comment.Id);
 
         string? authorName = await userRepository.GetFullNameOrDefaultAsync(userId, cancellationToken);
 

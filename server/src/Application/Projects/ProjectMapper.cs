@@ -102,7 +102,7 @@ public static class ProjectMapper
                     {
                         Id = row.TicketId,
                         Reference = TicketReference.For(row.Number),
-                        Status = row.Status.ToString().ToLower()
+                        Status = row.Status
                     })
                     .First());
 

@@ -1,2 +1,2 @@
 export const pluralKey = (base: string, count: number) =>
-  `${base}_${count === 1 ? "one" : "other"}`;
+  `${base}_${Math.abs(count) < 2 ? "one" : "other"}`;

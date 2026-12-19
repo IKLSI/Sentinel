@@ -5,32 +5,34 @@ import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/consta
 interface Props {
   icon: React.ReactNode;
   label: string;
-  my?: string;
+  spaced?: boolean;
 }
 
-export const SectionDivider: React.FC<Props> = ({ icon, label, my }) => (
+const LABEL_SX = {
+  display: "inline-flex",
+  alignItems: "center",
+  gap: "7px",
+  fontFamily: "var(--font-ui)",
+  fontSize: "10.5px",
+  fontWeight: 700,
+  letterSpacing: "0.09em",
+  textTransform: "uppercase",
+  color: DETAIL_PALETTE.sectionLabel,
+  whiteSpace: "nowrap",
+  "& svg": { fontSize: 15, color: "var(--muted)" },
+} as const;
+
+export const SectionDivider: React.FC<Props> = ({ icon, label, spaced }) => (
   <Box
     sx={{
       display: "flex",
       alignItems: "center",
-      gap: "14px",
-      mb: my ? 0 : "22px",
-      my,
+      gap: "12px",
+      mt: spaced ? "32px" : "28px",
+      mb: spaced ? "20px" : "14px",
     }}
   >
-    <Box
-      sx={{ flex: 1, height: "1px", background: DETAIL_PALETTE.sectionDivider }}
-    />
-    <Box
-      sx={{
-        display: "inline-flex",
-        alignItems: "center",
-        gap: "6px",
-        typography: "label",
-        color: DETAIL_PALETTE.sectionLabel,
-        whiteSpace: "nowrap",
-      }}
-    >
+    <Box sx={LABEL_SX}>
       {icon}
       {label}
     </Box>

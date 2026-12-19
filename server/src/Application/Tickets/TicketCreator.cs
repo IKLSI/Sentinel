@@ -11,6 +11,7 @@ namespace Sentinel.Application.Tickets;
 
 public class TicketCreator(
     ITicketRepository ticketRepository,
+    TicketDetailLoader detailLoader,
     IOrganizationRepository organizationRepository,
     ICommitScopeFactory commitScopeFactory,
     IAuditLogService auditLog,
@@ -21,6 +22,8 @@ public class TicketCreator(
 
     public async Task InsertAsync(Ticket ticket, CancellationToken cancellationToken)
     {
+        TicketQueries.RecordCreation(ticket);
+
         await commitScopeFactory.ExecuteInTransactionAsync(async token =>
         {
             ticket.Number = await organizationRepository.AllocateTicketNumbersAsync(ticket.OrganizationId, 1, token);
@@ -30,7 +33,7 @@ public class TicketCreator(
 
     public async Task<Result<TicketDto>> AuditAndLoadAsync(Ticket ticket, CancellationToken cancellationToken)
     {
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.TicketCreated,
             entityType: AuditEntityTypes.Ticket,
             organizationId: ticket.OrganizationId,
@@ -43,8 +46,8 @@ public class TicketCreator(
 
     public async Task<Result<TicketDto>> LoadDtoAsync(Guid ticketId, CancellationToken cancellationToken)
     {
-        TicketDetailRow? ticket = await ticketRepository.GetOrDefaultDetailAsync(ticketId, cancellationToken);
+        TicketDto? ticket = await detailLoader.LoadOrDefaultAsync(ticketId, cancellationToken);
 
-        return Result<TicketDto>.Success(TicketMapper.ToDto(ticket!));
+        return Result<TicketDto>.Success(ticket!);
     }
 }

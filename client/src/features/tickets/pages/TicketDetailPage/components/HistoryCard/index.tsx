@@ -60,7 +60,7 @@ export const HistoryCard: React.FC<Props> = ({ ticket }) => {
               new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
           )
           .map((h) => {
-            const event = historyPresentation(h, t, ticket);
+            const event = historyPresentation(h, t);
             return (
               <Box
                 key={h.id}
@@ -96,7 +96,7 @@ export const HistoryCard: React.FC<Props> = ({ ticket }) => {
                   </Box>
                   <Box
                     sx={{
-                      fontFamily: "var(--font-mono)",
+                      fontVariantNumeric: "tabular-nums",
                       fontSize: "10px",
                       color: DETAIL_PALETTE.historySub,
                       mt: "4px",

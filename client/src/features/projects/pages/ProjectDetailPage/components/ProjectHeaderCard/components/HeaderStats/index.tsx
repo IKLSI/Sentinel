@@ -7,6 +7,7 @@ import StorageOutlined from "@mui/icons-material/StorageOutlined";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectHeader } from "@/domains/projects/types";
 import { isCovered } from "@/formatters/coverage";
+import { NO_VALUE } from "@/constants/display";
 
 interface Props {
   project: ProjectHeader;
@@ -89,7 +90,7 @@ export const HeaderStats: React.FC<Props> = ({ project, eolRuntimes }) => {
               color: covered ? (s.alert ?? "var(--text)") : "var(--muted)",
             }}
           >
-            {covered ? s.value : "—"}
+            {covered ? s.value : NO_VALUE}
           </Box>
         </Box>
       ))}

@@ -16,7 +16,8 @@ public sealed record InventoryAcquisition(
     bool InventoryReplaced,
     InventoryGap? Gap,
     bool KeepExistingInventory,
-    string? ScannedCommitSha)
+    string? ScannedCommitSha,
+    string? ScanErrorDetail = null)
 {
     public static readonly InventoryAcquisition NotScanned = new(false, null, 0, false, false, null, false, null);
 
@@ -72,7 +73,7 @@ public class ProjectInventoryAcquirer(
                 cancellationToken);
 
             return new InventoryAcquisition(true, outcome.Error, outcome.ManifestsRead, false, true,
-                outcome.Gap, false, outcome.IsComplete ? headCommitSha : null);
+                outcome.Gap, false, outcome.IsComplete ? headCommitSha : null, outcome.ErrorDetail);
         }
         else if (outcome.Error != null)
         {
@@ -85,6 +86,6 @@ public class ProjectInventoryAcquirer(
         }
 
         return new InventoryAcquisition(true, outcome.Error, outcome.ManifestsRead, false, false,
-            outcome.Gap, keepExistingInventory, null);
+            outcome.Gap, keepExistingInventory, null, outcome.ErrorDetail);
     }
 }

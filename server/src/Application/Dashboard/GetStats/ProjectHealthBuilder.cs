@@ -53,7 +53,7 @@ public static class ProjectHealthBuilder
                 CountOpenVulnerabilities(project, suppressedIds, VulnerabilitySeverity.Critical),
             HighVulnerabilityCount = CountOpenVulnerabilities(project, suppressedIds, VulnerabilitySeverity.High),
             EolRuntimeCount = RuntimeGrouping.ByName(project.Runtimes).Count(FindingRules.IsEol),
-            NextAction = NextActionResolver.Resolve(project, projectTickets, deadlines),
+            NextAction = NextActionResolver.Resolve(project, projectTickets, deadlines, suppressedIds),
         };
     }
 

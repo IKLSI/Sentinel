@@ -1,15 +1,47 @@
 import type { components } from "@/types/api.gen";
-import type { SortDirection, TicketSortField } from "@/enums";
+import type {
+  SortDirection,
+  TicketPriority,
+  TicketSortField,
+  TicketStatus,
+  TicketType,
+} from "@/enums";
 
-export type Ticket = components["schemas"]["TicketDto"];
+export type TicketFinding = components["schemas"]["TicketFindingDto"];
+
+export type Ticket = Omit<
+  components["schemas"]["TicketDto"],
+  "finding" | "history"
+> & {
+  finding: TicketFinding | null;
+  history: TicketHistory[];
+};
 
 export type TicketComment = components["schemas"]["TicketCommentDto"];
 
-export type TicketHistory = components["schemas"]["TicketHistoryDto"];
+export type TicketHistory = Omit<
+  components["schemas"]["TicketHistoryDto"],
+  | "fromStatus"
+  | "toStatus"
+  | "fromPriority"
+  | "toPriority"
+  | "fromType"
+  | "toType"
+> & {
+  fromStatus: TicketStatus | null;
+  toStatus: TicketStatus | null;
+  fromPriority: TicketPriority | null;
+  toPriority: TicketPriority | null;
+  fromType: TicketType | null;
+  toType: TicketType | null;
+};
 
 export type TicketAttachment = components["schemas"]["TicketAttachmentDto"];
 
 export type TicketPagedResult = components["schemas"]["TicketDtoPagedResult"];
+
+export type UnassignedCriticalTicketCount =
+  components["schemas"]["UnassignedCriticalTicketCountDto"];
 
 export type CreateTicket = components["schemas"]["CreateTicketDto"];
 

@@ -4,13 +4,20 @@ import type {
 } from "@/components/ui/forms/FilterBuilder/types";
 import type { ProjectOption } from "@/domains/projects/types";
 import type { UserOption } from "@/domains/users/types";
-import { TicketPriority, TicketType } from "@/enums";
-import { TICKET_STATUSES, statusLabelKeys } from "@/features/tickets/constants";
+import {
+  PRIORITY_LABEL_KEYS,
+  TICKET_PRIORITIES,
+  TICKET_STATUSES,
+  TICKET_TYPES,
+  TYPE_LABEL_KEYS,
+  STATUS_LABEL_KEYS,
+} from "@/constants/tickets";
 import {
   TICKET_FILTER_FIELDS,
   UNSET_FILTER_VALUE,
 } from "@/features/tickets/pages/TicketsPage/filterParams";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
+import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import type { Translate } from "@/contexts/I18nContext";
 
 export const buildTicketFilterFields = (
@@ -21,26 +28,17 @@ export const buildTicketFilterFields = (
   {
     key: TICKET_FILTER_FIELDS.priority,
     label: t("tickets.list.filter_priority"),
-    options: Object.values(TicketPriority).map((priority) => ({
-      value: priority,
-      label: t(`tickets.list.priority_${priority}`),
-    })),
+    options: labelledOptions(t, TICKET_PRIORITIES, PRIORITY_LABEL_KEYS),
   },
   {
     key: TICKET_FILTER_FIELDS.status,
     label: t("tickets.list.filter_status"),
-    options: TICKET_STATUSES.map((status) => ({
-      value: status,
-      label: t(statusLabelKeys[status]),
-    })),
+    options: labelledOptions(t, TICKET_STATUSES, STATUS_LABEL_KEYS),
   },
   {
     key: TICKET_FILTER_FIELDS.type,
     label: t("tickets.list.filter_type"),
-    options: Object.values(TicketType).map((type) => ({
-      value: type,
-      label: t(`tickets.list.type_${type}`),
-    })),
+    options: labelledOptions(t, TICKET_TYPES, TYPE_LABEL_KEYS),
   },
   {
     key: TICKET_FILTER_FIELDS.assignedTo,

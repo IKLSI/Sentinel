@@ -1,12 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   arcPath,
-  deltaColor,
   formatDelta,
-  gradeMeta,
-  nextActionLabel,
 } from "@/features/dashboard/pages/DashboardPage/helpers";
 import { pluralKey } from "@/helpers/plural";
+import { nextActionLabel } from "@/helpers/nextAction";
 
 const EMPTY_ACTION = {
   target: null,
@@ -31,29 +29,17 @@ describe("formatDelta", () => {
   });
 });
 
-describe("deltaColor", () => {
-  it("colors rises in green and falls in red", () => {
-    expect(deltaColor(3)).toBe("var(--green)");
-    expect(deltaColor(-3)).toBe("var(--red)");
-    expect(deltaColor(0)).toBe("var(--muted2)");
-  });
-});
-
 describe("pluralKey", () => {
   it("suffixes the key with the plural form", () => {
     expect(pluralKey("dashboard.hero.critical", 1)).toBe(
       "dashboard.hero.critical_one",
     );
     expect(pluralKey("dashboard.hero.critical", 0)).toBe(
+      "dashboard.hero.critical_one",
+    );
+    expect(pluralKey("dashboard.hero.critical", 2)).toBe(
       "dashboard.hero.critical_other",
     );
-  });
-});
-
-describe("gradeMeta", () => {
-  it("falls back to a neutral color without grade", () => {
-    expect(gradeMeta(null).color).toBe("var(--muted2)");
-    expect(gradeMeta("a").color).toBe("var(--green)");
   });
 });
 

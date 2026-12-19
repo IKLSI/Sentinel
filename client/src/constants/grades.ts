@@ -19,12 +19,20 @@ export const NO_GRADE_TONE: GradeTone = {
   subtle: "var(--s3)",
 };
 
-const isHealthGrade = (value: string): value is HealthGrade =>
+export const isHealthGrade = (value: string): value is HealthGrade =>
   Object.values(HealthGrade).some((grade) => grade === value);
 
-export const gradeToneOf = (grade?: string | null): GradeTone | null => {
+export function gradeToneOf(grade?: string | null): GradeTone;
+export function gradeToneOf<TFallback>(
+  grade: string | null | undefined,
+  fallback: TFallback,
+): GradeTone | TFallback;
+export function gradeToneOf(
+  grade?: string | null,
+  fallback: unknown = NO_GRADE_TONE,
+) {
   const normalized = grade?.toUpperCase();
   return normalized && isHealthGrade(normalized)
     ? GRADE_TONES[normalized]
-    : null;
-};
+    : fallback;
+}

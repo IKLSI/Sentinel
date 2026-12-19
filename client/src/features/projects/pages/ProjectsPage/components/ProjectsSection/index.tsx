@@ -5,10 +5,8 @@ import ButtonBase from "@mui/material/ButtonBase";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
 import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
-import { GradeRing } from "@/components/ui/common/GradeRing";
-import { SortableTh } from "@/components/ui/common/table/SortableTh";
+import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
@@ -28,10 +26,53 @@ import {
 } from "@/features/projects/pages/ProjectsPage/helpers";
 import { PROJECT_COLUMNS } from "@/features/projects/pages/ProjectsPage/constants";
 import { ProjectRow } from "@/features/projects/pages/ProjectsPage/components/ProjectsSection/components/ProjectRow";
-import { useSortState } from "@/hooks/useSortState";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
 import { SortDirection } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
+import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+
+const gradeTileSx = (tone: string) =>
+  ({
+    width: 38,
+    height: 38,
+    flexShrink: 0,
+    display: "grid",
+    placeItems: "center",
+    borderRadius: "11px",
+    color: tone,
+    background: `color-mix(in srgb, ${tone} 12%, var(--s1))`,
+    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 22%, transparent)`,
+    fontFamily: "var(--font-display)",
+    fontSize: "18px",
+    fontWeight: 700,
+    lineHeight: 1,
+  }) as const;
+
+const AVERAGE_SX = {
+  display: "flex",
+  alignItems: "center",
+  gap: "10px",
+  fontSize: "12px",
+  color: "var(--muted2)",
+  whiteSpace: "nowrap",
+} as const;
+
+const AVERAGE_TRACK_SX = {
+  width: 90,
+  height: 6,
+  borderRadius: "999px",
+  background: "var(--s3)",
+  overflow: "hidden",
+} as const;
+
+const AVERAGE_VALUE_SX = {
+  minWidth: "22px",
+  textAlign: "right",
+  fontFamily: "var(--font-display)",
+  fontSize: "14px",
+  fontWeight: 700,
+  fontVariantNumeric: "tabular-nums",
+} as const;
 
 interface Props {
   grade: SectionKey;
@@ -45,6 +86,8 @@ interface Props {
   onDelete: (project: ProjectSummary) => void;
   onScan: (id: string) => void;
   onCancelScan: (id: string) => void;
+  sort: { col: string; dir: SortDirection };
+  onToggleSort: (col: string) => void;
 }
 
 export const ProjectsSection: React.FC<Props> = ({
@@ -59,16 +102,15 @@ export const ProjectsSection: React.FC<Props> = ({
   onDelete,
   onScan,
   onCancelScan,
+  sort,
+  onToggleSort,
 }) => {
   const t = useT();
   const { bodyRef, overflowing } = useHorizontalScrollSync();
-  const [sort, toggleSort] = useSortState<string>({
-    col: "critical",
-    dir: SortDirection.Desc,
-  });
   const sortedItems = useMemo(() => sortProjects(items, sort), [items, sort]);
   const cfg = GRADE_VISUAL[grade];
   const isUntrackedSection = grade === UNTRACKED_SECTION;
+  const average = Math.round(averageScore(items));
 
   return (
     <Box
@@ -96,11 +138,11 @@ export const ProjectsSection: React.FC<Props> = ({
           alignItems: "center",
           justifyContent: "space-between",
           gap: "12px",
-          p: "11px 14px",
-          background: "var(--s2)",
+          p: "13px 16px",
+          background: "var(--s1)",
           borderBottom: "1px solid var(--border)",
           transition: "background 0.12s",
-          "&:hover": { background: "var(--s3)" },
+          "&:hover": { background: "var(--s2)" },
           "&:focus-visible": {
             outline: "2px solid var(--accent)",
             outlineOffset: "-2px",
@@ -115,37 +157,27 @@ export const ProjectsSection: React.FC<Props> = ({
             minWidth: 0,
           }}
         >
-          <GradeRing
-            size={34}
-            value={isUntrackedSection ? null : averageScore(items)}
-            showTrack={!isUntrackedSection}
-            color={cfg.iconColor}
-            labelSx={{
-              fontFamily: "var(--font-mono)",
-              fontSize: "14px",
-              fontWeight: 700,
-            }}
-          >
-            {isUntrackedSection ? <cfg.Icon sx={{ fontSize: 18 }} /> : grade}
-          </GradeRing>
+          <Box sx={gradeTileSx(cfg.iconColor)}>
+            {isUntrackedSection ? <cfg.Icon sx={{ fontSize: 19 }} /> : grade}
+          </Box>
           <Box sx={{ minWidth: 0 }}>
             <Box
               sx={{
-                fontSize: "13px",
-                fontWeight: 700,
-                color: cfg.iconColor,
+                fontSize: "15px",
+                fontWeight: 650,
+                color: "var(--text)",
                 lineHeight: 1.2,
                 letterSpacing: "-0.01em",
-                fontFamily: "var(--font-ui)",
+                fontFamily: "var(--font-display)",
               }}
             >
               {t(`projects.grade.${grade}.label`)}
             </Box>
             <Box
               sx={{
-                fontSize: "11px",
+                fontSize: "11.5px",
                 color: "var(--muted2)",
-                mt: "2px",
+                mt: "3px",
                 lineHeight: 1.2,
               }}
             >
@@ -157,10 +189,30 @@ export const ProjectsSection: React.FC<Props> = ({
           sx={{
             display: "inline-flex",
             alignItems: "center",
-            justifyContent: "center",
+            gap: "16px",
             color: "var(--muted2)",
           }}
         >
+          {!isUntrackedSection && (
+            <Box sx={AVERAGE_SX} title={t("projects.section.average")}>
+              <Box sx={AVERAGE_TRACK_SX}>
+                <Box
+                  sx={{
+                    width: `${average}%`,
+                    height: "100%",
+                    borderRadius: "inherit",
+                    background: cfg.iconColor,
+                  }}
+                />
+              </Box>
+              <Box
+                component="span"
+                sx={{ ...AVERAGE_VALUE_SX, color: cfg.iconColor }}
+              >
+                {average}
+              </Box>
+            </Box>
+          )}
           <KeyboardArrowDownOutlined
             sx={{
               fontSize: 20,
@@ -180,7 +232,7 @@ export const ProjectsSection: React.FC<Props> = ({
         >
           <Table
             sx={{
-              minWidth: "760px",
+              minWidth: "1000px",
               tableLayout: "fixed",
               ...STICKY_ACTIONS_COLUMN_SX,
             }}
@@ -190,21 +242,20 @@ export const ProjectsSection: React.FC<Props> = ({
                 <Box key={id} component="col" sx={{ width }} />
               ))}
             </Box>
-            <TableHead>
-              <TableRow>
-                {PROJECT_COLUMNS.map(({ id, labelKey, align }) => (
-                  <SortableTh
-                    key={id}
-                    align={align}
-                    sortable={labelKey !== null}
-                    active={labelKey !== null && sort.col === id}
-                    ascending={sort.dir === SortDirection.Asc}
-                    onSort={() => toggleSort(id)}
-                  >
-                    {labelKey && t(labelKey)}
-                  </SortableTh>
-                ))}
-              </TableRow>
+            <TableHead sx={COLUMN_HEAD_SX}>
+              <SortableHeadRow
+                columns={PROJECT_COLUMNS.map(
+                  ({ id, labelKey, align, sortable }) => ({
+                    key: id,
+                    label: labelKey ? t(labelKey) : "",
+                    align,
+                    sortable: labelKey !== null && sortable !== false,
+                  }),
+                )}
+                sortKey={sort.col}
+                ascending={sort.dir === SortDirection.Asc}
+                onSort={onToggleSort}
+              />
             </TableHead>
             <TableBody>
               {sortedItems.map((project) => (

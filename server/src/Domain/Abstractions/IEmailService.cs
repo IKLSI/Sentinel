@@ -5,7 +5,7 @@ namespace Sentinel.Domain.Abstractions;
 public record VulnerabilityAlertEntry(
     string CveId,
     string PackageName,
-    string Severity,
+    VulnerabilitySeverity Severity,
     decimal CvssScore,
     string? FixedVersion,
     bool IsKnownExploited = false,

@@ -90,26 +90,14 @@ internal sealed class GitHubRepositoryHost(
                 defaultBranch = repository.StringProperty("default_branch");
             }
 
-            List<string> branches = [];
+            (List<JsonElement> Items, bool Truncated) pages = await CollectBranchPagesAsync(client,
+                    page => BuildRequest($"{repositoryApiUrl}/branches?per_page={RepositoryPageSize}&page={page}",
+                        token),
+                    cancellationToken)
+                ?? ([], true);
 
-            for (int page = 1; page <= BranchPageLimit; page++)
-            {
-                using HttpRequestMessage request = BuildRequest(
-                    $"{repositoryApiUrl}/branches?per_page={RepositoryPageSize}&page={page}", token);
-                (HttpStatusCode status, List<JsonElement>? items) =
-                    await TryGetJsonAsync<List<JsonElement>>(client, request, cancellationToken);
-                if (!IsSuccess(status)) return new RepositoryBranchListing(defaultBranch, branches, true);
-
-                if (items == null || items.Count == 0) break;
-
-                branches.AddRange(items
-                    .Select(item => item.StringProperty("name"))
-                    .OfType<string>());
-
-                if (items.Count < RepositoryPageSize) return new RepositoryBranchListing(defaultBranch, branches, false);
-            }
-
-            return new RepositoryBranchListing(defaultBranch, branches, branches.Count >= BranchPageLimit * RepositoryPageSize);
+            return new RepositoryBranchListing(defaultBranch,
+                pages.Items.Select(item => item.StringProperty("name")).OfType<string>().ToList(), pages.Truncated);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
@@ -234,8 +222,7 @@ internal sealed class GitHubRepositoryHost(
             return new RepositoryFileListing(result, false);
         }
 
-        bool isTruncated = treeResponse.TryGetProperty("truncated", out JsonElement truncated)
-            && truncated.ValueKind == JsonValueKind.True;
+        bool isTruncated = treeResponse.BoolProperty("truncated") == true;
 
         if (isTruncated)
         {
@@ -329,8 +316,7 @@ internal sealed class GitHubRepositoryHost(
             if (status == HttpStatusCode.NotFound) return false;
             if (!IsSuccess(status)) return null;
 
-            return repository.TryGetProperty("private", out JsonElement isPrivate)
-                && isPrivate.ValueKind == JsonValueKind.False;
+            return repository.BoolProperty("private") == false;
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
@@ -347,5 +333,5 @@ internal sealed class GitHubRepositoryHost(
         return request;
     }
 
-    private HttpClient CreateClient() => httpClientFactory.CreateClient(HttpClientNames.Registry);
+    private HttpClient CreateClient() => httpClientFactory.CreateClient(HttpClientNames.GitHub);
 }

@@ -58,6 +58,25 @@ describe("resolveInvalidatedKeys", () => {
     ).toContainEqual(projectKeys.details());
   });
 
+  it("should refresh the dependency list when its project or its tickets change", () => {
+    expect(
+      resolveInvalidatedKeys({
+        resource: REALTIME_RESOURCES.Project,
+        id: "p-1",
+      }),
+    ).toContainEqual(projectKeys.dependencies("p-1"));
+    expect(
+      resolveInvalidatedKeys({ resource: REALTIME_RESOURCES.Projects }),
+    ).toContainEqual(projectKeys.dependencyLists());
+    expect(
+      resolveInvalidatedKeys({
+        resource: REALTIME_RESOURCES.Ticket,
+        id: "42",
+        projectIds: ["p-1"],
+      }),
+    ).toContainEqual(projectKeys.dependencies("p-1"));
+  });
+
   it("should refresh importable repositories when projects or integrations change", () => {
     expect(
       resolveInvalidatedKeys({ resource: REALTIME_RESOURCES.Projects }),
