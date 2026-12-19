@@ -14,16 +14,16 @@ function toCamelCase(segment) {
   );
 }
 
-function toRouteKey(segment) {
-  const parameter = segment.match(PATH_PARAM_PATTERN);
-  if (parameter) return `:${parameter[1]}`;
-  return toCamelCase(segment);
-}
-
 function toRouteSegment(segment) {
   const parameter = segment.match(PATH_PARAM_PATTERN);
   if (parameter) return `:${parameter[1]}`;
   return segment;
+}
+
+function toRouteKey(segment) {
+  return PATH_PARAM_PATTERN.test(segment)
+    ? toRouteSegment(segment)
+    : toCamelCase(segment);
 }
 
 function buildRouteTree(paths) {

@@ -37,7 +37,7 @@ dotnet ef migrations add <Nom> --project server/src/Infrastructure --startup-pro
 - Workflow `backup-database.yml` : dump nocturne chiffré, restauration vérifiée (policies RLS, clés Data Protection), conservé 7 jours en artifact GitHub
 - `client/scripts/release.mjs` (`pnpm --prefix client release`) : bump de `client/package.json`, tag et push sur la branche courante
 
-Détails backend : `server/CLAUDE.md`. Détails frontend : `client/CLAUDE.md`. Skills de projet : `add-endpoint`, `add-migration`, `add-frontend-feature`.
+Détails backend : `server/CLAUDE.md`. Détails frontend : skill `add-frontend-feature`. Skills de projet : `add-endpoint`, `add-migration`, `add-frontend-feature`.
 
 ## Conventions
 
