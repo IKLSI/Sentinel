@@ -2,7 +2,7 @@ import type React from "react";
 import Box from "@mui/material/Box";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import type { ReleaseComparison } from "@/domains/deployments/types";
@@ -104,7 +104,8 @@ const DataGapsNote: React.FC<{ gaps: string[] }> = ({ gaps }) => {
   const t = useT();
 
   return (
-    <AppTooltip
+    <InfoTooltip
+      placement="top"
       title={gaps
         .map((gap) => t(`deployments.checks.gap.${gap}.detail`))
         .join(" ")}
@@ -127,7 +128,7 @@ const DataGapsNote: React.FC<{ gaps: string[] }> = ({ gaps }) => {
           .map((gap) => t(`deployments.checks.gap.${gap}.title`))
           .join(" · ")}
       </Box>
-    </AppTooltip>
+    </InfoTooltip>
   );
 };
 
