@@ -18,6 +18,7 @@ import {
 } from "@/features/deployments/helpers";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { iconPop, REDUCED_MOTION } from "@/styles/keyframes";
+import { tint } from "@/helpers/tint";
 
 const COPIED_DURATION_MS = 1800;
 
@@ -124,7 +125,7 @@ export const ReleaseNotesPanel: React.FC<Props> = ({ comparison }) => {
                       fontWeight: 700,
                       lineHeight: "18px",
                       color: tone,
-                      background: `color-mix(in srgb, ${tone} 12%, transparent)`,
+                      background: tint(tone, 12),
                     }}
                   >
                     {group.titles.length}

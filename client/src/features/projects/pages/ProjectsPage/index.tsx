@@ -8,11 +8,10 @@ import {
 } from "@/domains/projects/queries";
 import Box from "@mui/material/Box";
 import FolderOutlined from "@mui/icons-material/FolderOutlined";
-import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import Button from "@mui/material/Button";
 import CloudDownloadOutlined from "@mui/icons-material/CloudDownloadOutlined";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
-import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
 import {
   LIST_TOOLBAR_BUTTON_SX,
   LIST_TOOLBAR_SECONDARY_BUTTON_SX,
@@ -110,19 +109,6 @@ export const ProjectsPage: React.FC = () => {
     ? visibleSections.filter((grade) => grade === gradeFilter)
     : visibleSections;
 
-  const emptyContent =
-    projects.length > 0
-      ? ({
-          icon: SearchOutlined,
-          title: t("common.no_results"),
-          subtitle: t("projects.empty.adjust_search"),
-        } as const)
-      : ({
-          icon: FolderOutlined,
-          title: t("projects.empty.title"),
-          subtitle: t("projects.empty.create_first"),
-        } as const);
-
   const renderContent = () => {
     if (loading) return <ProjectsSkeleton />;
     if (loadFailed && projects.length === 0)
@@ -150,9 +136,14 @@ export const ProjectsPage: React.FC = () => {
               ...PANEL_SX,
             }}
           >
-            <EmptyState
-              {...emptyContent}
-              subtitle={searchError ?? emptyContent.subtitle}
+            <ListEmptyState
+              filtered={projects.length > 0}
+              emptyIcon={FolderOutlined}
+              emptyTitle={t("projects.empty.title")}
+              emptySubtitle={searchError ?? t("projects.empty.create_first")}
+              filteredSubtitle={
+                searchError ?? t("projects.empty.adjust_search")
+              }
             />
           </Box>
         ) : (
@@ -237,10 +228,9 @@ export const ProjectsPage: React.FC = () => {
         {renderContent()}
       </PageContainer>
 
-      <SyncProjectModal
-        open={showSyncModal}
-        onClose={() => setShowSyncModal(false)}
-      />
+      {showSyncModal && (
+        <SyncProjectModal onClose={() => setShowSyncModal(false)} />
+      )}
 
       {editTarget && (
         <ProjectSettingsModal

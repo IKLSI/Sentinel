@@ -6,7 +6,7 @@ import ButtonBase from "@mui/material/ButtonBase";
 import { useNavigate } from "@tanstack/react-router";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { GradeRing } from "@/components/ui/common/GradeRing";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
 import type { ProjectHealth } from "@/domains/dashboard/types";
 import { CardLink } from "@/features/dashboard/pages/DashboardPage/components/CardLink";
@@ -85,7 +85,7 @@ export const ProjectsSection: React.FC<Props> = ({ projects }) => {
                   decorative
                   labelSx={{ fontWeight: 800, fontSize: "13px" }}
                 >
-                  {project.grade ?? "–"}
+                  {project.grade ?? NO_VALUE}
                 </GradeRing>
                 <Box sx={{ minWidth: 0 }}>
                   <Box sx={{ ...DASHBOARD_ROW_TITLE_SX, ...TEXT_ELLIPSIS_SX }}>
@@ -125,7 +125,7 @@ export const ProjectsSection: React.FC<Props> = ({ projects }) => {
                         fontVariantNumeric: "tabular-nums",
                       }}
                     >
-                      {project.score ?? "–"}
+                      {project.score ?? NO_VALUE}
                     </Box>
                   </Box>
                   {project.score !== null && (

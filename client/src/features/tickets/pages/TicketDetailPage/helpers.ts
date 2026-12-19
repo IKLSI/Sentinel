@@ -6,10 +6,11 @@ import {
   STATUS_LABEL_KEYS,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
-import { TicketHistoryKind } from "@/enums";
+import { type Language, TicketHistoryKind } from "@/enums";
 import type { Translate } from "@/contexts/I18nContext";
 import { HISTORY_TONES } from "@/features/tickets/pages/TicketDetailPage/constants";
 import { NO_VALUE } from "@/constants/display";
+import { formatRelativeToNow, formatShortDay } from "@/formatters/date";
 
 export const commentContentSchema = z.string().trim().min(1);
 
@@ -61,20 +62,12 @@ export function buildCommentContent(
   return text ? `${text}${SEPARATOR_PREFIX}${block}` : block;
 }
 
-export function getRelativeShort(date: string, t: Translate, culture: string) {
-  const diff = Math.max(0, Date.now() - new Date(date).getTime());
-  const min = Math.floor(diff / 60000);
-  if (min < 1) return t("tickets.detail.relative_now");
-  if (min < 60) return t("tickets.detail.relative_minutes", { n: min });
-  const hours = Math.floor(min / 60);
-  if (hours < 24) return t("tickets.detail.relative_hours", { n: hours });
-  const days = Math.floor(hours / 24);
-  if (days < 7) return t("tickets.detail.relative_days", { n: days });
-  return new Date(date).toLocaleDateString(culture, {
-    day: "2-digit",
-    month: "short",
-  });
-}
+const RELATIVE_DATE_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+
+export const formatHistoryDate = (iso: string, culture: Language) =>
+  Date.now() - new Date(iso).getTime() < RELATIVE_DATE_WINDOW_MS
+    ? formatRelativeToNow(iso, culture)
+    : formatShortDay(iso, culture);
 
 const labelOf = <TValue extends string>(
   value: TValue | null,

@@ -179,14 +179,14 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
   return (
     <AppModal
       open
-      onClose={() => !saving && onClose()}
+      onClose={onClose}
       title={t("projects.modal.frequency_title")}
       maxWidth="xs"
+      pending={saving}
       actions={
         <ModalActions
           onCancel={onClose}
           cancelLabel={t("projects.modal.cancel")}
-          cancelDisabled={saving}
           onConfirm={onSubmit}
           pending={saving}
           pendingLabel={t("projects.modal.saving")}

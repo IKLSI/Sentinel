@@ -28,6 +28,7 @@ export const TicketAssignmentFields: React.FC<Props> = ({
   return (
     <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>
       <FormSelectField
+        key={`projects-${projects.length}`}
         id={`${fieldId}-projectId`}
         label={t("tickets.list.field_project")}
         registration={projectRegistration}
@@ -40,6 +41,7 @@ export const TicketAssignmentFields: React.FC<Props> = ({
         ))}
       </FormSelectField>
       <FormSelectField
+        key={`users-${users.length}`}
         id={`${fieldId}-assignedToId`}
         label={t("tickets.list.field_assignee")}
         registration={assigneeRegistration}

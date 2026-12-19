@@ -18,8 +18,6 @@ public static partial class ServiceCollectionExtensions
         services.BindSettings<EmailSettings>(configuration, ConfigurationKeys.Sections.Email, validateDeploymentSettings);
         services.BindSettings<FrontendSettings>(configuration, ConfigurationKeys.Sections.Frontend, validateDeploymentSettings);
         services.BindSettings<SupportSettings>(configuration, ConfigurationKeys.Sections.Support, false);
-        services.BindSettings<CorsSettings>(configuration, ConfigurationKeys.Sections.Cors, false);
-        services.BindSettings<DataProtectionSettings>(configuration, ConfigurationKeys.Sections.DataProtection, false);
         services.BindSettings<CookieSettings>(configuration, ConfigurationKeys.Sections.Cookie, false);
         services.BindSettings<DatabaseSettings>(configuration, ConfigurationKeys.Sections.Database, true);
         services.BindSettings<RepositoryHostSettings>(configuration, ConfigurationKeys.Sections.RepositoryHosts, false);

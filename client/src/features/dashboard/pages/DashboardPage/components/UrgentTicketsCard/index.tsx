@@ -19,6 +19,7 @@ import {
   DASHBOARD_ROW_SX,
   dashboardIconTileSx,
 } from "@/features/dashboard/pages/DashboardPage/constants";
+import { tint } from "@/helpers/tint";
 
 interface Props {
   tickets: UrgentTicket[];
@@ -77,8 +78,8 @@ const badgeSx = (tone: string) =>
     fontWeight: 650,
     letterSpacing: "0.01em",
     color: tone,
-    background: `color-mix(in srgb, ${tone} 10%, transparent)`,
-    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 18%, transparent)`,
+    background: tint(tone, 10),
+    boxShadow: `inset 0 0 0 1px ${tint(tone, 18)}`,
   }) as const;
 
 const SEPARATOR_SX = {

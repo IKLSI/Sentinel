@@ -1,4 +1,4 @@
-import { SEVERITY_TONES } from "@/constants/severities";
+import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
 import {
   type DependencyStatus,
   type RiskPriority,
@@ -6,9 +6,7 @@ import {
   RuntimeEolStatus,
 } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
-
-type StatusVariant =
-  "green" | "blue" | "orange" | "red" | "gray" | "yellow" | "slate";
+import type { StatusVariant } from "@/components/ui/common/StatusChip";
 
 export const GRID_ROW_HEIGHT = 40;
 
@@ -54,25 +52,25 @@ export const SEV_CONFIG: Record<
   { labelKey: string; variant: StatusVariant; color: string; weight: number }
 > = {
   Critical: {
-    labelKey: "tech_health.severity.critical",
+    labelKey: SEVERITY_LABEL_KEYS.Critical,
     variant: "red",
     color: SEVERITY_TONES.Critical,
     weight: 4,
   },
   High: {
-    labelKey: "tech_health.severity.high",
+    labelKey: SEVERITY_LABEL_KEYS.High,
     variant: "orange",
     color: SEVERITY_TONES.High,
     weight: 3,
   },
   Medium: {
-    labelKey: "tech_health.severity.medium",
+    labelKey: SEVERITY_LABEL_KEYS.Medium,
     variant: "yellow",
     color: SEVERITY_TONES.Medium,
     weight: 2,
   },
   Low: {
-    labelKey: "tech_health.severity.low",
+    labelKey: SEVERITY_LABEL_KEYS.Low,
     variant: "slate",
     color: SEVERITY_TONES.Low,
     weight: 1,

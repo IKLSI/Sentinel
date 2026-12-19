@@ -4,7 +4,7 @@ import { useI18n } from "@/contexts/I18nContext";
 import type { Ticket } from "@/domains/tickets/types";
 import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";
 import {
-  getRelativeShort,
+  formatHistoryDate,
   historyPresentation,
 } from "@/features/tickets/pages/TicketDetailPage/helpers";
 
@@ -102,7 +102,7 @@ export const HistoryCard: React.FC<Props> = ({ ticket }) => {
                       mt: "4px",
                     }}
                   >
-                    {getRelativeShort(h.createdAt, t, culture)} ·{" "}
+                    {formatHistoryDate(h.createdAt, culture)} ·{" "}
                     {h.userName || t("tickets.history.system")}
                   </Box>
                 </Box>

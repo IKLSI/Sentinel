@@ -6,7 +6,6 @@ using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
-using Sentinel.Domain.Git;
 using Sentinel.Domain.Realtime;
 using Sentinel.Domain.Repositories;
 

@@ -10,8 +10,8 @@ interface Props {
   placeholder?: string;
   width?: string | number;
   sx?: SxProps<Theme>;
-  inputRef?: React.Ref<HTMLInputElement>;
   onEscape?: () => void;
+  autoFocus?: boolean;
 }
 
 export const SearchInput: React.FC<Props> = ({
@@ -20,12 +20,12 @@ export const SearchInput: React.FC<Props> = ({
   placeholder,
   width = "280px",
   sx,
-  inputRef,
   onEscape,
+  autoFocus,
 }) => (
   <OutlinedInput
     size="small"
-    inputRef={inputRef}
+    autoFocus={autoFocus}
     placeholder={placeholder}
     value={value}
     onChange={(e) => onChange(e.target.value)}

@@ -1,5 +1,6 @@
 import type React from "react";
 import Box from "@mui/material/Box";
+import { tint } from "@/helpers/tint";
 
 const DOT_SX = {
   width: 6,
@@ -31,7 +32,7 @@ export const TonePill: React.FC<Props> = ({ tone, dot = false, children }) => (
       lineHeight: 1.5,
       whiteSpace: "nowrap",
       color: tone,
-      background: `color-mix(in srgb, ${tone} 10%, transparent)`,
+      background: tint(tone, 10),
     }}
   >
     {dot && <Box component="span" sx={DOT_SX} />}

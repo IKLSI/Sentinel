@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Skeleton from "@mui/material/Skeleton";
 import DevicesOutlined from "@mui/icons-material/DevicesOutlined";
-import { CardHeader } from "@/components/ui/common/CardHeader";
+import { Card } from "@/components/ui/common/Card";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import IconButton from "@mui/material/IconButton";
 import CloseRounded from "@mui/icons-material/CloseRounded";
@@ -14,7 +14,7 @@ import {
 } from "@/domains/users/mutations";
 import { useMySessionsQuery } from "@/domains/users/queries";
 import { formatShortDateTime } from "@/formatters/date";
-import { CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useToast } from "@/hooks/useToast";
 
@@ -55,7 +55,7 @@ const REVOKE_SX = {
 } as const;
 
 const SESSIONS_CARD_SX = {
-  ...CARD_SX,
+  ...PROFILE_CARD_SX,
   flex: "0 1 auto",
   minHeight: "150px",
 } as const;
@@ -97,24 +97,23 @@ export const SessionsCard: React.FC = () => {
     );
 
   return (
-    <Box sx={SESSIONS_CARD_SX}>
-      <CardHeader
-        label={t("profile.section.sessions")}
-        display
-        action={
-          hasOthers ? (
-            <Button
-              size="small"
-              color="inherit"
-              onClick={handleRevokeOthers}
-              disabled={revokeOthers.isPending}
-              sx={REVOKE_OTHERS_SX}
-            >
-              {t("profile.sessions.revoke_others")}
-            </Button>
-          ) : undefined
-        }
-      />
+    <Card
+      title={t("profile.section.sessions")}
+      sx={SESSIONS_CARD_SX}
+      action={
+        hasOthers ? (
+          <Button
+            size="small"
+            color="inherit"
+            onClick={handleRevokeOthers}
+            disabled={revokeOthers.isPending}
+            sx={REVOKE_OTHERS_SX}
+          >
+            {t("profile.sessions.revoke_others")}
+          </Button>
+        ) : undefined
+      }
+    >
       <Box sx={SESSIONS_LIST_SX}>
         {sessionsQuery.isLoading
           ? SKELETON_ROWS.map((row) => (
@@ -169,6 +168,6 @@ export const SessionsCard: React.FC = () => {
               </Box>
             ))}
       </Box>
-    </Box>
+    </Card>
   );
 };

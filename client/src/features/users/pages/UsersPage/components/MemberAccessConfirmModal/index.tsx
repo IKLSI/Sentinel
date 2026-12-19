@@ -32,17 +32,17 @@ export const MemberAccessConfirmModal: React.FC<Props> = ({
   return (
     <AppModal
       open={change !== null}
-      onClose={() => !saving && onClose()}
+      onClose={onClose}
       title={
         change?.kind === "role"
           ? t("settings.members.role_confirm_title")
           : t("settings.members.suspend_confirm_title")
       }
       maxWidth="xs"
+      pending={saving}
       actions={
         <ModalActions
           onCancel={onClose}
-          cancelDisabled={saving}
           confirmLabel={t("settings.members.confirm")}
           pendingLabel={t("settings.members.confirming")}
           pending={saving}

@@ -5,12 +5,12 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { SessionsCard } from "@/features/users/pages/ProfilePage/components/SessionsCard";
-import { CardHeader } from "@/components/ui/common/CardHeader";
+import { Card } from "@/components/ui/common/Card";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { useT } from "@/contexts/I18nContext";
 import { useExportMyDataMutation } from "@/domains/users/mutations";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
 import { InfoCard } from "@/features/users/pages/ProfilePage/components/InfoCard";
 import { PreferencesCard } from "@/features/users/pages/ProfilePage/components/PreferencesCard";
 import { DeleteAccountModal } from "@/features/users/pages/ProfilePage/components/DeleteAccountModal";
@@ -100,8 +100,7 @@ export const ProfilePage: React.FC = () => {
         <PreferencesCard />
         <SessionsCard />
 
-        <Box sx={CARD_SX}>
-          <CardHeader label={t("profile.section.gdpr")} display />
+        <Card title={t("profile.section.gdpr")} sx={PROFILE_CARD_SX}>
           {gdprRows.map((row, index) => (
             <Box
               key={row.key}
@@ -135,7 +134,7 @@ export const ProfilePage: React.FC = () => {
               {row.action}
             </Box>
           ))}
-        </Box>
+        </Card>
       </Box>
 
       <LegalLinks tone="app" sx={LEGAL_LINKS_SX} />

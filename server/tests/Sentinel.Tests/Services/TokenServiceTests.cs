@@ -79,7 +79,7 @@ public class TokenServiceTests
         string token = svc.GenerateAccessToken(user, Guid.NewGuid());
 
         token.Should().NotBeNullOrEmpty();
-        token.Split('.').Should().HaveCount(3); // JWT = header.payload.signature
+        token.Split('.').Should().HaveCount(3);
     }
 
     [Fact]

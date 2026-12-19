@@ -1,83 +1,45 @@
-import React from "react";
+import type React from "react";
 import Chip from "@mui/material/Chip";
 
-type Variant =
-  | "red"
-  | "orange"
-  | "yellow"
-  | "green"
-  | "blue"
-  | "cyan"
-  | "purple"
-  | "gray"
-  | "sky"
-  | "amber"
-  | "violet"
-  | "emerald"
-  | "slate"
-  | "rose"
-  | "teal"
-  | "black";
+export type StatusVariant =
+  "red" | "orange" | "yellow" | "green" | "blue" | "gray" | "slate";
 
-const COLORS: Record<Variant, string> = {
+const COLORS: Record<StatusVariant, string> = {
   red: "var(--red)",
   orange: "var(--orange)",
   yellow: "var(--yellow)",
   green: "var(--green)",
   blue: "var(--accent)",
-  cyan: "var(--cyan)",
-  purple: "var(--purple)",
   gray: "var(--muted2)",
-  sky: "var(--sky)",
-  amber: "var(--yellow)",
-  violet: "var(--violet)",
-  emerald: "var(--emerald)",
   slate: "var(--slate)",
-  rose: "var(--rose)",
-  teal: "var(--teal)",
-  black: "var(--text)",
 };
 
 interface StatusChipProps {
-  variant?: Variant;
-  startAdornment?: React.ReactNode;
+  variant?: StatusVariant;
   children: React.ReactNode;
 }
 
 export const StatusChip: React.FC<StatusChipProps> = ({
   variant = "gray",
-  startAdornment,
   children,
-}) => {
-  return (
-    <Chip
-      label={
-        startAdornment ? (
-          <React.Fragment>
-            {startAdornment}
-            {children}
-          </React.Fragment>
-        ) : (
-          children
-        )
-      }
-      size="small"
-      sx={{
-        height: "20px",
-        fontSize: "12px",
-        fontWeight: 600,
-        fontVariantNumeric: "tabular-nums",
-        backgroundColor: "transparent",
-        color: COLORS[variant],
-        border: "none",
-        borderRadius: 0,
-        "& .MuiChip-label": {
-          px: 0,
-          display: "flex",
-          alignItems: "center",
-          gap: startAdornment ? "4px" : 0,
-        },
-      }}
-    />
-  );
-};
+}) => (
+  <Chip
+    label={children}
+    size="small"
+    sx={{
+      height: "20px",
+      fontSize: "12px",
+      fontWeight: 600,
+      fontVariantNumeric: "tabular-nums",
+      backgroundColor: "transparent",
+      color: COLORS[variant],
+      border: "none",
+      borderRadius: 0,
+      "& .MuiChip-label": {
+        px: 0,
+        display: "flex",
+        alignItems: "center",
+      },
+    }}
+  />
+);

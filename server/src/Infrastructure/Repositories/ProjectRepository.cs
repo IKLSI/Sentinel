@@ -239,8 +239,22 @@ public class ProjectRepository(SentinelContext context)
                 Id = p.Id,
                 OrganizationId = p.OrganizationId,
                 Name = p.Name,
+                RepositoryType = p.RepositoryType,
+                LastScanAt = p.LastScanAt,
                 LastScanError = p.LastScanError,
+                HealthScore = p.HealthScore,
+                HealthGrade = p.HealthGrade,
                 Coverage = p.Coverage,
+                Runtimes = p.Runtimes.Select(r => new Runtime
+                {
+                    Id = r.Id,
+                    ProjectId = r.ProjectId,
+                    Name = r.Name,
+                    Version = r.Version,
+                    EolDate = r.EolDate,
+                    IsEol = r.IsEol,
+                    IsMinimumConstraint = r.IsMinimumConstraint
+                }).ToList(),
                 Dependencies = p.Dependencies
                     .Where(d => d.Vulnerabilities.Any()
                         || (d.Status == DependencyStatus.MajorUpdate && d.IsDirect && d.Type == DependencyType.Prod))

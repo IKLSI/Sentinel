@@ -6,13 +6,14 @@ import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import {
+  ACTIONS_COLUMN_KEY,
   type SortableHeadColumn,
   SortableHeadRow,
 } from "@/components/ui/common/table/SortableHeadRow";
 import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
 import { useT } from "@/contexts/I18nContext";
 import type { User } from "@/domains/users/types";
-import { SortDirection, UserSortField } from "@/enums";
+import { UserSortField } from "@/enums";
 import { MemberRow } from "@/features/users/pages/UsersPage/components/MembersTable/components/MemberRow";
 import type { useMemberAccessChanges } from "@/features/users/pages/UsersPage/hooks";
 import type { SortState } from "@/hooks/useSortState";
@@ -24,13 +25,6 @@ const SKELETON_CELLS: readonly SkeletonCell[] = [
   "text",
   "empty",
 ];
-
-const ACTIONS_COLUMN_KEY = "actions";
-
-type MemberColumnKey = UserSortField | typeof ACTIONS_COLUMN_KEY;
-
-const isSortableColumn = (key: MemberColumnKey): key is UserSortField =>
-  key !== ACTIONS_COLUMN_KEY;
 
 interface Props {
   members: User[];
@@ -51,7 +45,9 @@ export const MembersTable: React.FC<Props> = ({
 }) => {
   const t = useT();
 
-  const columns: SortableHeadColumn<MemberColumnKey>[] = [
+  const columns: SortableHeadColumn<
+    UserSortField | typeof ACTIONS_COLUMN_KEY
+  >[] = [
     {
       key: UserSortField.Member,
       label: t("settings.members.col_member"),
@@ -79,20 +75,11 @@ export const MembersTable: React.FC<Props> = ({
     { key: ACTIONS_COLUMN_KEY, label: "", width: "8%" },
   ];
 
-  const handleSort = (key: MemberColumnKey) => {
-    if (isSortableColumn(key)) onSort(key);
-  };
-
   return (
     <Box sx={{ position: "relative", flex: 1, overflow: "hidden" }}>
       <Table sx={{ tableLayout: "fixed", fontSize: "12px" }}>
         <TableHead sx={COLUMN_HEAD_SX}>
-          <SortableHeadRow
-            columns={columns}
-            sortKey={sort.col}
-            ascending={sort.dir === SortDirection.Asc}
-            onSort={handleSort}
-          />
+          <SortableHeadRow columns={columns} sort={sort} onSort={onSort} />
         </TableHead>
         <LoadingTableBody loading={loading} skeletonCells={SKELETON_CELLS}>
           {members.map((m) => (

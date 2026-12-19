@@ -1,14 +1,10 @@
 import type React from "react";
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Dialog from "@mui/material/Dialog";
 import Link from "@mui/material/Link";
 import { useT } from "@/contexts/I18nContext";
-import {
-  MODAL_ACTIONS_SX,
-  MODAL_TITLE_SX,
-} from "@/components/ui/common/modal/modalSx";
+import { AppModal } from "@/components/ui/common/modal/AppModal";
+import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { useAvailableReposQuery } from "@/domains/projects/queries";
 import { ScanFrequency } from "@/enums";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
@@ -29,14 +25,15 @@ const sectionLabelSx = {
   color: "var(--text)",
 } as const;
 
+const PAPER_SX = { maxHeight: "600px" } as const;
+
 interface Props {
-  open: boolean;
   onClose: () => void;
 }
 
-export const SyncProjectModal: React.FC<Props> = ({ open, onClose }) => {
+export const SyncProjectModal: React.FC<Props> = ({ onClose }) => {
   const t = useT();
-  const availableReposQuery = useAvailableReposQuery(open);
+  const availableReposQuery = useAvailableReposQuery();
   const repos = useMemo(
     () => availableReposQuery.data?.repos ?? [],
     [availableReposQuery.data],
@@ -52,7 +49,6 @@ export const SyncProjectModal: React.FC<Props> = ({ open, onClose }) => {
   const [scanFrequency, setScanFrequency] = useState<ScanFrequency>(
     ScanFrequency.Weekly,
   );
-  const inputRef = useRef<HTMLInputElement>(null);
   const deferredSearch = useDeferredValue(search);
 
   const visible = useMemo(() => {
@@ -60,17 +56,8 @@ export const SyncProjectModal: React.FC<Props> = ({ open, onClose }) => {
     return repos.filter((r) => r.name.toLowerCase().includes(needle));
   }, [repos, deferredSearch]);
 
-  const { selected, toggle, selectAll, clear } = useRepoSelection(
-    visible.map((r) => r.url),
-  );
-
-  useEffect(() => {
-    if (!open) return;
-    setSearch("");
-    clear();
-    setScanFrequency(ScanFrequency.Weekly);
-    setTimeout(() => inputRef.current?.focus(), 80);
-  }, [open, clear]);
+  const visibleUrls = useMemo(() => visible.map((r) => r.url), [visible]);
+  const { selected, toggle, selectAll } = useRepoSelection(visibleUrls);
 
   const handleImport = () => {
     if (selected.size === 0) return;
@@ -81,42 +68,30 @@ export const SyncProjectModal: React.FC<Props> = ({ open, onClose }) => {
   };
 
   return (
-    <Dialog
-      open={open}
-      onClose={importing ? undefined : onClose}
-      maxWidth="sm"
-      fullWidth
-      slotProps={{
-        paper: {
-          sx: {
-            bgcolor: "var(--s1)",
-            border: "1px solid",
-            borderColor: "divider",
-            overflow: "hidden",
-            display: "flex",
-            flexDirection: "column",
-            maxHeight: "600px",
-          },
-        },
-      }}
+    <AppModal
+      open
+      onClose={onClose}
+      title={t("projects.import_modal.title")}
+      pending={importing}
+      flushContent
+      paperSx={PAPER_SX}
+      actions={
+        <ModalActions
+          onCancel={onClose}
+          cancelLabel={t("projects.import_modal.cancel")}
+          confirmLabel={importButtonLabel(t, selected.size)}
+          pendingLabel={t("projects.import_modal.importing")}
+          pending={importing}
+          disabled={selected.size === 0}
+          onConfirm={handleImport}
+        />
+      }
     >
-      <Box
-        sx={{
-          ...MODAL_TITLE_SX,
-          p: "16px 24px",
-          flexShrink: 0,
-          color: "var(--text)",
-        }}
-      >
-        {t("projects.import_modal.title")}
-      </Box>
-
       <Box sx={{ px: "20px", pt: "16px", flexShrink: 0 }}>
         <SearchInput
-          inputRef={inputRef}
+          autoFocus
           value={search}
           onChange={setSearch}
-          onEscape={onClose}
           placeholder={t("projects.search_placeholder")}
           width="100%"
           sx={{ background: "var(--bg)" }}
@@ -191,35 +166,6 @@ export const SyncProjectModal: React.FC<Props> = ({ open, onClose }) => {
           />
         </Box>
       )}
-
-      <Box
-        sx={{
-          ...MODAL_ACTIONS_SX,
-          p: "14px 20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          flexShrink: 0,
-        }}
-      >
-        <Button
-          variant="contained"
-          size="small"
-          color="inherit"
-          onClick={onClose}
-          disabled={importing}
-        >
-          {t("projects.import_modal.cancel")}
-        </Button>
-        <Button
-          variant="contained"
-          size="small"
-          disabled={selected.size === 0 || importing}
-          onClick={handleImport}
-        >
-          {importButtonLabel(t, importing, selected.size)}
-        </Button>
-      </Box>
-    </Dialog>
+    </AppModal>
   );
 };

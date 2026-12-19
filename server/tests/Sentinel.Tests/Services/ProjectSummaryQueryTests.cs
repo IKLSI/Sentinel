@@ -134,7 +134,6 @@ public class ProjectSummaryQueryTests
         public Guid? OrganizationId => null;
         public Guid? UserId => null;
         public string? Jti => null;
-        public bool IsSet => false;
         public void Reset() { }
     }
 }

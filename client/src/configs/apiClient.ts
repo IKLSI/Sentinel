@@ -111,7 +111,6 @@ apiClient.interceptors.response.use(
         originalRequest.headers.Authorization = bearerToken(accessToken);
         return apiClient(originalRequest);
       } catch (refreshError) {
-        console.error("Token refresh failed:", refreshError);
         markSessionExpired();
         endSession();
         window.location.href = ROUTES.LOGIN;

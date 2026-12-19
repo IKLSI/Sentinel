@@ -2,8 +2,14 @@ import { z } from "zod";
 import { UserRole } from "@/enums";
 
 export const profileInfoSchema = z.object({
-  firstName: z.string().trim().min(1),
-  lastName: z.string().trim().min(1),
+  firstName: z
+    .string()
+    .trim()
+    .min(1, { message: "profile.toast.name_required" }),
+  lastName: z
+    .string()
+    .trim()
+    .min(1, { message: "profile.toast.name_required" }),
 });
 export type ProfileInfoFormValues = z.infer<typeof profileInfoSchema>;
 

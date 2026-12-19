@@ -31,13 +31,13 @@ export const DeleteModal: React.FC<DeleteModalProps> = ({
   return (
     <AppModal
       open={open}
-      onClose={() => !loading && onClose()}
+      onClose={onClose}
       title={title}
       maxWidth="xs"
+      pending={loading}
       actions={
         <ModalActions
           onCancel={onClose}
-          cancelDisabled={loading}
           confirmLabel={confirmLabel ?? t("common.delete")}
           pendingLabel={confirmingLabel ?? t("common.deleting")}
           pending={loading}

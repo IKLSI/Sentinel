@@ -20,13 +20,19 @@ public class ProjectNextActionLoader(
         IReadOnlyDictionary<Guid, IReadOnlySet<string>> suppressedKeysByProject = await suppressionRepository
             .ListActiveFindingKeysByProjectAsync(projects.Select(project => project.Id).ToList(), now,
                 cancellationToken);
-        IReadOnlyList<OpenTicketRow> openTickets =
-            await dashboardRepository.GetOpenTicketsAsync(organizationId, projectIds, cancellationToken);
-        IReadOnlyList<DashboardRuntimeRow> runtimes =
-            await dashboardRepository.GetRuntimesAsync(organizationId, cancellationToken);
+        IReadOnlyList<OpenTicketRow> unassignedCriticalTickets = await dashboardRepository
+            .ListUnassignedCriticalTicketsAsync(organizationId, projectIds, cancellationToken);
 
-        return Resolve(projects, openTickets, runtimes, suppressedKeysByProject, DateOnly.FromDateTime(now));
+        return Resolve(projects, unassignedCriticalTickets, RuntimeRowsOf(projects), suppressedKeysByProject,
+            DateOnly.FromDateTime(now));
     }
+
+    private static List<DashboardRuntimeRow> RuntimeRowsOf(IReadOnlyList<Project> projects) =>
+        projects
+            .SelectMany(project => project.Runtimes)
+            .Select(runtime => new DashboardRuntimeRow(runtime.ProjectId, runtime.Name, runtime.Version,
+                runtime.EolDate, runtime.IsEol, runtime.IsMinimumConstraint))
+            .ToList();
 
     public static IReadOnlyDictionary<Guid, NextActionDto?> Resolve(IReadOnlyList<Project> projects,
         IReadOnlyList<OpenTicketRow> openTickets, IReadOnlyList<DashboardRuntimeRow> runtimes,

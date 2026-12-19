@@ -47,8 +47,6 @@ public class TenantContext : ITenantContext
         }
     }
 
-    public bool IsSet => OrganizationId.HasValue;
-
     public void Reset()
     {
         lock (_resolutionGate)

@@ -1,23 +1,13 @@
 import type React from "react";
-import { useId } from "react";
 import type { FieldErrors, UseFormRegister } from "react-hook-form";
-import Box from "@mui/material/Box";
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
-import { FormSelectField } from "@/components/ui/forms/FormSelectField";
-import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectOption } from "@/domains/projects/types";
 import type { UserOption } from "@/domains/users/types";
-import {
-  PRIORITY_LABEL_KEYS,
-  TICKET_PRIORITIES,
-  TICKET_TYPES,
-  TYPE_LABEL_KEYS,
-} from "@/constants/tickets";
-import { TicketAssignmentFields } from "@/features/tickets/pages/TicketsPage/components/TicketAssignmentFields";
+import { TicketFormFields } from "@/features/tickets/pages/TicketsPage/components/TicketFormFields";
 import type { CreateTicketFormValues } from "@/features/tickets/pages/TicketsPage/schemas";
 
 interface Props {
@@ -46,7 +36,6 @@ export const CreateTicketModal: React.FC<Props> = ({
   onCreateAnotherChange,
 }) => {
   const t = useT();
-  const fieldId = useId();
 
   return (
     <AppModal
@@ -85,60 +74,15 @@ export const CreateTicketModal: React.FC<Props> = ({
         </>
       }
     >
-      <Box sx={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-        <FormTextField
-          id={`${fieldId}-title`}
-          label={t("tickets.list.field_title")}
-          registration={register("title")}
-          error={errors.title}
-          t={t}
-          autoFocus
-          required
-          placeholder={t("tickets.list.title_placeholder")}
-        />
-        <Box
-          sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}
-        >
-          <FormSelectField
-            id={`${fieldId}-priority`}
-            label={t("tickets.list.field_priority")}
-            registration={register("priority")}
-          >
-            {TICKET_PRIORITIES.map((priority) => (
-              <option key={priority} value={priority}>
-                {t(PRIORITY_LABEL_KEYS[priority])}
-              </option>
-            ))}
-          </FormSelectField>
-          <FormSelectField
-            id={`${fieldId}-type`}
-            label={t("tickets.list.field_type")}
-            registration={register("type")}
-          >
-            {TICKET_TYPES.map((type) => (
-              <option key={type} value={type}>
-                {t(TYPE_LABEL_KEYS[type])}
-              </option>
-            ))}
-          </FormSelectField>
-        </Box>
-        <TicketAssignmentFields
-          fieldId={fieldId}
-          projectRegistration={register("projectId")}
-          assigneeRegistration={register("assignedToId")}
-          projects={projects}
-          users={users}
-          noProjectLabel={t("tickets.list.no_project")}
-        />
-        <FormTextField
-          id={`${fieldId}-description`}
-          label={t("tickets.list.field_description")}
-          registration={register("description")}
-          multiline
-          rows={5}
-          placeholder={t("tickets.list.description_placeholder")}
-        />
-      </Box>
+      <TicketFormFields
+        register={register}
+        titleError={errors.title}
+        projects={projects}
+        users={users}
+        noProjectLabel={t("tickets.list.no_project")}
+        titlePlaceholder={t("tickets.list.title_placeholder")}
+        descriptionPlaceholder={t("tickets.list.description_placeholder")}
+      />
     </AppModal>
   );
 };

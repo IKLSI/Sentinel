@@ -54,7 +54,6 @@ public class TenantContextTests
 
         sut.OrganizationId.Should().BeNull();
         sut.UserId.Should().BeNull();
-        sut.IsSet.Should().BeFalse();
     }
 
     [Fact]
@@ -95,6 +94,5 @@ file static class TenantContextAssertions
         context.OrganizationId.Should().Be(organizationId);
         context.UserId.Should().Be(userId);
         context.Jti.Should().Be(jti);
-        context.IsSet.Should().BeTrue();
     }
 }

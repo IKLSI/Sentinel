@@ -1,6 +1,12 @@
 import TableRow from "@mui/material/TableRow";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
 import type { CellAlign } from "@/components/ui/common/table/VirtualTable/TableCells";
+import { SortDirection } from "@/enums";
+import type { SortState } from "@/hooks/useSortState";
+
+export const ACTIONS_COLUMN_KEY = "actions";
+
+type ActionsColumnKey = typeof ACTIONS_COLUMN_KEY;
 
 export interface SortableHeadColumn<Key extends string> {
   key: Key;
@@ -10,19 +16,21 @@ export interface SortableHeadColumn<Key extends string> {
   sortable?: boolean;
 }
 
-interface SortableHeadRowProps<Key extends string> {
-  columns: readonly SortableHeadColumn<Key>[];
-  sortKey: string | undefined;
-  ascending: boolean;
-  onSort: (key: Key) => void;
+interface SortableHeadRowProps<SortKey extends string> {
+  columns: readonly SortableHeadColumn<SortKey | ActionsColumnKey>[];
+  sort: SortState<SortKey> | undefined;
+  onSort: (key: SortKey) => void;
 }
 
-export const SortableHeadRow = <Key extends string>({
+const isSortKey = <SortKey extends string>(
+  key: SortKey | ActionsColumnKey,
+): key is SortKey => key !== ACTIONS_COLUMN_KEY;
+
+export const SortableHeadRow = <SortKey extends string>({
   columns,
-  sortKey,
-  ascending,
+  sort,
   onSort,
-}: SortableHeadRowProps<Key>) => (
+}: SortableHeadRowProps<SortKey>) => (
   <TableRow>
     {columns.map(({ key, label, width, align, sortable = false }) => (
       <SortableTh
@@ -30,9 +38,9 @@ export const SortableHeadRow = <Key extends string>({
         width={width}
         align={align}
         sortable={sortable}
-        active={sortKey === key}
-        ascending={ascending}
-        onSort={() => onSort(key)}
+        active={sort?.col === key}
+        ascending={sort?.dir === SortDirection.Asc}
+        onSort={sortable && isSortKey(key) ? () => onSort(key) : undefined}
       >
         {label}
       </SortableTh>

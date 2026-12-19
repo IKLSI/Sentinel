@@ -21,7 +21,6 @@ interface Props {
   onChange: (p: number) => void;
   countLabel: string;
   pageSize?: number;
-  pageSizeOptions?: readonly number[];
   onPageSizeChange?: (size: number) => void;
 }
 
@@ -40,7 +39,6 @@ export const Pagination: React.FC<Props> = ({
   onChange,
   countLabel,
   pageSize,
-  pageSizeOptions = PAGE_SIZE_OPTIONS,
   onPageSizeChange,
 }) => {
   const t = useT();
@@ -75,7 +73,7 @@ export const Pagination: React.FC<Props> = ({
               aria-label={t("pagination.rows_per_page")}
               sx={pageSizeGroupSx}
             >
-              {pageSizeOptions.map((option) => (
+              {PAGE_SIZE_OPTIONS.map((option) => (
                 <ButtonBase
                   key={option}
                   sx={pageSizeOptionSx(option === pageSize)}

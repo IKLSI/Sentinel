@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
+using Sentinel.API.Attributes;
 using Sentinel.API.Constants;
 using Sentinel.Application.RuntimeLifecycles;
 
@@ -10,6 +11,7 @@ namespace Sentinel.API.Controllers;
 public class PublicRuntimeLifecyclesController : BaseController
 {
     [HttpGet]
+    [SkipConnectionScope]
     [EnableRateLimiting(RateLimitPolicies.PublicRuntimeLifecycles)]
     public async Task<ActionResult<RuntimeLifecyclesDto>> Get(
         [FromServices] RuntimeLifecyclesGetService service,

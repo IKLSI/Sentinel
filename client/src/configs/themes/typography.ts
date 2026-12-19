@@ -44,4 +44,12 @@ export const typographyVariants = {
     fontSize: "11.5px",
     fontWeight: 500,
   },
+  overline: {
+    fontFamily: "inherit",
+    fontSize: "10px",
+    fontWeight: 700,
+    lineHeight: "inherit",
+    letterSpacing: "0.09em",
+    textTransform: "uppercase" as const,
+  },
 };

@@ -37,7 +37,7 @@ export const DashboardPage: React.FC = () => {
   const { user } = useAuth();
   const { data: stats, error, isLoading, isFetching, refetch } = useDashboard();
 
-  useQueryErrorToast(!!error, "dashboard.toast.stats_load_error");
+  useQueryErrorToast(!!error && !!stats, "dashboard.toast.stats_load_error");
 
   if (isLoading) return <DashboardSkeleton />;
 

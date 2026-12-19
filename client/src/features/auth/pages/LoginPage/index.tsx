@@ -18,7 +18,8 @@ import { ForgotPasswordModal } from "@/features/auth/pages/LoginPage/components/
 import { RegisterModal } from "@/features/auth/pages/LoginPage/components/RegisterModal";
 import { useLoginForm } from "@/features/auth/pages/LoginPage/hooks";
 import { LegalLinks } from "@/features/legal/components/LegalLinks";
-import { AUTH_FORM_SX, riseInSx, tint } from "@/features/auth/styles";
+import { AUTH_FORM_SX, riseInSx } from "@/features/auth/styles";
+import { tint } from "@/helpers/tint";
 
 const ICON_PROPS = {
   viewBox: "0 0 24 24",
@@ -229,14 +230,10 @@ export const LoginPage: React.FC = () => {
         )}
       </Box>
 
-      <ForgotPasswordModal
-        open={forgotOpen}
-        onClose={() => setForgotOpen(false)}
-      />
-      <RegisterModal
-        open={registerOpen}
-        onClose={() => setRegisterOpen(false)}
-      />
+      {forgotOpen && (
+        <ForgotPasswordModal onClose={() => setForgotOpen(false)} />
+      )}
+      {registerOpen && <RegisterModal onClose={() => setRegisterOpen(false)} />}
     </AuthLayout>
   );
 };

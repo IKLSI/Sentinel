@@ -2,6 +2,7 @@ import type React from "react";
 import Box from "@mui/material/Box";
 import { useI18n } from "@/contexts/I18nContext";
 import { SEVERITY_TONES } from "@/constants/severities";
+import { NO_VALUE } from "@/constants/display";
 import type { ParkOverview } from "@/domains/dashboard/types";
 import { DependencyDonut } from "@/features/dashboard/pages/DashboardPage/components/ParkHero/components/DependencyDonut";
 import { RiskTile } from "@/features/dashboard/pages/DashboardPage/components/ParkHero/components/RiskTile";
@@ -77,7 +78,7 @@ export const ParkHero: React.FC<Props> = ({ overview }) => {
             width="100%"
             role="img"
             aria-label={t("dashboard.hero.gauge_label", {
-              score: overview.averageScore ?? "–",
+              score: overview.averageScore ?? NO_VALUE,
             })}
           >
             {GAUGE_BANDS.map((band) => (
@@ -122,7 +123,7 @@ export const ParkHero: React.FC<Props> = ({ overview }) => {
               fontVariantNumeric: "tabular-nums",
             }}
           >
-            {score ?? "–"}
+            {score ?? NO_VALUE}
           </Box>
         </Box>
         <Box sx={{ fontSize: "13px", color: "var(--muted2)", mt: "8px" }}>

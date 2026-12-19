@@ -27,9 +27,10 @@ import {
 import { PROJECT_COLUMNS } from "@/features/projects/pages/ProjectsPage/constants";
 import { ProjectRow } from "@/features/projects/pages/ProjectsPage/components/ProjectsSection/components/ProjectRow";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
-import { SortDirection } from "@/enums";
+import type { SortState } from "@/hooks/useSortState";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+import { tint } from "@/helpers/tint";
 
 const gradeTileSx = (tone: string) =>
   ({
@@ -41,7 +42,7 @@ const gradeTileSx = (tone: string) =>
     borderRadius: "11px",
     color: tone,
     background: `color-mix(in srgb, ${tone} 12%, var(--s1))`,
-    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 22%, transparent)`,
+    boxShadow: `inset 0 0 0 1px ${tint(tone, 22)}`,
     fontFamily: "var(--font-display)",
     fontSize: "18px",
     fontWeight: 700,
@@ -86,7 +87,7 @@ interface Props {
   onDelete: (project: ProjectSummary) => void;
   onScan: (id: string) => void;
   onCancelScan: (id: string) => void;
-  sort: { col: string; dir: SortDirection };
+  sort: SortState<string>;
   onToggleSort: (col: string) => void;
 }
 
@@ -252,8 +253,7 @@ export const ProjectsSection: React.FC<Props> = ({
                     sortable: labelKey !== null && sortable !== false,
                   }),
                 )}
-                sortKey={sort.col}
-                ascending={sort.dir === SortDirection.Asc}
+                sort={sort}
                 onSort={onToggleSort}
               />
             </TableHead>

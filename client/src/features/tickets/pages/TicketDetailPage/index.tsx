@@ -38,8 +38,8 @@ export const TicketDetailPage: React.FC = () => {
   const ticket = ticketQuery.data ?? null;
   const comments = useTicketComments(id ?? "", ticket);
   const editDialog = useEditTicketDialog();
-  const { data: projects = [] } = useProjectOptionsQuery();
-  const { data: users = [] } = useUserOptionsQuery();
+  const { data: projects = [] } = useProjectOptionsQuery(editDialog.open);
+  const { data: users = [] } = useUserOptionsQuery(editDialog.open);
 
   if (ticketQuery.isLoading) {
     return (

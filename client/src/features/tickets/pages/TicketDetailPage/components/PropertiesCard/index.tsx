@@ -1,21 +1,16 @@
 import type React from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { TonePill } from "@/components/ui/common/TonePill";
 import { useAuth } from "@/hooks/useAuth";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useUpdateTicketMutation } from "@/domains/tickets/mutations";
 import { useT } from "@/contexts/I18nContext";
 import type { Ticket } from "@/domains/tickets/types";
 import { FindingKind } from "@/enums";
-import { PRIORITY_TONES } from "@/constants/severities";
 import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";
-import {
-  STATUS_TONES,
-  PRIORITY_LABEL_KEYS,
-  statusLabel,
-  TYPE_LABEL_KEYS,
-} from "@/constants/tickets";
+import { TYPE_LABEL_KEYS } from "@/constants/tickets";
+import { TicketPriorityPill } from "@/features/tickets/components/TicketPriorityPill";
+import { TicketStatusPill } from "@/features/tickets/components/TicketStatusPill";
 
 const findingKindLabelKeys: Record<string, string> = {
   [FindingKind.Vulnerability]: "tickets.finding_kind.vulnerability",
@@ -66,20 +61,12 @@ export const PropertiesCard: React.FC<Props> = ({ ticket }) => {
     {
       key: "status",
       label: t("tickets.detail.field_status"),
-      value: (
-        <TonePill tone={STATUS_TONES[ticket.status]}>
-          {statusLabel(t, ticket.status)}
-        </TonePill>
-      ),
+      value: <TicketStatusPill status={ticket.status} />,
     },
     {
       key: "priority",
       label: t("tickets.detail.field_priority"),
-      value: (
-        <TonePill tone={PRIORITY_TONES[ticket.priority]} dot>
-          {t(PRIORITY_LABEL_KEYS[ticket.priority])}
-        </TonePill>
-      ),
+      value: <TicketPriorityPill priority={ticket.priority} />,
     },
     {
       key: "type",

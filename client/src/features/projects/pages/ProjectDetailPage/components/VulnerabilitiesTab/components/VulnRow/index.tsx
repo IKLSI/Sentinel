@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import LocalFireDepartmentOutlined from "@mui/icons-material/LocalFireDepartmentOutlined";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
+import { VersionChange } from "@/components/ui/common/VersionChange";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
 import { NO_VALUE } from "@/constants/display";
 import { type Translate, useT } from "@/contexts/I18nContext";
@@ -40,18 +41,7 @@ const scoreSx = {
 
 const referencesSx = { display: "flex", alignItems: "center", gap: "6px" };
 
-const versionSx = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "6px",
-  whiteSpace: "nowrap",
-} as const;
-
-const currentVersionSx = { color: "var(--muted)" } as const;
-
-const versionArrowSx = { color: "var(--muted2)" } as const;
-
-const fixedVersionSx = { color: "var(--green)", fontWeight: 600 } as const;
+const versionSx = { whiteSpace: "nowrap" } as const;
 
 const RISK_LEVELS = [1, 2, 3, 4] as const;
 
@@ -181,20 +171,14 @@ export const VulnRow = memo<{
         </Box>
       </TD>
       <TD mono>
-        <Box component="span" sx={versionSx}>
-          <Box component="span" sx={currentVersionSx}>
-            {vuln.dependencyVersion}
-          </Box>
-          <Box component="span" sx={versionArrowSx}>
-            →
-          </Box>
-          <Box
-            component="span"
-            sx={vuln.fixedVersion ? fixedVersionSx : currentVersionSx}
-          >
-            {vuln.fixedVersion ?? NO_VALUE}
-          </Box>
-        </Box>
+        <VersionChange
+          sx={versionSx}
+          current={vuln.dependencyVersion}
+          arrowColor="var(--muted2)"
+          target={vuln.fixedVersion ?? NO_VALUE}
+          targetColor={vuln.fixedVersion ? "var(--green)" : "var(--muted)"}
+          targetBold={!!vuln.fixedVersion}
+        />
       </TD>
       <TD align="center">
         <FindingTicketCell

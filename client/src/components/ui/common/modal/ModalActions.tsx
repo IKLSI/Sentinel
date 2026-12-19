@@ -19,10 +19,10 @@ interface ModalActionsProps {
 export const ModalActions: React.FC<ModalActionsProps> = ({
   onCancel,
   cancelLabel,
-  cancelDisabled,
   confirmLabel,
   pendingLabel,
   pending,
+  cancelDisabled = pending,
   disabled = false,
   formId,
   onConfirm,

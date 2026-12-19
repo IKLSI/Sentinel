@@ -10,13 +10,14 @@ import { RowActions } from "@/components/ui/common/table/RowActions";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import {
+  ACTIONS_COLUMN_KEY,
   type SortableHeadColumn,
   SortableHeadRow,
 } from "@/components/ui/common/table/SortableHeadRow";
 import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
 import { useI18n } from "@/contexts/I18nContext";
 import type { SortState } from "@/hooks/useSortState";
-import { ApiKeySortField, SortDirection } from "@/enums";
+import { ApiKeySortField } from "@/enums";
 import type { ApiKey } from "@/domains/apiKeys/types";
 import { formatDate as fmtDate } from "@/formatters/date";
 
@@ -27,13 +28,6 @@ interface Props {
   onRevoke: (apiKey: ApiKey) => void;
   loading?: boolean;
 }
-
-const ACTIONS_COLUMN_KEY = "actions";
-
-type ApiKeyColumnKey = ApiKeySortField | typeof ACTIONS_COLUMN_KEY;
-
-const isSortableColumn = (key: ApiKeyColumnKey): key is ApiKeySortField =>
-  key !== ACTIONS_COLUMN_KEY;
 
 const SKELETON_CELLS: readonly SkeletonCell[] = [
   "text",
@@ -75,7 +69,9 @@ export const ApiKeyTable: React.FC<Props> = ({
     );
   };
 
-  const columns: SortableHeadColumn<ApiKeyColumnKey>[] = [
+  const columns: SortableHeadColumn<
+    ApiKeySortField | typeof ACTIONS_COLUMN_KEY
+  >[] = [
     {
       key: ApiKeySortField.Name,
       label: t("settings.api_keys.col_name"),
@@ -115,10 +111,6 @@ export const ApiKeyTable: React.FC<Props> = ({
     { key: ACTIONS_COLUMN_KEY, label: "", width: "48px" },
   ];
 
-  const handleSort = (key: ApiKeyColumnKey) => {
-    if (isSortableColumn(key)) onSort(key);
-  };
-
   return (
     <Box
       sx={{
@@ -129,12 +121,7 @@ export const ApiKeyTable: React.FC<Props> = ({
     >
       <Table sx={{ fontSize: "12px" }}>
         <TableHead sx={COLUMN_HEAD_SX}>
-          <SortableHeadRow
-            columns={columns}
-            sortKey={sort.col}
-            ascending={sort.dir === SortDirection.Asc}
-            onSort={handleSort}
-          />
+          <SortableHeadRow columns={columns} sort={sort} onSort={onSort} />
         </TableHead>
         <LoadingTableBody
           loading={loading}

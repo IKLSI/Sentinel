@@ -13,3 +13,10 @@ export const PRIORITY_TONES: Record<TicketPriority, string> = {
   [TicketPriority.Medium]: SEVERITY_TONES.Medium,
   [TicketPriority.Low]: SEVERITY_TONES.Low,
 };
+
+export const SEVERITY_LABEL_KEYS: Record<VulnerabilitySeverity, string> = {
+  [VulnerabilitySeverity.Critical]: "tech_health.severity.critical",
+  [VulnerabilitySeverity.High]: "tech_health.severity.high",
+  [VulnerabilitySeverity.Medium]: "tech_health.severity.medium",
+  [VulnerabilitySeverity.Low]: "tech_health.severity.low",
+};

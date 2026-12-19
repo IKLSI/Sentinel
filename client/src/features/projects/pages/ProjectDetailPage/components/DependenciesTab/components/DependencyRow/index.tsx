@@ -5,6 +5,7 @@ import { StatusChip } from "@/components/ui/common/StatusChip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { VersionChange } from "@/components/ui/common/VersionChange";
 import { useT } from "@/contexts/I18nContext";
 import type { Dependency } from "@/domains/projects/types";
 import { FindingKind } from "@/enums";
@@ -30,8 +31,6 @@ const versionSx = {
   fontFamily: "var(--font-mono)",
   fontSize: "11px",
 } as const;
-
-const latestVersionSx = { color: "var(--orange)", fontWeight: 600 } as const;
 
 const vulnCountSx = {
   fontVariantNumeric: "tabular-nums",
@@ -93,26 +92,27 @@ export const DependencyRow = memo<Props>(({ dependency, index }) => {
         </StatusChip>
       </TD>
       <TD muted>
-        <Box sx={versionSx}>
-          {dependency.isVersionPinned ? (
-            <span>{dependency.currentVersion}</span>
-          ) : (
-            <AppTooltip title={t("tech_health.version.range_hint")}>
-              <span>{`≥ ${dependency.currentVersion}`}</span>
-            </AppTooltip>
-          )}
-          {dependency.latestVersion &&
-            dependency.latestVersion !== dependency.currentVersion && (
-              <>
-                <Box component="span" sx={mutedSx}>
-                  →
-                </Box>
-                <Box component="span" sx={latestVersionSx}>
-                  {dependency.latestVersion}
-                </Box>
-              </>
-            )}
-        </Box>
+        <VersionChange
+          sx={versionSx}
+          currentColor="inherit"
+          current={
+            dependency.isVersionPinned ? (
+              dependency.currentVersion
+            ) : (
+              <AppTooltip title={t("tech_health.version.range_hint")}>
+                <span>{`≥ ${dependency.currentVersion}`}</span>
+              </AppTooltip>
+            )
+          }
+          target={
+            dependency.latestVersion &&
+            dependency.latestVersion !== dependency.currentVersion
+              ? dependency.latestVersion
+              : undefined
+          }
+          targetColor="var(--orange)"
+          targetBold
+        />
       </TD>
       <TD>
         <StatusChip variant={status.variant}>{t(status.labelKey)}</StatusChip>

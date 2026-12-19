@@ -109,17 +109,6 @@ public class ProjectsController : BaseController
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(id, cancellationToken));
 
-    [HttpPost("projects")]
-    public async Task<ActionResult<ProjectDto>> CreateProject(
-        [FromBody] CreateProjectDto dto,
-        [FromServices] ProjectCreateService service,
-        CancellationToken cancellationToken)
-    {
-        Result<ProjectDto> result = await service.ExecuteAsync(dto, cancellationToken);
-
-        return ToCreatedResult(result, nameof(GetProject), new { id = result.Value?.Id });
-    }
-
     [HttpPost("projects/import")]
     public async Task<ActionResult<List<ProjectDto>>> ImportProjects(
         [FromBody] ImportProjectsDto dto,

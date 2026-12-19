@@ -12,14 +12,9 @@ import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsC
 import { useT } from "@/contexts/I18nContext";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import type { Ticket } from "@/domains/tickets/types";
-import {
-  STATUS_TONES,
-  PRIORITY_LABEL_KEYS,
-  statusLabel,
-  TYPE_LABEL_KEYS,
-} from "@/constants/tickets";
-import { TonePill } from "@/components/ui/common/TonePill";
-import { PRIORITY_TONES } from "@/constants/severities";
+import { TYPE_LABEL_KEYS } from "@/constants/tickets";
+import { TicketPriorityPill } from "@/features/tickets/components/TicketPriorityPill";
+import { TicketStatusPill } from "@/features/tickets/components/TicketStatusPill";
 import {
   typeIconOf,
   typeTileSx,
@@ -161,15 +156,11 @@ const TicketRowComponent: React.FC<Props> = ({ ticket, onEdit, onDelete }) => {
       </TableCell>
 
       <TableCell>
-        <TonePill tone={PRIORITY_TONES[ticket.priority]} dot>
-          {t(PRIORITY_LABEL_KEYS[ticket.priority])}
-        </TonePill>
+        <TicketPriorityPill priority={ticket.priority} />
       </TableCell>
 
       <TableCell>
-        <TonePill tone={STATUS_TONES[ticket.status]}>
-          {statusLabel(t, ticket.status)}
-        </TonePill>
+        <TicketStatusPill status={ticket.status} />
       </TableCell>
 
       <TableCell>

@@ -1,3 +1,6 @@
+using System.Text.Encodings.Web;
+using System.Text.Json;
+using System.Text.Unicode;
 using Microsoft.Extensions.Caching.Memory;
 using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
@@ -12,6 +15,13 @@ public class LocaleGetService(
     LocaleGetValidator validator) : IService
 {
     private const string JsonContentType = "application/json; charset=utf-8";
+
+    private static readonly string[] ServerOnlyKeyPrefixes = ["emails.", "exports."];
+
+    private static readonly JsonSerializerOptions CatalogSerializerOptions = new()
+    {
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
+    };
 
     public async Task<Result<VersionedContent>> ExecuteAsync(string culture, CancellationToken cancellationToken)
     {
@@ -35,7 +45,7 @@ public class LocaleGetService(
                 new Dictionary<string, string> { ["culture"] = culture });
         }
 
-        VersionedContent catalog = VersionedContent.FromBytes(content, JsonContentType);
+        VersionedContent catalog = VersionedContent.FromBytes(WithoutServerOnlyKeys(content), JsonContentType);
 
         cache.Set(cacheKey, catalog, new MemoryCacheEntryOptions
         {
@@ -44,6 +54,18 @@ public class LocaleGetService(
         });
 
         return Result<VersionedContent>.Success(catalog);
+    }
+
+    private static byte[] WithoutServerOnlyKeys(byte[] content)
+    {
+        Dictionary<string, string> translations =
+            JsonSerializer.Deserialize<Dictionary<string, string>>(content) ?? [];
+
+        Dictionary<string, string> clientTranslations = translations
+            .Where(entry => !ServerOnlyKeyPrefixes.Any(prefix => entry.Key.StartsWith(prefix, StringComparison.Ordinal)))
+            .ToDictionary(entry => entry.Key, entry => entry.Value);
+
+        return JsonSerializer.SerializeToUtf8Bytes(clientTranslations, CatalogSerializerOptions);
     }
 
     private static string NormalizeCulture(string culture)

@@ -64,8 +64,8 @@ public class DashboardStatsService(
         IReadOnlyList<DashboardRuntimeRow> runtimes =
             await dashboardRepository.GetRuntimesAsync(organizationId, cancellationToken);
         List<Guid> priorityIds = ProjectHealthBuilder.SelectPriorityIds(projects, ProjectRowCount);
-        IReadOnlyList<OpenTicketRow> openTickets = await dashboardRepository.GetOpenTicketsAsync(organizationId,
-            priorityIds, cancellationToken);
+        IReadOnlyList<OpenTicketRow> unassignedCriticalTickets = await dashboardRepository
+            .ListUnassignedCriticalTicketsAsync(organizationId, priorityIds, cancellationToken);
         IReadOnlyList<ScoreSnapshotRow> snapshots = await LoadSnapshotsAsync(organizationId, projects, windowStart,
             today, cancellationToken);
         VulnerabilityFlowCountsRow flowCounts = await dashboardRepository
@@ -74,7 +74,7 @@ public class DashboardStatsService(
         List<UrgentTicketDto> urgentTickets = await BuildUrgentTicketsAsync(organizationId, cancellationToken);
 
         IReadOnlyList<RuntimeDeadline> deadlines = RuntimeDeadlineCalculator.Compute(runtimes, today);
-        IReadOnlyList<Project> priorityProjects = await projectRepository.ListScoringGraphsByIdsAsync(
+        IReadOnlyList<Project> priorityProjects = await projectRepository.ListNextActionGraphsByIdsAsync(
             organizationId, priorityIds, cancellationToken);
         Dictionary<Guid, HashSet<Guid>> suppressedIdsByProject =
             await LoadSuppressedIdsAsync(priorityProjects, now, cancellationToken);
@@ -88,7 +88,7 @@ public class DashboardStatsService(
                 flowCounts.Resolutions, windowStart, today),
             UrgentTickets = urgentTickets,
             Projects = ProjectHealthBuilder.Build(priorityIds, priorityProjects,
-                ScoreHistoryBuilder.ScoresAt(snapshots, windowStart, today), openTickets, deadlines, suppressedIdsByProject),
+                ScoreHistoryBuilder.ScoresAt(snapshots, windowStart, today), unassignedCriticalTickets, deadlines, suppressedIdsByProject),
             RecentActivity = recentActivity,
         };
     }

@@ -15,10 +15,7 @@ import {
 } from "@/features/landing/demo/fixtures/tickets";
 import { selectDemoTickets } from "@/features/landing/demo/ticketList";
 import { TicketsToolbar } from "@/features/tickets/pages/TicketsPage/components/TicketsToolbar";
-import {
-  TicketsTable,
-  type SortState,
-} from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
+import { TicketsTable } from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
 import { ListPanel } from "@/components/ui/common/ListPanel";
 import { pluralKey } from "@/helpers/plural";
 
@@ -30,7 +27,7 @@ export const DemoTickets: React.FC = () => {
   const t = useT();
   const [search, setSearch] = useState("");
   const [criterion, setCriterion] = useState<FilterCriterion | null>(null);
-  const [sort, toggleSort] = useSortState<SortState["col"]>({
+  const [sort, toggleSort] = useSortState<TicketSortField>({
     col: TicketSortField.Priority,
     dir: SortDirection.Desc,
   });

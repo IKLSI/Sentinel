@@ -18,7 +18,6 @@ public class TicketSortTranslationTests
         public Guid? OrganizationId => null;
         public Guid? UserId => null;
         public string? Jti => null;
-        public bool IsSet => false;
         public void Reset() { }
     }
 

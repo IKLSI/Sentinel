@@ -3,20 +3,20 @@ import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import Skeleton from "@mui/material/Skeleton";
 import { useToast } from "@/hooks/useToast";
-import { CardHeader } from "@/components/ui/common/CardHeader";
+import { Card } from "@/components/ui/common/Card";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
+import { SaveFooter } from "@/components/ui/forms/SaveFooter";
 import { useT } from "@/contexts/I18nContext";
 import { VulnerabilitySeverity } from "@/enums";
+import { SEVERITY_LABEL_KEYS } from "@/constants/severities";
 import { useUpdateOrganizationSettingsMutation } from "@/domains/settings/mutations";
 import { useOrganizationSettingsQuery } from "@/domains/settings/queries";
-import { CARD_SX } from "@/helpers/cardSx";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useWarnFirstError } from "@/features/settings/pages/OrganisationPage/hooks";
+import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 import {
   type OrganizationFormValues,
   organizationSchema,
@@ -56,14 +56,17 @@ export const OrganizationIdentityCard: React.FC = () => {
   const onOrgUpdateError = useApiErrorToast("settings.toast.org_update_error");
   const warnFirstError = useWarnFirstError();
 
-  const severities = [ALERTS_DISABLED_VALUE, ...SEVERITY_VALUES].map(
-    (value) => ({ value, label: t(`settings.severity.${value}`) }),
-  );
+  const severities = [
+    { value: ALERTS_DISABLED_VALUE, label: t("settings.severity.None") },
+    ...SEVERITY_VALUES.map((value) => ({
+      value,
+      label: t(SEVERITY_LABEL_KEYS[value]),
+    })),
+  ];
 
   const organizationQuery = useOrganizationSettingsQuery();
   const org = organizationQuery.data ?? null;
   const updateOrg = useUpdateOrganizationSettingsMutation();
-  const savingOrg = updateOrg.isPending;
 
   const orgForm = useForm<OrganizationFormValues>({
     resolver: zodResolver(organizationSchema),
@@ -112,8 +115,7 @@ export const OrganizationIdentityCard: React.FC = () => {
   };
 
   return (
-    <Box sx={CARD_SX}>
-      <CardHeader label={t("settings.org.identity")} display />
+    <Card title={t("settings.org.identity")}>
       {organizationQuery.isLoading ? (
         <LoadingRegion label={t("settings.org.loading")}>
           <Box sx={ORGANIZATION_FIELDS_SX}>
@@ -155,19 +157,16 @@ export const OrganizationIdentityCard: React.FC = () => {
             </FormSelectField>
           </Box>
 
-          <Box sx={ORGANIZATION_FOOTER_SX}>
-            <Button
-              variant="contained"
-              size="small"
-              onClick={handleSaveOrg}
-              disabled={savingOrg || !orgForm.formState.isDirty}
-              sx={{ minWidth: "110px" }}
-            >
-              {savingOrg ? t("settings.org.saving") : t("settings.org.save")}
-            </Button>
-          </Box>
+          <SaveFooter
+            onSave={handleSaveOrg}
+            saving={updateOrg.isPending}
+            disabled={!orgForm.formState.isDirty}
+            label={t("settings.org.save")}
+            savingLabel={t("settings.org.saving")}
+            py="10px"
+          />
         </>
       )}
-    </Box>
+    </Card>
   );
 };

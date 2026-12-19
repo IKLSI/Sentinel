@@ -21,6 +21,3 @@ export const AUTH_FORM_SX = {
   gap: "16px",
   ...riseInSx(0.52),
 } as const;
-
-export const tint = (color: string, percent: number) =>
-  `color-mix(in srgb, ${color} ${percent}%, transparent)`;

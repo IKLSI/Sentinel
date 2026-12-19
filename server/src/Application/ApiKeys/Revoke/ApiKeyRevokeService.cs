@@ -20,7 +20,7 @@ public class ApiKeyRevokeService(
 {
     public async Task<Result> ExecuteAsync(Guid apiKeyId, CancellationToken cancellationToken)
     {
-        if (tenant.OrganizationId is not Guid organizationId || tenant.UserId is not Guid userId)
+        if (tenant.OrganizationId is not Guid organizationId || tenant.UserId is null)
             return Result.Unauthorized();
 
         ApiKey? apiKey = await apiKeyRepository

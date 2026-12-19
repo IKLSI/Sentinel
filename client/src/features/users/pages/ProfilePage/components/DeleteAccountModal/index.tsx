@@ -57,15 +57,11 @@ export const DeleteAccountModal: React.FC<Props> = ({ open, onClose }) => {
   return (
     <FormModal
       open={open}
-      onClose={() => {
-        if (!deletingAccount) closeAndReset();
-      }}
+      onClose={closeAndReset}
       title={t("profile.gdpr.delete_confirm_title")}
       maxWidth="xs"
       onSubmit={handleDeleteAccount}
-      onCancel={closeAndReset}
       cancelLabel={t("profile.gdpr.cancel")}
-      cancelDisabled={deletingAccount}
       submitLabel={t("profile.gdpr.delete_confirm")}
       pendingLabel={t("profile.gdpr.deleting")}
       pending={deletingAccount}
