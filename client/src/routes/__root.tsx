@@ -4,8 +4,8 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
-import type { RouterContext } from "@/routerContext";
-import { ErrorPage } from "@/pages/ErrorPage";
+import type { RouterContext } from "@/configs/routerContext";
+import { ErrorPage } from "@/features/errors/pages/ErrorPage";
 import { useI18n } from "@/contexts/I18nContext";
 import { ROUTES } from "@/constants/routes";
 import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";

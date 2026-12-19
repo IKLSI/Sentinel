@@ -18,7 +18,7 @@ import {
   ERROR_SUPPORT_LINK_SX,
   ERROR_SUPPORT_SX,
   ERROR_TITLE_SX,
-} from "@/pages/errorPageStyles";
+} from "./styles";
 
 interface ErrorPageProps {
   status?: number;

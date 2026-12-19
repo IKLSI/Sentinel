@@ -6,4 +6,4 @@ Structure, règles UI (MUI, composants, thème) et nouvelle feature : skill `add
 
 ## Tests
 
-- Frontend `client/src/tests` : Vitest + Testing Library, setup `tests/setup.ts`, helpers `tests/test-utils.tsx`. `vitest.config.ts` limite `include` à `src/tests/**` — un test posé à côté du composant **n'est jamais exécuté**
+- Frontend `client/src/tests` : Vitest + Testing Library, setup `tests/setup.ts`, helpers `tests/test-utils.tsx`. `test` de `vite.config.ts` limite `include` à `src/tests/**` — un test posé à côté du composant **n'est jamais exécuté**

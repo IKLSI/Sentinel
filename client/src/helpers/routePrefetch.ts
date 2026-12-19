@@ -1,6 +1,6 @@
 import type { FetchQueryOptions, QueryKey } from "@tanstack/react-query";
 import { queryClient } from "@/configs/queryClient";
-import type { RouterContext } from "@/routerContext";
+import type { RouterContext } from "@/configs/routerContext";
 
 export function prefetchIfAuthenticated<
   TQueryFnData,

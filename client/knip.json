@@ -1,6 +1,0 @@
-{
-  "entry": ["index.html"],
-  "project": ["src/**/*.{ts,tsx}"],
-  "ignore": ["src/types/api.gen.ts"],
-  "vite": { "config": ["vite.config.ts"] }
-}

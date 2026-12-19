@@ -1,5 +1,5 @@
 import React from "react";
-import { ErrorPage } from "@/pages/ErrorPage";
+import { ErrorPage } from "@/features/errors/pages/ErrorPage";
 
 interface State {
   hasError: boolean;
