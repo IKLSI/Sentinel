@@ -478,25 +478,6 @@ export interface paths {
         };
       };
     };
-    post: {
-      requestBody?: {
-        content: {
-          "application/*+json": components["schemas"]["CreateProjectDto"];
-          "application/json": components["schemas"]["CreateProjectDto"];
-          "text/json": components["schemas"]["CreateProjectDto"];
-        };
-      };
-      responses: {
-        /** @description OK */
-        200: {
-          content: {
-            "application/json": components["schemas"]["ProjectDto"];
-            "text/json": components["schemas"]["ProjectDto"];
-            "text/plain": components["schemas"]["ProjectDto"];
-          };
-        };
-      };
-    };
   };
   "/api/tech-health/projects/{id}": {
     get: {

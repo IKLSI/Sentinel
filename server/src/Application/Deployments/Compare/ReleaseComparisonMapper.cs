@@ -1,5 +1,4 @@
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Entities;
 
 namespace Sentinel.Application.Deployments.Compare;
 
