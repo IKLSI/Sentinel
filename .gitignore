@@ -68,6 +68,8 @@ vite.config.ts.timestamp-*
 # Typescript
 
 *.tsbuildinfo
+client/vite.config.js
+client/vite.config.d.ts
 
 # pnpm
 
