@@ -2,11 +2,6 @@ import type React from "react";
 import { useState, useId } from "react";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
-import { Link as RouterLink } from "@tanstack/react-router";
-import ArrowBackOutlined from "@mui/icons-material/ArrowBackOutlined";
-import { ROUTES } from "@/constants/routes";
-import Alert from "@mui/material/Alert";
-import { expiredSessionReturnTo } from "@/configs/session";
 import { useT } from "@/contexts/I18nContext";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
@@ -55,16 +50,6 @@ const REGISTER_LINK_SX = {
   "&:hover": { color: "var(--auth-register-hover)" },
 } as const;
 
-const BACK_LINK_SX = {
-  ...LINK_SX,
-  alignSelf: "flex-start",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "4px",
-  mb: "28px",
-  fontSize: "12.5px",
-} as const;
-
 const LEGAL_LINKS_SX = {
   mt: "36px",
   "@media (min-width: 901px)": {
@@ -90,7 +75,6 @@ export const LoginPage: React.FC = () => {
   } = useLoginForm();
   const [forgotOpen, setForgotOpen] = useState(false);
   const [registerOpen, setRegisterOpen] = useState(false);
-  const [sessionExpired] = useState(() => expiredSessionReturnTo() !== null);
   const emailId = useId();
   const passwordId = useId();
 
@@ -154,21 +138,10 @@ export const LoginPage: React.FC = () => {
       }
       footer={<LegalLinks tone="auth" sx={LEGAL_LINKS_SX} />}
     >
-      <Link component={RouterLink} to={ROUTES.HOME} sx={BACK_LINK_SX}>
-        <ArrowBackOutlined sx={{ fontSize: 14 }} />
-        {t("auth.login.back_home")}
-      </Link>
-
       <AuthFormHeader
         title={t("auth.login.form_title")}
         subtitle={t("auth.login.form_sub")}
       />
-
-      {sessionExpired && (
-        <Alert severity="warning" sx={{ mb: "16px" }}>
-          {t("auth.login.session_expired")}
-        </Alert>
-      )}
 
       <Box component="form" onSubmit={onSubmit} noValidate sx={AUTH_FORM_SX}>
         <FormTextField
