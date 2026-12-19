@@ -54,10 +54,11 @@ Couches : `Domain` ← `Application` ← `Infrastructure` / `API`. Toute sortie 
 ```bash
 git clone https://github.com/IKLSI/Sentinel.git
 cd Sentinel
-pnpm install
-pnpm install-deps
+pnpm --prefix client install
 dotnet restore server/Sentinel.slnx
 ```
+
+`pnpm --prefix client dev` lance l'API et le front ensemble (`dev:web` pour le front seul).
 
 ## Configuration
 
