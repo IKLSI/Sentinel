@@ -1,4 +1,4 @@
-namespace Sentinel.Application.RuntimeLifecycles;
+namespace Sentinel.Application.RuntimeLifecycles.Get;
 
 public sealed record RuntimeShowcaseEntry(string RuntimeName, string Version)
 {

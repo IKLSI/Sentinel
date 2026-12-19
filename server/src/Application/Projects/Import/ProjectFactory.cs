@@ -4,7 +4,7 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.TechHealth;
 
-namespace Sentinel.Application.Projects.Create;
+namespace Sentinel.Application.Projects.Import;
 
 public static class ProjectFactory
 {

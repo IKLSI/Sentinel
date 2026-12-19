@@ -1,6 +1,5 @@
 using Hangfire;
 using Microsoft.Extensions.Logging;
-using Sentinel.Application.Common;
 using Sentinel.Application.Projects;
 using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;

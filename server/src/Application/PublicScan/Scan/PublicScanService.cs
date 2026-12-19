@@ -7,7 +7,7 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.TechHealth;
 
-namespace Sentinel.Application.PublicScan;
+namespace Sentinel.Application.PublicScan.Scan;
 
 public class PublicScanService(
     RepositoryScannerService scanner,

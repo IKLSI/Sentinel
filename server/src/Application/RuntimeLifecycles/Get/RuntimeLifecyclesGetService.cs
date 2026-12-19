@@ -6,7 +6,7 @@ using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.TechHealth;
 
-namespace Sentinel.Application.RuntimeLifecycles;
+namespace Sentinel.Application.RuntimeLifecycles.Get;
 
 public class RuntimeLifecyclesGetService(IRuntimeLifecycleClient runtimeLifecycleClient, IMemoryCache cache)
     : IService

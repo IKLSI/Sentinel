@@ -3,7 +3,7 @@ using Sentinel.Application.Common;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.TechHealth;
 
-namespace Sentinel.Application.ScoringModel;
+namespace Sentinel.Application.ScoringModel.Get;
 
 public class ScoringModelGetService : IService
 {

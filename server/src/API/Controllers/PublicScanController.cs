@@ -2,7 +2,7 @@ using Sentinel.API.Attributes;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Sentinel.API.Constants;
-using Sentinel.Application.PublicScan;
+using Sentinel.Application.PublicScan.Scan;
 
 namespace Sentinel.API.Controllers;
 

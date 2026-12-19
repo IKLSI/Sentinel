@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Sentinel.API.Attributes;
-using Sentinel.Application.ScoringModel;
+using Sentinel.Application.ScoringModel.Get;
 
 namespace Sentinel.API.Controllers;
 

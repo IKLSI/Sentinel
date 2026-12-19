@@ -2,7 +2,7 @@ using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Constants;
 
-namespace Sentinel.Application.PublicScan;
+namespace Sentinel.Application.PublicScan.Scan;
 
 public class PublicScanValidator : IValidator
 {
