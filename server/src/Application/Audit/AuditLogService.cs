@@ -1,21 +1,24 @@
+using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Entities;
 
 namespace Sentinel.Application.Audit;
 
 public interface IAuditLogService
 {
-    Task LogAsync(
+    void Log(
         AuditAction action,
         string entityType,
         Guid? organizationId = null,
         Guid? userId = null,
         Guid? entityId = null,
         string? jti = null);
+
+    void LogForTenant(AuditAction action, string entityType, Guid? entityId = null);
 }
 
-public class AuditLogService(AuditLogQueue queue) : IAuditLogService
+public class AuditLogService(AuditLogQueue queue, ITenantContext tenant) : IAuditLogService
 {
-    public Task LogAsync(
+    public void Log(
         AuditAction action,
         string entityType,
         Guid? organizationId = null,
@@ -33,7 +36,8 @@ public class AuditLogService(AuditLogQueue queue) : IAuditLogService
             Jti = jti,
             CreatedAt = DateTime.UtcNow
         });
-
-        return Task.CompletedTask;
     }
+
+    public void LogForTenant(AuditAction action, string entityType, Guid? entityId = null) =>
+        Log(action, entityType, tenant.OrganizationId, tenant.UserId, entityId, tenant.Jti);
 }

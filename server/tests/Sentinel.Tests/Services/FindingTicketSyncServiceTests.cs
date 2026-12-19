@@ -28,8 +28,8 @@ public class FindingTicketSyncServiceTests
 
         TicketHistory history = await scope.Context.TicketHistories.SingleAsync(TestContext.Current.CancellationToken);
         history.UserId.Should().BeNull();
-        history.OldValue.Should().Be("inprogress");
-        history.NewValue.Should().Be("resolved");
+        history.OldValue.Should().Be(nameof(TicketStatus.InProgress));
+        history.NewValue.Should().Be(nameof(TicketStatus.Resolved));
     }
 
     [Fact]

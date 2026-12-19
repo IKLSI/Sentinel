@@ -16,7 +16,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218094345_AddUserSessions";
+    public override string LastMigrationId => "20261218161224_AddDependencyNameTrigramIndex";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -208,6 +208,11 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .HasColumnType("character varying(30)");
 
                 b.HasKey("Id");
+
+                var index = b.HasIndex("Name");
+
+                NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
+                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
 
                 b.HasIndex("OrganizationId");
 

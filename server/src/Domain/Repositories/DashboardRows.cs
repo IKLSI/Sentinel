@@ -6,8 +6,8 @@ public sealed record UrgentTicketRow(
     Guid Id,
     int Number,
     string Title,
-    string Priority,
-    string Type,
+    TicketPriority Priority,
+    TicketType Type,
     string? ProjectName,
     string? AssignedToName,
     int CommentCount);

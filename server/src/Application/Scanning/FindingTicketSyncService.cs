@@ -16,8 +16,6 @@ public class FindingTicketSyncService(
     IAuditLogService auditLog,
     ILogger<FindingTicketSyncService> logger)
 {
-    private const string StatusField = "Status";
-
     public async Task<FindingTicketSyncResult?> SyncAsync(Project project, CancellationToken cancellationToken)
     {
         try
@@ -64,7 +62,7 @@ public class FindingTicketSyncService(
 
             foreach (TicketHistory change in changes)
             {
-                await auditLog.LogAsync(
+                auditLog.Log(
                     AuditAction.TicketStatusChanged,
                     entityType: AuditEntityTypes.Ticket,
                     organizationId: project.OrganizationId,
@@ -107,8 +105,8 @@ public class FindingTicketSyncService(
 
     private static TicketHistory ChangeStatus(Ticket ticket, TicketStatus status)
     {
-        TicketHistory change = TicketQueries.CreateHistory(ticket.Id, null, StatusField,
-            ticket.Status.ToString().ToLower(), status.ToString().ToLower());
+        TicketHistory change = TicketQueries.CreateHistory(ticket.Id, null, TicketHistoryFields.Status,
+            ticket.Status.ToString(), status.ToString());
 
         ticket.Status = status;
         ticket.UpdatedAt = DateTime.UtcNow;

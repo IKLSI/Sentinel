@@ -37,13 +37,10 @@ public class ProjectScanTriggerService(
             backgroundJobs.Enqueue<ProjectScanService>(JobQueues.Scans, service => service.ScanProjectAsync(projectId,
                 CancellationToken.None));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ScanTriggered,
             entityType: AuditEntityTypes.Project,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: projectId,
-            jti: tenant.Jti);
+            entityId: projectId);
 
         return Result.Accepted();
     }

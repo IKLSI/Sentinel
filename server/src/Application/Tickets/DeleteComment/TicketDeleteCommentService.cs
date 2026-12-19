@@ -43,13 +43,10 @@ public class TicketDeleteCommentService(
                 new RealtimeEvent(RealtimeResources.TicketActivity, ticketId));
         }
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.CommentDeleted,
             entityType: AuditEntityTypes.TicketComment,
-            organizationId: tenant.OrganizationId,
-            userId: userId,
-            entityId: commentId,
-            jti: tenant.Jti);
+            entityId: commentId);
 
         return Result.NoContent();
     }

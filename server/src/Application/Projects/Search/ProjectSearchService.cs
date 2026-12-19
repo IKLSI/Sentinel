@@ -28,9 +28,6 @@ public class ProjectSearchService(
 
         string term = model.Q?.Trim() ?? string.Empty;
 
-        IReadOnlyList<ProjectSummaryRow> projects =
-            await projectRepository.ListSummariesByHealthRankAsync(organizationId, cancellationToken);
-
         Dictionary<Guid, List<DependencyMatchRow>> dependencyMatches = term.Length < MinDependencyTermLength
             ? []
             : (await dependencyRepository.SearchByNameAsync(organizationId, term, MaxDependencyMatches,
@@ -38,10 +35,11 @@ public class ProjectSearchService(
             .GroupBy(row => row.ProjectId)
             .ToDictionary(group => group.Key, group => group.ToList());
 
-        return projects
-            .Where(project => project.Name.Contains(term, StringComparison.OrdinalIgnoreCase)
-                || dependencyMatches.ContainsKey(project.Id))
-            .Select(project => ToDto(project.Id, dependencyMatches.GetValueOrDefault(project.Id) ?? []))
+        IReadOnlyList<Guid> projectIds = await projectRepository.ListIdsByHealthRankMatchingAsync(organizationId,
+            term, dependencyMatches.Keys.ToList(), cancellationToken);
+
+        return projectIds
+            .Select(projectId => ToDto(projectId, dependencyMatches.GetValueOrDefault(projectId) ?? []))
             .ToList();
     }
 

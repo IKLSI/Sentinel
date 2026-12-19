@@ -34,13 +34,10 @@ public class ProjectScanCancelService(
         if (cancellation == ScanCancellation.Withdrawn)
             scanProgress.Complete(projectId);
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ScanCancelled,
             entityType: AuditEntityTypes.Project,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: projectId,
-            jti: tenant.Jti);
+            entityId: projectId);
 
         return Result.NoContent();
     }

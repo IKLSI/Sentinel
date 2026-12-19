@@ -40,4 +40,30 @@ public class ProjectRepositoryTests
         loadedVulnerability.Description.Should().BeEmpty();
         loaded.License.Should().BeNull();
     }
+
+    [Fact]
+    public async Task ListNextActionGraphsByIdsAsync_NeChargeQueLesDependancesUtilesALaProchaineAction()
+    {
+        _fixture.EnsureAvailable();
+
+        await using PostgresScope scope = new PostgresScope(_fixture);
+        Project project = scope.NewProject();
+        Dependency vulnerable = scope.NewDependency(project.Id);
+        Vulnerability vulnerability = scope.NewVulnerability(vulnerable.Id);
+        Dependency majorUpdate = scope.NewDependency(project.Id);
+        majorUpdate.Name = "majeure";
+        majorUpdate.Status = DependencyStatus.MajorUpdate;
+        majorUpdate.IsDirect = true;
+        majorUpdate.Type = DependencyType.Prod;
+        Dependency upToDate = scope.NewDependency(project.Id);
+        upToDate.Name = "a-jour";
+
+        await scope.SeedAsync(scope.NewOrganization(), project, vulnerable, vulnerability, majorUpdate, upToDate);
+
+        IReadOnlyList<Project> graphs = await scope.Projects.ListNextActionGraphsByIdsAsync(scope.OrganizationId,
+            [project.Id], TestContext.Current.CancellationToken);
+
+        graphs.Should().ContainSingle().Subject.Dependencies.Select(d => d.Id)
+            .Should().BeEquivalentTo([vulnerable.Id, majorUpdate.Id]);
+    }
 }

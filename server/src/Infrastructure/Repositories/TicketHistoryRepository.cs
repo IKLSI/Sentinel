@@ -4,7 +4,7 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class TicketHistoryRepository : CrudEntityWithIdRepository<TicketHistory>, ITicketHistoryRepository
+public class TicketHistoryRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<TicketHistory>(context), ITicketHistoryRepository
 {
-    public TicketHistoryRepository(SentinelContext context) : base(context) { }
 }

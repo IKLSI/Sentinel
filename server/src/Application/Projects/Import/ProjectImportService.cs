@@ -54,13 +54,10 @@ public class ProjectImportService(
 
         foreach (Project project in projects)
         {
-            await auditLog.LogAsync(
+            auditLog.LogForTenant(
                 AuditAction.ProjectCreated,
                 entityType: AuditEntityTypes.Project,
-                organizationId: organizationId,
-                userId: tenant.UserId,
-                entityId: project.Id,
-                jti: tenant.Jti);
+                entityId: project.Id);
         }
 
         return projects.Select(ProjectMapper.ToDto).ToList();

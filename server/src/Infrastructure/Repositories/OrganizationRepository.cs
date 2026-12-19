@@ -6,10 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class OrganizationRepository : CrudEntityWithIdRepository<Organization>, IOrganizationRepository
+public class OrganizationRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<Organization>(context), IOrganizationRepository
 {
-    public OrganizationRepository(SentinelContext context) : base(context) { }
-
     public Task<bool> ExistsBySlugAsync(string slug, CancellationToken cancellationToken) =>
         Query(QueryTracking.NoTracking).AnyAsync(o => o.Slug == slug, cancellationToken);
 

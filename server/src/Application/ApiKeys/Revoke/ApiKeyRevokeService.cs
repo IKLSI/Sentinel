@@ -40,13 +40,10 @@ public class ApiKeyRevokeService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.ApiKeys));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ApiKeyRevoked,
             entityType: AuditEntityTypes.ApiKey,
-            organizationId: organizationId,
-            userId: userId,
-            entityId: apiKeyId,
-            jti: tenant.Jti);
+            entityId: apiKeyId);
 
         return Result.NoContent();
     }

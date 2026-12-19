@@ -26,11 +26,17 @@ public class FakeSystemScope : ISystemScope
 
 public class FakeAuditLogService : Sentinel.Application.Audit.IAuditLogService
 {
-    public Task LogAsync(
+    public void Log(
         Sentinel.Domain.Entities.AuditAction action,
         string entityType,
         Guid? organizationId = null,
         Guid? userId = null,
         Guid? entityId = null,
-        string? jti = null) => Task.CompletedTask;
+        string? jti = null)
+    {
+    }
+
+    public void LogForTenant(Sentinel.Domain.Entities.AuditAction action, string entityType, Guid? entityId = null)
+    {
+    }
 }

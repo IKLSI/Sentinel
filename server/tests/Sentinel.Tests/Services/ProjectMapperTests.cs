@@ -156,7 +156,7 @@ public class ProjectMapperTests
         VulnerabilityDto vulnerability = dto.Dependencies.Single().Vulnerabilities.Single();
         vulnerability.FindingKey.Should().Be(findingKey);
         vulnerability.LinkedTicket!.Id.Should().Be(openTicketId);
-        vulnerability.LinkedTicket.Status.Should().Be("inprogress");
+        vulnerability.LinkedTicket.Status.Should().Be(TicketStatus.InProgress);
         dto.Dependencies.Single().LinkedTicket.Should().BeNull();
     }
 }

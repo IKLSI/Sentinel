@@ -80,13 +80,10 @@ public class UserInviteService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Users));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.UserInvited,
             entityType: AuditEntityTypes.User,
-            organizationId: organizationId,
-            userId: currentUserId,
-            entityId: invitation.Id,
-            jti: tenant.Jti);
+            entityId: invitation.Id);
 
         return Result<ApiMessageResponse>.Accepted(ApiMessageResponse.Create(SuccessCodes.UserInvitationSent));
     }

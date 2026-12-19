@@ -23,11 +23,9 @@ public static class ErrorCodes
     public const string UserEmailAlreadyExists = "errors.users.email_already_exists";
     public const string UserInvitationAlreadyPending = "errors.users.invitation_already_pending";
     public const string UserInvitationInvalid = "errors.users.invitation_invalid";
-    public const string UserInvalidRole = "errors.users.invalid_role";
     public const string UserSearchTooLong = "errors.users.search_too_long";
     public const string UserFilterValueInvalid = "errors.users.filter_value_invalid";
     public const string UserFilterTooManyValues = "errors.users.filter_too_many_values";
-    public const string UserInvalidAccessStatus = "errors.users.invalid_access_status";
     public const string UserLastAdminRequired = "errors.users.last_admin_required";
     public const string UserCannotChangeOwnAccess = "errors.users.cannot_change_own_access";
     public const string UserCannotDeleteLastAdmin = "errors.users.cannot_delete_last_admin";
@@ -56,7 +54,6 @@ public static class ErrorCodes
     public const string RemediationNoMergeRequest = "errors.remediation.no_merge_request";
     public const string RemediationTimedOut = "errors.remediation.timed_out";
     public const string ProjectInvalidRepositoryUrl = "errors.projects.invalid_repository_url";
-    public const string ProjectInvalidScanFrequency = "errors.projects.invalid_scan_frequency";
 
     public const string SettingsInvalidGithubToken = "errors.settings.invalid_github_token";
     public const string SettingsInvalidGitlabToken = "errors.settings.invalid_gitlab_token";
@@ -68,7 +65,6 @@ public static class ErrorCodes
     public const string TicketFilterValueInvalid = "errors.tickets.filter_value_invalid";
     public const string TicketFilterTooManyValues = "errors.tickets.filter_too_many_values";
     public const string TicketCommentNotFound = "errors.tickets.comment_not_found";
-    public const string TicketInvalidStatus = "errors.tickets.invalid_status";
     public const string TicketAttachmentNotFound = "errors.tickets.attachment_not_found";
     public const string TicketAttachmentFileMissing = "errors.tickets.attachment_file_missing";
     public const string TicketAttachmentInvalidFile = "errors.tickets.attachment_invalid_file";

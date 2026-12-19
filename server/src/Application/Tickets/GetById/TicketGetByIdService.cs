@@ -9,6 +9,7 @@ namespace Sentinel.Application.Tickets.GetById;
 
 public class TicketGetByIdService(
     ITicketRepository ticketRepository,
+    TicketDetailLoader detailLoader,
     IProjectRepository projectRepository,
     ITenantContext tenant) : IService
 {
@@ -22,7 +23,7 @@ public class TicketGetByIdService(
         if (ticket == null)
             return Result<TicketDto>.NotFound(ErrorCodes.TicketNotFound);
 
-        TicketDto dto = TicketMapper.ToDto(ticket);
+        TicketDto dto = await detailLoader.ToDtoAsync(ticket, cancellationToken);
         dto.Finding = await ResolveFindingAsync(ticket, organizationId, cancellationToken);
 
         return dto;

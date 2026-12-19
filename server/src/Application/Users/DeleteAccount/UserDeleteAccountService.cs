@@ -71,7 +71,7 @@ public class UserDeleteAccountService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Users));
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.AccountDeleted,
             entityType: AuditEntityTypes.User,
             organizationId: organizationId,

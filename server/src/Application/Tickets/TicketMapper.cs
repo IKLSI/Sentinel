@@ -5,7 +5,7 @@ namespace Sentinel.Application.Tickets;
 
 public static class TicketMapper
 {
-    public static TicketDto ToDto(TicketDetailRow ticket) => new()
+    public static TicketDto ToDto(TicketDetailRow ticket, IReadOnlyDictionary<Guid, string> userNames) => new()
     {
         Id = ticket.Id,
         Reference = TicketReference.For(ticket.Number),
@@ -13,9 +13,9 @@ public static class TicketMapper
         ProjectName = ticket.ProjectName,
         Title = ticket.Title,
         Description = ticket.Description,
-        Priority = ticket.Priority.ToString().ToLower(),
-        Type = ticket.Type.ToString().ToLower(),
-        Status = ticket.Status.ToString().ToLower(),
+        Priority = ticket.Priority,
+        Type = ticket.Type,
+        Status = ticket.Status,
         AssignedToId = ticket.AssignedToId,
         AssignedToName = PersonName.Format(ticket.AssignedToFirstName, ticket.AssignedToLastName),
         CreatedByName = PersonName.Format(ticket.CreatedByFirstName, ticket.CreatedByLastName) ?? string.Empty,
@@ -24,7 +24,7 @@ public static class TicketMapper
         FindingKind = ticket.FindingKind?.ToString(),
         FindingKey = ticket.FindingKey,
         Comments = ticket.Comments.Select(ToDto).ToList(),
-        History = ticket.History.Select(ToDto).ToList()
+        History = ticket.History.Select(entry => TicketHistoryMapper.ToDto(entry, userNames)).ToList()
     };
 
     public static TicketDto ToDto(TicketGridRow row) => new()
@@ -35,9 +35,9 @@ public static class TicketMapper
         ProjectName = row.ProjectName,
         Title = row.Title,
         Description = row.Description,
-        Priority = row.Priority.ToString().ToLower(),
-        Type = row.Type.ToString().ToLower(),
-        Status = row.Status.ToString().ToLower(),
+        Priority = row.Priority,
+        Type = row.Type,
+        Status = row.Status,
         AssignedToId = row.AssignedToId,
         AssignedToName = PersonName.Format(row.AssignedToFirstName, row.AssignedToLastName),
         CreatedByName = PersonName.Format(row.CreatedByFirstName, row.CreatedByLastName) ?? string.Empty,
@@ -61,15 +61,5 @@ public static class TicketMapper
         AuthorName = PersonName.Format(comment.AuthorFirstName, comment.AuthorLastName) ?? string.Empty,
         Content = comment.Content,
         CreatedAt = comment.CreatedAt
-    };
-
-    private static TicketHistoryDto ToDto(TicketHistoryRow history) => new()
-    {
-        Id = history.Id,
-        UserName = PersonName.Format(history.UserFirstName, history.UserLastName) ?? string.Empty,
-        Field = history.Field,
-        OldValue = history.OldValue,
-        NewValue = history.NewValue,
-        CreatedAt = history.CreatedAt
     };
 }

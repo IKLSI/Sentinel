@@ -6,11 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class PasswordResetTokenRepository
-    : CrudEntityWithIdRepository<PasswordResetToken>, IPasswordResetTokenRepository
+public class PasswordResetTokenRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<PasswordResetToken>(context), IPasswordResetTokenRepository
 {
-    public PasswordResetTokenRepository(SentinelContext context) : base(context) { }
-
     public Task<PasswordResetToken?> GetOrDefaultValidByTokenHashAsync(string tokenHash,
         CancellationToken cancellationToken) =>
         Query(QueryTracking.Tracked)

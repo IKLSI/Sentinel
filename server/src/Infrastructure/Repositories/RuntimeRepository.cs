@@ -6,10 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class RuntimeRepository : CrudEntityWithIdRepository<Runtime>, IRuntimeRepository
+public class RuntimeRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<Runtime>(context), IRuntimeRepository
 {
-    public RuntimeRepository(SentinelContext context) : base(context) { }
-
     public async Task<IReadOnlyList<Runtime>> ListTrackedByProjectAsync(Guid projectId,
         CancellationToken cancellationToken) =>
         await Query(QueryTracking.Tracked)

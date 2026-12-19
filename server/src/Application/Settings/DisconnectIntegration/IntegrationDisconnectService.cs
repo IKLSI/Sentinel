@@ -46,15 +46,12 @@ public class IntegrationDisconnectService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Integrations));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             platform == RepositoryType.GitHub
                 ? AuditAction.GithubIntegrationRemoved
                 : AuditAction.GitlabIntegrationRemoved,
             entityType: AuditEntityTypes.Organization,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: organizationId,
-            jti: tenant.Jti);
+            entityId: organizationId);
 
         return Result.NoContent();
     }

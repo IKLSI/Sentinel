@@ -99,7 +99,7 @@ public class AuthRegisterService(
         jobs.Enqueue<SendEmailVerificationJob>(JobQueues.Emails, j => j.ExecuteAsync(email, protectedToken,
             CancellationToken.None));
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.OrganizationRegistered,
             entityType: AuditEntityTypes.Organization,
             organizationId: organization.Id,

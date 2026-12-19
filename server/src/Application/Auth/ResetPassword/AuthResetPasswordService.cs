@@ -65,7 +65,7 @@ public class AuthResetPasswordService(
 
         logger.LogInformation("Password reset for user {UserId}", user.Id);
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.PasswordReset,
             entityType: AuditEntityTypes.User,
             organizationId: user.OrganizationId,

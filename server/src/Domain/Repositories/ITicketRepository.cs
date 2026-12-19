@@ -16,6 +16,8 @@ public interface ITicketRepository : ICrudEntityWithIdRepository<Ticket>
     Task<IReadOnlyList<UserExportTicketRow>> ListForUserDataExportAsync(Guid userId, int take,
         CancellationToken cancellationToken);
 
+    Task<int> CountOpenUnassignedCriticalAsync(Guid organizationId, CancellationToken cancellationToken);
+
     Task<bool> ExistsInOrganizationAsync(Guid ticketId, Guid organizationId, CancellationToken cancellationToken);
 
     Task<int> DeleteInOrganizationAsync(Guid ticketId, Guid organizationId, CancellationToken cancellationToken);

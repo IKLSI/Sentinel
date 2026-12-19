@@ -15,7 +15,7 @@ public class TicketUpdateValidator : IValidator
         {
             errors
                 .Required(nameof(model.Title), model.Title, ValidationCodes.TicketTitleRequired)
-                .MaxLength(nameof(model.Title), model.Title, 500, ValidationCodes.TicketTitleMaxLength);
+                .MaxLength(nameof(model.Title), model.Title, FieldLengths.TicketTitle, ValidationCodes.TicketTitleMaxLength);
         }
 
         if (model.Description != null)
@@ -29,8 +29,8 @@ public class TicketUpdateValidator : IValidator
         if (model.Type.HasValue)
             errors.DefinedEnum(nameof(model.Type), model.Type.Value, ValidationCodes.TicketTypeInvalid);
 
-        if (model.Status != null)
-            errors.ParsableEnum<TicketStatus>(nameof(model.Status), model.Status, ValidationCodes.TicketStatusInvalid);
+        if (model.Status.HasValue)
+            errors.DefinedEnum(nameof(model.Status), model.Status.Value, ValidationCodes.TicketStatusInvalid);
 
         return Task.FromResult(errors.ToResult());
     }

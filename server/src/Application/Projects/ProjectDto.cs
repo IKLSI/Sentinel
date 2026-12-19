@@ -104,6 +104,5 @@ public class FindingTicketDto
 {
     public Guid Id { get; set; }
     public string Reference { get; set; } = string.Empty;
-    [EnumValues(typeof(TicketStatus), lowercase: true)]
-    public string Status { get; set; } = string.Empty;
+    public TicketStatus Status { get; set; }
 }

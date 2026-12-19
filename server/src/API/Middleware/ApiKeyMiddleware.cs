@@ -9,18 +9,9 @@ using Sentinel.Domain.Constants;
 
 namespace Sentinel.API.Middleware;
 
-public class ApiKeyMiddleware
+public class ApiKeyMiddleware(RequestDelegate next, ILogger<ApiKeyMiddleware> logger)
 {
     private const string HeaderName = "X-Api-Key";
-
-    private readonly RequestDelegate _next;
-    private readonly ILogger<ApiKeyMiddleware> _logger;
-
-    public ApiKeyMiddleware(RequestDelegate next, ILogger<ApiKeyMiddleware> logger)
-    {
-        _next = next;
-        _logger = logger;
-    }
 
     public async Task InvokeAsync(HttpContext context)
     {
@@ -36,7 +27,7 @@ public class ApiKeyMiddleware
 
             if (result.IsSuccess && !IsApiKeyAllowed(context))
             {
-                _logger.LogWarning("API key {Path} refused: endpoint not open to API keys", context.Request.Path);
+                logger.LogWarning("API key {Path} refused: endpoint not open to API keys", context.Request.Path);
 
                 context.Response.StatusCode = StatusCodes.Status403Forbidden;
                 await context.Response.WriteAsJsonAsync(
@@ -65,12 +56,12 @@ public class ApiKeyMiddleware
             }
             else
             {
-                _logger.LogWarning("API key rejected from {RemoteIp} on {Path}",
+                logger.LogWarning("API key rejected from {RemoteIp} on {Path}",
                     context.Connection.RemoteIpAddress, context.Request.Path);
             }
         }
 
-        await _next(context);
+        await next(context);
     }
 
     private static bool IsApiKeyAllowed(HttpContext context) =>

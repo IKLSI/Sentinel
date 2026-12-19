@@ -73,6 +73,7 @@ public static partial class ServiceCollectionExtensions
         services.AddScoped<UserSessionCache>();
         services.AddScoped<TicketLinkChecker>();
         services.AddScoped<TicketCreator>();
+        services.AddScoped<TicketDetailLoader>();
         services.AddScoped<LastAdminGuard>();
         services.AddScoped<AccountSessionValidator>();
         services.AddScoped<ManifestParserService>();
@@ -167,6 +168,9 @@ public static partial class ServiceCollectionExtensions
         });
 
         services.AddResilientHttpClient(HttpClientNames.Registry, 90, client =>
+            client.DefaultRequestHeaders.Add("User-Agent", "Sentinel-Scanner/1.0"));
+
+        services.AddResilientHttpClient(HttpClientNames.GitHub, 90, client =>
             client.DefaultRequestHeaders.Add("User-Agent", "Sentinel-Scanner/1.0"));
 
         services.AddResilientHttpClient(HttpClientNames.GitLab, 90, client =>

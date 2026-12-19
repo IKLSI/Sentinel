@@ -21,13 +21,10 @@ public class TechHealthScanTriggerService(
 
         await dueProjectScanService.ScheduleAllForOrganizationAsync(organizationId, cancellationToken);
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.ScanTriggered,
             entityType: AuditEntityTypes.Organization,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: organizationId,
-            jti: tenant.Jti);
+            entityId: organizationId);
 
         return ApiMessageResponse.Create(SuccessCodes.JobTriggered);
     }

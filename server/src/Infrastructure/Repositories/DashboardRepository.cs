@@ -5,15 +5,8 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class DashboardRepository : IDashboardRepository
+public class DashboardRepository(SentinelContext context) : IDashboardRepository
 {
-    private readonly SentinelContext _context;
-
-    public DashboardRepository(SentinelContext context)
-    {
-        _context = context;
-    }
-
     private static readonly TicketStatus[] OpenStatuses = TicketStatusRules.Open.ToArray();
     private static readonly TicketStatus[] ClosedStatuses = TicketStatusRules.Closed.ToArray();
 
@@ -28,8 +21,8 @@ public class DashboardRepository : IDashboardRepository
                 t.Id,
                 t.Number,
                 t.Title,
-                t.Priority.ToString().ToLower(),
-                t.Type.ToString().ToLower(),
+                t.Priority,
+                t.Type,
                 t.Project != null ? t.Project.Name : null,
                 t.AssignedTo != null ? $"{t.AssignedTo.FirstName} {t.AssignedTo.LastName}" : null,
                 t.Comments.Count))
@@ -151,7 +144,7 @@ public class DashboardRepository : IDashboardRepository
 
     public async Task<IReadOnlyList<DashboardProjectRow>> GetProjectsAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
-        await _context.Projects.AsNoTracking()
+        await context.Projects.AsNoTracking()
             .Where(p => p.OrganizationId == organizationId)
             .Select(p => new DashboardProjectRow(
                 p.Id,
@@ -167,24 +160,24 @@ public class DashboardRepository : IDashboardRepository
 
     public async Task<IReadOnlyList<DashboardRuntimeRow>> GetRuntimesAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
-        await _context.Runtimes.AsNoTracking()
+        await context.Runtimes.AsNoTracking()
             .Where(r => r.OrganizationId == organizationId)
             .Select(r => new DashboardRuntimeRow(r.ProjectId, r.Name, r.Version, r.EolDate, r.IsEol,
                 r.IsMinimumConstraint))
             .ToListAsync(cancellationToken);
 
     private IQueryable<Ticket> Tickets(Guid organizationId) =>
-        _context.Tickets.AsNoTracking().Where(t => t.OrganizationId == organizationId);
+        context.Tickets.AsNoTracking().Where(t => t.OrganizationId == organizationId);
 
     private IQueryable<Vulnerability> Vulnerabilities(Guid organizationId) =>
-        _context.Vulnerabilities.AsNoTracking()
+        context.Vulnerabilities.AsNoTracking()
             .Where(v => v.OrganizationId == organizationId);
 
     private IQueryable<VulnerabilityResolution> Resolutions(Guid organizationId) =>
-        _context.VulnerabilityResolutions.AsNoTracking().Where(r => r.OrganizationId == organizationId);
+        context.VulnerabilityResolutions.AsNoTracking().Where(r => r.OrganizationId == organizationId);
 
     private IQueryable<ProjectHealthSnapshot> Snapshots(Guid organizationId) =>
-        _context.ProjectHealthSnapshots.AsNoTracking().Where(s => s.OrganizationId == organizationId);
+        context.ProjectHealthSnapshots.AsNoTracking().Where(s => s.OrganizationId == organizationId);
 
     private sealed class ProjectDay
     {

@@ -65,7 +65,7 @@ public class AuthResendVerificationService(
         jobs.Enqueue<SendEmailVerificationJob>(JobQueues.Emails, j => j.ExecuteAsync(email, protectedToken,
             CancellationToken.None));
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.EmailVerificationResent,
             entityType: AuditEntityTypes.User,
             organizationId: user.OrganizationId,

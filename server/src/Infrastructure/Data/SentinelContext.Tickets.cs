@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Sentinel.Domain.Entities;
+using Sentinel.Domain.Constants;
 
 namespace Sentinel.Infrastructure.Data;
 
@@ -14,14 +15,14 @@ public partial class SentinelContext
         {
             entity.HasKey(e => e.Id);
             entity.Property<uint>("xmin").HasColumnName("xmin").HasColumnType("xid").ValueGeneratedOnAddOrUpdate().IsConcurrencyToken();
-            entity.Property(e => e.Title).HasMaxLength(500).IsRequired();
+            entity.Property(e => e.Title).HasMaxLength(FieldLengths.TicketTitle).IsRequired();
             entity.Property(e => e.Priority).HasConversion<string>();
             entity.Property(e => e.PriorityRank)
                 .HasComputedColumnSql(TicketPriorityRankSql, stored: true);
             entity.Property(e => e.Type).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.Status).HasConversion<string>().HasMaxLength(20).IsRequired();
             entity.Property(e => e.FindingKind).HasConversion<string>().HasMaxLength(30);
-            entity.Property(e => e.FindingKey).HasMaxLength(500);
+            entity.Property(e => e.FindingKey).HasMaxLength(FieldLengths.FindingKey);
 
             entity.HasIndex(e => new { e.OrganizationId, e.Number }).IsUnique();
             entity.HasIndex(e => e.AssignedToId);
@@ -106,6 +107,7 @@ public partial class SentinelContext
     {
         modelBuilder.Entity<TicketAttachment>(entity =>
         {
+            entity.ToTable("TicketAttachments");
             entity.HasKey(e => e.Id);
             entity.Property(e => e.FileName).HasMaxLength(255).IsRequired();
             entity.Property(e => e.Content).HasColumnType("bytea");

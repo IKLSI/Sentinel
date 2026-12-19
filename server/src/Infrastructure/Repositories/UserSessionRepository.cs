@@ -6,10 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class UserSessionRepository : CrudEntityWithIdRepository<UserSession>, IUserSessionRepository
+public class UserSessionRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<UserSession>(context), IUserSessionRepository
 {
-    public UserSessionRepository(SentinelContext context) : base(context) { }
-
     public Task<UserSession?> GetOrDefaultActiveByRefreshTokenHashAsync(string tokenHash, DateTime now,
         CancellationToken cancellationToken) =>
         Query(QueryTracking.Tracked)

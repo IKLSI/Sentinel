@@ -120,10 +120,7 @@ public partial class DependencyRegistryClient(
         return await JsonDocument.ParseAsync(stream);
     }
 
-    private static string? Text(JsonElement element, string property) =>
-        element.TryGetProperty(property, out JsonElement value) && value.ValueKind == JsonValueKind.String
-            ? Trim(value.GetString())
-            : null;
+    private static string? Text(JsonElement element, string property) => Trim(element.StringProperty(property));
 
     private static string? StringOrFirst(JsonElement element, string property)
     {

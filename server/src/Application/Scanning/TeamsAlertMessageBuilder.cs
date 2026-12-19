@@ -1,5 +1,6 @@
 using System.Globalization;
 using Sentinel.Domain.Abstractions;
+using Sentinel.Domain.Entities;
 
 namespace Sentinel.Application.Scanning;
 
@@ -17,11 +18,11 @@ public class TeamsAlertMessageBuilder(ILocalizer localizer)
             ["count"] = entries.Count.ToString(CultureInfo.InvariantCulture)
         };
 
-        List<TeamsFact> facts = new[] { "Critical", "High", "Medium", "Low" }
+        List<TeamsFact> facts = Enum.GetValues<VulnerabilitySeverity>()
             .Select(severity => (Severity: severity, Count: entries.Count(entry => entry.Severity == severity)))
             .Where(item => item.Count > 0)
             .Select(item => new TeamsFact(
-                localizer.Get(culture, $"emails.severity.{item.Severity.ToLowerInvariant()}"),
+                localizer.Get(culture, $"emails.severity.{item.Severity.ToString().ToLowerInvariant()}"),
                 item.Count.ToString(CultureInfo.InvariantCulture)))
             .ToList();
 

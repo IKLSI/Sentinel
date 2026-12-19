@@ -13,7 +13,6 @@
 
   <ItemGroup>
     <ProjectReference Include="../Application/Sentinel.Application.csproj" />
-    <ProjectReference Include="../Domain/Sentinel.Domain.csproj" />
     <ProjectReference Include="../Infrastructure/Sentinel.Infrastructure.csproj" />
   </ItemGroup>
 

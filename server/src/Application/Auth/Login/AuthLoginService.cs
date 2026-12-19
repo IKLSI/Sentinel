@@ -51,7 +51,7 @@ public class AuthLoginService(
             {
                 bool lockedOut = loginAttempts.RecordFailure(attemptKey);
 
-                await auditLog.LogAsync(
+                auditLog.Log(
                     AuditAction.LoginFailed,
                     entityType: AuditEntityTypes.User,
                     organizationId: candidates.Count == 1 ? candidates[0].OrganizationId : null,
@@ -78,7 +78,7 @@ public class AuthLoginService(
 
         refreshTokenStore.Write(refreshToken);
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.Login,
             entityType: AuditEntityTypes.User,
             organizationId: user.OrganizationId,

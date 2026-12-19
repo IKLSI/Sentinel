@@ -17,26 +17,28 @@ public static class NextActionResolver
             && lastScanError != ErrorCodes.ScanInventoryIncomplete);
 
     public static NextActionDto? Resolve(Project project, IReadOnlyList<OpenTicketRow> projectTickets,
-        IReadOnlyList<RuntimeDeadline> deadlines)
+        IReadOnlyList<RuntimeDeadline> deadlines, IReadOnlySet<Guid> suppressedVulnerabilityIds)
     {
         if (HasScanError(project)) return new NextActionDto { Kind = NextActionKind.FixScan };
 
-        return SevereVulnerabilityUpdate(project)
+        return SevereVulnerabilityUpdate(project, suppressedVulnerabilityIds)
             ?? UnassignedCriticalTicket(projectTickets)
             ?? RuntimeMigration(project, deadlines)
-            ?? FixableVulnerabilityUpdate(project)
+            ?? FixableVulnerabilityUpdate(project, suppressedVulnerabilityIds)
             ?? MajorUpdate(project);
     }
 
-    private static NextActionDto? SevereVulnerabilityUpdate(Project project)
+    private static NextActionDto? SevereVulnerabilityUpdate(Project project,
+        IReadOnlySet<Guid> suppressedVulnerabilityIds)
     {
         var severe = project.Dependencies
-            .SelectMany(dependency => dependency.Vulnerabilities.Select(vulnerability => new
-            {
-                Dependency = dependency,
-                Vulnerability = vulnerability,
-                Priority = VulnerabilityRiskCalculator.Prioritize(vulnerability, dependency.Type),
-            }))
+            .SelectMany(dependency => OpenVulnerabilities(dependency, suppressedVulnerabilityIds)
+                .Select(vulnerability => new
+                {
+                    Dependency = dependency,
+                    Vulnerability = vulnerability,
+                    Priority = VulnerabilityRiskCalculator.Prioritize(vulnerability, dependency.Type),
+                }))
             .Where(entry => entry.Priority <= RiskPriority.High)
             .OrderBy(entry => entry.Priority)
             .ThenByDescending(entry => entry.Vulnerability.CvssScore)
@@ -79,10 +81,11 @@ public static class NextActionResolver
             };
     }
 
-    private static NextActionDto? FixableVulnerabilityUpdate(Project project)
+    private static NextActionDto? FixableVulnerabilityUpdate(Project project,
+        IReadOnlySet<Guid> suppressedVulnerabilityIds)
     {
         var fixable = project.Dependencies
-            .SelectMany(dependency => dependency.Vulnerabilities
+            .SelectMany(dependency => OpenVulnerabilities(dependency, suppressedVulnerabilityIds)
                 .Where(vulnerability => vulnerability.FixedVersion != null)
                 .Select(vulnerability => new { Dependency = dependency, Vulnerability = vulnerability }))
             .OrderByDescending(entry => entry.Vulnerability.CvssScore)
@@ -100,6 +103,10 @@ public static class NextActionResolver
 
         return dependency == null ? null : Update(dependency, dependency.LatestVersion);
     }
+
+    private static IEnumerable<Vulnerability> OpenVulnerabilities(Dependency dependency,
+        IReadOnlySet<Guid> suppressedVulnerabilityIds) =>
+        dependency.Vulnerabilities.Where(vulnerability => !suppressedVulnerabilityIds.Contains(vulnerability.Id));
 
     private static NextActionDto Update(Dependency dependency, string? version) => new()
     {

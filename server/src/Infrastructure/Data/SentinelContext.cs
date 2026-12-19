@@ -32,18 +32,13 @@ public partial class SentinelContext : DbContext, IDataProtectionKeyContext
     public DbSet<Dependency> Dependencies => Set<Dependency>();
     public DbSet<Vulnerability> Vulnerabilities => Set<Vulnerability>();
     public DbSet<Runtime> Runtimes => Set<Runtime>();
-    public DbSet<UserInvitation> UserInvitations => Set<UserInvitation>();
     public DbSet<UserSession> UserSessions => Set<UserSession>();
     public DbSet<PasswordResetToken> PasswordResetTokens => Set<PasswordResetToken>();
-    public DbSet<EmailVerificationToken> EmailVerificationTokens => Set<EmailVerificationToken>();
     public DbSet<AuditLog> AuditLogs => Set<AuditLog>();
-    public DbSet<TicketAttachment> TicketAttachments => Set<TicketAttachment>();
     public DbSet<DataProtectionKey> DataProtectionKeys => Set<DataProtectionKey>();
     public DbSet<ApiKey> ApiKeys => Set<ApiKey>();
     public DbSet<ProjectHealthSnapshot> ProjectHealthSnapshots => Set<ProjectHealthSnapshot>();
     public DbSet<VulnerabilityResolution> VulnerabilityResolutions => Set<VulnerabilityResolution>();
-    public DbSet<VulnerabilitySuppression> VulnerabilitySuppressions => Set<VulnerabilitySuppression>();
-    public DbSet<VulnerabilityRemediation> VulnerabilityRemediations => Set<VulnerabilityRemediation>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

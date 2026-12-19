@@ -31,13 +31,10 @@ public class AuthLogoutService(
 
         refreshTokenStore.Clear();
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.Logout,
             entityType: AuditEntityTypes.User,
-            organizationId: tenant.OrganizationId,
-            userId: userId,
-            entityId: userId,
-            jti: tenant.Jti);
+            entityId: userId);
 
         return Result.NoContent();
     }

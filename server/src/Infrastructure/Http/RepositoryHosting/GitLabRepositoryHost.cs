@@ -43,16 +43,14 @@ internal sealed class GitLabRepositoryHost(
     public async Task<string?> GetHeadCommitAsync(string owner, string repo, RepositoryAccess access,
         string? branch, CancellationToken cancellationToken)
     {
-        string encodedPath = Uri.EscapeDataString($"{owner}/{repo}");
-
         try
         {
-            HttpClient client = CreateClient();
             using HttpRequestMessage request = BuildRequest(
-                $"{access.GitLab.ApiBaseUrl}/projects/{encodedPath}/repository/commits?per_page=1{BranchFilter(branch)}", access.Token);
-
-            (_, List<JsonElement>? commits) = await TryGetJsonAsync<List<JsonElement>>(client, request, cancellationToken);
-            if (commits == null || commits.Count == 0) return null;
+                $"{ProjectApiUrl(access, owner, repo)}/repository/commits?per_page=1{BranchFilter(branch)}",
+                access.Token);
+            (HttpStatusCode status, List<JsonElement>? commits) =
+                await TryGetJsonAsync<List<JsonElement>>(CreateClient(), request, cancellationToken);
+            if (!IsSuccess(status) || commits == null || commits.Count == 0) return null;
 
             return commits[0].StringProperty("id");
         }
@@ -66,38 +64,29 @@ internal sealed class GitLabRepositoryHost(
     public async Task<RepositoryBranchListing?> ListBranchesAsync(string owner, string repo,
         RepositoryAccess access, CancellationToken cancellationToken)
     {
-        HttpClient client = CreateClient();
         string projectApiUrl = ProjectApiUrl(access, owner, repo);
-        List<string> branches = [];
-        string? defaultBranch = null;
 
         try
         {
-            for (int page = 1; page <= BranchPageLimit; page++)
+            if (await CollectBranchPagesAsync(CreateClient(),
+                    page => BuildRequest(
+                        $"{projectApiUrl}/repository/branches?per_page={RepositoryPageSize}&page={page}",
+                        access.Token),
+                    cancellationToken) is not { } pages)
+                return null;
+
+            List<string> branches = [];
+            string? defaultBranch = null;
+
+            foreach (JsonElement item in pages.Items)
             {
-                using HttpRequestMessage request = BuildRequest(
-                    $"{projectApiUrl}/repository/branches?per_page={RepositoryPageSize}&page={page}", access.Token);
-                (HttpStatusCode status, List<JsonElement>? items) =
-                    await TryGetJsonAsync<List<JsonElement>>(client, request, cancellationToken);
-                if (!IsSuccess(status))
-                    return page == 1 ? null : new RepositoryBranchListing(defaultBranch, branches, true);
+                if (item.StringProperty("name") is not { } name) continue;
 
-                if (items == null || items.Count == 0) break;
-
-                foreach (JsonElement item in items)
-                {
-                    string? name = item.StringProperty("name");
-                    if (name == null) continue;
-
-                    branches.Add(name);
-                    if (item.TryGetProperty("default", out JsonElement d) && d.ValueKind == JsonValueKind.True)
-                        defaultBranch = name;
-                }
-
-                if (items.Count < RepositoryPageSize) return new RepositoryBranchListing(defaultBranch, branches, false);
+                branches.Add(name);
+                if (item.BoolProperty("default") == true) defaultBranch = name;
             }
 
-            return new RepositoryBranchListing(defaultBranch, branches, branches.Count >= BranchPageLimit * RepositoryPageSize);
+            return new RepositoryBranchListing(defaultBranch, branches, pages.Truncated);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
@@ -164,16 +153,13 @@ internal sealed class GitLabRepositoryHost(
         string? path = item.StringProperty("new_path") ?? item.StringProperty("old_path");
         if (string.IsNullOrEmpty(path)) return null;
 
-        RepositoryFileChange change = IsTrue(item, "new_file") ? RepositoryFileChange.Added
-            : IsTrue(item, "deleted_file") ? RepositoryFileChange.Removed
-            : IsTrue(item, "renamed_file") ? RepositoryFileChange.Renamed
+        RepositoryFileChange change = item.BoolProperty("new_file") == true ? RepositoryFileChange.Added
+            : item.BoolProperty("deleted_file") == true ? RepositoryFileChange.Removed
+            : item.BoolProperty("renamed_file") == true ? RepositoryFileChange.Renamed
             : RepositoryFileChange.Modified;
 
         return new RepositoryChangedFile(path, change);
     }
-
-    private static bool IsTrue(JsonElement item, string propertyName) =>
-        item.TryGetProperty(propertyName, out JsonElement value) && value.ValueKind == JsonValueKind.True;
 
     public async Task<RepositoryFileListing> ListFilesAsync(string owner, string repo, string reference,
         RepositoryAccess access, CancellationToken cancellationToken)

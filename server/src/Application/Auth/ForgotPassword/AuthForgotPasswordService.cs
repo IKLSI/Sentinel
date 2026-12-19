@@ -65,7 +65,7 @@ public class AuthForgotPasswordService(
         jobs.Enqueue<SendPasswordResetEmailJob>(JobQueues.Emails, j => j.ExecuteAsync(email, protectedToken,
             CancellationToken.None));
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.PasswordResetRequested,
             entityType: AuditEntityTypes.User,
             organizationId: user.OrganizationId,

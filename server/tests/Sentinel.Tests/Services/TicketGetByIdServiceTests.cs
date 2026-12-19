@@ -17,7 +17,8 @@ public class TicketGetByIdServiceTests
         Ticket ticket = NewTicket(scope.OrganizationId, scope.UserId);
         await scope.SeedAsync(NewAuthor(scope.OrganizationId, scope.UserId), ticket);
 
-        TicketGetByIdService sut = new TicketGetByIdService(scope.Tickets, scope.Projects, scope.Tenant);
+        TicketGetByIdService sut = new TicketGetByIdService(scope.Tickets,
+            new TicketDetailLoader(scope.Tickets, scope.Users), scope.Projects, scope.Tenant);
 
         Result<TicketDto> result = await sut.ExecuteAsync(ticket.Id, CancellationToken.None);
 
@@ -34,7 +35,8 @@ public class TicketGetByIdServiceTests
         Ticket foreignTicket = NewTicket(foreignOrganizationId, foreignUserId);
         await scope.SeedAsync(NewAuthor(foreignOrganizationId, foreignUserId), foreignTicket);
 
-        TicketGetByIdService sut = new TicketGetByIdService(scope.Tickets, scope.Projects, scope.Tenant);
+        TicketGetByIdService sut = new TicketGetByIdService(scope.Tickets,
+            new TicketDetailLoader(scope.Tickets, scope.Users), scope.Projects, scope.Tenant);
 
         Result<TicketDto> result = await sut.ExecuteAsync(foreignTicket.Id, CancellationToken.None);
 
@@ -49,7 +51,8 @@ public class TicketGetByIdServiceTests
         using TestScope scope = new TestScope();
         scope.Tenant.OrganizationId = null;
 
-        TicketGetByIdService sut = new TicketGetByIdService(scope.Tickets, scope.Projects, scope.Tenant);
+        TicketGetByIdService sut = new TicketGetByIdService(scope.Tickets,
+            new TicketDetailLoader(scope.Tickets, scope.Users), scope.Projects, scope.Tenant);
 
         Result<TicketDto> result = await sut.ExecuteAsync(Guid.NewGuid(), CancellationToken.None);
 

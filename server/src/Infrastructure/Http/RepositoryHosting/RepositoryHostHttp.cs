@@ -60,11 +60,31 @@ internal sealed class RepositoryHostHttp(ILogger logger)
         if (!IsSuccess(status)) return null;
 
         string id = payload.TryGetProperty("id", out JsonElement idProperty) ? idProperty.GetRawText() : "";
-        string login = payload.TryGetProperty(loginProperty, out JsonElement loginValue)
-            ? loginValue.GetString() ?? ""
-            : "";
+        string login = payload.StringProperty(loginProperty) ?? "";
         if (string.IsNullOrEmpty(id) || string.IsNullOrEmpty(login)) return null;
         return (id, login);
+    }
+
+    public static async Task<(List<JsonElement> Items, bool Truncated)?> CollectBranchPagesAsync(HttpClient client,
+        Func<int, HttpRequestMessage> pageRequest, CancellationToken cancellationToken)
+    {
+        List<JsonElement> items = [];
+
+        for (int page = 1; page <= BranchPageLimit; page++)
+        {
+            using HttpRequestMessage request = pageRequest(page);
+            (HttpStatusCode status, List<JsonElement>? pageItems) =
+                await TryGetJsonAsync<List<JsonElement>>(client, request, cancellationToken);
+            if (!IsSuccess(status)) return page == 1 ? null : (items, true);
+
+            if (pageItems == null || pageItems.Count == 0) return (items, false);
+
+            items.AddRange(pageItems);
+
+            if (pageItems.Count < RepositoryPageSize) return (items, false);
+        }
+
+        return (items, true);
     }
 
     public async Task<RepositoryListing> ListRepositoriesAsync(HttpClient client,
@@ -155,7 +175,7 @@ internal sealed class RepositoryHostHttp(ILogger logger)
         foreach (JsonElement repository in repositories)
         {
             string name = repository.StringProperty("name") ?? "";
-            string url = repository.TryGetProperty(urlProperty, out JsonElement urlValue) ? urlValue.GetString() ?? "" : "";
+            string url = repository.StringProperty(urlProperty) ?? "";
             if (!string.IsNullOrEmpty(name) && !string.IsNullOrEmpty(url))
                 yield return (name, url);
         }

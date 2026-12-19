@@ -6,6 +6,7 @@ using Sentinel.API.Attributes;
 using Sentinel.API.Extensions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Tickets.AddComment;
+using Sentinel.Application.Tickets.CountUnassignedCritical;
 using Sentinel.Application.Tickets.Create;
 using Sentinel.Application.Tickets.CreateFromFinding;
 using Sentinel.Application.Tickets.Delete;
@@ -38,6 +39,13 @@ public class TicketsController : BaseController
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(query, cancellationToken));
 
+    [HttpGet("unassigned-critical-count")]
+    [AllowApiKey]
+    public async Task<ActionResult<UnassignedCriticalTicketCountDto>> GetUnassignedCriticalCount(
+        [FromServices] UnassignedCriticalTicketCountService service,
+        CancellationToken cancellationToken) =>
+        ToActionResult(await service.ExecuteAsync(cancellationToken));
+
     [HttpGet("export/excel")]
     [EnableRateLimiting(RateLimitPolicies.Export)]
     public async Task<IActionResult> ExportExcel(
@@ -54,9 +62,7 @@ public class TicketsController : BaseController
     {
         Result<TicketDto> result = await service.ExecuteAsync(dto, cancellationToken);
 
-        return result.IsSuccess
-            ? CreatedAtAction(nameof(GetTicket), new { id = result.Value!.Id }, result.Value)
-            : ToActionResult(result);
+        return ToCreatedResult(result, nameof(GetTicket), new { id = result.Value?.Id });
     }
 
     [HttpPost("from-finding")]
@@ -99,9 +105,7 @@ public class TicketsController : BaseController
     {
         Result<TicketCommentDto> result = await service.ExecuteAsync(id, dto, cancellationToken);
 
-        return result.IsSuccess
-            ? CreatedAtAction(nameof(GetTicket), new { id }, result.Value)
-            : ToActionResult(result);
+        return ToCreatedResult(result, nameof(GetTicket), new { id });
     }
 
     [HttpPut("{id:guid}/comments/{commentId:guid}")]

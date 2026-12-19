@@ -32,8 +32,8 @@ public class StartRemediationService(
         if (!runner.IsConfigured)
             return Result<RemediationDto>.Error(ErrorCodes.RemediationUnavailable);
 
-        Project? project = await projectRepository.GetOrDefaultInOrganizationWithHealthDetailsAsync(projectId,
-            organizationId, cancellationToken);
+        Project? project = await projectRepository.GetOrDefaultInOrganizationWithVulnerableDependenciesAsync(
+            projectId, organizationId, cancellationToken);
 
         if (project == null)
             return Result<RemediationDto>.NotFound(ErrorCodes.ProjectNotFound);
@@ -93,13 +93,10 @@ public class StartRemediationService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Project, projectId));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.VulnerabilityRemediationRequested,
             entityType: AuditEntityTypes.Project,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: projectId,
-            jti: tenant.Jti);
+            entityId: projectId);
 
         return RemediationMapper.ToDto(remediation);
     }

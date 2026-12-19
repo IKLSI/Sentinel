@@ -91,7 +91,6 @@ public class ProjectScanService(
         progress.Report(ScanStage.Repository);
 
         DateTime? alertBaseline = project.LastReliableScanAt;
-        ScanOutcomeSnapshot outcomeBefore = ScanOutcomeSnapshot.Of(project);
 
         Dictionary<string, DateTime> previousDetections =
             await vulnerabilityRepository.GetFirstDetectionsByProjectAsync(projectId, cancellationToken);
@@ -136,11 +135,8 @@ public class ProjectScanService(
 
         await inventoryWriter.SaveAsync(cancellationToken);
 
-        bool projectChanged = HasProjectChanged(project, acquisition, outcomeBefore, previousDetections);
-
         await followUps.RunAsync(project,
-            new ScanFindingsContext(findingsReliable, alertBaseline, suppressedIds,
-                projectChanged),
+            new ScanFindingsContext(findingsReliable, alertBaseline, suppressedIds),
             cancellationToken);
     }
 
@@ -164,21 +160,6 @@ public class ProjectScanService(
             : acquisition.ScanErrorDetail;
 
         return scannedAt;
-    }
-
-    private static bool HasProjectChanged(Project project, InventoryAcquisition acquisition,
-        ScanOutcomeSnapshot outcomeBefore, Dictionary<string, DateTime> previousDetections) =>
-        !acquisition.RepositoryUnchanged
-        || acquisition.InventoryReplaced
-        || outcomeBefore != ScanOutcomeSnapshot.Of(project)
-        || !previousDetections.Keys.ToHashSet().SetEquals(project.Dependencies
-            .SelectMany(dependency => dependency.Vulnerabilities)
-            .Select(VulnerabilityIdentity.Of));
-
-    private sealed record ScanOutcomeSnapshot(int? Score, string? Grade, ScanCoverage Coverage, string? Error)
-    {
-        public static ScanOutcomeSnapshot Of(Project project) =>
-            new(project.HealthScore, project.HealthGrade, project.Coverage, project.LastScanError);
     }
 
     private async Task MarkScanFailedAsync(Guid projectId, string failureCause)

@@ -33,13 +33,10 @@ public class UserOtherSessionsRevokeService(
         foreach (Guid sessionId in otherIds)
             cache.Remove(CacheKeys.AuthSession(sessionId));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.SessionRevoked,
             entityType: AuditEntityTypes.User,
-            organizationId: tenant.OrganizationId,
-            userId: userId,
-            entityId: userId,
-            jti: tenant.Jti);
+            entityId: userId);
 
         return Result.NoContent();
     }

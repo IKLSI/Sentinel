@@ -2,24 +2,17 @@ using System.Security.Cryptography;
 
 namespace Sentinel.API.Middleware;
 
-public class ETagMiddleware
+public class ETagMiddleware(RequestDelegate next)
 {
     private const int MaxBufferedBytes = 84 * 1024;
     private const string JsonContentType = "application/json";
-    private const int ETagHexLength = 32;
-
-    private readonly RequestDelegate _next;
-
-    public ETagMiddleware(RequestDelegate next)
-    {
-        _next = next;
-    }
+    private const int ETagByteLength = 16;
 
     public async Task InvokeAsync(HttpContext context)
     {
         if (!HttpMethods.IsGet(context.Request.Method))
         {
-            await _next(context);
+            await next(context);
             return;
         }
 
@@ -30,7 +23,7 @@ public class ETagMiddleware
 
         try
         {
-            await _next(context);
+            await next(context);
 
             if (capture.CapturedBody is not { } payload
                 || payload.Length == 0
@@ -41,7 +34,7 @@ public class ETagMiddleware
             }
 
             byte[] hash = SHA256.HashData(payload.Span);
-            string etag = $"\"{Convert.ToHexString(hash)[..ETagHexLength]}\"";
+            string etag = $"\"{Convert.ToHexString(hash, 0, ETagByteLength)}\"";
 
             context.Response.Headers.ETag = etag;
             context.Response.Headers.CacheControl = "private, no-cache";

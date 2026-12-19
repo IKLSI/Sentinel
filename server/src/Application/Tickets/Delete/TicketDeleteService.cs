@@ -33,13 +33,10 @@ public class TicketDeleteService(
             new RealtimeEvent(RealtimeResources.Ticket, ticketId,
                 RealtimeEvent.AffectedProjects(ticket?.ProjectId)));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.TicketDeleted,
             entityType: AuditEntityTypes.Ticket,
-            organizationId: organizationId,
-            userId: tenant.UserId,
-            entityId: ticketId,
-            jti: tenant.Jti);
+            entityId: ticketId);
 
         return Result.NoContent();
     }

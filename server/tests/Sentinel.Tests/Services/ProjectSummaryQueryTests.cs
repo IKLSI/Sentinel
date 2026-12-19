@@ -31,6 +31,36 @@ public class ProjectSummaryQueryTests
     }
 
     [Fact]
+    public void IdsByHealthRankMatching_FiltreLeNomEnSqlAvecLeMemeClassement()
+    {
+        using SentinelContext context = TranslationContext();
+
+        string sql = new ProjectRepository(context)
+            .IdsByHealthRankMatching(Guid.NewGuid(), "api", [Guid.NewGuid()]).ToQueryString();
+
+        sql.Should().Contain("ILIKE");
+        sql.Should().Contain("\"InventoryCounts_CriticalVulnerabilities\"");
+        sql.Should().Contain("ORDER BY");
+    }
+
+    [Fact]
+    public void NextActionGraphsByIds_NeChargeQueLesDependancesVulnerablesOuEnRetardMajeur()
+    {
+        using SentinelContext context = TranslationContext();
+
+        string sql = new ProjectRepository(context)
+            .NextActionGraphsByIds(Guid.NewGuid(), [Guid.NewGuid()]).ToQueryString();
+
+        sql.Should().NotContain("\"Description\"");
+        sql.Should().NotContain("\"License\"");
+    }
+
+    private static SentinelContext TranslationContext() => new(
+        new DbContextOptionsBuilder<SentinelContext>().UseNpgsql(UnusedConnectionString).Options,
+        new UnsetTenantContext(),
+        new SystemScope());
+
+    [Fact]
     public async Task ListSummariesByHealthRankAsync_CompteParProjetEtPlaceLesCritiquesEnTete()
     {
         using TestScope scope = new TestScope();

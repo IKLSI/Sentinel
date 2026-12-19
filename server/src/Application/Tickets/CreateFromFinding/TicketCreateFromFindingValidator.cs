@@ -6,7 +6,6 @@ namespace Sentinel.Application.Tickets.CreateFromFinding;
 
 public class TicketCreateFromFindingValidator : IValidator
 {
-    public const int FindingKeyMaxLength = 500;
 
     public Task<Result> ValidateAsync(CreateTicketFromFindingRequest model, CancellationToken cancellationToken)
     {
@@ -14,7 +13,7 @@ public class TicketCreateFromFindingValidator : IValidator
             .Required(nameof(model.ProjectId), model.ProjectId, ValidationCodes.TicketProjectRequired)
             .DefinedEnum(nameof(model.Kind), model.Kind, ValidationCodes.TicketFindingKindInvalid)
             .Required(nameof(model.FindingKey), model.FindingKey, ValidationCodes.TicketFindingKeyRequired)
-            .MaxLength(nameof(model.FindingKey), model.FindingKey, FindingKeyMaxLength,
+            .MaxLength(nameof(model.FindingKey), model.FindingKey, FieldLengths.FindingKey,
                 ValidationCodes.TicketFindingKeyMaxLength);
 
         return Task.FromResult(errors.ToResult());

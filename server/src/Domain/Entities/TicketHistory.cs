@@ -14,3 +14,12 @@ public class TicketHistory : IEntityWithId
     public Ticket Ticket { get; set; } = null!;
     public User? User { get; set; }
 }
+
+public static class TicketHistoryFields
+{
+    public const string Created = "Created";
+    public const string Status = "Status";
+    public const string Priority = "Priority";
+    public const string Type = "Type";
+    public const string AssignedTo = "AssignedTo";
+}

@@ -2,7 +2,7 @@ namespace Sentinel.Application.Dashboard.GetStats;
 
 public class ActivityItemDto
 {
-    public string Color { get; set; } = "accent";
+    public string Color { get; set; } = ActivityColors.Accent;
     public DateTime Timestamp { get; set; }
     public string? Detail { get; set; }
     public string? TicketId { get; set; }

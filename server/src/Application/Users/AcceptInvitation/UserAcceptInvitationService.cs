@@ -72,7 +72,7 @@ public class UserAcceptInvitationService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Users));
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.InvitationAccepted,
             entityType: AuditEntityTypes.User,
             organizationId: organizationId,

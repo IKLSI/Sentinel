@@ -6,10 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class ApiKeyRepository : CrudEntityWithIdRepository<ApiKey>, IApiKeyRepository
+public class ApiKeyRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<ApiKey>(context), IApiKeyRepository
 {
-    public ApiKeyRepository(SentinelContext context) : base(context) { }
-
     public async Task<IReadOnlyList<ApiKeyListRow>> ListForOrganizationAsync(Guid organizationId,
         ApiKeySortField sortBy, SortDirection sortDirection, CancellationToken cancellationToken)
     {

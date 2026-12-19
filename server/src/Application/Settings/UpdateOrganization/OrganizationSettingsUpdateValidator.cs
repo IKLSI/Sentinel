@@ -10,7 +10,7 @@ public class OrganizationSettingsUpdateValidator : IValidator
     {
         ValidationErrors errors = new ValidationErrors()
             .Required(nameof(model.Name), model.Name, ValidationCodes.OrganizationNameRequired)
-            .MaxLength(nameof(model.Name), model.Name, 200, ValidationCodes.OrganizationNameMaxLength)
+            .MaxLength(nameof(model.Name), model.Name, FieldLengths.OrganizationName, ValidationCodes.OrganizationNameMaxLength)
             .DefinedEnum(nameof(model.AlertMinSeverity), model.AlertMinSeverity,
                 ValidationCodes.OrganizationAlertSeverityInvalid);
 

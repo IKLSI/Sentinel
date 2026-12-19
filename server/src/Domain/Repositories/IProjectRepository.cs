@@ -26,10 +26,16 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
     Task<IReadOnlyList<ProjectSummaryRow>> ListSummariesByHealthRankAsync(Guid organizationId,
         CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<Guid>> ListIdsByHealthRankMatchingAsync(Guid organizationId, string nameTerm,
+        IReadOnlyCollection<Guid> includedProjectIds, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Project>> ListWithHealthDetailsByNameAsync(Guid organizationId, int take,
         CancellationToken cancellationToken);
 
     Task<IReadOnlyList<Project>> ListScoringGraphsByIdsAsync(Guid organizationId,
+        IReadOnlyCollection<Guid> projectIds, CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Project>> ListNextActionGraphsByIdsAsync(Guid organizationId,
         IReadOnlyCollection<Guid> projectIds, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<string?>> ListRepositoryUrlsAsync(Guid organizationId, CancellationToken cancellationToken);

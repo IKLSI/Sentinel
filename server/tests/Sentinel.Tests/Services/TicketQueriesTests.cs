@@ -17,7 +17,7 @@ public class TicketQueriesTests
         {
             TicketId = ticket.Id,
             UserId = (Guid?)null,
-            Field = TicketQueries.CreatedField,
+            Field = TicketHistoryFields.Created,
             CreatedAt = ticket.CreatedAt
         });
     }

@@ -6,11 +6,9 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public class EmailVerificationTokenRepository
-    : CrudEntityWithIdRepository<EmailVerificationToken>, IEmailVerificationTokenRepository
+public class EmailVerificationTokenRepository(SentinelContext context)
+    : CrudEntityWithIdRepository<EmailVerificationToken>(context), IEmailVerificationTokenRepository
 {
-    public EmailVerificationTokenRepository(SentinelContext context) : base(context) { }
-
     public Task<EmailVerificationToken?> GetOrDefaultValidByTokenHashAsync(string tokenHash,
         CancellationToken cancellationToken) =>
         Query(QueryTracking.Tracked)

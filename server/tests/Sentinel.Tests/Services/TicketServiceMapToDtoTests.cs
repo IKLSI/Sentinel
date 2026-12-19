@@ -7,6 +7,8 @@ namespace Sentinel.Tests.Services;
 
 public class TicketServiceMapToDtoTests
 {
+    private static readonly IReadOnlyDictionary<Guid, string> NoUserNames = new Dictionary<Guid, string>();
+
     [Fact]
     public void MapToDto_BasicTicket_MapsAllScalarFields()
     {
@@ -18,13 +20,13 @@ public class TicketServiceMapToDtoTests
             Description = "Détails",
             Priority = TicketPriority.Critical,
             Type = TicketType.Bug,
-        });
+        }, NoUserNames);
 
         dto.Id.Should().Be(ticketId);
         dto.Title.Should().Be("Bug critique");
         dto.Description.Should().Be("Détails");
-        dto.Priority.Should().Be("critical");
-        dto.Type.Should().Be("bug");
+        dto.Priority.Should().Be(TicketPriority.Critical);
+        dto.Type.Should().Be(TicketType.Bug);
         dto.Comments.Should().BeEmpty();
         dto.History.Should().BeEmpty();
     }
@@ -39,7 +41,7 @@ public class TicketServiceMapToDtoTests
         [
             new TicketCommentRow(Guid.NewGuid(), authorId, "Ada", "Lovelace", "premier", now.AddMinutes(1)),
             new TicketCommentRow(Guid.NewGuid(), authorId, "Ada", "", "deuxième", now.AddMinutes(2)),
-        ]));
+        ]), NoUserNames);
 
         dto.CommentCount.Should().Be(2);
         dto.Comments.Select(comment => comment.Content).Should().Equal("premier", "deuxième");

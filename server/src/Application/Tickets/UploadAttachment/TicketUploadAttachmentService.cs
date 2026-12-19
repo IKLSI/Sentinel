@@ -61,13 +61,10 @@ public class TicketUploadAttachmentService(
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.TicketActivity, ticketId));
 
-        await auditLog.LogAsync(
+        auditLog.LogForTenant(
             AuditAction.AttachmentUploaded,
             entityType: AuditEntityTypes.TicketAttachment,
-            organizationId: organizationId,
-            userId: userId,
-            entityId: attachmentId,
-            jti: tenant.Jti);
+            entityId: attachmentId);
 
         return new TicketAttachmentDto
         {

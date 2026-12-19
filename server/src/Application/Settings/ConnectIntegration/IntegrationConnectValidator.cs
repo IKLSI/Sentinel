@@ -8,7 +8,6 @@ namespace Sentinel.Application.Settings.ConnectIntegration;
 public class IntegrationConnectValidator : IValidator
 {
     private const int MaxTokenLength = 1000;
-    private const int MaxBaseUrlLength = 500;
 
     public Task<Result> ValidateAsync(ConnectIntegrationDto model, RepositoryType platform,
         CancellationToken cancellationToken)
@@ -20,7 +19,7 @@ public class IntegrationConnectValidator : IValidator
         if (platform == RepositoryType.GitLab)
         {
             errors
-                .MaxLength(nameof(model.BaseUrl), model.BaseUrl, MaxBaseUrlLength,
+                .MaxLength(nameof(model.BaseUrl), model.BaseUrl, FieldLengths.GitLabBaseUrl,
                     ValidationCodes.OrganizationGitlabUrlMaxLength)
                 .HttpsUrl(nameof(model.BaseUrl), model.BaseUrl, ValidationCodes.OrganizationGitlabUrlInvalid);
         }

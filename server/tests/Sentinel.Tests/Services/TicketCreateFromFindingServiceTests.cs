@@ -105,6 +105,7 @@ public class TicketCreateFromFindingServiceTests
         TestLocalizer.Create(),
         new TicketCreator(
             scope.Tickets,
+            new TicketDetailLoader(scope.Tickets, scope.Users),
             scope.Organizations,
             scope.CommitScopeFactory,
             new FakeAuditLogService(),

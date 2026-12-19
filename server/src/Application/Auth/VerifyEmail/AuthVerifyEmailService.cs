@@ -54,7 +54,7 @@ public class AuthVerifyEmailService(
 
         logger.LogInformation("Email verified for user {UserId}", user.Id);
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.EmailVerified,
             entityType: AuditEntityTypes.User,
             organizationId: user.OrganizationId,

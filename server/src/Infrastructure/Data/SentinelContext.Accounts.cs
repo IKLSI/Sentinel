@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Sentinel.Domain.Entities;
+using Sentinel.Domain.Constants;
 
 namespace Sentinel.Infrastructure.Data;
 
@@ -10,13 +11,13 @@ public partial class SentinelContext
         modelBuilder.Entity<Organization>(entity =>
         {
             entity.HasKey(e => e.Id);
-            entity.Property(e => e.Name).HasMaxLength(200).IsRequired();
+            entity.Property(e => e.Name).HasMaxLength(FieldLengths.OrganizationName).IsRequired();
             entity.Property(e => e.Slug).HasMaxLength(100).IsRequired();
             entity.HasIndex(e => e.Slug).IsUnique();
             entity.Property(e => e.AlertMinSeverity).HasConversion<string>().HasMaxLength(20);
             entity.Property(e => e.GithubToken).HasMaxLength(2000);
             entity.Property(e => e.GitlabToken).HasMaxLength(2000);
-            entity.Property(e => e.GitlabBaseUrl).HasMaxLength(500);
+            entity.Property(e => e.GitlabBaseUrl).HasMaxLength(FieldLengths.GitLabBaseUrl);
         });
     }
 
@@ -24,6 +25,7 @@ public partial class SentinelContext
     {
         modelBuilder.Entity<EmailVerificationToken>(entity =>
         {
+            entity.ToTable("EmailVerificationTokens");
             entity.HasKey(e => e.Id);
             entity.Property(e => e.UserId).IsRequired();
             entity.Property(e => e.Email).HasMaxLength(255).IsRequired();
@@ -39,8 +41,8 @@ public partial class SentinelContext
         {
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Email).HasMaxLength(255).IsRequired();
-            entity.Property(e => e.FirstName).HasMaxLength(100).IsRequired();
-            entity.Property(e => e.LastName).HasMaxLength(100).IsRequired();
+            entity.Property(e => e.FirstName).HasMaxLength(FieldLengths.PersonName).IsRequired();
+            entity.Property(e => e.LastName).HasMaxLength(FieldLengths.PersonName).IsRequired();
             entity.Property(e => e.PasswordHash).HasMaxLength(255).IsRequired();
             entity.Property(e => e.Role).HasConversion<string>().HasMaxLength(30);
             entity.Property(e => e.Language).HasMaxLength(10);
@@ -84,6 +86,7 @@ public partial class SentinelContext
     {
         modelBuilder.Entity<UserInvitation>(entity =>
         {
+            entity.ToTable("UserInvitations");
             entity.HasKey(e => e.Id);
             entity.Property(e => e.Email).HasMaxLength(255).IsRequired();
             entity.Property(e => e.TokenHash).HasMaxLength(128).IsRequired();

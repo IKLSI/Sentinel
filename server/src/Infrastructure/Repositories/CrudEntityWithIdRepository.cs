@@ -4,15 +4,11 @@ using Sentinel.Infrastructure.Data;
 
 namespace Sentinel.Infrastructure.Repositories;
 
-public abstract class CrudEntityWithIdRepository<TEntity> : ICrudEntityWithIdRepository<TEntity>
+public abstract class CrudEntityWithIdRepository<TEntity>(SentinelContext context)
+    : ICrudEntityWithIdRepository<TEntity>
     where TEntity : class, IEntityWithId
 {
-    protected CrudEntityWithIdRepository(SentinelContext context)
-    {
-        Context = context;
-    }
-
-    protected SentinelContext Context { get; }
+    protected SentinelContext Context { get; } = context;
 
     protected IQueryable<TEntity> Query(QueryTracking tracking) => tracking == QueryTracking.NoTracking
         ? Context.Set<TEntity>().AsNoTracking()

@@ -59,7 +59,7 @@ public class AuthRefreshService(
 
         refreshTokenStore.Write(newRefreshToken);
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.TokenRefreshed,
             entityType: AuditEntityTypes.User,
             organizationId: user.OrganizationId,
@@ -93,7 +93,7 @@ public class AuthRefreshService(
 
         logger.LogWarning("Token replay detected for userId {UserId}", replayUser.Id);
 
-        await auditLog.LogAsync(
+        auditLog.Log(
             AuditAction.RefreshTokenReplayed,
             entityType: AuditEntityTypes.User,
             organizationId: replayUser.OrganizationId,

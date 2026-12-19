@@ -27,7 +27,7 @@ namespace Sentinel.API.Controllers;
 public class UsersController : BaseController
 {
     [HttpGet]
-    public async Task<ActionResult<UserListDto>> GetUsers(
+    public async Task<ActionResult<PagedResult<UserDto>>> GetUsers(
         [FromQuery] UserGridModel query,
         [FromServices] UserGridService service,
         CancellationToken cancellationToken) =>
