@@ -6,6 +6,7 @@ import {
   GRADE_VISUAL,
   type SectionKey,
 } from "@/features/projects/pages/ProjectsPage/helpers";
+import { tint } from "@/helpers/tint";
 
 const ROOT_SX = {
   display: "flex",
@@ -35,8 +36,7 @@ const OPTION_SX = {
   "&[aria-pressed='true']": {
     background: "var(--s1)",
     color: "var(--text)",
-    boxShadow:
-      "0 1px 3px color-mix(in srgb, var(--text) 10%, transparent), 0 0 0 1px var(--border)",
+    boxShadow: `0 1px 3px ${tint("var(--text)", 10)}, 0 0 0 1px var(--border)`,
   },
   "&:focus-visible": {
     outline: "2px solid var(--accent)",
@@ -54,7 +54,7 @@ const COUNT_SX = {
   fontSize: "11px",
   fontWeight: 700,
   color: "var(--muted2)",
-  background: "color-mix(in srgb, var(--muted) 14%, transparent)",
+  background: tint("var(--muted)", 14),
   fontVariantNumeric: "tabular-nums",
 } as const;
 
@@ -63,13 +63,13 @@ const gradeOptionSx = (tone: string) =>
     ...OPTION_SX,
     "& .grade-count": {
       color: tone,
-      background: `color-mix(in srgb, ${tone} 13%, transparent)`,
+      background: tint(tone, 13),
     },
     "&:hover": { color: tone },
     "&[aria-pressed='true']": {
       color: tone,
       background: `color-mix(in srgb, ${tone} 10%, var(--s1))`,
-      boxShadow: `0 0 0 1px color-mix(in srgb, ${tone} 30%, transparent), 0 1px 3px color-mix(in srgb, ${tone} 18%, transparent)`,
+      boxShadow: `0 0 0 1px ${tint(tone, 30)}, 0 1px 3px ${tint(tone, 18)}`,
     },
   }) as const;
 

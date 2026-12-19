@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
 import { useToast } from "@/hooks/useToast";
-import { CardHeader } from "@/components/ui/common/CardHeader";
+import { Card } from "@/components/ui/common/Card";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
 import {
@@ -21,9 +21,8 @@ import {
 
 type IntegrationName = "GitHub" | "GitLab";
 import { useIntegrationSettingsQuery } from "@/domains/settings/queries";
-import { CARD_SX } from "@/helpers/cardSx";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useWarnFirstError } from "@/features/settings/pages/OrganisationPage/hooks";
+import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 import { IntegrationRow } from "@/features/settings/pages/OrganisationPage/components/IntegrationsCard/components/IntegrationRow";
 import {
   type GithubIntegrationFormValues,
@@ -122,8 +121,7 @@ export const IntegrationsCard: React.FC = () => {
   }, warnFirstError);
 
   return (
-    <Box sx={CARD_SX}>
-      <CardHeader label={t("settings.integrations.title")} display />
+    <Card title={t("settings.integrations.title")}>
       <Box
         sx={{
           display: "flex",
@@ -228,6 +226,6 @@ export const IntegrationsCard: React.FC = () => {
           name: disconnectTarget ?? "",
         })}
       </DeleteModal>
-    </Box>
+    </Card>
   );
 };

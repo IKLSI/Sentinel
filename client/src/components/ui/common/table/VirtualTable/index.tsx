@@ -20,6 +20,7 @@ import {
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
 import { PANEL_SX } from "@/helpers/cardSx";
+import { SortDirection as HeadSortDirection } from "@/enums";
 
 export interface VirtualTableColumn {
   key: string;
@@ -80,6 +81,11 @@ export function VirtualTable<T>({
     useHorizontalScrollSync();
   const columnCount = columns.length;
   const showNoResults = rows.length === 0 && Boolean(noResultsLabel);
+  const headSort = sort && {
+    col: sort.key,
+    dir:
+      sort.direction === "asc" ? HeadSortDirection.Asc : HeadSortDirection.Desc,
+  };
 
   const { virtualizer, items, paddingTop, paddingBottom } = useVirtualRows({
     count: rows.length,
@@ -128,8 +134,7 @@ export function VirtualTable<T>({
                 align,
                 sortable,
               }))}
-              sortKey={sort?.key}
-              ascending={sort?.direction === "asc"}
+              sort={headSort}
               onSort={(key) => onSortChange?.(key)}
             />
           </TableHead>

@@ -47,11 +47,11 @@ export const useScanProgressQuery = () =>
     { queryKey: projectKeys.scanProgress() },
   );
 
-export const useProjectOptionsQuery = () =>
+export const useProjectOptionsQuery = (enabled = true) =>
   useGetQuery<ProjectOption[]>(
     ROUTES_API.api.techHealth.projects.options.__path,
     {},
-    { queryKey: projectKeys.options() },
+    { queryKey: projectKeys.options(), enabled },
   );
 
 export const useProjectOverviewQuery = (id: string | undefined) =>
@@ -65,11 +65,11 @@ export const useDependenciesWithoutVulnerabilitiesQuery = (id: string) =>
     { queryKey: projectKeys.dependencies(id) },
   );
 
-export const useAvailableReposQuery = (enabled: boolean) =>
+export const useAvailableReposQuery = () =>
   useGetQuery<AvailableRepos>(
     ROUTES_API.api.techHealth.projects.availableRepos.__path,
     {},
-    { queryKey: projectKeys.availableRepos(), enabled },
+    { queryKey: projectKeys.availableRepos() },
   );
 
 export const useProjectRepositoryOptionsQuery = (

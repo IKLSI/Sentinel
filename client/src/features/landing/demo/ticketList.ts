@@ -6,7 +6,7 @@ import {
   TICKET_FILTER_FIELDS,
   UNSET_FILTER_VALUE,
 } from "@/features/tickets/pages/TicketsPage/filterParams";
-import type { SortState } from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
+import type { SortState } from "@/hooks/useSortState";
 
 const PRIORITY_ORDER: string[] = [
   TicketPriority.Low,
@@ -54,7 +54,7 @@ export const selectDemoTickets = (
   tickets: Ticket[],
   search: string,
   criterion: FilterCriterion | null,
-  sort: SortState,
+  sort: SortState<TicketSortField>,
 ): Ticket[] => {
   const term = search.trim().toLowerCase();
   const direction = sort.dir === SortDirection.Asc ? 1 : -1;

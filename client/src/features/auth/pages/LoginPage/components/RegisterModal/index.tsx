@@ -1,11 +1,10 @@
 import type React from "react";
-import { useState, useEffect, useId } from "react";
+import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { AppModal } from "@/components/ui/common/modal/AppModal";
-import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
 import { ROUTES } from "@/constants/routes";
@@ -23,7 +22,6 @@ import {
 } from "@/features/auth/schemas";
 
 interface RegisterModalProps {
-  open: boolean;
   onClose: () => void;
 }
 
@@ -46,10 +44,7 @@ const LEGAL_LINK_PROPS = {
   },
 } as const;
 
-export const RegisterModal: React.FC<RegisterModalProps> = ({
-  open,
-  onClose,
-}) => {
+export const RegisterModal: React.FC<RegisterModalProps> = ({ onClose }) => {
   const { showToast } = useToast();
   const t = useT();
   const onError = useApiErrorToast("auth.register.error_generic");
@@ -57,7 +52,6 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
     register,
     handleSubmit: handleFormSubmit,
     getValues,
-    reset,
     formState: { errors },
   } = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
@@ -65,27 +59,14 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
   });
   const registerMutation = useRegisterMutation();
   const resendVerificationMutation = useResendVerificationMutation();
-  const loading = registerMutation.isPending;
-  const [done, setDone] = useState(false);
-  const formId = useId();
   const orgId = useId();
   const firstNameId = useId();
   const lastNameId = useId();
   const emailId = useId();
   const passwordId = useId();
 
-  useEffect(() => {
-    if (open) {
-      reset(EMPTY_FORM);
-      setDone(false);
-    }
-  }, [open, reset]);
-
   const onSubmit = handleFormSubmit((data) => {
-    registerMutation.mutate(
-      { data },
-      { onSuccess: () => setDone(true), onError },
-    );
+    registerMutation.mutate({ data }, { onError });
   });
 
   const handleResend = () => {
@@ -99,128 +80,113 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({
   };
 
   return (
-    <AppModal
-      open={open}
+    <FormModal
+      open
       onClose={onClose}
       title={t("auth.register.form_title")}
-      actions={
-        done ? (
-          <>
-            <Button
-              variant="contained"
-              size="small"
-              color="inherit"
-              onClick={handleResend}
-              disabled={resendVerificationMutation.isPending}
-              sx={{ mr: "auto" }}
-            >
-              {t("auth.register.resend_link")}
-            </Button>
-            <Button variant="contained" size="small" onClick={onClose}>
-              {t("common.close")}
-            </Button>
-          </>
-        ) : (
-          <ModalActions
-            onCancel={onClose}
-            cancelDisabled={loading}
-            confirmLabel={t("auth.register.submit")}
-            pending={loading}
-            formId={formId}
-          />
-        )
+      onSubmit={onSubmit}
+      submitLabel={t("auth.register.submit")}
+      pending={registerMutation.isPending}
+      success={
+        registerMutation.isSuccess
+          ? {
+              content: (
+                <AuthModalSuccess
+                  title={t("auth.register.success_title")}
+                  subtitle={t("auth.register.success_sub")}
+                />
+              ),
+              secondaryActions: (
+                <Button
+                  variant="contained"
+                  size="small"
+                  color="inherit"
+                  onClick={handleResend}
+                  disabled={resendVerificationMutation.isPending}
+                  sx={{ mr: "auto" }}
+                >
+                  {t("auth.register.resend_link")}
+                </Button>
+              ),
+            }
+          : undefined
       }
     >
-      {done ? (
-        <AuthModalSuccess
-          title={t("auth.register.success_title")}
-          subtitle={t("auth.register.success_sub")}
+      <FormTextField
+        id={orgId}
+        label={t("auth.register.organization_label")}
+        registration={register("organizationName")}
+        autoFocus
+        error={errors.organizationName}
+        t={t}
+        placeholder={t("auth.register.organization_placeholder")}
+        autoComplete="organization"
+        required
+      />
+
+      <Box sx={{ display: "flex", gap: "14px" }}>
+        <FormTextField
+          id={firstNameId}
+          label={t("auth.register.firstname_label")}
+          registration={register("firstName")}
+          error={errors.firstName}
+          t={t}
+          placeholder={t("auth.register.firstname_placeholder")}
+          autoComplete="given-name"
+          required
+          sx={{ flex: 1, minWidth: 0 }}
         />
-      ) : (
-        <Box
-          component="form"
-          id={formId}
-          onSubmit={onSubmit}
-          noValidate
-          sx={{ display: "flex", flexDirection: "column", gap: "14px" }}
-        >
-          <FormTextField
-            id={orgId}
-            label={t("auth.register.organization_label")}
-            registration={register("organizationName")}
-            autoFocus
-            error={errors.organizationName}
-            t={t}
-            placeholder={t("auth.register.organization_placeholder")}
-            autoComplete="organization"
-            required
-          />
+        <FormTextField
+          id={lastNameId}
+          label={t("auth.register.lastname_label")}
+          registration={register("lastName")}
+          error={errors.lastName}
+          t={t}
+          placeholder={t("auth.register.lastname_placeholder")}
+          autoComplete="family-name"
+          required
+          sx={{ flex: 1, minWidth: 0 }}
+        />
+      </Box>
 
-          <Box sx={{ display: "flex", gap: "14px" }}>
-            <FormTextField
-              id={firstNameId}
-              label={t("auth.register.firstname_label")}
-              registration={register("firstName")}
-              error={errors.firstName}
-              t={t}
-              placeholder={t("auth.register.firstname_placeholder")}
-              autoComplete="given-name"
-              required
-              sx={{ flex: 1, minWidth: 0 }}
-            />
-            <FormTextField
-              id={lastNameId}
-              label={t("auth.register.lastname_label")}
-              registration={register("lastName")}
-              error={errors.lastName}
-              t={t}
-              placeholder={t("auth.register.lastname_placeholder")}
-              autoComplete="family-name"
-              required
-              sx={{ flex: 1, minWidth: 0 }}
-            />
-          </Box>
+      <FormTextField
+        id={emailId}
+        label={t("auth.register.email_label")}
+        registration={register("email")}
+        error={errors.email}
+        t={t}
+        type="email"
+        placeholder={t("auth.register.email_placeholder")}
+        autoComplete="email"
+        required
+      />
 
-          <FormTextField
-            id={emailId}
-            label={t("auth.register.email_label")}
-            registration={register("email")}
-            error={errors.email}
-            t={t}
-            type="email"
-            placeholder={t("auth.register.email_placeholder")}
-            autoComplete="email"
-            required
-          />
+      <PasswordTextField
+        id={passwordId}
+        label={t("auth.register.password_label")}
+        registration={register("password")}
+        error={errors.password}
+        t={t}
+        placeholder={t("auth.register.password_placeholder")}
+        autoComplete="new-password"
+        required
+        showLabel={t("auth.register.password_show")}
+        hideLabel={t("auth.register.password_hide")}
+      />
 
-          <PasswordTextField
-            id={passwordId}
-            label={t("auth.register.password_label")}
-            registration={register("password")}
-            error={errors.password}
-            t={t}
-            placeholder={t("auth.register.password_placeholder")}
-            autoComplete="new-password"
-            required
-            showLabel={t("auth.register.password_show")}
-            hideLabel={t("auth.register.password_hide")}
-          />
-
-          <Box
-            sx={{
-              fontSize: "11.5px",
-              lineHeight: 1.7,
-              color: "var(--muted2)",
-            }}
-          >
-            {t("legal.consent.prefix")}{" "}
-            <Box component="a" href={ROUTES.PRIVACY} {...LEGAL_LINK_PROPS}>
-              {t("legal.consent.privacy")}
-            </Box>
-            .
-          </Box>
+      <Box
+        sx={{
+          fontSize: "11.5px",
+          lineHeight: 1.7,
+          color: "var(--muted2)",
+        }}
+      >
+        {t("legal.consent.prefix")}{" "}
+        <Box component="a" href={ROUTES.PRIVACY} {...LEGAL_LINK_PROPS}>
+          {t("legal.consent.privacy")}
         </Box>
-      )}
-    </AppModal>
+        .
+      </Box>
+    </FormModal>
   );
 };

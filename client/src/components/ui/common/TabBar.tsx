@@ -1,6 +1,7 @@
 import type React from "react";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
+import { tint } from "@/helpers/tint";
 
 export interface TabBarItem {
   icon: React.ReactNode;
@@ -26,7 +27,7 @@ const countSx = (active: boolean, tone: TabBarItem["countTone"]) => {
     textAlign: "center",
     fontVariantNumeric: "tabular-nums",
     color,
-    background: `color-mix(in srgb, ${color} 10%, transparent)`,
+    background: tint(color, 10),
   } as const;
 };
 

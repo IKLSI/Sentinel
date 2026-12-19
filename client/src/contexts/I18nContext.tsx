@@ -65,7 +65,22 @@ function readCachedTranslations(language: Language): CachedTranslations | null {
   return cachedTranslations.get(language) ?? null;
 }
 
-async function fetchTranslations(
+const pendingTranslations = new Map<Language, Promise<Translations>>();
+
+function fetchTranslations(
+  language: Language,
+  cached: CachedTranslations | null,
+): Promise<Translations> {
+  const pending = pendingTranslations.get(language);
+  if (pending) return pending;
+  const request = requestTranslations(language, cached).finally(() =>
+    pendingTranslations.delete(language),
+  );
+  pendingTranslations.set(language, request);
+  return request;
+}
+
+async function requestTranslations(
   language: Language,
   cached: CachedTranslations | null,
 ): Promise<Translations> {

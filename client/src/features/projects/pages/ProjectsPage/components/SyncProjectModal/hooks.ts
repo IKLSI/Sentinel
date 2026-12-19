@@ -21,17 +21,19 @@ export const useRepoSelection = (visibleUrls: string[]) => {
   );
 
   const selectAll = () => {
-    const allSel = visibleUrls.every((u) => selected.has(u));
-    setSelected((prev) =>
-      allSel
-        ? new Set([...prev].filter((u) => !visibleUrls.includes(u)))
-        : new Set([...prev, ...visibleUrls]),
+    const allVisibleSelected = visibleUrls.every((url) => selected.has(url));
+    if (!allVisibleSelected) {
+      setSelected((previous) => new Set([...previous, ...visibleUrls]));
+      return;
+    }
+    const visibleUrlSet = new Set(visibleUrls);
+    setSelected(
+      (previous) =>
+        new Set([...previous].filter((url) => !visibleUrlSet.has(url))),
     );
   };
 
-  const clear = useCallback(() => setSelected(new Set()), []);
-
-  return { selected, toggle, selectAll, clear };
+  return { selected, toggle, selectAll };
 };
 
 export const useImportRepos = (onImported: () => void) => {

@@ -1,25 +1,22 @@
 import React from "react";
 import Box from "@mui/material/Box";
 import ConfirmationNumberOutlined from "@mui/icons-material/ConfirmationNumberOutlined";
-import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import Table from "@mui/material/Table";
-import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
-import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
 import { useT } from "@/contexts/I18nContext";
 import type { Ticket } from "@/domains/tickets/types";
-import { SortDirection, TicketSortField } from "@/enums";
+import { TicketSortField } from "@/enums";
 import {
+  ACTIONS_COLUMN_KEY,
   type SortableHeadColumn,
   SortableHeadRow,
 } from "@/components/ui/common/table/SortableHeadRow";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
-import {
-  type SkeletonCell,
-  TableSkeletonRows,
-} from "@/components/ui/common/table/TableSkeletonRows";
-import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
+import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
+import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
+import type { SortState } from "@/hooks/useSortState";
 import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
@@ -27,27 +24,15 @@ import {
 import { TicketRow } from "@/features/tickets/pages/TicketsPage/components/TicketsTable/components/TicketRow";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 
-export interface SortState {
-  col: TicketSortField;
-  dir: SortDirection;
-}
-
 interface Props {
   tickets: Ticket[];
-  sort: SortState;
+  sort: SortState<TicketSortField>;
   onToggleSort: (col: TicketSortField) => void;
   onEdit: (ticket: Ticket) => void;
   onDelete: (id: string, reference: string) => void;
   hasFiltersApplied: boolean;
   loading?: boolean;
 }
-
-const ACTIONS_COLUMN_KEY = "actions";
-
-type TicketColumnKey = TicketSortField | typeof ACTIONS_COLUMN_KEY;
-
-const isSortableColumn = (key: TicketColumnKey): key is TicketSortField =>
-  key !== ACTIONS_COLUMN_KEY;
 
 const TICKETS_COLUMN_WIDTHS = [
   "auto",
@@ -94,7 +79,9 @@ const TicketsTableComponent: React.FC<Props> = ({
   const { headerRef, bodyRef, overflowing, syncHeader } =
     useHorizontalScrollSync();
 
-  const columns: SortableHeadColumn<TicketColumnKey>[] = [
+  const columns: SortableHeadColumn<
+    TicketSortField | typeof ACTIONS_COLUMN_KEY
+  >[] = [
     {
       key: TicketSortField.Title,
       label: t("tickets.list.col_ticket"),
@@ -124,23 +111,7 @@ const TicketsTableComponent: React.FC<Props> = ({
     { key: ACTIONS_COLUMN_KEY, label: "" },
   ];
 
-  const handleSort = (key: TicketColumnKey) => {
-    if (isSortableColumn(key)) onToggleSort(key);
-  };
-
   if (!loading && tickets.length === 0) {
-    const emptyContent = hasFiltersApplied
-      ? ({
-          icon: SearchOutlined,
-          title: t("common.no_results"),
-          subtitle: t("tickets.list.empty_subtitle_search"),
-        } as const)
-      : ({
-          icon: ConfirmationNumberOutlined,
-          title: t("tickets.list.empty_title"),
-          subtitle: t("tickets.list.empty_subtitle_create"),
-        } as const);
-
     return (
       <Box
         sx={{
@@ -150,7 +121,13 @@ const TicketsTableComponent: React.FC<Props> = ({
           justifyContent: "center",
         }}
       >
-        <EmptyState {...emptyContent} />
+        <ListEmptyState
+          filtered={hasFiltersApplied}
+          emptyIcon={ConfirmationNumberOutlined}
+          emptyTitle={t("tickets.list.empty_title")}
+          emptySubtitle={t("tickets.list.empty_subtitle_create")}
+          filteredSubtitle={t("tickets.list.empty_subtitle_search")}
+        />
       </Box>
     );
   }
@@ -181,9 +158,8 @@ const TicketsTableComponent: React.FC<Props> = ({
           <TableHead sx={COLUMN_HEAD_SX}>
             <SortableHeadRow
               columns={columns}
-              sortKey={sort.col}
-              ascending={sort.dir === SortDirection.Asc}
-              onSort={handleSort}
+              sort={sort}
+              onSort={onToggleSort}
             />
           </TableHead>
         </Table>
@@ -192,7 +168,6 @@ const TicketsTableComponent: React.FC<Props> = ({
       <Box
         ref={bodyRef}
         onScroll={syncHeader}
-        aria-busy={loading || undefined}
         sx={{
           position: "relative",
           flex: 1,
@@ -203,20 +178,16 @@ const TicketsTableComponent: React.FC<Props> = ({
       >
         <Table sx={TICKETS_TABLE_SX}>
           {COL_GROUP}
-          <TableBody sx={loading ? DELAYED_REVEAL_SX : undefined}>
-            {loading ? (
-              <TableSkeletonRows cells={SKELETON_CELLS} />
-            ) : (
-              tickets.map((ticket) => (
-                <TicketRow
-                  key={ticket.id}
-                  ticket={ticket}
-                  onEdit={onEdit}
-                  onDelete={onDelete}
-                />
-              ))
-            )}
-          </TableBody>
+          <LoadingTableBody loading={loading} skeletonCells={SKELETON_CELLS}>
+            {tickets.map((ticket) => (
+              <TicketRow
+                key={ticket.id}
+                ticket={ticket}
+                onEdit={onEdit}
+                onDelete={onDelete}
+              />
+            ))}
+          </LoadingTableBody>
         </Table>
         {loading && <LoadingStatus label={t("tickets.list.loading")} />}
       </Box>

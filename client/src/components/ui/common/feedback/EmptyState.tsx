@@ -3,6 +3,7 @@ import type { SvgIconComponent } from "@mui/icons-material";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { EASE_OUT_EXPO, fadeInUp, REDUCED_MOTION } from "@/styles/keyframes";
+import { tint } from "@/helpers/tint";
 
 type EmptyStateSize = "compact" | "regular";
 type EmptyStateTone = "neutral" | "success" | "danger";
@@ -47,8 +48,7 @@ const ICON_SIZE = 18;
 
 const percentOf = (value: number, total: number) => `${(value / total) * 100}%`;
 
-const line = (opacity: number) =>
-  `color-mix(in srgb, var(--text) ${opacity}%, transparent)`;
+const line = (opacity: number) => tint("var(--text)", opacity);
 
 const CardsBackdrop: React.FC = () => (
   <Box
@@ -110,8 +110,8 @@ const Illustration: React.FC<{
           borderRadius: "50%",
           display: "grid",
           placeItems: "center",
-          background: `color-mix(in srgb, ${color} 12%, transparent)`,
-          border: `1px solid color-mix(in srgb, ${color} 30%, transparent)`,
+          background: tint(color, 12),
+          border: `1px solid ${tint(color, 30)}`,
         }}
       >
         <Icon sx={{ fontSize: (width * ICON_SIZE) / VIEW_WIDTH, color }} />

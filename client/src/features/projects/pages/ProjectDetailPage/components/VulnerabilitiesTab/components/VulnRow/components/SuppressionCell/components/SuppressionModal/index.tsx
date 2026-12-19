@@ -52,7 +52,6 @@ export const SuppressionModal: React.FC<Props> = ({
   });
 
   const handleClose = () => {
-    if (suppressMutation.isPending) return;
     reset(DEFAULT_VALUES);
     onClose();
   };
@@ -86,7 +85,6 @@ export const SuppressionModal: React.FC<Props> = ({
       })}
       maxWidth="xs"
       onSubmit={onSubmit}
-      cancelDisabled={suppressMutation.isPending}
       pending={suppressMutation.isPending}
       pendingLabel={t("tech_health.suppression.confirm")}
       disabled={!isValid}

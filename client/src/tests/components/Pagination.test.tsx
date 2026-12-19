@@ -26,7 +26,6 @@ describe("Pagination", () => {
       <Pagination
         {...baseProps}
         pageSize={25}
-        pageSizeOptions={[10, 25, 50]}
         onPageSizeChange={onPageSizeChange}
       />,
     );

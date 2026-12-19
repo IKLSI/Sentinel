@@ -30,10 +30,7 @@ const DESCRIPTION_SX = {
 } as const;
 
 const LAST_RUN_LABEL_SX = {
-  fontSize: "10px",
-  fontWeight: 700,
-  letterSpacing: "0.09em",
-  textTransform: "uppercase",
+  typography: "overline",
   color: "var(--muted2)",
   whiteSpace: "nowrap",
 } as const;

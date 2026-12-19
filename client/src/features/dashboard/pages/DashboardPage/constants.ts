@@ -1,3 +1,5 @@
+import { tint } from "@/helpers/tint";
+
 export const DASHBOARD_ACTIVITY_LIMIT = 6;
 
 export const GAUGE_SIZE = 190;
@@ -132,5 +134,5 @@ export const dashboardIconTileSx = (tone: string) =>
     borderRadius: "10px",
     color: tone,
     background: `color-mix(in srgb, ${tone} 10%, var(--s1))`,
-    boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 14%, transparent)`,
+    boxShadow: `inset 0 0 0 1px ${tint(tone, 14)}`,
   }) as const;

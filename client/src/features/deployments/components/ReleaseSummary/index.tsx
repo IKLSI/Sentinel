@@ -8,6 +8,7 @@ import {
   releaseVerdict,
 } from "@/features/deployments/helpers";
 import { pluralKey } from "@/helpers/plural";
+import { tint } from "@/helpers/tint";
 
 interface Props {
   comparison: ReleaseComparison;
@@ -48,8 +49,8 @@ export const ReleaseSummary: React.FC<Props> = ({ comparison }) => {
           py: "5px",
           borderRadius: "999px",
           color: tone,
-          background: `color-mix(in srgb, ${tone} 11%, transparent)`,
-          border: `1px solid color-mix(in srgb, ${tone} 28%, transparent)`,
+          background: tint(tone, 11),
+          border: `1px solid ${tint(tone, 28)}`,
         }}
       >
         <Icon sx={{ fontSize: 16 }} />

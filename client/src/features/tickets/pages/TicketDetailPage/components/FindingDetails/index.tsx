@@ -3,11 +3,13 @@ import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
 import { TonePill } from "@/components/ui/common/TonePill";
-import { SEVERITY_TONES } from "@/constants/severities";
+import { VersionChange } from "@/components/ui/common/VersionChange";
+import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
 import { ecosystemLabel } from "@/constants/ecosystems";
 import { NO_VALUE } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
 import type { TicketFinding } from "@/domains/tickets/types";
+import { DEPENDENCY_TYPE_PROD } from "@/features/projects/pages/ProjectDetailPage/filters";
 import { formatPercent } from "@/formatters/number";
 
 const GRID_SX = {
@@ -27,10 +29,7 @@ const CELL_SX = {
 } as const;
 
 const LABEL_SX = {
-  fontSize: "10px",
-  fontWeight: 700,
-  letterSpacing: "0.09em",
-  textTransform: "uppercase",
+  typography: "overline",
   color: "var(--muted2)",
   mb: "6px",
 } as const;
@@ -83,21 +82,12 @@ export const FindingDetails: React.FC<Props> = ({ finding }) => {
       key: "version",
       label: t("tickets.finding.version"),
       value: (
-        <Box component="span" sx={VERSION_SX}>
-          <Box component="span" sx={{ color: "var(--muted)" }}>
-            {finding.installedVersion}
-          </Box>
-          {targetVersion && (
-            <>
-              <Box component="span" sx={{ color: "var(--muted)", mx: "4px" }}>
-                →
-              </Box>
-              <Box component="span" sx={{ color: "var(--green)" }}>
-                {targetVersion}
-              </Box>
-            </>
-          )}
-        </Box>
+        <VersionChange
+          sx={[VERSION_SX, { gap: "4px" }]}
+          current={finding.installedVersion}
+          target={targetVersion || undefined}
+          targetColor="var(--green)"
+        />
       ),
     },
     {
@@ -110,9 +100,9 @@ export const FindingDetails: React.FC<Props> = ({ finding }) => {
             : "tickets.finding.transitive",
         ),
         scope: t(
-          finding.dependencyType === "Dev"
-            ? "tickets.finding.scope_dev"
-            : "tickets.finding.scope_prod",
+          finding.dependencyType === DEPENDENCY_TYPE_PROD
+            ? "tickets.finding.scope_prod"
+            : "tickets.finding.scope_dev",
         ),
       }),
     },
@@ -131,7 +121,7 @@ export const FindingDetails: React.FC<Props> = ({ finding }) => {
               >
                 {finding.cvssScore !== null
                   ? finding.cvssScore.toFixed(1)
-                  : t(`tickets.finding.severity_${severity}`)}
+                  : t(SEVERITY_LABEL_KEYS[severity])}
               </Box>
             ),
           },

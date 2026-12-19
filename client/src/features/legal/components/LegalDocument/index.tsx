@@ -247,7 +247,9 @@ export const LegalDocument: React.FC<Props> = ({
                 color: "var(--muted)",
               }}
             >
-              <Box>{t("legal.shell.copyright")}</Box>
+              <Box>
+                {t("legal.shell.copyright", { year: new Date().getFullYear() })}
+              </Box>
               <Box
                 className="legal-no-print"
                 sx={{ display: "flex", flexWrap: "wrap", gap: "18px" }}

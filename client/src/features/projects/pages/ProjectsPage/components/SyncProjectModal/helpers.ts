@@ -1,11 +1,6 @@
 import type { Translate } from "@/contexts/I18nContext";
 
-export const importButtonLabel = (
-  t: Translate,
-  importing: boolean,
-  selectedCount: number,
-) => {
-  if (importing) return t("projects.import_modal.importing");
+export const importButtonLabel = (t: Translate, selectedCount: number) => {
   if (selectedCount > 0)
     return t("projects.import_modal.import_count", { count: selectedCount });
   return t("projects.import_modal.import");

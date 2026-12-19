@@ -31,11 +31,12 @@ export const useMySessionsQuery = () =>
     { queryKey: mySessionsQueryKey },
   );
 
-export const useUserOptionsQuery = () =>
+export const useUserOptionsQuery = (enabled = true) =>
   useGetQuery<UserOption[]>(
     ROUTES_API.api.users.options.__path,
     {},
     {
       queryKey: userOptionsQueryKey,
+      enabled,
     },
   );

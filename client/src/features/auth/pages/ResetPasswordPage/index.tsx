@@ -19,7 +19,8 @@ import {
   resetPasswordSchema,
   type ResetPasswordFormValues,
 } from "@/features/auth/schemas";
-import { AUTH_FORM_SX, tint } from "@/features/auth/styles";
+import { AUTH_FORM_SX } from "@/features/auth/styles";
+import { tint } from "@/helpers/tint";
 
 const RINGS = [
   { r: 80, opacity: 0.3, width: 1.2 },

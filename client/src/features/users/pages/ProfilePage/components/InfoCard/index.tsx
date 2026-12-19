@@ -3,17 +3,18 @@ import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
 import { useUpdateMyProfileMutation } from "@/domains/users/mutations";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 import { useT } from "@/contexts/I18nContext";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import type { UserRole } from "@/enums";
 import { ROLE_LABEL_KEYS } from "@/constants/roles";
-import { CARD_SX } from "@/features/users/pages/ProfilePage/constants";
-import { CardHeader } from "@/components/ui/common/CardHeader";
+import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { Card } from "@/components/ui/common/Card";
+import { SaveFooter } from "@/components/ui/forms/SaveFooter";
 import {
   profileInfoSchema,
   type ProfileInfoFormValues,
@@ -25,6 +26,7 @@ export const InfoCard: React.FC = () => {
   const t = useT();
   const fieldId = useId();
   const onUpdateError = useApiErrorToast("profile.toast.update_error");
+  const warnFirstError = useWarnFirstError();
 
   const {
     register,
@@ -39,7 +41,6 @@ export const InfoCard: React.FC = () => {
   });
 
   const updateProfile = useUpdateMyProfileMutation();
-  const savingPf = updateProfile.isPending;
 
   const handleSave = handleSubmit(
     (values) =>
@@ -58,13 +59,11 @@ export const InfoCard: React.FC = () => {
           onError: onUpdateError,
         },
       ),
-    () => showToast(t("profile.toast.name_required"), "warning"),
+    warnFirstError,
   );
 
   return (
-    <Box sx={CARD_SX}>
-      <CardHeader label={t("profile.section.info")} display />
-
+    <Card title={t("profile.section.info")} sx={PROFILE_CARD_SX}>
       <Box
         sx={{
           display: "grid",
@@ -116,24 +115,13 @@ export const InfoCard: React.FC = () => {
         />
       </Box>
 
-      <Box
-        sx={{
-          px: "16px",
-          py: "8px",
-          display: "flex",
-          justifyContent: "flex-end",
-        }}
-      >
-        <Button
-          variant="contained"
-          size="small"
-          onClick={handleSave}
-          disabled={savingPf || !isDirty}
-          sx={{ minWidth: "110px" }}
-        >
-          {savingPf ? t("profile.button.saving") : t("profile.button.save")}
-        </Button>
-      </Box>
-    </Box>
+      <SaveFooter
+        onSave={handleSave}
+        saving={updateProfile.isPending}
+        disabled={!isDirty}
+        label={t("profile.button.save")}
+        savingLabel={t("profile.button.saving")}
+      />
+    </Card>
   );
 };

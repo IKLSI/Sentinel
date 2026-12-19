@@ -11,7 +11,6 @@ interface FormSelectFieldProps {
   registration?: UseFormRegisterReturn;
   value?: string;
   onValueChange?: (value: string) => void;
-  required?: boolean;
   disabled?: boolean;
   sx?: SxProps<Theme>;
   children: React.ReactNode;
@@ -23,7 +22,6 @@ export const FormSelectField: React.FC<FormSelectFieldProps> = ({
   registration,
   value,
   onValueChange,
-  required,
   disabled,
   sx,
   children,
@@ -38,7 +36,7 @@ export const FormSelectField: React.FC<FormSelectFieldProps> = ({
     : {};
 
   return (
-    <FormField id={id} label={label} required={required} sx={sx}>
+    <FormField id={id} label={label} sx={sx}>
       <NativeSelect
         {...field}
         {...controlled}

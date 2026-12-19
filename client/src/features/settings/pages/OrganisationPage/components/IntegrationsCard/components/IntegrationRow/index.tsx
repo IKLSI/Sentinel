@@ -22,8 +22,8 @@ interface Props {
   onConnect: () => void;
   connecting: boolean;
   tokenHint?: string | null;
-  onDisconnect?: () => void;
-  disconnecting?: boolean;
+  onDisconnect: () => void;
+  disconnecting: boolean;
   children?: React.ReactNode;
 }
 
@@ -44,7 +44,7 @@ export const IntegrationRow: React.FC<Props> = ({
   connecting,
   tokenHint,
   onDisconnect,
-  disconnecting = false,
+  disconnecting,
   children,
 }) => {
   const t = useT();
@@ -200,7 +200,7 @@ export const IntegrationRow: React.FC<Props> = ({
                 ? t("settings.integrations.importing")
                 : t("settings.integrations.connect")}
             </Button>
-            {isConnected && onDisconnect && (
+            {isConnected && (
               <Button
                 variant="contained"
                 size="small"

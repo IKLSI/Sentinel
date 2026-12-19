@@ -8,8 +8,8 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { useUpdatePreferencesMutation } from "@/domains/users/mutations";
 import { useT, useI18n } from "@/contexts/I18nContext";
 import { Language, Theme } from "@/enums";
-import { CARD_SX } from "@/features/users/pages/ProfilePage/constants";
-import { CardHeader } from "@/components/ui/common/CardHeader";
+import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { Card } from "@/components/ui/common/Card";
 import { LanguageFlag } from "@/features/users/pages/ProfilePage/components/PreferencesCard/components/LanguageFlag";
 import { PreviewOptionCard } from "@/features/users/pages/ProfilePage/components/PreferencesCard/components/PreviewOptionCard";
 
@@ -86,9 +86,7 @@ export const PreferencesCard: React.FC = () => {
   };
 
   return (
-    <Box sx={CARD_SX}>
-      <CardHeader label={t("profile.section.preferences")} display />
-
+    <Card title={t("profile.section.preferences")} sx={PROFILE_CARD_SX}>
       <Box
         sx={{
           px: "16px",
@@ -170,6 +168,6 @@ export const PreferencesCard: React.FC = () => {
           </Box>
         </Box>
       </Box>
-    </Box>
+    </Card>
   );
 };
