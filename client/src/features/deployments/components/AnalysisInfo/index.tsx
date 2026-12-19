@@ -1,8 +1,7 @@
 import type React from "react";
-import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { useT } from "@/contexts/I18nContext";
 
 const ANALYSIS_TOPICS = [
@@ -17,36 +16,14 @@ export const AnalysisInfo: React.FC = () => {
   const t = useT();
 
   return (
-    <AppTooltip
+    <InfoTooltip
       placement="bottom-end"
-      title={
-        <Box sx={{ maxWidth: "260px", py: "4px" }}>
-          <Box sx={{ fontWeight: 700, mb: "6px" }}>
-            {t("deployments.info.title")}
-          </Box>
-          <Box
-            component="ul"
-            sx={{
-              m: 0,
-              p: 0,
-              listStyle: "none",
-              display: "flex",
-              flexDirection: "column",
-              gap: "2px",
-            }}
-          >
-            {ANALYSIS_TOPICS.map((topic) => (
-              <Box component="li" key={topic}>
-                {t(`deployments.info.${topic}`)}
-              </Box>
-            ))}
-          </Box>
-        </Box>
-      }
+      title={t("deployments.info.title")}
+      items={ANALYSIS_TOPICS.map((topic) => t(`deployments.info.${topic}`))}
     >
       <IconButton size="small" aria-label={t("deployments.info.title")}>
         <InfoOutlined sx={{ fontSize: 18 }} />
       </IconButton>
-    </AppTooltip>
+    </InfoTooltip>
   );
 };

@@ -8,7 +8,7 @@ import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import EventRepeatOutlined from "@mui/icons-material/EventRepeatOutlined";
 import HistoryOutlined from "@mui/icons-material/HistoryOutlined";
 import { GradeRing } from "@/components/ui/common/GradeRing";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { LABEL_KEYS } from "@/components/ui/forms/ScanFrequencyPicker";
 import { useI18n } from "@/contexts/I18nContext";
 import type { ProjectHeader } from "@/domains/projects/types";
@@ -99,7 +99,7 @@ export const ProjectHeaderCard: React.FC<Props> = ({
           })}
         </Box>
         {failureCause && (
-          <AppTooltip title={t(failureCause)}>
+          <InfoTooltip title={t(failureCause)}>
             <Box
               component="span"
               tabIndex={0}
@@ -108,7 +108,7 @@ export const ProjectHeaderCard: React.FC<Props> = ({
             >
               <InfoOutlined sx={{ fontSize: 15 }} />
             </Box>
-          </AppTooltip>
+          </InfoTooltip>
         )}
       </Box>
     );

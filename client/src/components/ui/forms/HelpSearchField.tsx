@@ -4,7 +4,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import SearchRounded from "@mui/icons-material/SearchRounded";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 
 const INPUT_SX = {
   height: "34px",
@@ -60,17 +60,8 @@ const INFO_SX = {
   color: "var(--muted)",
   cursor: "help",
   transition: "color 0.15s",
-  "&:hover": { color: "var(--accent)" },
+  "&:hover": { color: "var(--text-secondary)" },
   "& svg": { display: "block", transform: "translateY(1px)" },
-} as const;
-
-const HELP_LIST_SX = {
-  m: 0,
-  mt: "4px",
-  pl: "16px",
-  display: "flex",
-  flexDirection: "column",
-  gap: "2px",
 } as const;
 
 interface Props {
@@ -92,17 +83,6 @@ export const HelpSearchField: React.FC<Props> = ({
   helpItems,
   width = "380px",
 }) => {
-  const help = (
-    <Box>
-      <Box sx={{ fontWeight: 600 }}>{helpTitle}</Box>
-      <Box component="ul" sx={HELP_LIST_SX}>
-        {helpItems.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </Box>
-    </Box>
-  );
-
   return (
     <OutlinedInput
       size="small"
@@ -119,7 +99,7 @@ export const HelpSearchField: React.FC<Props> = ({
       }
       endAdornment={
         <InputAdornment position="end" sx={{ ml: "4px" }}>
-          <AppTooltip title={help}>
+          <InfoTooltip title={helpTitle} items={helpItems}>
             <Box
               component="span"
               tabIndex={0}
@@ -128,7 +108,7 @@ export const HelpSearchField: React.FC<Props> = ({
             >
               <InfoOutlined sx={{ fontSize: 15 }} />
             </Box>
-          </AppTooltip>
+          </InfoTooltip>
         </InputAdornment>
       }
       sx={{ ...INPUT_SX, width: { xs: "100%", sm: width } }}
