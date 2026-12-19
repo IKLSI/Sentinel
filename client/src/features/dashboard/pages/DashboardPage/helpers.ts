@@ -7,6 +7,7 @@ import {
   SCORE_TICK_STEP,
 } from "@/features/dashboard/pages/DashboardPage/constants";
 import type { Translate } from "@/contexts/I18nContext";
+import { formatShortDay, formatTime } from "@/formatters/date";
 
 export const scoreAxis = (scores: number[]) => {
   if (scores.length === 0)
@@ -66,8 +67,6 @@ export const arcPath = (
 
 export const arcPoint = toPoint;
 
-const CVSS_DECIMALS = 1;
-
 export const activityEmphasis = (t: Translate, item: ActivityItem) => {
   const count = item.count ?? 0;
   const isPlural = count > 1;
@@ -90,44 +89,12 @@ export const activityEmphasis = (t: Translate, item: ActivityItem) => {
 };
 
 export const activitySuffix = (t: Translate, item: ActivityItem) => {
-  const isPlural = (item.count ?? 0) > 1;
-  const reference = item.reference ?? "";
-  switch (item.type) {
-    case "resolved":
-      return isPlural
-        ? ""
-        : t("dashboard.activity.suffix_resolved", { reference });
-    case "created":
-      return isPlural
-        ? ""
-        : t("dashboard.activity.suffix_created", { reference });
-    case "vuln":
-      return t(
-        isPlural
-          ? "dashboard.activity.suffix_vuln_plural"
-          : "dashboard.activity.suffix_vuln",
-        { project: item.projectName ?? "" },
-      );
-    default:
-      return item.detail ?? "";
-  }
-};
-
-const vulnDetailKey = (otherCount: number) => {
-  if (otherCount > 1) return "dashboard.activity.vuln_detail_more_plural";
-  if (otherCount === 1) return "dashboard.activity.vuln_detail_more";
-  return "dashboard.activity.vuln_detail_single";
-};
-
-export const activityDetail = (t: Translate, item: ActivityItem) => {
-  if (item.type !== "vuln") return item.detail;
-  if (!item.vulnCveId) return null;
-  const otherCount = item.vulnOtherCount ?? 0;
-  return t(vulnDetailKey(otherCount), {
-    project: item.projectName ?? "",
-    count: otherCount,
-    cvss: item.vulnCvssScore?.toFixed(CVSS_DECIMALS) ?? "",
-  });
+  if (item.type !== "vuln") return "";
+  return t(
+    (item.count ?? 0) > 1
+      ? "dashboard.activity.suffix_vuln_plural"
+      : "dashboard.activity.suffix_vuln",
+  );
 };
 
 export const activityTarget = (item: ActivityItem) => {
@@ -137,3 +104,15 @@ export const activityTarget = (item: ActivityItem) => {
     return { to: "/projects/$id", params: { id: item.projectId } } as const;
   return null;
 };
+
+const isSameLocalDay = (left: Date, right: Date) =>
+  left.toDateString() === right.toDateString();
+
+export const activityTimeLabel = (
+  iso: string,
+  culture: string,
+  now: Date = new Date(),
+) =>
+  isSameLocalDay(new Date(iso), now)
+    ? formatTime(iso, culture)
+    : formatShortDay(iso, culture);

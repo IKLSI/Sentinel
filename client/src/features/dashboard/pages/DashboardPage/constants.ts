@@ -1,7 +1,5 @@
 import { tint } from "@/helpers/tint";
 
-export const DASHBOARD_ACTIVITY_LIMIT = 6;
-
 export const GAUGE_SIZE = 190;
 
 export const GAUGE_THICKNESS = 15;
@@ -11,15 +9,6 @@ export const DONUT_SIZE = 112;
 export const DONUT_THICKNESS = 13;
 
 export const DONUT_GAP_DEGREES = 3;
-
-export const RING_SIZE = 38;
-
-const RING_STROKE_WIDTH = 4;
-
-const CIRCULAR_PROGRESS_VIEWBOX = 44;
-
-export const RING_THICKNESS =
-  (RING_STROKE_WIDTH * CIRCULAR_PROGRESS_VIEWBOX) / RING_SIZE;
 
 const CHART_MIN_HEIGHT = 140;
 
@@ -96,21 +85,6 @@ export const FLOW_SERIES = [
   { key: "resolved", color: "var(--green)" },
 ] as const;
 
-export const DASHBOARD_ROW_TITLE_SX = {
-  fontSize: "13px",
-  fontWeight: 600,
-  lineHeight: 1.35,
-  letterSpacing: "-0.01em",
-  color: "var(--text)",
-} as const;
-
-export const DASHBOARD_ROW_SUBTITLE_SX = {
-  mt: "3px",
-  fontSize: "11.5px",
-  lineHeight: 1.4,
-  color: "var(--muted2)",
-} as const;
-
 export const DASHBOARD_ROW_SX = {
   width: "100%",
   minHeight: 48,
@@ -124,15 +98,52 @@ export const DASHBOARD_ROW_SX = {
   "&.Mui-focusVisible": { outline: "2px solid var(--accent)" },
 } as const;
 
-export const dashboardIconTileSx = (tone: string) =>
+export const DASHBOARD_CODE_CHIP_SX = {
+  flexShrink: 0,
+  height: "14px",
+  px: "5px",
+  display: "inline-flex",
+  alignItems: "center",
+  borderRadius: "4px",
+  fontFamily: "var(--font-mono)",
+  fontSize: "10px",
+  fontWeight: 600,
+  color: "var(--text-secondary)",
+  background: "var(--s2)",
+  boxShadow: "inset 0 0 0 1px var(--border)",
+} as const;
+
+export const DASHBOARD_TILE_SIZE = 34;
+
+export const dashboardTileSx = (tone: string) =>
   ({
-    width: 32,
-    height: 32,
+    width: DASHBOARD_TILE_SIZE,
+    height: DASHBOARD_TILE_SIZE,
     flexShrink: 0,
     display: "grid",
     placeItems: "center",
-    borderRadius: "9px",
+    borderRadius: "10px",
     color: tone,
-    background: `color-mix(in srgb, ${tone} 10%, var(--s1))`,
-    boxShadow: `inset 0 0 0 1px ${tint(tone, 14)}`,
+    background: tint(tone, 10),
+    boxShadow: `inset 0 0 0 1px ${tint(tone, 18)}`,
   }) as const;
+
+export const DASHBOARD_ITEM_TITLE_SX = {
+  fontSize: "13px",
+  fontWeight: 600,
+  lineHeight: "17px",
+  letterSpacing: "-0.01em",
+  color: "var(--text)",
+} as const;
+
+export const DASHBOARD_ITEM_META_SX = {
+  mt: "3px",
+  height: "14px",
+  display: "flex",
+  alignItems: "center",
+  gap: "6px",
+  minWidth: 0,
+  fontSize: "11.5px",
+  color: "var(--muted2)",
+  whiteSpace: "nowrap",
+} as const;

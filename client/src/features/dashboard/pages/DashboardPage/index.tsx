@@ -6,6 +6,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { DashboardGreeting } from "@/features/dashboard/pages/DashboardPage/components/DashboardGreeting";
 import { latestScanAt } from "@/features/dashboard/pages/DashboardPage/helpers";
 import { useDashboard } from "@/domains/dashboard/queries";
+import { useScoringModelQuery } from "@/domains/publicScan/queries";
 import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { ChartCardSkeleton } from "@/features/dashboard/pages/DashboardPage/components/ChartCardSkeleton";
@@ -36,6 +37,7 @@ export const DashboardPage: React.FC = () => {
   const { t } = useI18n();
   const { user } = useAuth();
   const { data: stats, error, isLoading, isFetching, refetch } = useDashboard();
+  const { data: scoringModel } = useScoringModelQuery();
 
   useQueryErrorToast(!!error && !!stats, "dashboard.toast.stats_load_error");
 
@@ -79,7 +81,14 @@ export const DashboardPage: React.FC = () => {
       </Box>
 
       <Box sx={DASHBOARD_BOTTOM_ROW_SX}>
-        <ProjectsSection projects={stats.projects} />
+        <ProjectsSection
+          projects={stats.projects}
+          gradeThresholds={
+            scoringModel?.grades
+              .map((grade) => grade.minScore)
+              .filter((minScore) => minScore > 0) ?? []
+          }
+        />
         <Suspense
           fallback={
             <ChartCardSkeleton

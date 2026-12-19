@@ -18,7 +18,7 @@ public class DashboardStatsService(
     private const int ActivityCount = 8;
     private const int TicketActivityFetchCount = ActivityCount * 4;
     private const int ProjectRowCount = 5;
-    private const int UrgentTicketCount = 8;
+    private const int UrgentTicketCount = 30;
     private const int WindowDays = 30;
 
     public async Task<Result<DashboardStatsDto>> ExecuteAsync(CancellationToken cancellationToken)
@@ -119,6 +119,7 @@ public class DashboardStatsService(
             Priority = row.Priority,
             Type = row.Type,
             ProjectName = row.ProjectName,
+            AssignedToId = row.AssignedToId,
             AssignedToName = row.AssignedToName,
             CommentCount = row.CommentCount,
         }).ToList();

@@ -1,11 +1,10 @@
 import type React from "react";
-import { Fragment } from "react";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import AddOutlined from "@mui/icons-material/AddOutlined";
-import CheckOutlined from "@mui/icons-material/CheckOutlined";
+import AddRounded from "@mui/icons-material/AddRounded";
+import CheckRounded from "@mui/icons-material/CheckRounded";
 import HistoryOutlined from "@mui/icons-material/HistoryOutlined";
-import ReportProblemOutlined from "@mui/icons-material/ReportProblemOutlined";
+import ShieldOutlined from "@mui/icons-material/ShieldOutlined";
 import { useNavigate } from "@tanstack/react-router";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
@@ -14,17 +13,21 @@ import { useI18n } from "@/contexts/I18nContext";
 import type { ActivityItem } from "@/domains/dashboard/types";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
 import {
-  DASHBOARD_ACTIVITY_LIMIT,
+  DASHBOARD_CODE_CHIP_SX,
+  DASHBOARD_ITEM_META_SX,
+  DASHBOARD_ITEM_TITLE_SX,
   DASHBOARD_ROW_SX,
-  dashboardIconTileSx,
+  DASHBOARD_TILE_SIZE,
+  dashboardTileSx,
 } from "@/features/dashboard/pages/DashboardPage/constants";
 import {
-  activityDetail,
   activityEmphasis,
   activitySuffix,
   activityTarget,
+  activityTimeLabel,
 } from "@/features/dashboard/pages/DashboardPage/helpers";
-import { formatDateTime, formatElapsedParts } from "@/formatters/date";
+import { formatDateTime } from "@/formatters/date";
+import { tint } from "@/helpers/tint";
 
 interface Props {
   activity: ActivityItem[];
@@ -37,70 +40,47 @@ const TONE_COLORS: Record<string, string> = {
 };
 
 const ICONS = {
-  resolved: CheckOutlined,
-  created: AddOutlined,
-  vuln: ReportProblemOutlined,
+  resolved: CheckRounded,
+  created: AddRounded,
+  vuln: ShieldOutlined,
 } as const;
+
+const CVSS_DECIMALS = 1;
 
 const ITEM_SX = {
   ...DASHBOARD_ROW_SX,
+  minHeight: 48,
+  py: "7px",
   display: "grid",
-  gridTemplateColumns: "32px minmax(0, 1fr) auto",
+  gridTemplateColumns: `${DASHBOARD_TILE_SIZE}px minmax(0, 1fr) auto`,
   alignItems: "center",
   columnGap: "12px",
   "&.Mui-disabled": { opacity: 1 },
 } as const;
 
 const TITLE_SX = {
-  fontSize: "13px",
-  fontWeight: 600,
-  lineHeight: 1.35,
-  letterSpacing: "-0.01em",
-  color: "var(--text)",
+  ...DASHBOARD_ITEM_TITLE_SX,
   ...TEXT_ELLIPSIS_SX,
 } as const;
 
-const DETAIL_SEPARATOR = " · ";
-
-const DETAIL_SX = {
-  mt: "3px",
-  minHeight: "17px",
-  display: "flex",
-  alignItems: "center",
-  gap: "6px",
-  minWidth: 0,
-  fontSize: "11.5px",
-  color: "var(--muted2)",
-  whiteSpace: "nowrap",
-} as const;
-
-const SEPARATOR_SX = {
-  color: "var(--muted)",
-  fontWeight: 700,
-  flexShrink: 0,
-} as const;
+const scoreChipSx = (tone: string) =>
+  ({
+    flexShrink: 0,
+    height: "14px",
+    px: "5px",
+    display: "inline-flex",
+    alignItems: "center",
+    borderRadius: "4px",
+    fontSize: "10px",
+    fontWeight: 700,
+    color: tone,
+    background: tint(tone, 12),
+  }) as const;
 
 const TIME_SX = {
-  display: "inline-flex",
-  alignItems: "baseline",
-  gap: "3px",
-  whiteSpace: "nowrap",
-} as const;
-
-const TIME_VALUE_SX = {
-  fontFamily: "var(--font-display)",
-  fontSize: "14px",
-  fontWeight: 650,
-  letterSpacing: "-0.02em",
-  lineHeight: 1,
-  color: "var(--text-secondary)",
-  fontVariantNumeric: "tabular-nums",
-} as const;
-
-const TIME_UNIT_SX = {
-  fontSize: "10.5px",
-  fontWeight: 500,
-  lineHeight: 1,
+  alignSelf: "end",
+  lineHeight: "14px",
+  fontSize: "11.5px",
   color: "var(--muted)",
   whiteSpace: "nowrap",
 } as const;
@@ -111,10 +91,52 @@ const toneColor = (item: ActivityItem) =>
 const activityKey = (item: ActivityItem) =>
   `${item.timestamp}-${item.type ?? ""}-${item.ticketId ?? ""}-${item.projectId ?? ""}`;
 
+const ActivityMeta: React.FC<{ item: ActivityItem; tone: string }> = ({
+  item,
+  tone,
+}) => {
+  if (item.type === "vuln")
+    return (
+      <Box sx={DASHBOARD_ITEM_META_SX}>
+        {item.vulnCveId && (
+          <Box component="span" sx={DASHBOARD_CODE_CHIP_SX}>
+            {item.vulnCveId}
+          </Box>
+        )}
+        {item.vulnCvssScore !== null && item.vulnCvssScore !== undefined && (
+          <Box component="span" sx={scoreChipSx(tone)}>
+            CVSS {item.vulnCvssScore.toFixed(CVSS_DECIMALS)}
+          </Box>
+        )}
+        <Box component="span" sx={TEXT_ELLIPSIS_SX}>
+          {item.projectName}
+          {item.vulnOtherCount ? ` +${item.vulnOtherCount}` : ""}
+        </Box>
+      </Box>
+    );
+
+  const showsReference = !!item.reference && (item.count ?? 0) <= 1;
+  if (!showsReference && !item.detail) return null;
+
+  return (
+    <Box sx={DASHBOARD_ITEM_META_SX}>
+      {showsReference && (
+        <Box component="span" sx={DASHBOARD_CODE_CHIP_SX}>
+          {item.reference}
+        </Box>
+      )}
+      {item.detail && (
+        <Box component="span" sx={TEXT_ELLIPSIS_SX}>
+          {item.detail}
+        </Box>
+      )}
+    </Box>
+  );
+};
+
 export const RecentActivityCard: React.FC<Props> = ({ activity }) => {
   const { t, culture } = useI18n();
   const navigate = useNavigate();
-  const visibleActivity = activity.slice(0, DASHBOARD_ACTIVITY_LIMIT);
 
   return (
     <DashboardCard title={t("dashboard.activity.title")}>
@@ -127,15 +149,12 @@ export const RecentActivityCard: React.FC<Props> = ({ activity }) => {
           sx={{ flex: 1 }}
         />
       ) : (
-        <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-          {visibleActivity.map((item) => {
-            const color = toneColor(item);
+        <Box sx={{ display: "flex", flexDirection: "column" }}>
+          {activity.map((item) => {
+            const tone = toneColor(item);
             const Icon =
               ICONS[item.type as keyof typeof ICONS] ?? HistoryOutlined;
-            const detailParts =
-              activityDetail(t, item)?.split(DETAIL_SEPARATOR) ?? [];
             const target = activityTarget(item);
-            const elapsed = formatElapsedParts(item.timestamp, culture);
 
             return (
               <ButtonBase
@@ -144,37 +163,19 @@ export const RecentActivityCard: React.FC<Props> = ({ activity }) => {
                 onClick={() => target && navigate(target)}
                 sx={ITEM_SX}
               >
-                <Box sx={dashboardIconTileSx(color)}>
-                  <Icon sx={{ fontSize: 18 }} />
+                <Box sx={dashboardTileSx(tone)}>
+                  <Icon sx={{ fontSize: 17 }} />
                 </Box>
                 <Box sx={{ minWidth: 0 }}>
                   <Box sx={TITLE_SX}>
                     {activityEmphasis(t, item)}
                     {activitySuffix(t, item)}
                   </Box>
-                  <Box sx={DETAIL_SX}>
-                    {detailParts.map((part) => (
-                      <Fragment key={part}>
-                        {part !== detailParts[0] && (
-                          <Box component="span" aria-hidden sx={SEPARATOR_SX}>
-                            ·
-                          </Box>
-                        )}
-                        <Box component="span" sx={TEXT_ELLIPSIS_SX}>
-                          {part}
-                        </Box>
-                      </Fragment>
-                    ))}
-                  </Box>
+                  <ActivityMeta item={item} tone={tone} />
                 </Box>
                 <AppTooltip title={formatDateTime(item.timestamp, culture)}>
                   <Box component="time" dateTime={item.timestamp} sx={TIME_SX}>
-                    <Box component="span" sx={TIME_VALUE_SX}>
-                      {elapsed.value}
-                    </Box>
-                    <Box component="span" sx={TIME_UNIT_SX}>
-                      {elapsed.unit}
-                    </Box>
+                    {activityTimeLabel(item.timestamp, culture)}
                   </Box>
                 </AppTooltip>
               </ButtonBase>

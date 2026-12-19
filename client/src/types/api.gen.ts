@@ -2277,6 +2277,8 @@ export interface components {
       role?: string | null;
     };
     UrgentTicketDto: {
+      /** Format: uuid */
+      assignedToId: string | null;
       assignedToName: string | null;
       /** Format: int32 */
       commentCount: number;
