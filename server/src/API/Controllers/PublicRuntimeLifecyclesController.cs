@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Sentinel.API.Attributes;
 using Sentinel.API.Constants;
-using Sentinel.Application.RuntimeLifecycles;
+using Sentinel.Application.RuntimeLifecycles.Get;
 
 namespace Sentinel.API.Controllers;
 

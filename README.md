@@ -56,7 +56,7 @@ git clone https://github.com/IKLSI/Sentinel.git
 cd Sentinel
 pnpm install
 pnpm install-deps
-dotnet restore Sentinel.slnx
+dotnet restore server/Sentinel.slnx
 ```
 
 ## Configuration
@@ -109,7 +109,7 @@ Conservez ce certificat : sans lui, les tokens d'intégration déjà chiffrés e
 ## Vérifications
 
 ```bash
-dotnet build Sentinel.slnx -c Release
+dotnet build server/Sentinel.slnx -c Release
 dotnet run --project server/tests/Sentinel.Tests/Sentinel.Tests.csproj
 pnpm --prefix client check && pnpm --prefix client lint:dead
 pnpm --prefix client build && pnpm --prefix client test

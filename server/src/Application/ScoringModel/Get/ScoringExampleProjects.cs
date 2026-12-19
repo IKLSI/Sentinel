@@ -1,6 +1,6 @@
 using Sentinel.Domain.Entities;
 
-namespace Sentinel.Application.ScoringModel;
+namespace Sentinel.Application.ScoringModel.Get;
 
 public static class ScoringExampleProjects
 {

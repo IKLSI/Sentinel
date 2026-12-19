@@ -1,6 +1,6 @@
 import { createRouter } from "@tanstack/react-router";
 import { routeTree } from "@/routeTree.gen";
-import type { RouterContext } from "@/routerContext";
+import type { RouterContext } from "@/configs/routerContext";
 
 export const router = createRouter({
   routeTree,

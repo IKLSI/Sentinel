@@ -9,7 +9,7 @@ import { ToastProvider } from "@/contexts/ToastProvider";
 import { I18nProvider } from "@/contexts/I18nContext";
 import { ErrorBoundary } from "@/components/ui/common/feedback/ErrorBoundary";
 import type { UserRole } from "@/enums";
-import { router } from "@/router";
+import { router } from "@/configs/router";
 import { queryClient } from "@/configs/queryClient";
 import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "@fontsource-variable/plus-jakarta-sans";

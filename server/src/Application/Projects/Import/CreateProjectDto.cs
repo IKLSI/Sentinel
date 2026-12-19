@@ -1,4 +1,4 @@
-namespace Sentinel.Application.Projects.Create;
+namespace Sentinel.Application.Projects.Import;
 
 public class CreateProjectDto
 {

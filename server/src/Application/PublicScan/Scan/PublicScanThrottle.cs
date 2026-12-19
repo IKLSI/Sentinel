@@ -1,4 +1,4 @@
-namespace Sentinel.Application.PublicScan;
+namespace Sentinel.Application.PublicScan.Scan;
 
 public sealed class PublicScanThrottle
 {

@@ -4,7 +4,7 @@ using Sentinel.Application.Exports;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 
-namespace Sentinel.Application.Sbom;
+namespace Sentinel.Application.Sbom.Export;
 
 public class ProjectSbomExportService(
     SbomService sbomService,

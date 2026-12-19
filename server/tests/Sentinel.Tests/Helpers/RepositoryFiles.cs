@@ -2,7 +2,7 @@ namespace Sentinel.Tests.Helpers;
 
 public static class RepositoryFiles
 {
-    private const string SolutionFileName = "Sentinel.slnx";
+    private const string SolutionPath = "server/Sentinel.slnx";
 
     public static string? FindByNameOrDefault(string relativeDirectory, string fileName)
     {
@@ -24,7 +24,7 @@ public static class RepositoryFiles
 
         while (directory != null)
         {
-            if (File.Exists(Path.Combine(directory.FullName, SolutionFileName)))
+            if (File.Exists(Path.Combine(directory.FullName, SolutionPath)))
                 return directory.FullName;
 
             directory = directory.Parent;

@@ -1,5 +1,5 @@
 using FluentAssertions;
-using Sentinel.Application.Projects.Create;
+using Sentinel.Application.Projects.Import;
 using Sentinel.Domain.Entities;
 
 namespace Sentinel.Tests.Services;

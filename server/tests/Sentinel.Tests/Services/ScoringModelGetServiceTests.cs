@@ -1,5 +1,5 @@
 using FluentAssertions;
-using Sentinel.Application.ScoringModel;
+using Sentinel.Application.ScoringModel.Get;
 using Sentinel.Domain.TechHealth;
 
 namespace Sentinel.Tests.Services;

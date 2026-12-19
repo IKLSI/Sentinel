@@ -1,4 +1,4 @@
-namespace Sentinel.Application.ScoringModel;
+namespace Sentinel.Application.ScoringModel.Get;
 
 public class ScoringModelDto
 {

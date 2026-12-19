@@ -4,7 +4,7 @@ using Sentinel.Application.Exports;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 
-namespace Sentinel.Application.Compliance;
+namespace Sentinel.Application.Compliance.Export;
 
 public class ProjectComplianceReportService(
     ComplianceReportService complianceReportService,

@@ -15,7 +15,7 @@ using Sentinel.Application.Deployments.Compare;
 using Sentinel.Application.Exports;
 using Sentinel.Application.Jobs;
 using Sentinel.Application.Projects;
-using Sentinel.Application.PublicScan;
+using Sentinel.Application.PublicScan.Scan;
 using Sentinel.Application.Sbom;
 using Sentinel.Application.Scanning;
 using Sentinel.Application.Security;

@@ -55,5 +55,21 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
+  },
+  "knip": {
+    "entry": [
+      "index.html"
+    ],
+    "project": [
+      "src/**/*.{ts,tsx}"
+    ],
+    "ignore": [
+      "src/types/api.gen.ts"
+    ],
+    "vite": {
+      "config": [
+        "vite.config.ts"
+      ]
+    }
   }
 }

@@ -1,6 +1,5 @@
 using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
-using Sentinel.Application.Projects.Create;
 using Sentinel.Domain.Constants;
 
 namespace Sentinel.Application.Projects.Import;

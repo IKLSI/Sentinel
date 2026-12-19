@@ -90,10 +90,10 @@ jobs:
           restore-keys: ${{ runner.os }}-nuget-
 
       - name: Restore
-        run: dotnet restore Sentinel.slnx
+        run: dotnet restore server/Sentinel.slnx
 
       - name: Build
-        run: dotnet build Sentinel.slnx --no-restore --configuration Release
+        run: dotnet build server/Sentinel.slnx --no-restore --configuration Release
 
       - name: Docker Hub anonymous pull
         run: docker logout
@@ -116,7 +116,7 @@ jobs:
 
       - name: Audit NuGet dependencies (gated)
         run: |
-          output=$(dotnet list Sentinel.slnx package --vulnerable --include-transitive 2>&1)
+          output=$(dotnet list server/Sentinel.slnx package --vulnerable --include-transitive 2>&1)
           echo "$output"
           if echo "$output" | grep -qiE "has the following vulnerable|>= "; then
             echo "::error::Des paquets NuGet vulnérables ont été détectés"

@@ -1,7 +1,6 @@
 using FluentAssertions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Projects;
-using Sentinel.Application.Projects.Create;
 using Sentinel.Application.Projects.Import;
 using Sentinel.Tests.Helpers;
 

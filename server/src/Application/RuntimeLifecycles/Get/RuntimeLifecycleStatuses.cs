@@ -1,4 +1,4 @@
-namespace Sentinel.Application.RuntimeLifecycles;
+namespace Sentinel.Application.RuntimeLifecycles.Get;
 
 public static class RuntimeLifecycleStatuses
 {
