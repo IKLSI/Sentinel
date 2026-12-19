@@ -146,6 +146,10 @@ html {
 :focus:not(:focus-visible) {
   outline: none;
 }
+html:not([data-keyboard-focus]) :focus-visible,
+html:not([data-keyboard-focus]) .Mui-focusVisible {
+  outline: none;
+}
 
 button {
   font-family: var(--font-ui);

@@ -11,12 +11,15 @@ import { ErrorBoundary } from "@/components/ui/common/feedback/ErrorBoundary";
 import type { UserRole } from "@/enums";
 import { router } from "@/configs/router";
 import { queryClient } from "@/configs/queryClient";
+import { trackKeyboardFocus } from "@/helpers/keyboardFocus";
 import "@fontsource-variable/bricolage-grotesque/opsz.css";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./styles/global.css";
 
 const rootElement = document.getElementById("root");
 if (!rootElement) throw new Error("Root element not found");
+
+trackKeyboardFocus();
 
 const InnerApp: React.FC = () => {
   const { isAuthenticated, loading, user } = useAuth();
