@@ -8,7 +8,7 @@ import { useAcceptInvitationMutation } from "@/domains/users/mutations";
 import { useT } from "@/contexts/I18nContext";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { ROUTES } from "@/constants/routes";
-import { useTokenPageLifecycle } from "@/features/auth/useTokenPageLifecycle";
+import { useTokenPageLifecycle } from "@/features/auth/hooks/useTokenPageLifecycle";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { AuthFormHeader } from "@/features/auth/components/AuthFormHeader";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";

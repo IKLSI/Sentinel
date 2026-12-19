@@ -2,10 +2,8 @@ import type React from "react";
 import Box from "@mui/material/Box";
 import { useI18n } from "@/contexts/I18nContext";
 import { SHOWCASE, SHOWCASE_REPORT_AXES } from "@/features/landing/constants";
-import {
-  formatShortDate,
-  landingGradeColorOf,
-} from "@/features/landing/helpers";
+import { landingGradeColorOf } from "@/features/landing/helpers";
+import { formatShortDate } from "@/formatters/date";
 import { PREVIEW_CARD_SX } from "@/features/landing/pages/LandingPage/components/Deliverables/constants";
 
 export const DeliverableReportPreview: React.FC = () => {

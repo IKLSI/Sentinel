@@ -50,7 +50,6 @@ export const useImportRepos = (onImported: () => void) => {
           projects: toImport.map((r) => ({
             name: r.name,
             repositoryUrl: r.url,
-            repositoryType: r.platform,
             scanFrequency,
           })),
         },

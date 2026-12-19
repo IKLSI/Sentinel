@@ -7,14 +7,14 @@ import {
   usersQueryKey,
 } from "@/domains/users/constants";
 import type {
-  UserList,
+  UserPagedResult,
   UserOption,
   UserSession,
   UsersFilters,
 } from "@/domains/users/types";
 
 export const useUsersQuery = (filters: UsersFilters = {}) =>
-  useGetQuery<UserList>(
+  useGetQuery<UserPagedResult>(
     ROUTES_API.api.users.__path,
     {},
     {

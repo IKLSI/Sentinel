@@ -5,9 +5,8 @@ import ButtonBase from "@mui/material/ButtonBase";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
 import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
-import { SortableTh } from "@/components/ui/common/table/SortableTh";
+import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
@@ -32,9 +31,6 @@ import { SortDirection } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 
-const DISPLAY_FONT =
-  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
-
 const gradeTileSx = (tone: string) =>
   ({
     width: 38,
@@ -46,7 +42,7 @@ const gradeTileSx = (tone: string) =>
     color: tone,
     background: `color-mix(in srgb, ${tone} 12%, var(--s1))`,
     boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${tone} 22%, transparent)`,
-    fontFamily: DISPLAY_FONT,
+    fontFamily: "var(--font-display)",
     fontSize: "18px",
     fontWeight: 700,
     lineHeight: 1,
@@ -72,7 +68,7 @@ const AVERAGE_TRACK_SX = {
 const AVERAGE_VALUE_SX = {
   minWidth: "22px",
   textAlign: "right",
-  fontFamily: DISPLAY_FONT,
+  fontFamily: "var(--font-display)",
   fontSize: "14px",
   fontWeight: 700,
   fontVariantNumeric: "tabular-nums",
@@ -172,7 +168,7 @@ export const ProjectsSection: React.FC<Props> = ({
                 color: "var(--text)",
                 lineHeight: 1.2,
                 letterSpacing: "-0.01em",
-                fontFamily: DISPLAY_FONT,
+                fontFamily: "var(--font-display)",
               }}
             >
               {t(`projects.grade.${grade}.label`)}
@@ -247,20 +243,19 @@ export const ProjectsSection: React.FC<Props> = ({
               ))}
             </Box>
             <TableHead sx={COLUMN_HEAD_SX}>
-              <TableRow>
-                {PROJECT_COLUMNS.map(({ id, labelKey, align, sortable }) => (
-                  <SortableTh
-                    key={id}
-                    align={align}
-                    sortable={labelKey !== null && sortable !== false}
-                    active={labelKey !== null && sort.col === id}
-                    ascending={sort.dir === SortDirection.Asc}
-                    onSort={() => onToggleSort(id)}
-                  >
-                    {labelKey && t(labelKey)}
-                  </SortableTh>
-                ))}
-              </TableRow>
+              <SortableHeadRow
+                columns={PROJECT_COLUMNS.map(
+                  ({ id, labelKey, align, sortable }) => ({
+                    key: id,
+                    label: labelKey ? t(labelKey) : "",
+                    align,
+                    sortable: labelKey !== null && sortable !== false,
+                  }),
+                )}
+                sortKey={sort.col}
+                ascending={sort.dir === SortDirection.Asc}
+                onSort={onToggleSort}
+              />
             </TableHead>
             <TableBody>
               {sortedItems.map((project) => (

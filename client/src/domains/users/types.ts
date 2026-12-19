@@ -3,7 +3,7 @@ import type { SortDirection, UserSortField } from "@/enums";
 
 export type User = components["schemas"]["UserDto"];
 
-export type UserList = components["schemas"]["UserListDto"];
+export type UserPagedResult = components["schemas"]["UserDtoPagedResult"];
 
 export type UserOption = components["schemas"]["UserOptionDto"];
 

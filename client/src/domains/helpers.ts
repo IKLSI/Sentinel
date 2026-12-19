@@ -35,17 +35,31 @@ export function invalidateKeys(keys: QueryKey[] = []): void {
   for (const queryKey of keys) queryClient.invalidateQueries({ queryKey });
 }
 
+const getQueryFn =
+  <TResponse>(
+    urlTemplate: string,
+    params: UrlParams,
+    filtersPaginationAndSort?: FilterPaginationAndSortType,
+  ) =>
+  ({ signal }: { signal: AbortSignal }) =>
+    apiRequest<TResponse>("GET", buildUrl(urlTemplate, params), {
+      params: filtersPaginationAndSort,
+      signal,
+    });
+
 export const getQueryOptions = <TResponse>(
   urlTemplate: string,
   queryKey: QueryKey,
   params: UrlParams = {},
+  filtersPaginationAndSort?: FilterPaginationAndSortType,
 ) =>
   queryOptions<TResponse, Error, TResponse, QueryKey>({
     queryKey,
-    queryFn: ({ signal }) =>
-      apiRequest<TResponse>("GET", buildUrl(urlTemplate, params), {
-        signal,
-      }),
+    queryFn: getQueryFn<TResponse>(
+      urlTemplate,
+      params,
+      filtersPaginationAndSort,
+    ),
   });
 
 export function useMutationWrapper<
@@ -83,11 +97,11 @@ export function useGetQuery<TResponse, TResult = TResponse>(
 
   return useQuery<TResponse, Error, TResult, QueryKey>({
     queryKey: queryKey ?? [urlTemplate, params, filtersPaginationAndSort],
-    queryFn: ({ signal }) =>
-      apiRequest<TResponse>("GET", buildUrl(urlTemplate, params), {
-        params: filtersPaginationAndSort,
-        signal,
-      }),
+    queryFn: getQueryFn<TResponse>(
+      urlTemplate,
+      params,
+      filtersPaginationAndSort,
+    ),
     ...queryOptions,
   });
 }

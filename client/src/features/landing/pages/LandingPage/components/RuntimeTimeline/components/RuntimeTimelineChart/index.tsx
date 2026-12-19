@@ -6,10 +6,10 @@ import { RUNTIME_STATUSES } from "@/features/landing/constants";
 import {
   buildTimelineScale,
   describeRuntimeStatus,
-  formatLongDate,
   timelinePercent,
   timelineSpan,
 } from "@/features/landing/helpers";
+import { formatLongDate } from "@/formatters/date";
 
 const ENDED_PATTERN =
   "repeating-linear-gradient(-45deg, var(--danger-tint) 0 5px, var(--danger-soft) 5px 10px)";

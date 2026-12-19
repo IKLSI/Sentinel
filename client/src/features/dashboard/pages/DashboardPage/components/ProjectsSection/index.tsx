@@ -19,7 +19,7 @@ import {
   RING_SIZE,
   RING_THICKNESS,
 } from "@/features/dashboard/pages/DashboardPage/constants";
-import { gradeMeta } from "@/features/dashboard/pages/DashboardPage/helpers";
+import { gradeToneOf } from "@/constants/grades";
 
 interface Props {
   projects: ProjectHealth[];
@@ -58,7 +58,7 @@ export const ProjectsSection: React.FC<Props> = ({ projects }) => {
       ) : (
         <Box sx={{ display: "flex", flexDirection: "column", gap: "8px" }}>
           {projects.map((project) => {
-            const meta = gradeMeta(project.grade);
+            const meta = gradeToneOf(project.grade);
             const actionLabel = project.nextAction
               ? nextActionLabel(t, project.nextAction)
               : t("dashboard.projects.no_action");

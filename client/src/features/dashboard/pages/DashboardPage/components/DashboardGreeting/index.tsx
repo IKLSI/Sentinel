@@ -2,9 +2,7 @@ import type React from "react";
 import Box from "@mui/material/Box";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
-
-const DISPLAY_FONT =
-  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
+import { formatShortDay, formatTime } from "@/formatters/date";
 
 const ROOT_SX = {
   display: "flex",
@@ -16,7 +14,7 @@ const ROOT_SX = {
 
 const TITLE_SX = {
   m: 0,
-  fontFamily: DISPLAY_FONT,
+  fontFamily: "var(--font-display)",
   fontSize: { xs: "20px", md: "24px" },
   fontWeight: 600,
   fontVariationSettings: '"opsz" 48',
@@ -76,15 +74,6 @@ const TIME_SX = {
   fontWeight: 500,
 } as const;
 
-const formatDay = (iso: string, locale: string) =>
-  new Date(iso).toLocaleDateString(locale, { day: "numeric", month: "short" });
-
-const formatTime = (iso: string, locale: string) =>
-  new Date(iso).toLocaleTimeString(locale, {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
-
 interface Props {
   firstName: string;
   lastScanAt: string | null;
@@ -111,7 +100,7 @@ export const DashboardGreeting: React.FC<Props> = ({
             {t("dashboard.header.last_scan_label")}
           </Box>
           <Box component="span" sx={DAY_SX}>
-            {formatDay(lastScanAt, culture)}
+            {formatShortDay(lastScanAt, culture)}
           </Box>
           <Box component="span" sx={TIME_SX}>
             {formatTime(lastScanAt, culture)}

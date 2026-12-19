@@ -12,6 +12,7 @@ import {
   pageSizeGroupSx,
   pageSizeOptionSx,
 } from "@/helpers/pagination";
+import { PAGE_SIZE_OPTIONS } from "@/hooks/usePagination";
 
 interface Props {
   page: number;
@@ -39,13 +40,12 @@ export const Pagination: React.FC<Props> = ({
   onChange,
   countLabel,
   pageSize,
-  pageSizeOptions,
+  pageSizeOptions = PAGE_SIZE_OPTIONS,
   onPageSizeChange,
 }) => {
   const t = useT();
   const pages = getPageNumbers(page, totalPages);
-  const hasPageSizeMenu =
-    pageSize !== undefined && !!pageSizeOptions && !!onPageSizeChange;
+  const hasPageSizeMenu = pageSize !== undefined && !!onPageSizeChange;
 
   return (
     <Box

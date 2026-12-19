@@ -1,9 +1,14 @@
 import type React from "react";
-import { useCallback, useEffect, useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { getRouteApi } from "@tanstack/react-router";
-import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import AddOutlined from "@mui/icons-material/AddOutlined";
+import { ListPanel } from "@/components/ui/common/ListPanel";
+import {
+  LIST_TOOLBAR_BUTTON_SX,
+  LIST_TOOLBAR_SECONDARY_BUTTON_SX,
+} from "@/components/ui/common/ListToolbar";
+import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
@@ -28,8 +33,7 @@ import { TicketsTable } from "@/features/tickets/pages/TicketsPage/components/Ti
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import { CreateTicketModal } from "@/features/tickets/pages/TicketsPage/components/CreateTicketModal";
 import { EditTicketModal } from "@/features/tickets/pages/TicketsPage/components/EditTicketModal";
-import { PAGE_SIZE_OPTIONS } from "@/hooks/usePagination";
-import { PANEL_SX } from "@/helpers/cardSx";
+import { pluralKey } from "@/helpers/plural";
 
 const routeApi = getRouteApi("/_authenticated/tickets/");
 
@@ -72,14 +76,7 @@ export const TicketsPage: React.FC = () => {
 
   useQueryErrorToast(!!error, "tickets.list.load_error");
 
-  useEffect(() => {
-    if (!openCreate) return;
-    openCreateDialog();
-    navigate({
-      search: (previous) => ({ ...previous, openCreate: undefined }),
-      replace: true,
-    });
-  }, [openCreate, openCreateDialog, navigate]);
+  useConsumeSearchFlag("openCreate", openCreate, openCreateDialog);
 
   return (
     <>
@@ -97,13 +94,13 @@ export const TicketsPage: React.FC = () => {
                 onClick={listing.handleExport}
                 exporting={listing.exporting}
                 label={t("tickets.list.export")}
-                sx={{ height: "34px", px: "12px" }}
+                sx={LIST_TOOLBAR_SECONDARY_BUTTON_SX}
               />
               <Button
                 variant="contained"
                 size="small"
                 startIcon={<AddOutlined sx={{ fontSize: 14 }} />}
-                sx={{ height: "34px", px: "14px" }}
+                sx={LIST_TOOLBAR_BUTTON_SX}
                 onClick={openCreateDialog}
               >
                 {t("tickets.list.new_ticket")}
@@ -118,17 +115,7 @@ export const TicketsPage: React.FC = () => {
             retrying={ticketsQuery.isFetching}
           />
         ) : (
-          <Box
-            sx={{
-              ...PANEL_SX,
-              overflow: "hidden",
-              flex: 1,
-              display: "flex",
-              flexDirection: "column",
-              opacity: loading && !initialLoading ? 0.6 : 1,
-              transition: "opacity 0.15s",
-            }}
-          >
+          <ListPanel dimmed={loading && !initialLoading}>
             <TicketsTable
               tickets={tickets?.items ?? []}
               sort={listing.sort}
@@ -146,16 +133,11 @@ export const TicketsPage: React.FC = () => {
                 total={totalCount}
                 onChange={pagination.setPage}
                 pageSize={pagination.pageSize}
-                pageSizeOptions={PAGE_SIZE_OPTIONS}
                 onPageSizeChange={pagination.setPageSize}
-                countLabel={
-                  totalCount > 1
-                    ? t("tickets.list.count_plural")
-                    : t("tickets.list.count_singular")
-                }
+                countLabel={t(pluralKey("tickets.list.count", totalCount))}
               />
             )}
-          </Box>
+          </ListPanel>
         )}
       </PageContainer>
 

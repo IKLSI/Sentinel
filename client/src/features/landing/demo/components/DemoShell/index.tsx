@@ -17,14 +17,12 @@ import {
   DEMO_SIDEBAR_WIDTH,
 } from "@/features/landing/demo/constants";
 import { DEMO_USER_NAMES } from "@/features/landing/demo/fixtures/ids";
+import { initialsFromName } from "@/formatters/initials";
 
 const ADMIN_GROUP = "admin";
 const NAV_GROUP = "nav";
 
-const PROFILE_INITIALS = DEMO_USER_NAMES.camille
-  .split(" ")
-  .map((part) => part[0])
-  .join("");
+const PROFILE_INITIALS = initialsFromName(DEMO_USER_NAMES.camille);
 
 const sectionsOf = (groupKey: string) =>
   NAV_SECTIONS.filter((section) => (section.group ?? NAV_GROUP) === groupKey);

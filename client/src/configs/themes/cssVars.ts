@@ -6,8 +6,9 @@ const withSharedCssVars = (themeVars: string) => `
     --r-md: 12px;
     --r-lg: 16px;
     --r-xl: 20px;
-    --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-mono: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+    --font-ui: system-ui, -apple-system, sans-serif;
+    --font-display: 'Bricolage Grotesque Variable', var(--font-ui), sans-serif;
+    --font-mono: 'Cascadia Code', 'Fira Code', monospace;
   }
   body { scrollbar-width: thin; }
 `;
@@ -29,7 +30,6 @@ export const darkCssVars = withSharedCssVars(`
     --accent-fill: #5457e8;
     --accent-subtle: rgba(129, 140, 248, 0.14);
     --accent-border: rgba(129, 140, 248, 0.36);
-    --blue: #818cf8;
     --green: #4ade80;
     --green-subtle: rgba(74, 222, 128, 0.14);
     --green-fill: #15803d;
@@ -65,7 +65,6 @@ export const lightCssVars = withSharedCssVars(`
     --accent-fill: #4f46e5;
     --accent-subtle: rgba(79, 70, 229, 0.08);
     --accent-border: rgba(79, 70, 229, 0.25);
-    --blue: #4f46e5;
     --green: #16a34a;
     --green-subtle: rgba(22, 163, 74, 0.08);
     --green-fill: #15803d;

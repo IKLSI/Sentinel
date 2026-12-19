@@ -32,9 +32,6 @@ interface Props {
   rescanning?: boolean;
 }
 
-const DISPLAY_FONT =
-  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
-
 const SCAN_DAY_SX = { color: "var(--text)", fontWeight: 600 } as const;
 
 const SCAN_ERROR_SX = {
@@ -166,7 +163,7 @@ export const ProjectHeaderCard: React.FC<Props> = ({
           <Box sx={{ display: "flex", alignItems: "center", gap: "10px" }}>
             <Box
               sx={{
-                fontFamily: DISPLAY_FONT,
+                fontFamily: "var(--font-display)",
                 fontSize: "22px",
                 fontWeight: 650,
                 color: "var(--text)",

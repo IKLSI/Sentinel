@@ -4,9 +4,11 @@ import type {
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
+import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import type { Translate } from "@/contexts/I18nContext";
 import type { UserCriteriaFilters } from "@/domains/users/types";
-import { UserAccessStatus, UserRole } from "@/enums";
+import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
+import { UserAccessStatus } from "@/enums";
 
 const USER_FILTER_FIELDS = {
   role: "role",
@@ -33,10 +35,7 @@ export const buildUserFilterFields = (
   {
     key: USER_FILTER_FIELDS.role,
     label: t("settings.members.col_role"),
-    options: [
-      { value: UserRole.Admin, label: t("settings.role.admin") },
-      { value: UserRole.Developer, label: t("settings.role.developer") },
-    ],
+    options: labelledOptions(t, USER_ROLES, ROLE_LABEL_KEYS),
   },
   {
     key: USER_FILTER_FIELDS.status,

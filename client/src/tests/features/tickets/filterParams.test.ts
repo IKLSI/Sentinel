@@ -10,23 +10,29 @@ const ASSIGNEE_ID = "3f1a7c22-9b64-4d1e-8a2f-5c0e7b93d411";
 
 describe("criterionFromSearch", () => {
   it("lit les valeurs multiples d'un champ", () => {
-    expect(criterionFromSearch({ status: "closed,resolved" })).toEqual({
+    expect(criterionFromSearch({ status: "Closed,Resolved" })).toEqual({
       field: "status",
-      values: ["closed", "resolved"],
+      values: ["Closed", "Resolved"],
     });
   });
 
   it("ne retient qu'un seul champ quand l'URL en porte plusieurs", () => {
-    expect(criterionFromSearch({ priority: "high", type: "bug" })).toEqual({
+    expect(criterionFromSearch({ priority: "High", type: "Bug" })).toEqual({
       field: "priority",
-      values: ["high"],
+      values: ["High"],
     });
+  });
+
+  it("ramène les valeurs héritées en minuscules sur les valeurs canoniques", () => {
+    expect(
+      criterionFromSearch({ status: "inprogress,resolved,InProgress" }),
+    ).toEqual({ field: "status", values: ["InProgress", "Resolved"] });
   });
 
   it("déduplique et retire les espaces superflus", () => {
     expect(
-      criterionFromSearch({ priority: " high , critical , high" }),
-    ).toEqual({ field: "priority", values: ["high", "critical"] });
+      criterionFromSearch({ priority: " High , Critical , High" }),
+    ).toEqual({ field: "priority", values: ["High", "Critical"] });
   });
 
   it("conserve la valeur non affectée sur les références", () => {
@@ -48,10 +54,10 @@ describe("criterionFromSearch", () => {
 describe("searchFromCriterion", () => {
   it("sérialise les valeurs du champ retenu", () => {
     expect(
-      searchFromCriterion({ field: "status", values: ["closed", "resolved"] }),
+      searchFromCriterion({ field: "status", values: ["Closed", "Resolved"] }),
     ).toEqual({
       priority: undefined,
-      status: "closed,resolved",
+      status: "Closed,Resolved",
       type: undefined,
       assignedTo: undefined,
       project: undefined,
@@ -78,8 +84,8 @@ describe("searchFromCriterion", () => {
 describe("queryFromCriterion", () => {
   it("produit un tableau pour l'API", () => {
     expect(
-      queryFromCriterion({ field: "type", values: ["bug", "security"] }),
-    ).toEqual({ type: ["bug", "security"] });
+      queryFromCriterion({ field: "type", values: ["Bug", "Security"] }),
+    ).toEqual({ type: ["Bug", "Security"] });
   });
 
   it("ne produit rien sans critère", () => {

@@ -1,5 +1,3 @@
-import { PRIORITY_TONES } from "@/constants/severities";
-
 export const DETAIL_PALETTE = {
   panelBg: "var(--s1)",
   panelBorder: "var(--border)",
@@ -26,41 +24,6 @@ export const DETAIL_PALETTE = {
   historySub: "var(--muted2)",
   bodyText: "var(--text-secondary)",
 } as const;
-
-export const PRIORITY_CONFIG: Record<
-  string,
-  { labelKey: string; color: string; dot: string }
-> = {
-  critical: {
-    labelKey: "tickets.detail.priority_critical",
-    color: PRIORITY_TONES.critical,
-    dot: PRIORITY_TONES.critical,
-  },
-  high: {
-    labelKey: "tickets.detail.priority_high",
-    color: PRIORITY_TONES.high,
-    dot: PRIORITY_TONES.high,
-  },
-  medium: {
-    labelKey: "tickets.detail.priority_medium",
-    color: PRIORITY_TONES.medium,
-    dot: PRIORITY_TONES.medium,
-  },
-  low: {
-    labelKey: "tickets.detail.priority_low",
-    color: PRIORITY_TONES.low,
-    dot: PRIORITY_TONES.low,
-  },
-};
-
-export const typeLabelKeys: Record<string, string> = {
-  bug: "tickets.detail.type_bug",
-  feature: "tickets.detail.type_feature",
-  security: "tickets.detail.type_security",
-  performance: "tickets.detail.type_performance",
-  maintenance: "tickets.detail.type_maintenance",
-  question: "tickets.detail.type_question",
-};
 
 export const HISTORY_TONES = {
   created: {

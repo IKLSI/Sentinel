@@ -6,7 +6,6 @@ import {
   describeScoreLine,
   formatMultiplier,
   formatPoints,
-  gradeColorOf,
   joinNames,
 } from "@/features/landing/helpers";
 
@@ -27,13 +26,6 @@ const line = (overrides: Partial<ScoringExampleLine>): ScoringExampleLine => ({
   outdated: null,
   totalDirect: null,
   ...overrides,
-});
-
-describe("gradeColorOf", () => {
-  it("maps known grades and falls back to the accent", () => {
-    expect(gradeColorOf("A")).toBe("var(--green)");
-    expect(gradeColorOf(null)).toBe("var(--accent)");
-  });
 });
 
 describe("formatPoints", () => {

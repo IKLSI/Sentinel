@@ -1,10 +1,7 @@
 import type React from "react";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import BoltOutlined from "@mui/icons-material/BoltOutlined";
-import BugReportOutlined from "@mui/icons-material/BugReportOutlined";
 import PersonOffOutlined from "@mui/icons-material/PersonOffOutlined";
-import SecurityOutlined from "@mui/icons-material/SecurityOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import { useNavigate } from "@tanstack/react-router";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
@@ -13,6 +10,9 @@ import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { PRIORITY_TONES } from "@/constants/severities";
 import { useI18n } from "@/contexts/I18nContext";
 import type { UrgentTicket } from "@/domains/dashboard/types";
+import { TicketType } from "@/enums";
+import { initialsFromName } from "@/formatters/initials";
+import { PRIORITY_LABEL_KEYS, TYPE_ICONS } from "@/constants/tickets";
 import { CardLink } from "@/features/dashboard/pages/DashboardPage/components/CardLink";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
 import {
@@ -24,22 +24,12 @@ interface Props {
   tickets: UrgentTicket[];
 }
 
-const TYPE_ICONS = {
-  security: { Icon: SecurityOutlined, color: "var(--red)" },
-  performance: { Icon: BoltOutlined, color: "var(--yellow)" },
-} as const;
+const TYPE_ICON_COLORS: Partial<Record<TicketType, string>> = {
+  [TicketType.Security]: "var(--red)",
+  [TicketType.Performance]: "var(--yellow)",
+};
 
-const DEFAULT_TYPE_ICON = { Icon: BugReportOutlined, color: "var(--muted2)" };
-
-const INITIALS_LENGTH = 2;
-
-const initials = (name: string) =>
-  name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, INITIALS_LENGTH)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
+const DEFAULT_TYPE_ICON_COLOR = "var(--muted2)";
 
 const LIST_SX = {
   display: "flex",
@@ -139,9 +129,9 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
         <Box sx={LIST_SX}>
           {tickets.map((ticket) => {
             const tone = PRIORITY_TONES[ticket.priority];
-            const { Icon, color: iconColor } =
-              TYPE_ICONS[ticket.type as keyof typeof TYPE_ICONS] ??
-              DEFAULT_TYPE_ICON;
+            const Icon = TYPE_ICONS[ticket.type];
+            const iconColor =
+              TYPE_ICON_COLORS[ticket.type] ?? DEFAULT_TYPE_ICON_COLOR;
 
             return (
               <ButtonBase
@@ -160,7 +150,7 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
                   </Box>
                   <Box sx={META_SX}>
                     <Box component="span" sx={badgeSx(tone)}>
-                      {t(`dashboard.tickets.priority.${ticket.priority}`)}
+                      {t(PRIORITY_LABEL_KEYS[ticket.priority])}
                     </Box>
                     <Box component="span" aria-hidden sx={SEPARATOR_SX}>
                       ·
@@ -195,7 +185,7 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
                         fontSize: "10.5px",
                       }}
                     >
-                      {initials(ticket.assignedToName)}
+                      {initialsFromName(ticket.assignedToName)}
                     </Box>
                   ) : (
                     <Box

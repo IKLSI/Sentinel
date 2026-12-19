@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect, useMemo, useTransition } from "react";
+import { useMemo, useTransition } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -7,7 +7,7 @@ import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import GppBadOutlined from "@mui/icons-material/GppBadOutlined";
 import RocketLaunchOutlined from "@mui/icons-material/RocketLaunchOutlined";
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState";
 import { useT } from "@/contexts/I18nContext";
 import { ROUTES } from "@/constants/routes";
 import { useProjectOverviewQuery } from "@/domains/projects/queries";
@@ -38,26 +38,31 @@ export const ProjectDetailPage: React.FC = () => {
 
   const projectQuery = useProjectOverviewQuery(id);
   const project = projectQuery.data ?? null;
-  const loading = projectQuery.isLoading;
-  const error = projectQuery.isError;
 
   const { rescan, rescanning } = useRescanProject(id, project?.name ?? "");
-
-  useQueryErrorToast(error, "tech_health.error.load_failed");
-
-  const loadFailed = error && !project;
-
-  useEffect(() => {
-    if (loadFailed) navigate({ to: ROUTES.PROJECTS });
-  }, [loadFailed, navigate]);
 
   const allVulns = useMemo(
     () => toVulnerabilityRows(project?.vulnerableDependencies ?? []),
     [project],
   );
 
-  if (loading) return <ProjectDetailSkeleton />;
-  if (!project) return null;
+  if (projectQuery.isLoading) return <ProjectDetailSkeleton />;
+  if (!project)
+    return (
+      <PageContainer>
+        <QueryErrorState
+          error={projectQuery.error}
+          onRetry={() => void projectQuery.refetch()}
+          retrying={projectQuery.isFetching}
+          notFound={{
+            title: t("tech_health.detail.not_found_title"),
+            subtitle: t("tech_health.detail.not_found_subtitle"),
+            backTo: ROUTES.PROJECTS,
+            backLabel: t("tech_health.detail.back_to_list"),
+          }}
+        />
+      </PageContainer>
+    );
 
   const eolRuntimes = project.runtimes.filter((r) => r.isEol).length;
 

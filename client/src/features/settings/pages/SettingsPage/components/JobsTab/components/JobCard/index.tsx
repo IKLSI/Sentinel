@@ -16,14 +16,8 @@ import {
   JOB_LAST_RUN_SX,
 } from "@/features/settings/pages/SettingsPage/constants";
 
-const DISPLAY_FONT =
-  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
-
 const TITLE_SX = {
-  fontFamily: DISPLAY_FONT,
-  fontSize: "15.5px",
-  fontWeight: 650,
-  letterSpacing: "-0.02em",
+  typography: "displayTitle",
   lineHeight: 1.25,
   color: "var(--text)",
 } as const;

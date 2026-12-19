@@ -6,7 +6,7 @@ import {
   ECOSYSTEMS,
   LANDING_WRAP_SX,
 } from "@/features/landing/constants";
-import { ECOSYSTEM_LOGOS } from "@/features/landing/ecosystemLogos";
+import { ECOSYSTEM_LOGO_URLS } from "@/features/landing/ecosystemLogos";
 
 const LOGO_NAMES = [...ECOSYSTEMS, CI_INTEGRATION];
 
@@ -57,14 +57,23 @@ export const EcosystemLogos: React.FC = () => {
               fontWeight: 500,
               color: "var(--ink-2)",
               transition: "color .2s",
-              "& svg": { opacity: 0.55, transition: "opacity .2s" },
               "&:hover": { color: "var(--ink)" },
-              "&:hover svg": { opacity: 0.9 },
+              "&:hover > span": { opacity: 0.9 },
             }}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-              <path d={ECOSYSTEM_LOGOS[name]} fill="var(--ink)" />
-            </svg>
+            <Box
+              component="span"
+              aria-hidden
+              sx={{
+                flexShrink: 0,
+                width: 20,
+                height: 20,
+                background: "var(--ink)",
+                mask: `url("${ECOSYSTEM_LOGO_URLS[name]}") center / contain no-repeat`,
+                opacity: 0.55,
+                transition: "opacity .2s",
+              }}
+            />
             {name}
           </Box>
         ))}

@@ -11,6 +11,7 @@ import {
 } from "recharts";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useI18n } from "@/contexts/I18nContext";
+import { formatShortDay } from "@/formatters/date";
 import type { ScorePoint } from "@/domains/dashboard/types";
 import { ChartFrame } from "@/features/dashboard/pages/DashboardPage/components/ChartFrame";
 import { ChartTooltip } from "@/features/dashboard/pages/DashboardPage/components/ChartTooltip";
@@ -19,10 +20,7 @@ import {
   CHART_AXIS_TICK,
   CHART_GRADIENT_ID,
 } from "@/features/dashboard/pages/DashboardPage/constants";
-import {
-  formatDayLabel,
-  scoreAxis,
-} from "@/features/dashboard/pages/DashboardPage/helpers";
+import { scoreAxis } from "@/features/dashboard/pages/DashboardPage/helpers";
 
 interface Props {
   history: ScorePoint[];
@@ -44,7 +42,7 @@ export const ScoreTrendCard: React.FC<Props> = ({ history }) => {
 
   const { data, known } = useMemo(() => {
     const data = history.map((point) => ({
-      label: formatDayLabel(point.date, culture),
+      label: formatShortDay(point.date, culture),
       score: point.score ?? null,
     }));
     const known = history

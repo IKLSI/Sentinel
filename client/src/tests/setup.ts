@@ -1,7 +1,11 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup } from "@testing-library/react";
-import { afterEach } from "vitest";
+import { afterEach, vi } from "vitest";
 import apiClient from "@/configs/apiClient";
+
+vi.mock("@/configs/bundledTranslations", () => ({
+  loadBundledTranslations: vi.fn(() => Promise.resolve(null)),
+}));
 
 apiClient.defaults.adapter = (config) =>
   Promise.reject(

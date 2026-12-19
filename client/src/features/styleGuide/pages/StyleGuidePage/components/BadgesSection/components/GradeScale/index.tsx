@@ -43,7 +43,7 @@ export const GradeScale: React.FC = () => {
       }}
     >
       {Object.values(HealthGrade).map((grade) => {
-        const tone = gradeToneOf(grade) ?? NO_GRADE_TONE;
+        const tone = gradeToneOf(grade);
 
         return (
           <Box component="li" key={grade} sx={ITEM_SX}>

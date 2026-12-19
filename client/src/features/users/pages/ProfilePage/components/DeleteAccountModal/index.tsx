@@ -5,8 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
 import { useDeleteMyAccountMutation } from "@/domains/users/mutations";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { AppModal } from "@/components/ui/common/modal/AppModal";
-import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { useT } from "@/contexts/I18nContext";
 import { endSession } from "@/configs/session";
 import { ROUTES } from "@/constants/routes";
@@ -26,7 +25,7 @@ interface Props {
 export const DeleteAccountModal: React.FC<Props> = ({ open, onClose }) => {
   const t = useT();
   const onDeleteError = useApiErrorToast("profile.gdpr.delete_error");
-  const formId = useId();
+  const fieldId = useId();
   const { register, handleSubmit, reset, watch } =
     useForm<DeleteAccountFormValues>({
       resolver: zodResolver(deleteAccountSchema),
@@ -56,51 +55,40 @@ export const DeleteAccountModal: React.FC<Props> = ({ open, onClose }) => {
   });
 
   return (
-    <AppModal
+    <FormModal
       open={open}
       onClose={() => {
         if (!deletingAccount) closeAndReset();
       }}
       title={t("profile.gdpr.delete_confirm_title")}
       maxWidth="xs"
-      actions={
-        <ModalActions
-          onCancel={closeAndReset}
-          cancelLabel={t("profile.gdpr.cancel")}
-          cancelDisabled={deletingAccount}
-          confirmLabel={t("profile.gdpr.delete_confirm")}
-          pendingLabel={t("profile.gdpr.deleting")}
-          pending={deletingAccount}
-          disabled={!hasPassword}
-          formId={formId}
-          color="error"
-        />
-      }
+      onSubmit={handleDeleteAccount}
+      onCancel={closeAndReset}
+      cancelLabel={t("profile.gdpr.cancel")}
+      cancelDisabled={deletingAccount}
+      submitLabel={t("profile.gdpr.delete_confirm")}
+      pendingLabel={t("profile.gdpr.deleting")}
+      pending={deletingAccount}
+      disabled={!hasPassword}
+      color="error"
+      sx={{ gap: "16px" }}
     >
       <Box
-        component="form"
-        id={formId}
-        onSubmit={handleDeleteAccount}
-        noValidate
-        sx={{ display: "flex", flexDirection: "column", gap: "16px" }}
+        sx={{
+          fontSize: "13px",
+          color: "var(--text-secondary)",
+          lineHeight: 1.65,
+        }}
       >
-        <Box
-          sx={{
-            fontSize: "13px",
-            color: "var(--text-secondary)",
-            lineHeight: 1.65,
-          }}
-        >
-          {t("profile.gdpr.delete_confirm_body")}
-        </Box>
-        <FormTextField
-          id={`${formId}-password`}
-          label={t("profile.gdpr.delete_password_label")}
-          registration={register("password")}
-          type="password"
-          autoFocus
-        />
+        {t("profile.gdpr.delete_confirm_body")}
       </Box>
-    </AppModal>
+      <FormTextField
+        id={`${fieldId}-password`}
+        label={t("profile.gdpr.delete_password_label")}
+        registration={register("password")}
+        type="password"
+        autoFocus
+      />
+    </FormModal>
   );
 };

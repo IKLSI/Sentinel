@@ -1,4 +1,3 @@
-import { NO_GRADE_TONE, gradeToneOf } from "@/constants/grades";
 import type { ActivityItem } from "@/domains/dashboard/types";
 import {
   SCORE_AXIS_PADDING,
@@ -8,9 +7,6 @@ import {
   SCORE_TICK_STEP,
 } from "@/features/dashboard/pages/DashboardPage/constants";
 import type { Translate } from "@/contexts/I18nContext";
-
-export const gradeMeta = (grade?: string | null) =>
-  gradeToneOf(grade) ?? NO_GRADE_TONE;
 
 export const scoreAxis = (scores: number[]) => {
   if (scores.length === 0)
@@ -39,11 +35,6 @@ export const latestScanAt = (projects: { lastScanAt: string | null }[]) =>
     .sort()
     .pop();
 
-export const formatDayLabel = (isoDate: string, locale: string) =>
-  new Intl.DateTimeFormat(locale, { day: "numeric", month: "short" }).format(
-    new Date(`${isoDate}T12:00:00`),
-  );
-
 export const formatDelta = (t: Translate, delta: number | null | undefined) => {
   if (delta === null || delta === undefined) return null;
   if (delta > SCORE_DELTA_NEUTRAL)
@@ -51,13 +42,6 @@ export const formatDelta = (t: Translate, delta: number | null | undefined) => {
   if (delta < SCORE_DELTA_NEUTRAL)
     return t("dashboard.delta.down", { value: delta });
   return t("dashboard.delta.flat");
-};
-
-export const deltaColor = (delta: number | null | undefined) => {
-  if (delta === null || delta === undefined) return "var(--muted2)";
-  if (delta > SCORE_DELTA_NEUTRAL) return "var(--green)";
-  if (delta < SCORE_DELTA_NEUTRAL) return "var(--red)";
-  return "var(--muted2)";
 };
 
 const toPoint = (cx: number, cy: number, radius: number, percent: number) => {

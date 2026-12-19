@@ -16,8 +16,6 @@ export const ECOSYSTEMS = [
 
 export const CI_INTEGRATION = "GitHub Actions";
 
-export const DEFAULT_GRADE_COLOR = "var(--accent)";
-
 export const LANDING_GRADE_COLORS: Record<string, string> = {
   A: "var(--grade-a)",
   B: "var(--grade-b)",
@@ -61,10 +59,8 @@ export const LANDING_THEME = {
   "--grade-d": "#ea580c",
   "--grade-e": "#dc2626",
   "--grade-f": "#dc2626",
-  "--font-display":
-    '"Bricolage Grotesque Variable", var(--font-ui), sans-serif',
   "--font-text": '"Plus Jakarta Sans Variable", var(--font-ui), sans-serif',
-  "--font-code": '"JetBrains Mono", ui-monospace, monospace',
+  "--font-code": "ui-monospace, monospace",
   "--bg": "#ffffff",
   "--s1": "#ffffff",
   "--s2": "#f5f7fc",

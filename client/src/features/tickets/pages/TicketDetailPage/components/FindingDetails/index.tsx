@@ -8,8 +8,7 @@ import { ecosystemLabel } from "@/constants/ecosystems";
 import { NO_VALUE } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
 import type { TicketFinding } from "@/domains/tickets/types";
-import type { VulnerabilitySeverity } from "@/enums";
-import { formatPercent } from "@/features/projects/pages/ProjectDetailPage/helpers";
+import { formatPercent } from "@/formatters/number";
 
 const GRID_SX = {
   display: "grid",
@@ -59,7 +58,7 @@ interface Props {
 export const FindingDetails: React.FC<Props> = ({ finding }) => {
   const t = useT();
   const targetVersion = finding.fixedVersion ?? finding.latestVersion;
-  const severity = finding.severity as VulnerabilitySeverity | null;
+  const severity = finding.severity;
 
   const cells: { key: string; label: string; value: React.ReactNode }[] = [
     {

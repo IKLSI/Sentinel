@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { getRouteApi } from "@tanstack/react-router";
 import { useExportProjectsExcelMutation } from "@/domains/projects/downloads";
 import {
@@ -13,12 +13,18 @@ import Button from "@mui/material/Button";
 import CloudDownloadOutlined from "@mui/icons-material/CloudDownloadOutlined";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import {
+  LIST_TOOLBAR_BUTTON_SX,
+  LIST_TOOLBAR_SECONDARY_BUTTON_SX,
+  ListToolbar,
+} from "@/components/ui/common/ListToolbar";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { useSortState } from "@/hooks/useSortState";
 import { SortDirection } from "@/enums";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectSummary, ScanProgress } from "@/domains/projects/types";
 import { ProjectsSection } from "@/features/projects/pages/ProjectsPage/components/ProjectsSection";
@@ -42,26 +48,9 @@ import {
 
 const routeApi = getRouteApi("/_authenticated/projects/");
 
-const TOOLBAR_CONTROL_HEIGHT = "34px";
-
-const TOOLBAR_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "10px",
-  flexWrap: "wrap",
-  p: "8px",
-  mb: "12px",
-  flexShrink: 0,
-  background: "var(--s1)",
-  border: "1px solid var(--border)",
-  borderRadius: "14px",
-} as const;
-
 export const ProjectsPage: React.FC = () => {
-  const { showToast } = useToast();
   const t = useT();
   const { openImport } = routeApi.useSearch();
-  const navigate = routeApi.useNavigate();
   const {
     data: projects = [],
     isLoading: loading,
@@ -80,18 +69,12 @@ export const ProjectsPage: React.FC = () => {
   const [showSyncModal, setShowSyncModal] = useState(() => !!openImport);
   const [gradeFilter, setGradeFilter] = useState<SectionKey | null>(null);
 
-  useEffect(() => {
-    if (openImport)
-      navigate({
-        search: (previous) => ({ ...previous, openImport: undefined }),
-        replace: true,
-      });
-  }, [openImport, navigate]);
+  const onExportError = useApiErrorToast("projects.toast.export_error");
+
+  useConsumeSearchFlag("openImport", openImport);
 
   const handleExport = () => {
-    exportProjectsMutation.mutate(undefined, {
-      onError: () => showToast(t("projects.toast.export_error"), "error"),
-    });
+    exportProjectsMutation.mutate(undefined, { onError: onExportError });
   };
 
   const { search, setSearch, searchError, filtered, matchesById } =
@@ -203,7 +186,33 @@ export const ProjectsPage: React.FC = () => {
       <PageContainer
         sx={{ maxHeight: "100vh", boxSizing: "border-box", minHeight: 0 }}
       >
-        <Box sx={TOOLBAR_SX}>
+        <ListToolbar
+          actions={
+            <>
+              <ExportButton
+                onClick={handleExport}
+                exporting={exportProjectsMutation.isPending}
+                label={t("projects.export")}
+                sx={LIST_TOOLBAR_SECONDARY_BUTTON_SX}
+              />
+              <Button
+                variant="contained"
+                size="small"
+                sx={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  flexShrink: 0,
+                  ...LIST_TOOLBAR_BUTTON_SX,
+                }}
+                onClick={() => setShowSyncModal(true)}
+              >
+                <CloudDownloadOutlined sx={{ fontSize: 14 }} />
+                {t("projects.import_repos")}
+              </Button>
+            </>
+          }
+        >
           <HelpSearchField
             value={search}
             onChange={setSearch}
@@ -224,30 +233,7 @@ export const ProjectsPage: React.FC = () => {
               onChange={setGradeFilter}
             />
           )}
-          <Box sx={{ flex: 1 }} />
-          <ExportButton
-            onClick={handleExport}
-            exporting={exportProjectsMutation.isPending}
-            label={t("projects.export")}
-            sx={{ height: TOOLBAR_CONTROL_HEIGHT, px: "12px" }}
-          />
-          <Button
-            variant="contained"
-            size="small"
-            sx={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              flexShrink: 0,
-              height: TOOLBAR_CONTROL_HEIGHT,
-              px: "14px",
-            }}
-            onClick={() => setShowSyncModal(true)}
-          >
-            <CloudDownloadOutlined sx={{ fontSize: 14 }} />
-            {t("projects.import_repos")}
-          </Button>
-        </Box>
+        </ListToolbar>
         {renderContent()}
       </PageContainer>
 

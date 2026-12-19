@@ -4,14 +4,15 @@ import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { useT } from "@/contexts/I18nContext";
 import type { User } from "@/domains/users/types";
+import type { UserRole } from "@/enums";
+import { ROLE_LABEL_KEYS } from "@/constants/roles";
 
 export type PendingMemberChange =
   | { kind: "suspend"; member: User }
-  | { kind: "role"; member: User; role: string };
+  | { kind: "role"; member: User; role: UserRole };
 
 interface Props {
   change: PendingMemberChange | null;
-  roleLabels: Record<string, string>;
   saving: boolean;
   onClose: () => void;
   onConfirm: () => void;
@@ -19,7 +20,6 @@ interface Props {
 
 export const MemberAccessConfirmModal: React.FC<Props> = ({
   change,
-  roleLabels,
   saving,
   onClose,
   onConfirm,
@@ -61,7 +61,7 @@ export const MemberAccessConfirmModal: React.FC<Props> = ({
         {change?.kind === "role"
           ? t("settings.members.role_confirm_message", {
               name,
-              role: roleLabels[change.role] ?? change.role,
+              role: t(ROLE_LABEL_KEYS[change.role]),
             })
           : t("settings.members.suspend_confirm_message", { name })}
       </Box>

@@ -7,14 +7,11 @@ import FolderOutlined from "@mui/icons-material/FolderOutlined";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
 import type { Ticket } from "@/domains/tickets/types";
+import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import {
   typeIconOf,
   typeTileSx,
-  typeTooltipKeyOf,
 } from "@/features/tickets/pages/TicketsPage/helpers";
-
-const DISPLAY_FONT =
-  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
 
 const ROOT_SX = {
   display: "flex",
@@ -24,7 +21,7 @@ const ROOT_SX = {
 
 const TITLE_SX = {
   m: 0,
-  fontFamily: DISPLAY_FONT,
+  fontFamily: "var(--font-display)",
   fontSize: { xs: "18px", md: "22px" },
   fontWeight: 650,
   lineHeight: 1.2,
@@ -72,7 +69,7 @@ export const TicketHeader: React.FC<Props> = ({ ticket, onEdit }) => {
 
   return (
     <Box sx={ROOT_SX}>
-      <AppTooltip title={t(typeTooltipKeyOf(ticket.type))}>
+      <AppTooltip title={t(TYPE_LABEL_KEYS[ticket.type])}>
         <Box sx={typeTileSx(ticket.type, 44)}>{typeIconOf(ticket.type)}</Box>
       </AppTooltip>
       <Box sx={{ flex: 1, minWidth: 0 }}>

@@ -1,4 +1,4 @@
-import { keepPreviousData } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { getQueryOptions, useGetQuery } from "@/domains/helpers";
 import { projectKeys } from "@/domains/projects/constants";
@@ -25,15 +25,7 @@ export const projectOverviewQueryOptions = (id: string) =>
     { id },
   );
 
-export const useProjectsQuery = (enabled = true) =>
-  useGetQuery<ProjectSummary[]>(
-    ROUTES_API.api.techHealth.projects.__path,
-    {},
-    {
-      queryKey: projectKeys.list(),
-      enabled,
-    },
-  );
+export const useProjectsQuery = () => useQuery(projectsQueryOptions);
 
 export const useProjectSearchQuery = (query: string) =>
   useGetQuery<ProjectSearchMatch[]>(
@@ -63,14 +55,7 @@ export const useProjectOptionsQuery = () =>
   );
 
 export const useProjectOverviewQuery = (id: string | undefined) =>
-  useGetQuery<ProjectOverview>(
-    ROUTES_API.api.techHealth.projects[":id"].overview.__path,
-    { id },
-    {
-      queryKey: projectKeys.detail(id ?? ""),
-      enabled: !!id,
-    },
-  );
+  useQuery({ ...projectOverviewQueryOptions(id ?? ""), enabled: !!id });
 
 export const useDependenciesWithoutVulnerabilitiesQuery = (id: string) =>
   useGetQuery<Dependency[]>(

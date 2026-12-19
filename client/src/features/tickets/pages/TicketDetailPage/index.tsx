@@ -8,7 +8,8 @@ import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState";
+import { ROUTES } from "@/constants/routes";
 import { useAuth } from "@/hooks/useAuth";
 import { useT } from "@/contexts/I18nContext";
 import { useTicketQuery } from "@/domains/tickets/queries";
@@ -35,13 +36,10 @@ export const TicketDetailPage: React.FC = () => {
 
   const ticketQuery = useTicketQuery(id);
   const ticket = ticketQuery.data ?? null;
-  const notFound = ticketQuery.isError;
   const comments = useTicketComments(id ?? "", ticket);
   const editDialog = useEditTicketDialog();
   const { data: projects = [] } = useProjectOptionsQuery();
   const { data: users = [] } = useUserOptionsQuery();
-
-  useQueryErrorToast(notFound, "tickets.detail.not_found_toast");
 
   if (ticketQuery.isLoading) {
     return (
@@ -61,34 +59,21 @@ export const TicketDetailPage: React.FC = () => {
     );
   }
 
-  if (notFound || !ticket) {
+  if (!ticket) {
     return (
-      <Box
-        sx={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          p: "80px",
-          gap: "8px",
-        }}
-      >
-        <Box
-          sx={{
-            fontSize: "40px",
-            fontWeight: 800,
-            color: "var(--border2)",
-            fontFamily: "var(--font-mono)",
+      <PageContainer>
+        <QueryErrorState
+          error={ticketQuery.error}
+          onRetry={() => void ticketQuery.refetch()}
+          retrying={ticketQuery.isFetching}
+          notFound={{
+            title: t("tickets.detail.not_found_title"),
+            subtitle: t("tickets.detail.not_found_subtitle"),
+            backTo: ROUTES.TICKETS,
+            backLabel: t("tickets.detail.back_to_list"),
           }}
-        >
-          404
-        </Box>
-        <Box sx={{ fontSize: "14px", fontWeight: 600, color: "var(--text)" }}>
-          {t("tickets.detail.not_found_title")}
-        </Box>
-        <Box sx={{ fontSize: "12px", color: "var(--muted)" }}>
-          {t("tickets.detail.not_found_subtitle")}
-        </Box>
-      </Box>
+        />
+      </PageContainer>
     );
   }
 

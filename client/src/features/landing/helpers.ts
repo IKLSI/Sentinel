@@ -1,12 +1,11 @@
-import { gradeToneOf } from "@/constants/grades";
 import type { Translate } from "@/contexts/I18nContext";
 import type {
   RuntimeLifecycleItem,
   ScoringExampleLine,
 } from "@/domains/publicScan/types";
+import { formatLongDate, formatShortDate } from "@/formatters/date";
 import { pluralKey } from "@/helpers/plural";
 import {
-  DEFAULT_GRADE_COLOR,
   LANDING_GRADE_COLORS,
   RUNTIME_STATUSES,
   SCORE_LINE_COLORS,
@@ -35,9 +34,6 @@ const END_OF_LIFE_KINDS: string[] = [
   SCORE_LINE_KINDS.approachingEolRuntime,
 ];
 
-export const gradeColorOf = (grade: string | null | undefined): string =>
-  gradeToneOf(grade)?.color ?? DEFAULT_GRADE_COLOR;
-
 export const landingGradeColorOf = (grade: string | null | undefined) =>
   (grade && LANDING_GRADE_COLORS[grade]) || "var(--indigo)";
 
@@ -63,22 +59,6 @@ export const formatMultiplier = (multiplier: number, culture: string) =>
       multiplier,
     )
   }`;
-
-export const formatLongDate = (iso: string, culture: string) =>
-  new Intl.DateTimeFormat(culture, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(iso));
-
-export const formatShortDate = (iso: string, culture: string) =>
-  new Intl.DateTimeFormat(culture, {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(new Date(iso));
 
 export const joinNames = (names: string[], conjunction: string) =>
   names.length <= 1

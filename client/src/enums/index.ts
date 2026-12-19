@@ -1,3 +1,5 @@
+import type { components } from "@/types/api.gen";
+
 export const UserRole = {
   Admin: "Admin",
   Developer: "Developer",
@@ -23,33 +25,43 @@ export const Language = {
 } as const;
 export type Language = (typeof Language)[keyof typeof Language];
 
+export type TicketPriority = components["schemas"]["TicketPriority"];
 export const TicketPriority = {
-  Critical: "critical",
-  High: "high",
-  Medium: "medium",
-  Low: "low",
-} as const;
-export type TicketPriority =
-  (typeof TicketPriority)[keyof typeof TicketPriority];
+  Critical: "Critical",
+  High: "High",
+  Medium: "Medium",
+  Low: "Low",
+} as const satisfies Record<string, TicketPriority>;
 
+export type TicketStatus = components["schemas"]["TicketStatus"];
 export const TicketStatus = {
-  New: "new",
-  InProgress: "inprogress",
-  Testing: "testing",
-  Resolved: "resolved",
-  Closed: "closed",
-} as const;
-export type TicketStatus = (typeof TicketStatus)[keyof typeof TicketStatus];
+  New: "New",
+  InProgress: "InProgress",
+  Testing: "Testing",
+  Resolved: "Resolved",
+  Closed: "Closed",
+} as const satisfies Record<string, TicketStatus>;
 
+export type TicketType = components["schemas"]["TicketType"];
 export const TicketType = {
-  Bug: "bug",
-  Feature: "feature",
-  Security: "security",
-  Performance: "performance",
-  Maintenance: "maintenance",
-  Question: "question",
-} as const;
-export type TicketType = (typeof TicketType)[keyof typeof TicketType];
+  Bug: "Bug",
+  Feature: "Feature",
+  Security: "Security",
+  Performance: "Performance",
+  Maintenance: "Maintenance",
+  Question: "Question",
+} as const satisfies Record<string, TicketType>;
+
+export type TicketHistoryKind = components["schemas"]["TicketHistoryKind"];
+export const TicketHistoryKind = {
+  Created: "Created",
+  StatusChanged: "StatusChanged",
+  PriorityChanged: "PriorityChanged",
+  TypeChanged: "TypeChanged",
+  Assigned: "Assigned",
+  Unassigned: "Unassigned",
+  FieldChanged: "FieldChanged",
+} as const satisfies Record<string, TicketHistoryKind>;
 
 export const FindingKind = {
   Vulnerability: "Vulnerability",
@@ -162,14 +174,6 @@ export const TicketSortField = {
 } as const;
 export type TicketSortField =
   (typeof TicketSortField)[keyof typeof TicketSortField];
-
-export const JobSortField = {
-  Job: "Job",
-  LastRun: "LastRun",
-  Status: "Status",
-  NextRun: "NextRun",
-} as const;
-export type JobSortField = (typeof JobSortField)[keyof typeof JobSortField];
 
 export const ApiKeySortField = {
   Name: "Name",

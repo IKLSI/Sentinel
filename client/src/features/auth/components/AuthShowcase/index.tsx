@@ -34,9 +34,6 @@ const ICON_SX = {
   borderRadius: "var(--r)",
 } as const;
 
-const HEADLINE_FONT =
-  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
-
 const PANEL_SX = {
   width: "50%",
   flexShrink: 0,
@@ -136,7 +133,7 @@ export const AuthShowcase: React.FC<AuthShowcaseProps> = ({
           component="h1"
           sx={{
             m: "0 0 16px",
-            fontFamily: HEADLINE_FONT,
+            fontFamily: "var(--font-display)",
             fontSize: { md: 34, lg: 38 },
             fontWeight: 800,
             lineHeight: 1.05,

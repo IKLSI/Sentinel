@@ -3,12 +3,17 @@ import type { typographyVariants } from "@/configs/themes/typography";
 export const FONT_FAMILIES = [
   {
     token: "font-ui",
-    name: "Inter",
+    name: "system-ui",
     usageKey: "style_guide.typography.family.ui",
   },
   {
+    token: "font-display",
+    name: "Bricolage Grotesque",
+    usageKey: "style_guide.typography.family.display",
+  },
+  {
     token: "font-mono",
-    name: "JetBrains Mono",
+    name: "Cascadia Code",
     usageKey: "style_guide.typography.family.mono",
   },
 ] as const;

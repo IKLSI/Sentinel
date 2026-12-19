@@ -5,6 +5,10 @@ import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import Link from "@mui/material/Link";
 import { useT } from "@/contexts/I18nContext";
+import {
+  MODAL_ACTIONS_SX,
+  MODAL_TITLE_SX,
+} from "@/components/ui/common/modal/modalSx";
 import { useAvailableReposQuery } from "@/domains/projects/queries";
 import { ScanFrequency } from "@/enums";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
@@ -98,13 +102,8 @@ export const SyncProjectModal: React.FC<Props> = ({ open, onClose }) => {
     >
       <Box
         sx={{
-          fontSize: "14px",
-          fontWeight: 700,
-          letterSpacing: "-0.02em",
+          ...MODAL_TITLE_SX,
           p: "16px 24px",
-          borderBottom: "1px solid var(--border)",
-          background:
-            "linear-gradient(135deg, var(--accent-subtle) 0%, var(--s2) 60%)",
           flexShrink: 0,
           color: "var(--text)",
         }}
@@ -195,14 +194,12 @@ export const SyncProjectModal: React.FC<Props> = ({ open, onClose }) => {
 
       <Box
         sx={{
+          ...MODAL_ACTIONS_SX,
           p: "14px 20px",
-          borderTop: "1px solid var(--border)",
-          background: "var(--s2)",
           display: "flex",
           alignItems: "center",
           justifyContent: "flex-end",
           flexShrink: 0,
-          gap: "8px",
         }}
       >
         <Button

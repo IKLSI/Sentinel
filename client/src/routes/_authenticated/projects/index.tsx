@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { queryClient } from "@/configs/queryClient";
+import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
 import { projectsQueryOptions } from "@/domains/projects/queries";
 import { ProjectsPage } from "@/features/projects/pages/ProjectsPage";
 
@@ -10,8 +10,7 @@ export const Route = createFileRoute("/_authenticated/projects/")({
     openImport: search.openImport === true ? true : undefined,
   }),
   loader: ({ context }) => {
-    if (!context.auth.isAuthenticated) return;
-    void queryClient.prefetchQuery(projectsQueryOptions);
+    prefetchIfAuthenticated(context, projectsQueryOptions);
   },
   component: ProjectsPage,
 });

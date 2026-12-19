@@ -12,15 +12,17 @@ import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsC
 import { useT } from "@/contexts/I18nContext";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 import type { Ticket } from "@/domains/tickets/types";
-import { STATUS_TONES, statusLabel } from "@/features/tickets/constants";
+import {
+  STATUS_TONES,
+  PRIORITY_LABEL_KEYS,
+  statusLabel,
+  TYPE_LABEL_KEYS,
+} from "@/constants/tickets";
 import { TonePill } from "@/components/ui/common/TonePill";
 import { PRIORITY_TONES } from "@/constants/severities";
-import type { TicketStatus } from "@/enums";
 import {
-  priorityLabelKeyOf,
   typeIconOf,
   typeTileSx,
-  typeTooltipKeyOf,
 } from "@/features/tickets/pages/TicketsPage/helpers";
 
 const ASSIGNEE_SX = {
@@ -125,7 +127,7 @@ const TicketRowComponent: React.FC<Props> = ({ ticket, onEdit, onDelete }) => {
     >
       <TableCell>
         <Box sx={TITLE_CELL_SX}>
-          <AppTooltip title={t(typeTooltipKeyOf(ticket.type))}>
+          <AppTooltip title={t(TYPE_LABEL_KEYS[ticket.type])}>
             <Box sx={typeTileSx(ticket.type, 32)}>
               {typeIconOf(ticket.type)}
             </Box>
@@ -160,12 +162,12 @@ const TicketRowComponent: React.FC<Props> = ({ ticket, onEdit, onDelete }) => {
 
       <TableCell>
         <TonePill tone={PRIORITY_TONES[ticket.priority]} dot>
-          {t(priorityLabelKeyOf(ticket.priority))}
+          {t(PRIORITY_LABEL_KEYS[ticket.priority])}
         </TonePill>
       </TableCell>
 
       <TableCell>
-        <TonePill tone={STATUS_TONES[ticket.status as TicketStatus]}>
+        <TonePill tone={STATUS_TONES[ticket.status]}>
           {statusLabel(t, ticket.status)}
         </TonePill>
       </TableCell>

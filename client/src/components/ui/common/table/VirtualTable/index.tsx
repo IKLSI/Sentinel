@@ -11,7 +11,7 @@ import {
   type SortDirection,
   VirtualRowMeasureContext,
 } from "@/components/ui/common/table/VirtualTable/TableCells";
-import { SortableTh } from "@/components/ui/common/table/SortableTh";
+import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import { VirtualRowSpacer } from "@/components/ui/common/table/VirtualTable/VirtualRowSpacer";
 import { useVirtualRows } from "@/hooks/useVirtualRows";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
@@ -121,20 +121,17 @@ export function VirtualTable<T>({
         <Table sx={{ ...tableSx, minWidth }}>
           {columnGroup}
           <TableHead>
-            <TableRow>
-              {columns.map((column) => (
-                <SortableTh
-                  key={column.key}
-                  align={column.align}
-                  sortable={column.sortable}
-                  active={sort?.key === column.key}
-                  ascending={sort?.direction === "asc"}
-                  onSort={() => onSortChange?.(column.key)}
-                >
-                  {column.label}
-                </SortableTh>
-              ))}
-            </TableRow>
+            <SortableHeadRow
+              columns={columns.map(({ key, label, align, sortable }) => ({
+                key,
+                label,
+                align,
+                sortable,
+              }))}
+              sortKey={sort?.key}
+              ascending={sort?.direction === "asc"}
+              onSort={(key) => onSortChange?.(key)}
+            />
           </TableHead>
         </Table>
       </Box>

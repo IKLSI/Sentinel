@@ -53,10 +53,7 @@ export const DependenciesTab: React.FC<Props> = ({ dependencies }) => {
       fields={fields}
       columns={buildDependencyColumns(t)}
       getRowId={(dependency) => dependency.id}
-      countKeys={{
-        singular: "tech_health.count.deps_singular",
-        plural: "tech_health.count.deps_plural",
-      }}
+      countKey="tech_health.count.deps"
       renderRow={(dependency, index) => (
         <DependencyRow
           key={dependency.id}

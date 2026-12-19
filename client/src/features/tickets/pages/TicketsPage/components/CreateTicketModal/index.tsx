@@ -11,6 +11,12 @@ import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectOption } from "@/domains/projects/types";
 import type { UserOption } from "@/domains/users/types";
+import {
+  PRIORITY_LABEL_KEYS,
+  TICKET_PRIORITIES,
+  TICKET_TYPES,
+  TYPE_LABEL_KEYS,
+} from "@/constants/tickets";
 import { TicketAssignmentFields } from "@/features/tickets/pages/TicketsPage/components/TicketAssignmentFields";
 import type { CreateTicketFormValues } from "@/features/tickets/pages/TicketsPage/schemas";
 
@@ -98,28 +104,22 @@ export const CreateTicketModal: React.FC<Props> = ({
             label={t("tickets.list.field_priority")}
             registration={register("priority")}
           >
-            <option value="Critical">
-              {t("tickets.list.priority_critical")}
-            </option>
-            <option value="High">{t("tickets.list.priority_high")}</option>
-            <option value="Medium">{t("tickets.list.priority_medium")}</option>
-            <option value="Low">{t("tickets.list.priority_low")}</option>
+            {TICKET_PRIORITIES.map((priority) => (
+              <option key={priority} value={priority}>
+                {t(PRIORITY_LABEL_KEYS[priority])}
+              </option>
+            ))}
           </FormSelectField>
           <FormSelectField
             id={`${fieldId}-type`}
             label={t("tickets.list.field_type")}
             registration={register("type")}
           >
-            <option value="Bug">{t("tickets.list.type_bug")}</option>
-            <option value="Feature">{t("tickets.list.type_feature")}</option>
-            <option value="Security">{t("tickets.list.type_security")}</option>
-            <option value="Performance">
-              {t("tickets.list.type_performance")}
-            </option>
-            <option value="Maintenance">
-              {t("tickets.list.type_maintenance")}
-            </option>
-            <option value="Question">{t("tickets.list.type_question")}</option>
+            {TICKET_TYPES.map((type) => (
+              <option key={type} value={type}>
+                {t(TYPE_LABEL_KEYS[type])}
+              </option>
+            ))}
           </FormSelectField>
         </Box>
         <TicketAssignmentFields

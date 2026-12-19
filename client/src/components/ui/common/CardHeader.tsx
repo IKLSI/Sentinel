@@ -1,9 +1,6 @@
 import type React from "react";
 import Box from "@mui/material/Box";
 
-const DISPLAY_FONT =
-  '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
-
 interface Props {
   label: string;
   action?: React.ReactNode;
@@ -34,11 +31,7 @@ export const CardHeader: React.FC<Props> = ({
           sx={{
             m: 0,
             minWidth: 0,
-            fontFamily: DISPLAY_FONT,
-            fontSize: "15.5px",
-            fontWeight: 650,
-            letterSpacing: "-0.02em",
-            lineHeight: 1.2,
+            typography: "displayTitle",
             color: "var(--text)",
           }}
         >

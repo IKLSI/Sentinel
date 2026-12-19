@@ -1,5 +1,4 @@
 import type React from "react";
-import { useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CheckRounded from "@mui/icons-material/CheckRounded";
@@ -17,7 +16,7 @@ import {
   releaseNotesHtml,
   releaseNotesText,
 } from "@/features/deployments/helpers";
-import { useCopyText } from "@/features/deployments/hooks";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { iconPop, REDUCED_MOTION } from "@/styles/keyframes";
 
 const COPIED_DURATION_MS = 1800;
@@ -28,15 +27,16 @@ interface Props {
 
 export const ReleaseNotesPanel: React.FC<Props> = ({ comparison }) => {
   const t = useT();
-  const copyText = useCopyText();
+  const { copy, copied } = useCopyToClipboard({
+    resetMs: COPIED_DURATION_MS,
+  });
   const groups = notesByCategory(comparison);
-  const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), COPIED_DURATION_MS);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  const handleCopy = () =>
+    copy(
+      releaseNotesText(groups, comparison.headReference, t),
+      releaseNotesHtml(groups, comparison.headReference, t),
+    );
 
   return (
     <SectionCard
@@ -73,13 +73,7 @@ export const ReleaseNotesPanel: React.FC<Props> = ({ comparison }) => {
                   <ContentCopyOutlined sx={{ fontSize: 14 }} />
                 )
               }
-              onClick={async () => {
-                const done = await copyText(
-                  releaseNotesText(groups, comparison.headReference, t),
-                  releaseNotesHtml(groups, comparison.headReference, t),
-                );
-                if (done) setCopied(true);
-              }}
+              onClick={handleCopy}
               sx={{
                 mr: "-8px",
                 transition: "color 0.2s",

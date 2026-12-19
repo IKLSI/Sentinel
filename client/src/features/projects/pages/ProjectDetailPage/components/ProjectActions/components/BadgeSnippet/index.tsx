@@ -6,6 +6,7 @@ import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOu
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import { useT } from "@/contexts/I18nContext";
 import { buildBadgeMarkdown } from "@/domains/publicScan/helpers";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 
 const COPIED_FEEDBACK_MS = 1500;
 
@@ -16,7 +17,9 @@ interface Props {
 
 export const BadgeSnippet: React.FC<Props> = ({ badgePath, linkPath }) => {
   const t = useT();
-  const [copied, setCopied] = useState(false);
+  const { copy, copied } = useCopyToClipboard({
+    resetMs: COPIED_FEEDBACK_MS,
+  });
   const [previewVersion] = useState(() => Date.now());
 
   const markdown = buildBadgeMarkdown(
@@ -25,11 +28,7 @@ export const BadgeSnippet: React.FC<Props> = ({ badgePath, linkPath }) => {
     linkPath,
   );
 
-  const copyMarkdown = async () => {
-    await navigator.clipboard.writeText(markdown);
-    setCopied(true);
-    setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS);
-  };
+  const copyMarkdown = () => copy(markdown);
 
   return (
     <Box sx={{ display: "flex", flexDirection: "column", gap: "14px" }}>

@@ -190,6 +190,9 @@ export const ROUTES_API = {
       fromFinding: {
         __path: "/api/tickets/from-finding",
       },
+      unassignedCriticalCount: {
+        __path: "/api/tickets/unassigned-critical-count",
+      },
       ":id": {
         __path: "/api/tickets/:id",
         attachments: {

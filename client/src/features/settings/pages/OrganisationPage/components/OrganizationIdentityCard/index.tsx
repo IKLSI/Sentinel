@@ -11,7 +11,7 @@ import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
-import type { VulnerabilitySeverity } from "@/enums";
+import { VulnerabilitySeverity } from "@/enums";
 import { useUpdateOrganizationSettingsMutation } from "@/domains/settings/mutations";
 import { useOrganizationSettingsQuery } from "@/domains/settings/queries";
 import { CARD_SX } from "@/helpers/cardSx";
@@ -22,7 +22,7 @@ import {
   organizationSchema,
 } from "@/features/settings/pages/OrganisationPage/schemas";
 
-const SEVERITY_VALUES = ["Critical", "High", "Medium", "Low"] as const;
+const SEVERITY_VALUES = Object.values(VulnerabilitySeverity);
 
 const ALERTS_DISABLED_VALUE = "None";
 
@@ -46,7 +46,7 @@ const ORGANIZATION_FOOTER_SX = {
 const DEFAULT_ORGANIZATION_FORM: OrganizationFormValues = {
   name: "",
   securityAlertsEnabled: true,
-  alertMinSeverity: "High",
+  alertMinSeverity: VulnerabilitySeverity.High,
 };
 
 export const OrganizationIdentityCard: React.FC = () => {
@@ -89,7 +89,7 @@ export const OrganizationIdentityCard: React.FC = () => {
         data: {
           name: values.name,
           securityAlertsEnabled: values.securityAlertsEnabled,
-          alertMinSeverity: values.alertMinSeverity as VulnerabilitySeverity,
+          alertMinSeverity: values.alertMinSeverity,
         },
       },
       {
@@ -103,10 +103,12 @@ export const OrganizationIdentityCard: React.FC = () => {
   const alertMinSeverity = orgForm.watch("alertMinSeverity");
 
   const handleSeverityChange = (value: string) => {
-    const enabled = value !== ALERTS_DISABLED_VALUE;
-    orgForm.setValue("securityAlertsEnabled", enabled, { shouldDirty: true });
-    if (enabled)
-      orgForm.setValue("alertMinSeverity", value, { shouldDirty: true });
+    const severity = SEVERITY_VALUES.find((s) => s === value);
+    orgForm.setValue("securityAlertsEnabled", severity !== undefined, {
+      shouldDirty: true,
+    });
+    if (severity)
+      orgForm.setValue("alertMinSeverity", severity, { shouldDirty: true });
   };
 
   return (

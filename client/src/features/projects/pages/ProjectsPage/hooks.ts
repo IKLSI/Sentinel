@@ -39,6 +39,16 @@ export function useScanFeedback(projects: ProjectSummary[]) {
     () => new Set(),
   );
   const baselinesRef = useRef(new Map<string, string | null>());
+  const projectsRef = useRef(projects);
+
+  useEffect(() => {
+    projectsRef.current = projects;
+  }, [projects]);
+
+  const findProject = useCallback(
+    (id: string) => projectsRef.current.find((p) => p.id === id),
+    [],
+  );
 
   const stopTracking = useCallback((id: string) => {
     baselinesRef.current.delete(id);
@@ -52,7 +62,7 @@ export function useScanFeedback(projects: ProjectSummary[]) {
   const startScan = useCallback(
     (id: string) => {
       if (baselinesRef.current.has(id)) return;
-      const project = projects.find((p) => p.id === id);
+      const project = findProject(id);
       baselinesRef.current.set(id, project?.lastScanAt ?? null);
       setScanningIds((current) => new Set(current).add(id));
 
@@ -71,12 +81,12 @@ export function useScanFeedback(projects: ProjectSummary[]) {
         },
       );
     },
-    [projects, showToast, t, scanProject, onScanError, stopTracking],
+    [findProject, showToast, t, scanProject, onScanError, stopTracking],
   );
 
   const cancelScan = useCallback(
     (id: string) => {
-      const project = projects.find((p) => p.id === id);
+      const project = findProject(id);
 
       cancelProjectScan(
         { id },
@@ -94,7 +104,7 @@ export function useScanFeedback(projects: ProjectSummary[]) {
       );
     },
     [
-      projects,
+      findProject,
       showUndoToast,
       t,
       cancelProjectScan,

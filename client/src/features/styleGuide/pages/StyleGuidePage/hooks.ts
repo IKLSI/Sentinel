@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useT } from "@/contexts/I18nContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import type { Theme } from "@/enums";
+import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { useToast } from "@/hooks/useToast";
 
 interface ResolvedVars {
@@ -33,12 +34,13 @@ export const useResolvedCssVars = (names: readonly string[]) => {
 export const useCopyToken = () => {
   const t = useT();
   const { showToast } = useToast();
+  const { copy } = useCopyToClipboard();
 
   return useCallback(
     async (token: string) => {
-      await navigator.clipboard.writeText(`var(--${token})`);
-      showToast(t("style_guide.copied", { token: `--${token}` }), "success");
+      if (await copy(`var(--${token})`))
+        showToast(t("style_guide.copied", { token: `--${token}` }), "success");
     },
-    [t, showToast],
+    [copy, t, showToast],
   );
 };

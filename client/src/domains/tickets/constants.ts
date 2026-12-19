@@ -6,6 +6,8 @@ export const ticketKeys = {
   list: (filters: TicketFilters) => [...ticketKeys.lists(), filters] as const,
   details: () => [...ticketKeys.all, "detail"] as const,
   detail: (id: string) => [...ticketKeys.details(), id] as const,
+  unassignedCriticalCount: () =>
+    [...ticketKeys.all, "unassigned-critical-count"] as const,
 };
 
 export const TICKETS_EXPORT_FALLBACK_FILE = "tickets.xlsx";

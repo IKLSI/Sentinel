@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import type { PendingMemberChange } from "@/features/users/pages/UsersPage/components/MemberAccessConfirmModal";
 import { queryFromCriterion } from "@/features/users/pages/UsersPage/filterParams";
@@ -6,60 +6,33 @@ import type { User } from "@/domains/users/types";
 import { useUpdateUserMutation } from "@/domains/users/mutations";
 import { useUsersQuery } from "@/domains/users/queries";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useDebouncedValue } from "@/hooks/useDebouncedValue";
-import { useSortState } from "@/hooks/useSortState";
-import { usePagination } from "@/hooks/usePagination";
-import { SortDirection, UserAccessStatus, UserSortField } from "@/enums";
+import { useServerListing } from "@/hooks/useServerListing";
+import type { SortState } from "@/hooks/useSortState";
+import {
+  SortDirection,
+  UserAccessStatus,
+  type UserRole,
+  UserSortField,
+} from "@/enums";
 
-const SEARCH_DEBOUNCE_MS = 300;
+const MEMBERS_DEFAULT_SORT: SortState<UserSortField> = {
+  col: UserSortField.Member,
+  dir: SortDirection.Asc,
+};
 
 export const useMembersListing = (
   criterion: FilterCriterion | null,
   onCriterionChange: (criterion: FilterCriterion | null) => void,
 ) => {
-  const [memberSearch, setMemberSearch] = useState("");
-  const debouncedSearch = useDebouncedValue(memberSearch, SEARCH_DEBOUNCE_MS);
-  const pagination = usePagination();
-  const { page, pageSize, resetPage } = pagination;
-  const [sort, toggleSort] = useSortState<UserSortField>({
-    col: UserSortField.Member,
-    dir: SortDirection.Asc,
+  const { search, listParams, ...listing } = useServerListing({
+    criterion,
+    onCriterionChange,
+    defaultSort: MEMBERS_DEFAULT_SORT,
+    criteriaOf: queryFromCriterion,
   });
+  const usersQuery = useUsersQuery(listParams);
 
-  const handleSearchChange = useCallback(
-    (v: string) => {
-      setMemberSearch(v);
-      resetPage();
-    },
-    [resetPage],
-  );
-
-  const handleCriterionChange = useCallback(
-    (next: FilterCriterion | null) => {
-      resetPage();
-      onCriterionChange(next);
-    },
-    [onCriterionChange, resetPage],
-  );
-
-  const usersQuery = useUsersQuery({
-    page,
-    pageSize,
-    sortBy: sort.col,
-    sortDirection: sort.dir,
-    ...(debouncedSearch ? { search: debouncedSearch } : {}),
-    ...queryFromCriterion(criterion),
-  });
-
-  return {
-    memberSearch,
-    handleSearchChange,
-    handleCriterionChange,
-    pagination,
-    sort,
-    toggleSort,
-    usersQuery,
-  };
+  return { ...listing, memberSearch: search, usersQuery };
 };
 
 export const useMemberAccessChanges = () => {
@@ -79,7 +52,7 @@ export const useMemberAccessChanges = () => {
     );
   };
 
-  const handleRoleChange = (member: User, role: string) => {
+  const handleRoleChange = (member: User, role: UserRole) => {
     if (role !== member.role) setPendingChange({ kind: "role", member, role });
   };
 

@@ -1,7 +1,7 @@
 import type React from "react";
 import { useMemo } from "react";
-import Box from "@mui/material/Box";
 import { useT } from "@/contexts/I18nContext";
+import { ListToolbar } from "@/components/ui/common/ListToolbar";
 import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
@@ -11,21 +11,6 @@ import {
   buildTicketFilterFields,
   buildTicketFilterLabels,
 } from "@/features/tickets/pages/TicketsPage/components/TicketsToolbar/filters";
-
-const TOOLBAR_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "10px",
-  flexWrap: "wrap",
-  p: "8px",
-  mb: "12px",
-  flexShrink: 0,
-  position: "relative",
-  zIndex: 2,
-  background: "var(--s1)",
-  border: "1px solid var(--border)",
-  borderRadius: "14px",
-} as const;
 
 interface Props {
   search: string;
@@ -54,7 +39,7 @@ export const TicketsToolbar: React.FC<Props> = ({
   const filterLabels = useMemo(() => buildTicketFilterLabels(t), [t]);
 
   return (
-    <Box sx={TOOLBAR_SX}>
+    <ListToolbar actions={actions}>
       <HelpSearchField
         value={search}
         onChange={onSearchChange}
@@ -75,10 +60,6 @@ export const TicketsToolbar: React.FC<Props> = ({
         onChange={onCriterionChange}
         labels={filterLabels}
       />
-
-      <Box sx={{ flex: 1 }} />
-
-      {actions}
-    </Box>
+    </ListToolbar>
   );
 };

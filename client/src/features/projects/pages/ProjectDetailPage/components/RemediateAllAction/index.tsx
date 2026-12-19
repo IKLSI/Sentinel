@@ -9,6 +9,7 @@ import { useStartRemediationMutation } from "@/domains/projects/mutations";
 import type { Remediation } from "@/domains/projects/types";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useToast } from "@/hooks/useToast";
+import { pluralKey } from "@/helpers/plural";
 
 const IN_PROGRESS_STATUSES = new Set<Remediation["status"]>([
   "Queued",
@@ -90,11 +91,10 @@ export const RemediateAllAction: React.FC<Props> = ({
   const startLabel = () => {
     if (failed) return t("tech_health.remediation.retry");
     if (mergeRequestOpened) return t("tech_health.remediation.update_mr");
-    return remediableVulnerabilities > 1
-      ? t("tech_health.remediation.fix_all_plural", {
-          count: remediableVulnerabilities,
-        })
-      : t("tech_health.remediation.fix_all_singular");
+    return t(
+      pluralKey("tech_health.remediation.fix_all", remediableVulnerabilities),
+      { count: remediableVulnerabilities },
+    );
   };
 
   return (

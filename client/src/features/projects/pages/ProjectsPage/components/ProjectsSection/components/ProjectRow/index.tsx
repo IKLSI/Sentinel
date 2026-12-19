@@ -21,6 +21,8 @@ import type {
 } from "@/domains/projects/types";
 import { DependencyStatus } from "@/enums";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { pluralKey } from "@/helpers/plural";
+import { NO_VALUE } from "@/constants/display";
 
 interface Props {
   project: ProjectSummary;
@@ -119,11 +121,10 @@ export const ProjectRow: React.FC<Props> = React.memo(
         return <ScanProgressBar progress={scanProgress} width={84} />;
       if (dependencyMatch && dependencyMatch.dependencies.length > 0)
         return renderDependencyMatches(dependencyMatch);
-      if (!project.lastScanAt) return "—";
-      const unit =
-        project.totalDependencies > 1
-          ? t("projects.dependencies_plural")
-          : t("projects.dependency_singular");
+      if (!project.lastScanAt) return NO_VALUE;
+      const unit = t(
+        pluralKey("projects.dependencies", project.totalDependencies),
+      );
       const dependencyCount = `${project.totalDependencies} ${unit}`;
       if (!project.lastScanError) return dependencyCount;
       return (
@@ -201,17 +202,17 @@ export const ProjectRow: React.FC<Props> = React.memo(
         </TableCell>
 
         {renderMetricCell(
-          project.healthScore ?? "—",
+          project.healthScore ?? NO_VALUE,
           project.healthScore !== null,
-          gradeToneOf(project.healthGrade)?.color,
+          gradeToneOf(project.healthGrade, null)?.color,
         )}
         {renderMetricCell(
-          unscanned ? "—" : project.totalVulnerabilities,
+          unscanned ? NO_VALUE : project.totalVulnerabilities,
           !unscanned && project.totalVulnerabilities !== 0,
           "var(--orange)",
         )}
         {renderMetricCell(
-          unscanned ? "—" : project.criticalVulnerabilities,
+          unscanned ? NO_VALUE : project.criticalVulnerabilities,
           !unscanned && project.criticalVulnerabilities !== 0,
           "var(--red)",
         )}
@@ -230,7 +231,7 @@ export const ProjectRow: React.FC<Props> = React.memo(
             {project.nextAction
               ? nextActionLabel(t, project.nextAction)
               : unscanned
-                ? "—"
+                ? NO_VALUE
                 : t("projects.next_action.none")}
           </Box>
         </TableCell>

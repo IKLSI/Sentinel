@@ -2,14 +2,13 @@ import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Box from "@mui/material/Box";
-import { AppModal } from "@/components/ui/common/modal/AppModal";
-import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useToast } from "@/hooks/useToast";
 import { useT } from "@/contexts/I18nContext";
 import { useInviteUserMutation } from "@/domains/users/mutations";
+import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
 import { UserRole } from "@/enums";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import {
@@ -26,7 +25,7 @@ export const InviteModal: React.FC<Props> = ({ open, onClose }) => {
   const { showToast } = useToast();
   const t = useT();
   const onError = useApiErrorToast("settings.toast.invite_error");
-  const formId = useId();
+  const fieldId = useId();
 
   const {
     register,
@@ -59,50 +58,38 @@ export const InviteModal: React.FC<Props> = ({ open, onClose }) => {
   });
 
   return (
-    <AppModal
+    <FormModal
       open={open}
       onClose={handleClose}
       title={t("settings.invite.title")}
-      actions={
-        <ModalActions
-          onCancel={handleClose}
-          cancelLabel={t("settings.invite.cancel")}
-          confirmLabel={t("settings.invite.send")}
-          pendingLabel={t("settings.invite.sending")}
-          pending={submitting}
-          formId={formId}
-        />
-      }
+      onSubmit={handleInvite}
+      cancelLabel={t("settings.invite.cancel")}
+      submitLabel={t("settings.invite.send")}
+      pendingLabel={t("settings.invite.sending")}
+      pending={submitting}
     >
-      <Box
-        component="form"
-        id={formId}
-        onSubmit={handleInvite}
-        noValidate
-        sx={{ display: "flex", flexDirection: "column", gap: "14px" }}
-      >
-        <FormTextField
-          id={`${formId}-email`}
-          label={t("settings.invite.email_label")}
-          registration={register("email")}
-          error={errors.email}
-          t={t}
-          type="email"
-          placeholder={t("settings.invite.email_placeholder")}
-          required
-        />
+      <FormTextField
+        id={`${fieldId}-email`}
+        label={t("settings.invite.email_label")}
+        registration={register("email")}
+        error={errors.email}
+        t={t}
+        type="email"
+        placeholder={t("settings.invite.email_placeholder")}
+        required
+      />
 
-        <FormSelectField
-          id={`${formId}-role`}
-          label={t("settings.invite.role_label")}
-          registration={register("role")}
-        >
-          <option value={UserRole.Admin}>{t("settings.role.admin")}</option>
-          <option value={UserRole.Developer}>
-            {t("settings.role.developer")}
+      <FormSelectField
+        id={`${fieldId}-role`}
+        label={t("settings.invite.role_label")}
+        registration={register("role")}
+      >
+        {USER_ROLES.map((role) => (
+          <option key={role} value={role}>
+            {t(ROLE_LABEL_KEYS[role])}
           </option>
-        </FormSelectField>
-      </Box>
-    </AppModal>
+        ))}
+      </FormSelectField>
+    </FormModal>
   );
 };

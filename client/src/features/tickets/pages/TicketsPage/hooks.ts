@@ -1,7 +1,6 @@
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useToast } from "@/hooks/useToast";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useUndoToast } from "@/hooks/useUndoToast";
 import { useT } from "@/contexts/I18nContext";
@@ -18,7 +17,6 @@ import { useTicketsQuery } from "@/domains/tickets/queries";
 import type {
   CreateTicket,
   Ticket,
-  TicketFilters,
   UpdateTicket,
 } from "@/domains/tickets/types";
 import { useTicketCreatedToast } from "@/features/tickets/hooks/useTicketCreatedToast";
@@ -33,77 +31,42 @@ import {
   type EditTicketFormValues,
 } from "@/features/tickets/pages/TicketsPage/schemas";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { queryFromCriterion } from "@/features/tickets/pages/TicketsPage/filterParams";
-import type { SortState } from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
 import { useDeleteDialog } from "@/hooks/useDeleteDialog";
-import { useDebouncedValue } from "@/hooks/useDebouncedValue";
-import { useSortState } from "@/hooks/useSortState";
-import { usePagination } from "@/hooks/usePagination";
-import { SortDirection, TicketSortField, TicketStatus } from "@/enums";
-
-const SEARCH_DEBOUNCE_MS = 300;
+import { useServerListing } from "@/hooks/useServerListing";
+import { TicketPriority, TicketStatus, TicketType } from "@/enums";
+import {
+  TICKETS_DEFAULT_SORT,
+  queryFromCriterion,
+} from "@/features/tickets/pages/TicketsPage/filterParams";
 
 export const useTicketsListing = (
   criterion: FilterCriterion | null,
   onCriterionChange: (criterion: FilterCriterion | null) => void,
 ) => {
-  const t = useT();
-  const { showToast } = useToast();
-  const [search, setSearch] = useState("");
-  const debouncedSearch = useDebouncedValue(search, SEARCH_DEBOUNCE_MS);
-  const pagination = usePagination();
-  const { page, pageSize, resetPage } = pagination;
-  const [sort, toggleSort] = useSortState<SortState["col"]>({
-    col: TicketSortField.Priority,
-    dir: SortDirection.Desc,
-  });
+  const { debouncedSearch, criteria, listParams, ...listing } =
+    useServerListing({
+      criterion,
+      onCriterionChange,
+      defaultSort: TICKETS_DEFAULT_SORT,
+      criteriaOf: queryFromCriterion,
+    });
   const exportTicketsMutation = useExportTicketsExcelMutation();
-
-  const handleCriterionChange = useCallback(
-    (next: FilterCriterion | null) => {
-      resetPage();
-      onCriterionChange(next);
-    },
-    [onCriterionChange, resetPage],
-  );
-
-  const handleSearchChange = useCallback(
-    (v: string) => {
-      setSearch(v);
-      resetPage();
-    },
-    [resetPage],
-  );
+  const onExportError = useApiErrorToast("tickets.list.export_error");
 
   const handleExport = () => {
     exportTicketsMutation.mutate(
       {
-        ...queryFromCriterion(criterion),
+        ...criteria,
         search: debouncedSearch || undefined,
       },
-      {
-        onError: () => showToast(t("tickets.list.export_error"), "error"),
-      },
+      { onError: onExportError },
     );
   };
 
-  const ticketsFilters: TicketFilters = {
-    page,
-    pageSize,
-    sortBy: sort.col,
-    sortDirection: sort.dir,
-    ...(debouncedSearch ? { search: debouncedSearch } : {}),
-    ...queryFromCriterion(criterion),
-  };
-  const ticketsQuery = useTicketsQuery(ticketsFilters);
+  const ticketsQuery = useTicketsQuery(listParams);
 
   return {
-    search,
-    handleSearchChange,
-    handleCriterionChange,
-    pagination,
-    sort,
-    toggleSort,
+    ...listing,
     handleExport,
     exporting: exportTicketsMutation.isPending,
     ticketsQuery,
@@ -206,8 +169,8 @@ export const useEditTicketDialog = () => {
     defaultValues: {
       title: "",
       description: "",
-      priority: "medium",
-      type: "bug",
+      priority: TicketPriority.Medium,
+      type: TicketType.Bug,
       status: TicketStatus.New,
       projectId: "",
       assignedToId: "",
@@ -237,8 +200,8 @@ export const useEditTicketDialog = () => {
     const payload: UpdateTicket = {
       title: data.title,
       description: data.description,
-      priority: data.priority as UpdateTicket["priority"],
-      type: data.type as UpdateTicket["type"],
+      priority: data.priority,
+      type: data.type,
       clearProject: !data.projectId,
       clearAssignee: !data.assignedToId,
     };

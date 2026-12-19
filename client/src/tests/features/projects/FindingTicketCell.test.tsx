@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { FindingKind } from "@/enums";
+import { FindingKind, TicketStatus } from "@/enums";
 import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
 import { FindingActionsProvider } from "@/features/projects/pages/ProjectDetailPage/findingActions";
 import { render, screen, within } from "@/tests/test-utils";
@@ -30,7 +30,11 @@ describe("FindingTicketCell", () => {
         <FindingTicketCell
           kind={FindingKind.Vulnerability}
           findingKey={FINDING_KEY}
-          linkedTicket={{ id: "t-1", reference: "TKT-000042", status: "new" }}
+          linkedTicket={{
+            id: "t-1",
+            reference: "TKT-000042",
+            status: TicketStatus.New,
+          }}
           actionable
         />
       </FindingActionsProvider>,

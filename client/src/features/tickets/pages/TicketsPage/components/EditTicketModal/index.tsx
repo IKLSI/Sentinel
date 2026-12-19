@@ -9,13 +9,16 @@ import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectOption } from "@/domains/projects/types";
 import type { UserOption } from "@/domains/users/types";
-import { TICKET_STATUSES, statusLabelKeys } from "@/features/tickets/constants";
+import {
+  PRIORITY_LABEL_KEYS,
+  TICKET_PRIORITIES,
+  TICKET_STATUSES,
+  TICKET_TYPES,
+  TYPE_LABEL_KEYS,
+  STATUS_LABEL_KEYS,
+} from "@/constants/tickets";
 import { TicketAssignmentFields } from "@/features/tickets/pages/TicketsPage/components/TicketAssignmentFields";
 import type { EditTicketFormValues } from "@/features/tickets/pages/TicketsPage/schemas";
-import {
-  priorityLabelKeys,
-  typeTooltipKeys,
-} from "@/features/tickets/pages/TicketsPage/helpers";
 
 interface Props {
   open: boolean;
@@ -78,9 +81,9 @@ export const EditTicketModal: React.FC<Props> = ({
             label={t("tickets.list.field_priority")}
             registration={register("priority")}
           >
-            {Object.entries(priorityLabelKeys).map(([priority, labelKey]) => (
+            {TICKET_PRIORITIES.map((priority) => (
               <option key={priority} value={priority}>
-                {t(labelKey)}
+                {t(PRIORITY_LABEL_KEYS[priority])}
               </option>
             ))}
           </FormSelectField>
@@ -91,7 +94,7 @@ export const EditTicketModal: React.FC<Props> = ({
           >
             {TICKET_STATUSES.map((status) => (
               <option key={status} value={status}>
-                {t(statusLabelKeys[status])}
+                {t(STATUS_LABEL_KEYS[status])}
               </option>
             ))}
           </FormSelectField>
@@ -100,9 +103,9 @@ export const EditTicketModal: React.FC<Props> = ({
             label={t("tickets.list.field_type")}
             registration={register("type")}
           >
-            {Object.entries(typeTooltipKeys).map(([type, labelKey]) => (
+            {TICKET_TYPES.map((type) => (
               <option key={type} value={type}>
-                {t(labelKey)}
+                {t(TYPE_LABEL_KEYS[type])}
               </option>
             ))}
           </FormSelectField>

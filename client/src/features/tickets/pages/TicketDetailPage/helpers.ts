@@ -1,12 +1,15 @@
 import { z } from "zod";
-import type { Ticket, TicketHistory } from "@/domains/tickets/types";
+import type { TicketHistory } from "@/domains/tickets/types";
 import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
-import { statusLabel } from "@/features/tickets/constants";
-import type { Translate } from "@/contexts/I18nContext";
 import {
-  HISTORY_TONES,
-  PRIORITY_CONFIG,
-} from "@/features/tickets/pages/TicketDetailPage/constants";
+  PRIORITY_LABEL_KEYS,
+  STATUS_LABEL_KEYS,
+  TYPE_LABEL_KEYS,
+} from "@/constants/tickets";
+import { TicketHistoryKind } from "@/enums";
+import type { Translate } from "@/contexts/I18nContext";
+import { HISTORY_TONES } from "@/features/tickets/pages/TicketDetailPage/constants";
+import { NO_VALUE } from "@/constants/display";
 
 export const commentContentSchema = z.string().trim().min(1);
 
@@ -73,72 +76,64 @@ export function getRelativeShort(date: string, t: Translate, culture: string) {
   });
 }
 
-function normalizePriorityKey(value?: string) {
-  if (!value) return "";
-  return value.trim().toLowerCase().replace(/[\s-]/g, "_");
-}
-
-function mapPriorityLabel(value: string | undefined | null, t: Translate) {
-  if (!value) return "—";
-  const key = normalizePriorityKey(value);
-  const labelKey = PRIORITY_CONFIG[key]?.labelKey;
-  return labelKey ? t(labelKey) : value;
-}
-
-const UUID_PATTERN =
-  /^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/;
-
-function assigneeLabel(raw: string, t: Translate, ticket?: Ticket) {
-  if (!raw) return t("tickets.detail.unassigned");
-  if (!UUID_PATTERN.test(raw)) return raw;
-  if (ticket?.assignedToId === raw && ticket.assignedToName)
-    return ticket.assignedToName;
-  return `${raw.slice(0, 8)}…`;
-}
-
-export function historyPresentation(
-  entry: TicketHistory,
+const labelOf = <TValue extends string>(
+  value: TValue | null,
+  labelKeys: Record<TValue, string>,
   t: Translate,
-  ticket?: Ticket,
-) {
-  const field = entry.field.toLowerCase();
-  if (field === "created" || field === "creation" || field.includes("create")) {
-    return {
-      tone: HISTORY_TONES.created,
-      message: t("tickets.detail.history_created"),
-    };
+) => (value ? t(labelKeys[value]) : NO_VALUE);
+
+export function historyPresentation(entry: TicketHistory, t: Translate) {
+  switch (entry.kind) {
+    case TicketHistoryKind.Created:
+      return {
+        tone: HISTORY_TONES.created,
+        message: t("tickets.detail.history_created"),
+      };
+    case TicketHistoryKind.StatusChanged:
+      return {
+        tone: HISTORY_TONES.status,
+        message: t("tickets.detail.history_status_change", {
+          from: labelOf(entry.fromStatus, STATUS_LABEL_KEYS, t),
+          to: labelOf(entry.toStatus, STATUS_LABEL_KEYS, t),
+        }),
+      };
+    case TicketHistoryKind.Assigned:
+      return {
+        tone: HISTORY_TONES.assign,
+        message: t("tickets.detail.history_assigned", {
+          name: entry.assigneeName ?? t("tickets.detail.unknown_user"),
+        }),
+      };
+    case TicketHistoryKind.Unassigned:
+      return {
+        tone: HISTORY_TONES.assign,
+        message: t("tickets.detail.history_assigned", {
+          name: t("tickets.detail.unassigned"),
+        }),
+      };
+    case TicketHistoryKind.PriorityChanged:
+      return {
+        tone: HISTORY_TONES.priority,
+        message: t("tickets.detail.history_priority_change", {
+          from: labelOf(entry.fromPriority, PRIORITY_LABEL_KEYS, t),
+          to: labelOf(entry.toPriority, PRIORITY_LABEL_KEYS, t),
+        }),
+      };
+    case TicketHistoryKind.TypeChanged:
+      return {
+        tone: HISTORY_TONES.default,
+        message: t("tickets.detail.history_type_change", {
+          from: labelOf(entry.fromType, TYPE_LABEL_KEYS, t),
+          to: labelOf(entry.toType, TYPE_LABEL_KEYS, t),
+        }),
+      };
+    case TicketHistoryKind.FieldChanged:
+      return {
+        tone: HISTORY_TONES.default,
+        message:
+          entry.oldValue || entry.newValue
+            ? `${entry.field} ${entry.oldValue ?? NO_VALUE} → ${entry.newValue ?? NO_VALUE}`
+            : t("tickets.detail.history_field_updated", { field: entry.field }),
+      };
   }
-  if (field.includes("status")) {
-    return {
-      tone: HISTORY_TONES.status,
-      message: t("tickets.detail.history_status_change", {
-        from: statusLabel(t, entry.oldValue),
-        to: statusLabel(t, entry.newValue),
-      }),
-    };
-  }
-  if (field.includes("assign")) {
-    return {
-      tone: HISTORY_TONES.assign,
-      message: t("tickets.detail.history_assigned", {
-        name: assigneeLabel(entry.newValue ?? "", t, ticket),
-      }),
-    };
-  }
-  if (field.includes("priority")) {
-    return {
-      tone: HISTORY_TONES.priority,
-      message: t("tickets.detail.history_priority_change", {
-        from: mapPriorityLabel(entry.oldValue, t),
-        to: mapPriorityLabel(entry.newValue, t),
-      }),
-    };
-  }
-  return {
-    tone: HISTORY_TONES.default,
-    message:
-      entry.oldValue || entry.newValue
-        ? `${entry.field} ${entry.oldValue ?? "—"} → ${entry.newValue ?? "—"}`
-        : t("tickets.detail.history_field_updated", { field: entry.field }),
-  };
 }

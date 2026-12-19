@@ -1,3 +1,4 @@
+import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import type { FilterBuilderLabels } from "@/components/ui/forms/FilterBuilder/types";
 import { ecosystemLabel } from "@/constants/ecosystems";
 import type { GridFilterField } from "@/hooks/useGridControls";
@@ -18,7 +19,6 @@ import {
   RUNTIME_STATUS,
   SEV_CONFIG,
 } from "@/features/projects/pages/ProjectDetailPage/constants";
-import { getRuntimeUrgency } from "@/features/projects/pages/ProjectDetailPage/helpers";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import type { Translate } from "@/contexts/I18nContext";
 
@@ -90,12 +90,6 @@ const distinctOptions = (values: string[]) =>
   [...new Set(values)]
     .sort((a, b) => a.localeCompare(b))
     .map((value) => ({ value, label: value }));
-
-const labelledOptions = <T extends string>(
-  t: Translate,
-  values: T[],
-  config: Record<T, { labelKey: string }>,
-) => values.map((value) => ({ value, label: t(config[value].labelKey) }));
 
 const yesNoOptions = (t: Translate) => [
   { value: BOOLEAN_FILTER_VALUES.yes, label: t("tech_health.filter.yes") },
@@ -218,7 +212,7 @@ export const buildRuntimeFilterFields = (
       Object.values(RuntimeEolStatus),
       RUNTIME_STATUS,
     ),
-    valueOf: (runtime) => getRuntimeUrgency(runtime),
+    valueOf: (runtime) => runtime.eolStatus,
   },
 ];
 

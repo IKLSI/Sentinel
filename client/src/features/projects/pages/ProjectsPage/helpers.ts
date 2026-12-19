@@ -1,5 +1,5 @@
-import { HealthGrade, SortDirection } from "@/enums";
-import { GRADE_TONES, NO_GRADE_TONE } from "@/constants/grades";
+import { type HealthGrade, SortDirection } from "@/enums";
+import { GRADE_TONES, NO_GRADE_TONE, isHealthGrade } from "@/constants/grades";
 import DangerousOutlined from "@mui/icons-material/DangerousOutlined";
 import ReportOutlined from "@mui/icons-material/ReportOutlined";
 import TrendingDownOutlined from "@mui/icons-material/TrendingDownOutlined";
@@ -44,18 +44,8 @@ export const GRADE_VISUAL: Record<
 
 const isUntracked = (project: ProjectSummary): boolean => !isCovered(project);
 
-export const getGrade = (grade: string | null | undefined): SectionKey => {
-  if (
-    grade === HealthGrade.A ||
-    grade === HealthGrade.B ||
-    grade === HealthGrade.C ||
-    grade === HealthGrade.D ||
-    grade === HealthGrade.E ||
-    grade === HealthGrade.F
-  )
-    return grade;
-  return UNTRACKED_SECTION;
-};
+export const getGrade = (grade: string | null | undefined): SectionKey =>
+  grade && isHealthGrade(grade) ? grade : UNTRACKED_SECTION;
 
 export const averageScore = (items: ProjectSummary[]): number => {
   const scoredItems = items.filter((p) => p.healthScore !== null);

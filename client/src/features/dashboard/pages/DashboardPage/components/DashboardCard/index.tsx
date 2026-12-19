@@ -1,7 +1,6 @@
 import type React from "react";
 import Box from "@mui/material/Box";
-
-const TITLE_FONT = '"Bricolage Grotesque Variable", var(--font-ui), sans-serif';
+import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
 
 interface Props {
   title: string;
@@ -52,11 +51,7 @@ export const DashboardCard: React.FC<Props> = ({
         sx={{
           m: 0,
           minWidth: 0,
-          fontFamily: TITLE_FONT,
-          fontSize: "15.5px",
-          fontWeight: 650,
-          letterSpacing: "-0.02em",
-          lineHeight: 1.2,
+          typography: "displayTitle",
           color: "var(--text)",
         }}
       >
@@ -74,13 +69,7 @@ export const DashboardCard: React.FC<Props> = ({
         pr: "14px",
         overflowY: scrollable ? "auto" : "hidden",
         overflowX: "hidden",
-        "&::-webkit-scrollbar-thumb": { background: "var(--border)" },
-        "&:hover::-webkit-scrollbar-thumb": { background: "var(--border2)" },
-        "@supports not selector(::-webkit-scrollbar)": {
-          scrollbarWidth: "thin",
-          scrollbarColor: "var(--border) transparent",
-          "&:hover": { scrollbarColor: "var(--border2) transparent" },
-        },
+        ...SUBTLE_SCROLLBAR_SX,
       }}
     >
       {children}

@@ -1,4 +1,5 @@
 import type { Language } from "@/enums";
+import { NO_VALUE } from "@/constants/display";
 
 const UNIT_SECONDS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["year", 31_536_000],
@@ -31,16 +32,6 @@ export function formatRelativeToNow(iso: string, culture: Language): string {
   return relative.charAt(0).toUpperCase() + relative.slice(1);
 }
 
-export function formatElapsed(iso: string, culture: Language): string {
-  const { unit, value } = largestUnit(iso);
-
-  return new Intl.NumberFormat(culture, {
-    style: "unit",
-    unit,
-    unitDisplay: "long",
-  }).format(Math.abs(value));
-}
-
 export function formatElapsedParts(
   iso: string,
   culture: Language,
@@ -63,14 +54,20 @@ export function formatElapsedParts(
 
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 
-export function toLocalIsoDate(date: Date): string {
+function toLocalIsoDate(date: Date): string {
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${date.getFullYear()}-${month}-${day}`;
 }
 
+export function isoDateInDays(days: number): string {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return toLocalIsoDate(date);
+}
+
 export function formatDate(iso: string | null, locale: string): string {
-  if (!iso) return "—";
+  if (!iso) return NO_VALUE;
   return new Date(iso).toLocaleDateString(locale, {
     day: "2-digit",
     month: "2-digit",
@@ -80,7 +77,7 @@ export function formatDate(iso: string | null, locale: string): string {
 }
 
 export function formatDateTime(iso: string | null, locale: string): string {
-  if (!iso) return "—";
+  if (!iso) return NO_VALUE;
   return new Date(iso).toLocaleString(locale, {
     day: "2-digit",
     month: "2-digit",
@@ -103,6 +100,25 @@ export function formatShortDay(iso: string, locale: string): string {
   return new Date(iso).toLocaleDateString(locale, {
     day: "numeric",
     month: "short",
+    ...(DATE_ONLY_PATTERN.test(iso) && { timeZone: "UTC" }),
+  });
+}
+
+export function formatShortDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function formatLongDate(iso: string, locale: string): string {
+  return new Date(iso).toLocaleDateString(locale, {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
   });
 }
 

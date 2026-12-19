@@ -1186,6 +1186,20 @@ export interface paths {
       };
     };
   };
+  "/api/tickets/unassigned-critical-count": {
+    get: {
+      responses: {
+        /** @description OK */
+        200: {
+          content: {
+            "application/json": components["schemas"]["UnassignedCriticalTicketCountDto"];
+            "text/json": components["schemas"]["UnassignedCriticalTicketCountDto"];
+            "text/plain": components["schemas"]["UnassignedCriticalTicketCountDto"];
+          };
+        };
+      };
+    };
+  };
   "/api/users": {
     get: {
       parameters: {
@@ -1205,9 +1219,9 @@ export interface paths {
         /** @description OK */
         200: {
           content: {
-            "application/json": components["schemas"]["UserListDto"];
-            "text/json": components["schemas"]["UserListDto"];
-            "text/plain": components["schemas"]["UserListDto"];
+            "application/json": components["schemas"]["UserDtoPagedResult"];
+            "text/json": components["schemas"]["UserDtoPagedResult"];
+            "text/plain": components["schemas"]["UserDtoPagedResult"];
           };
         };
       };
@@ -1500,7 +1514,6 @@ export interface components {
     };
     CreateProjectDto: {
       name: string;
-      repositoryType: string;
       repositoryUrl?: string | null;
       scanFrequency: string;
     };
@@ -1618,8 +1631,7 @@ export interface components {
       /** Format: uuid */
       id: string;
       reference: string;
-      /** @enum {string} */
-      status: "new" | "inprogress" | "testing" | "resolved" | "closed";
+      status: components["schemas"]["TicketStatus"];
     };
     ForgotPasswordRequest: {
       email: string;
@@ -2144,27 +2156,16 @@ export interface components {
       history: components["schemas"]["TicketHistoryDto"][];
       /** Format: uuid */
       id: string;
-      /** @enum {string} */
-      priority: "low" | "medium" | "high" | "critical";
+      priority: components["schemas"]["TicketPriority"];
       /** Format: uuid */
       projectId: string | null;
       projectName: string | null;
       reference: string;
-      /** @enum {string} */
-      status: "new" | "inprogress" | "testing" | "resolved" | "closed";
+      status: components["schemas"]["TicketStatus"];
       title: string;
-      /** @enum {string} */
-      type:
-        | "bug"
-        | "feature"
-        | "question"
-        | "security"
-        | "performance"
-        | "maintenance";
+      type: components["schemas"]["TicketType"];
     };
     TicketDtoPagedResult: {
-      hasNextPage: boolean;
-      hasPreviousPage: boolean;
       items: components["schemas"]["TicketDto"][];
       /** Format: int32 */
       page: number;
@@ -2210,19 +2211,38 @@ export interface components {
       summary: string | null;
     };
     TicketHistoryDto: {
+      assigneeName: string | null;
       /** Format: date-time */
       createdAt: string;
       field: string;
+      fromPriority: components["schemas"]["TicketPriority"];
+      fromStatus: components["schemas"]["TicketStatus"];
+      fromType: components["schemas"]["TicketType"];
       /** Format: uuid */
       id: string;
+      kind: components["schemas"]["TicketHistoryKind"];
       newValue: string | null;
       oldValue: string | null;
+      toPriority: components["schemas"]["TicketPriority"];
+      toStatus: components["schemas"]["TicketStatus"];
+      toType: components["schemas"]["TicketType"];
       userName: string;
     };
+    /** @enum {string} */
+    TicketHistoryKind:
+      | "Created"
+      | "StatusChanged"
+      | "PriorityChanged"
+      | "TypeChanged"
+      | "Assigned"
+      | "Unassigned"
+      | "FieldChanged";
     /** @enum {string} */
     TicketPriority: "Low" | "Medium" | "High" | "Critical";
     /** @enum {string} */
     TicketSortField: "Title" | "Priority" | "Status" | "Assignee" | "Comments";
+    /** @enum {string} */
+    TicketStatus: "New" | "InProgress" | "Testing" | "Resolved" | "Closed";
     /** @enum {string} */
     TicketType:
       | "Bug"
@@ -2231,6 +2251,10 @@ export interface components {
       | "Security"
       | "Performance"
       | "Maintenance";
+    UnassignedCriticalTicketCountDto: {
+      /** Format: int32 */
+      count: number;
+    };
     UpdateMyProfileDto: {
       firstName?: string | null;
       lastName?: string | null;
@@ -2261,8 +2285,7 @@ export interface components {
       priority?: components["schemas"]["TicketPriority"];
       /** Format: uuid */
       projectId?: string | null;
-      /** @enum {string|null} */
-      status?: "new" | "inprogress" | "testing" | "resolved" | "closed" | null;
+      status?: components["schemas"]["TicketStatus"];
       title?: string | null;
       type?: components["schemas"]["TicketType"];
     };
@@ -2277,19 +2300,11 @@ export interface components {
       /** Format: int32 */
       commentCount: number;
       id: string;
-      /** @enum {string} */
-      priority: "low" | "medium" | "high" | "critical";
+      priority: components["schemas"]["TicketPriority"];
       projectName: string | null;
       reference: string;
       title: string;
-      /** @enum {string} */
-      type:
-        | "bug"
-        | "feature"
-        | "question"
-        | "security"
-        | "performance"
-        | "maintenance";
+      type: components["schemas"]["TicketType"];
     };
     UserDto: {
       /** @enum {string} */
@@ -2309,14 +2324,14 @@ export interface components {
       /** @enum {string} */
       theme: "light" | "dark";
     };
-    UserListDto: {
+    UserDtoPagedResult: {
       items: components["schemas"]["UserDto"][];
       /** Format: int32 */
       page: number;
       /** Format: int32 */
       pageSize: number;
       /** Format: int32 */
-      total: number;
+      totalCount: number;
       /** Format: int32 */
       totalPages: number;
     };

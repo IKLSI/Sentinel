@@ -164,10 +164,7 @@ export const VulnerabilitiesTab: React.FC<Props> = ({
       fields={fields}
       columns={columns}
       getRowId={(vuln) => vuln.id}
-      countKeys={{
-        singular: "tech_health.count.vulns_singular",
-        plural: "tech_health.count.vulns_plural",
-      }}
+      countKey="tech_health.count.vulns"
       action={toolbarAction}
       renderRow={(vuln, index) => (
         <VulnRow key={vuln.id} vuln={vuln} index={index} />

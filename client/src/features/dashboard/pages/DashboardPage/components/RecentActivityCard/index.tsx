@@ -88,7 +88,7 @@ const TIME_SX = {
 } as const;
 
 const TIME_VALUE_SX = {
-  fontFamily: '"Bricolage Grotesque Variable", var(--font-ui), sans-serif',
+  fontFamily: "var(--font-display)",
   fontSize: "14px",
   fontWeight: 650,
   letterSpacing: "-0.02em",

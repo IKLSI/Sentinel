@@ -1,22 +1,10 @@
+import type { Translate } from "@/contexts/I18nContext";
 import type { Runtime } from "@/domains/projects/types";
-import { type RiskPriority, RuntimeEolStatus } from "@/enums";
+import type { RiskPriority } from "@/enums";
 import { RISK_CONFIG } from "@/features/projects/pages/ProjectDetailPage/constants";
 
-export const getRuntimeDaysRemaining = (r: Runtime): number | null =>
-  r.daysRemaining ?? null;
-
-export const getRuntimeUrgency = (r: Runtime): RuntimeEolStatus =>
-  (Object.values(RuntimeEolStatus) as string[]).includes(r.eolStatus)
-    ? (r.eolStatus as RuntimeEolStatus)
-    : RuntimeEolStatus.Unknown;
-
-export const getRuntimeProgress = (r: Runtime): number => r.eolProgressPercent;
-
-export function getDaysLabel(
-  r: Runtime,
-  t: (key: string, vars?: Record<string, string | number>) => string,
-): string {
-  const days = getRuntimeDaysRemaining(r);
+export function getDaysLabel(r: Runtime, t: Translate): string {
+  const days = r.daysRemaining;
 
   if (days === null) {
     if (r.isEol === null || r.isEol === undefined)
@@ -48,13 +36,3 @@ export const vulnerabilityReferenceUrl = (vuln: {
   isCve(vuln.cveAlias)
     ? `${NVD_VULNERABILITY_URL}${encodeURIComponent(vuln.cveAlias)}`
     : `${OSV_VULNERABILITY_URL}${encodeURIComponent(vuln.cveId)}`;
-
-const PERCENT_FACTOR = 100;
-const MIN_DISPLAYED_PERCENT = 1;
-
-export const formatPercent = (value: number) => {
-  const percent = Math.round(value * PERCENT_FACTOR);
-  return percent < MIN_DISPLAYED_PERCENT && value > 0
-    ? `< ${MIN_DISPLAYED_PERCENT} %`
-    : `${percent} %`;
-};

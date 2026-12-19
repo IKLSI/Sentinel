@@ -10,7 +10,7 @@ import { StatusChip } from "@/components/ui/common/StatusChip";
 import { useT } from "@/contexts/I18nContext";
 import type { FindingTicket } from "@/domains/projects/types";
 import { type FindingKind, TicketStatus } from "@/enums";
-import { statusLabel } from "@/features/tickets/constants";
+import { statusLabel } from "@/constants/tickets";
 import { useFindingActions } from "@/features/projects/pages/ProjectDetailPage/findingActions";
 import { NO_VALUE } from "@/constants/display";
 

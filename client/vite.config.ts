@@ -1,4 +1,9 @@
-import { defineConfig, loadEnv, type Plugin } from "vite";
+import {
+  defineConfig,
+  loadEnv,
+  searchForWorkspaceRoot,
+  type Plugin,
+} from "vite";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import path from "node:path";
@@ -24,9 +29,37 @@ const preconnectToApi = (apiUrl: string | undefined): Plugin => ({
       : [],
 });
 
+const PRELOADED_FONTS = [
+  /bricolage-grotesque-latin-opsz-normal-.+\.woff2$/,
+];
+
+const preloadFonts = (): Plugin => ({
+  name: "preload-fonts",
+  transformIndexHtml: {
+    order: "post",
+    handler: (_, context) =>
+      Object.keys(context.bundle ?? {})
+        .filter((fileName) =>
+          PRELOADED_FONTS.some((pattern) => pattern.test(fileName)),
+        )
+        .map((fileName) => ({
+          tag: "link",
+          attrs: {
+            rel: "preload",
+            href: `/${fileName}`,
+            as: "font",
+            type: "font/woff2",
+            crossorigin: "",
+          },
+          injectTo: "head",
+        })),
+  },
+});
+
 export default defineConfig(({ mode }) => ({
   plugins: [
     preconnectToApi(loadEnv(mode, __dirname).VITE_API_URL),
+    preloadFonts(),
     tanstackRouter({
       target: "react",
       autoCodeSplitting: true,
@@ -56,6 +89,12 @@ export default defineConfig(({ mode }) => ({
   },
   server: {
     port: 3000,
+    fs: {
+      allow: [
+        searchForWorkspaceRoot(__dirname),
+        path.resolve(__dirname, "../server/src/API/Resources/Locales"),
+      ],
+    },
     proxy: {
       "/api": {
         target: "http://localhost:5000",

@@ -5,12 +5,14 @@ import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
-import TableRow from "@mui/material/TableRow";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import type { Ticket } from "@/domains/tickets/types";
 import { SortDirection, TicketSortField } from "@/enums";
-import { SortableTh } from "@/components/ui/common/table/SortableTh";
+import {
+  type SortableHeadColumn,
+  SortableHeadRow,
+} from "@/components/ui/common/table/SortableHeadRow";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import {
   type SkeletonCell,
@@ -42,13 +44,10 @@ interface Props {
 
 const ACTIONS_COLUMN_KEY = "actions";
 
-interface TicketColumn {
-  col: TicketSortField | typeof ACTIONS_COLUMN_KEY;
-  label: string;
-}
+type TicketColumnKey = TicketSortField | typeof ACTIONS_COLUMN_KEY;
 
-const isSortableColumn = (col: TicketColumn["col"]): col is TicketSortField =>
-  col !== ACTIONS_COLUMN_KEY;
+const isSortableColumn = (key: TicketColumnKey): key is TicketSortField =>
+  key !== ACTIONS_COLUMN_KEY;
 
 const TICKETS_COLUMN_WIDTHS = [
   "auto",
@@ -95,14 +94,39 @@ const TicketsTableComponent: React.FC<Props> = ({
   const { headerRef, bodyRef, overflowing, syncHeader } =
     useHorizontalScrollSync();
 
-  const columns: TicketColumn[] = [
-    { col: TicketSortField.Title, label: t("tickets.list.col_ticket") },
-    { col: TicketSortField.Priority, label: t("tickets.list.col_priority") },
-    { col: TicketSortField.Status, label: t("tickets.list.col_status") },
-    { col: TicketSortField.Assignee, label: t("tickets.list.col_assignee") },
-    { col: TicketSortField.Comments, label: t("tickets.list.col_comments") },
-    { col: ACTIONS_COLUMN_KEY, label: "" },
+  const columns: SortableHeadColumn<TicketColumnKey>[] = [
+    {
+      key: TicketSortField.Title,
+      label: t("tickets.list.col_ticket"),
+      sortable: true,
+    },
+    {
+      key: TicketSortField.Priority,
+      label: t("tickets.list.col_priority"),
+      sortable: true,
+    },
+    {
+      key: TicketSortField.Status,
+      label: t("tickets.list.col_status"),
+      sortable: true,
+    },
+    {
+      key: TicketSortField.Assignee,
+      label: t("tickets.list.col_assignee"),
+      sortable: true,
+    },
+    {
+      key: TicketSortField.Comments,
+      label: t("tickets.list.col_comments"),
+      align: "center",
+      sortable: true,
+    },
+    { key: ACTIONS_COLUMN_KEY, label: "" },
   ];
+
+  const handleSort = (key: TicketColumnKey) => {
+    if (isSortableColumn(key)) onToggleSort(key);
+  };
 
   if (!loading && tickets.length === 0) {
     const emptyContent = hasFiltersApplied
@@ -155,23 +179,12 @@ const TicketsTableComponent: React.FC<Props> = ({
         <Table sx={TICKETS_TABLE_SX}>
           {COL_GROUP}
           <TableHead sx={COLUMN_HEAD_SX}>
-            <TableRow>
-              {columns.map(({ col, label }) => {
-                const sortable = isSortableColumn(col);
-                return (
-                  <SortableTh
-                    key={col}
-                    align={col === TicketSortField.Comments ? "center" : "left"}
-                    sortable={sortable}
-                    active={sortable && sort.col === col}
-                    ascending={sort.dir === SortDirection.Asc}
-                    onSort={() => isSortableColumn(col) && onToggleSort(col)}
-                  >
-                    {label}
-                  </SortableTh>
-                );
-              })}
-            </TableRow>
+            <SortableHeadRow
+              columns={columns}
+              sortKey={sort.col}
+              ascending={sort.dir === SortDirection.Asc}
+              onSort={handleSort}
+            />
           </TableHead>
         </Table>
       </Box>

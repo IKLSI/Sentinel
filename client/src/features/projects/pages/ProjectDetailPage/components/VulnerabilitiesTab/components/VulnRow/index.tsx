@@ -8,8 +8,8 @@ import { NO_VALUE } from "@/constants/display";
 import { type Translate, useT } from "@/contexts/I18nContext";
 import { FindingKind } from "@/enums";
 import { SEVERITY_REASON_LABEL_KEYS } from "@/features/projects/pages/ProjectDetailPage/constants";
+import { formatPercent } from "@/formatters/number";
 import {
-  formatPercent,
   riskConfigOf,
   vulnerabilityReferenceUrl,
 } from "@/features/projects/pages/ProjectDetailPage/helpers";
