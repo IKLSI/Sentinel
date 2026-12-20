@@ -1,23 +1,21 @@
 ---
 name: create-feature
-description: Chef d'orchestre pour développer une fonctionnalité Sentinel de bout en bout (backend-first). Cadre le besoin puis enchaîne les skills back → front → tests → DoD → commit, avec un point d'arrêt après le back et après le front. Déclencher pour « développe la fonctionnalité X », « développe la gestion de X », « crée le CRUD de X », « feature complète X de bout en bout ».
+description: "Chef d'orchestre pour développer une fonctionnalité Sentinel de bout en bout (backend-first) et la valider (Definition of Done). Cadre le besoin, enchaîne backend-feature → frontend-feature → write-tests → checklist de fin, avec un point d'arrêt après le back et après le front. Déclencher pour « développe la fonctionnalité X », « crée le CRUD de X », « feature complète X de bout en bout », « valide ma feature », « DoD », « ma feature est finie »."
 ---
 
-# Create-feature — orchestrateur (backend-first)
+# Create-feature — orchestrateur et Definition of Done
 
-Ce skill **ne code rien lui-même** : il cadre, vérifie l'existant, puis délègue aux skills spécialisés. Backend = logique métier complète, frontend = affichage et collecte. Ne déclencher que les étapes nécessaires.
+Ce skill **ne code rien lui-même** : il cadre, vérifie l'existant, délègue, puis valide. Backend = logique métier complète, frontend = affichage et collecte. Ne déclencher que les étapes nécessaires ; « valide ma feature » ou « DoD » → aller directement à l'Étape 4.
 
-**Règles de tout le déroulé** : aucun commentaire dans le code ; codes et messages d'API en anglais ; tests jamais écrits d'office (Étape 3) ; une doc déjà lue dans la session n'est pas relue par le skill suivant.
+**Règles de tout le déroulé** : aucun commentaire dans le code ; codes et messages d'API en anglais ; tests jamais écrits d'office ; une doc déjà lue dans la session n'est pas relue.
 
 ## Étape 0 — Une seule fiche de cadrage
 
-D'abord **vérifier l'existant** : entités (`server/src/Domain/Entities/`), slices (`server/src/Application/{Feature}/`), domaines et écrans (`client/src/domains/`, `client/src/components/`).
-
-Puis rédiger une fiche pré-remplie avec des valeurs déduites de la demande et du gabarit ci-dessous, et la faire valider en **un ou deux `AskUserQuestion`** (chaque question : « valider » ou corriger un point).
+Vérifier l'existant : `server/src/Domain/Entities/`, `server/src/Application/{Feature}/`, `client/src/domains/`, `client/src/components/`. Puis rédiger une fiche pré-remplie (valeurs déduites de la demande et du gabarit Tickets) et la valider en **un ou deux `AskUserQuestion`**.
 
 | Rubrique | Contenu |
 | --- | --- |
-| Périmètre | opérations (lister · créer · éditer · supprimer), back seul / front seul / bout en bout |
+| Périmètre | lister · créer · éditer · supprimer ; back seul / front seul / bout en bout |
 | Données | champ → requis, longueur, format, unicité, défaut ; index ; donnée d'organisation (filtre + RLS) ou globale |
 | Suppression | définitive ou archivage, garde si référencée |
 | Relations | FK vers `Project`, `User`, `Ticket`… |
@@ -26,63 +24,61 @@ Puis rédiger une fiche pré-remplie avec des valeurs déduites de la demande et
 | Écran | zone (`App` / `Admin`), page ou onglet du détail projet, actions, états |
 | Enchaînement | s'arrêter après le back (défaut) ou enchaîner sur le front |
 
-## Gabarit — copier Tickets fichier par fichier
+## Étape 1 — Backend → skill `backend-feature`
 
-- Back : `Domain/Entities/Ticket.cs`, `Infrastructure/Data/Configurations/TicketConfiguration.cs`, `Domain/Repositories/ITicketRepository.cs` + `Infrastructure/Repositories/TicketRepository.cs`, `Application/Tickets/{Grid,GetById,Create,Update,Delete}/`, `API/Controllers/TicketsController.cs`.
-- Front : `client/src/domains/tickets/`, `client/src/routes/_authenticated/tickets/index.tsx`, `client/src/components/routes/App/Tickets/`, `client/src/components/features/Tickets/` (`TicketsTable`, `EditTicketModal`, `schemas.ts`, `hooks.ts`).
-- Layout par défaut : liste paginée serveur + création et édition en modale.
+Entités → **une seule** migration → repository si besoin → use case → route → locales en/fr → temps réel. Gates back verts. `generate:api` seulement après accord.
 
-## Étape 1 — Backend (dans cet ordre)
+**⏸ Point d'arrêt.** Annoncer en quelques lignes ce qui est livré, proposer dans le même `AskUserQuestion` (multi-sélection) les cas de test **back** au format de `write-tests`, puis **rendre la main**.
 
-Lire `docs/backend/architecture.md` avant toute modif `.cs` ; chaque skill indique les autres fichiers de `docs/backend/`.
+## Étape 2 — Frontend → skill `frontend-feature`
 
-1. `create-entity` — toutes les entités de la feature, filtre de tenant compris.
-2. `add-migration` — **une seule** migration, policy RLS pour toute table d'organisation.
-3. `create-repository` — si une requête est réutilisée ou mérite une projection dédiée.
-4. `create-use-case` — DTO + Validator + Service, notification après commit.
-5. `create-route` — action(s) dans le controller.
-6. **Locales en une passe** — `validation.*`, `errors.*` et libellés d'écran dans `server/src/API/Resources/Locales/en-US.json` **et** `fr-FR.json`.
-7. **Temps réel** — si mutation sur une ressource nouvelle → `add-realtime-resource`.
-8. **Vérifier** — `dotnet build server/Sentinel.slnx -c Release` puis `dotnet run --project server/tests/Sentinel.Tests/Sentinel.Tests.csproj`.
-9. **Contrat front** — `pnpm --prefix client generate:api` **seulement après accord** via `AskUserQuestion` : il démarre l'API, applique les migrations et lance `DataSeeder` sur la base de dev partagée.
+Domaine → page → tableau et formulaire. Une fois le domaine fait, tableau et formulaire touchent des fichiers disjoints : ils peuvent partir en **deux sous-agents en parallèle**, chacun recevant la fiche et les chemins de doc. Le back ne se parallélise pas (migration unique, `SentinelContext` partagé).
 
-**⏸ Point d'arrêt — fin du backend** (sauf si la fiche dit d'enchaîner). Annoncer en quelques lignes ce qui est livré (entité, endpoints, règles), proposer dans le même `AskUserQuestion` (multi-sélection) les cas de test **back** au format de l'Étape 3, puis **rendre la main**.
+**⏸ Point d'arrêt.** Annoncer ce qui est visible à l'écran, proposer les cas de test **front** restants, **rendre la main**.
 
-## Étape 2 — Frontend (dans cet ordre)
+## Étape 3 — Tests, sur validation uniquement → skill `write-tests`
 
-Lire `docs/frontend/architecture.md` et `docs/frontend/ui.md`, ouvrir `/style-guide` avant toute modif `.tsx`.
+Les cas déjà proposés aux points d'arrêt ne sont pas reproposés. N'écrire que les cas cochés.
 
-1. `create-domain` — types, query keys, queries, mutations, mapping temps réel.
-2. `create-page` — route TanStack + composant-page + états.
-3. `create-table` — si la feature liste des enregistrements.
-4. `create-form` — si création ou édition.
-5. **Vérifier** — `pnpm --prefix client check && pnpm --prefix client lint:dead` puis `pnpm --prefix client build && pnpm --prefix client test`.
+## Étape 4 — Definition of Done
 
-Tableau et formulaire touchent des fichiers disjoints : une fois `create-domain` fait, ils peuvent partir en **deux sous-agents en parallèle**, chacun recevant la fiche de cadrage et les chemins de doc de son skill. Le back ne se parallélise pas (migration unique, `SentinelContext` partagé).
+Ne garder que les sections concernées, puis rendre deux listes : **Vérifié par Claude** (case cochée avec le fichier ou la commande qui la prouve) et **À tester dans l'app** (regroupé par écran pour un seul passage).
 
-**⏸ Point d'arrêt — fin du front.** Annoncer ce qui est visible à l'écran, proposer les cas de test **front** restants, **rendre la main** sans écrire de test.
+**Données et multi-tenant**
+- [ ] Toute table d'organisation a son filtre dans `SentinelContext.ApplyTenantQueryFilters` **et** sa policy RLS `ENABLE` + `FORCE`
+- [ ] Organisation lue via `ITenantContext`, jamais depuis le corps de la requête
+- [ ] Migration relue (`Up` et `Down`), aucune migration appliquée rééditée, snapshot sans dérive
+- [ ] Aucun type cible ou argument de job Hangfire renommé ou déplacé
 
-## Étape 3 — Tests, sur validation uniquement
+**Backend**
+- [ ] Aucun seuil, poids ou statut recopié côté front
+- [ ] Controller sans logique, `[FromServices]` par action, `AuthorizeRoles` quand l'action est réservée
+- [ ] Chaque code `validation.*` / `errors.*` dans `en-US.json` **et** `fr-FR.json`
+- [ ] Aucun SDK externe ni `HttpClient` dans `Application` ; `README.md` à jour si la config a changé
 
-Les cas déjà proposés aux points d'arrêt ne sont pas reproposés.
+**Temps réel**
+- [ ] Chaque mutation diffuse un `RealtimeEvent` après commit
+- [ ] Ressource nouvelle : `contract.gen.ts` régénéré et committé, `case` dans `resolveInvalidatedKeys`, `DashboardInvalidatingNotifier` aligné
+- [ ] Modifié dans un onglet → visible dans un second onglet sans recharger
 
-1. Proposer une ligne par cas, avec niveau et raison en trois mots :
+**Écran**
+- [ ] Conforme à `/style-guide`, MUI et thème uniquement, vérifié en thème clair **et** sombre
+- [ ] États chargement, vide (distinct si filtres), erreur ; succès et échecs annoncés par snackbar, erreur traduite depuis le code d'API
+- [ ] Soumission désactivée pendant l'envoi, un seul appel sur double clic ; modale rouverte = formulaire réinitialisé
+- [ ] Libellés en anglais et en français, aucune chaîne en dur ; texte long, liste vide, 1000 lignes : rien ne déborde
+- [ ] Action réservée Admin masquée pour un Developer **et** refusée par le back
 
-```
-- [unitaire]     Le validator refuse un titre de plus de 500 caractères — règle métier
-- [intégration]  La RLS masque la ligne d'une autre organisation — isolation tenant
-- [frontend]     Le tableau masque Supprimer pour un Developer — droit UI
-```
+**Code et gates**
+- [ ] Aucun commentaire ; exports nommés ; types dans `types.ts`, constantes dans `constants.ts` ; aucun `*.gen.ts` édité à la main
+- [ ] Gates verts, sortie montrée :
+  - `dotnet build server/Sentinel.slnx -c Release`
+  - `dotnet run --project server/tests/Sentinel.Tests/Sentinel.Tests.csproj` (tests d'intégration skippés en local à signaler)
+  - `pnpm --prefix client check && pnpm --prefix client lint:dead`
+  - `pnpm --prefix client build && pnpm --prefix client test`
 
-2. Soumettre la liste via `AskUserQuestion` (multi-sélection).
-3. **N'écrire que les cas cochés**, via `write-backend-tests` et `write-frontend-tests`. Aucun test bonus.
+## Étape 5 — Commit
 
-Critères : `docs/testing/backend.md` et `docs/testing/frontend.md` (logique → unitaire ; RLS, SQL réel → intégration ; pass-through → rien).
-
-## Étape 4 — Clôture
-
-1. `feature-dod` — dérouler la checklist, gates verts.
-2. `commit` — commits gitmoji français groupés par contexte logique ; **aucun push sans demande explicite**.
+Commits gitmoji en français groupés par contexte logique (skill `FTEL:git:commit`). L'utilisateur travaille sur `main` dans ce projet ; **aucun push sans demande explicite**.
 
 ## Principe
 

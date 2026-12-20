@@ -29,4 +29,4 @@ Référence à copier : `server/src/Application/Scanning/Parsers/ElixirManifestP
 
 ## Étape suivante
 
-Proposer, sans les écrire, les cas `[unitaire]` à ajouter dans `server/tests/Sentinel.Tests/Services/ManifestParserServiceTests.cs` (reconnaissance du fichier, versions, directness, contenu malformé) → `write-backend-tests`.
+Proposer, sans les écrire, les cas `[unitaire]` à ajouter dans `server/tests/Sentinel.Tests/Services/ManifestParserServiceTests.cs` (reconnaissance du fichier, versions, directness, contenu malformé) → `write-tests`.

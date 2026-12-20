@@ -39,7 +39,7 @@ Trois couches, chargées seulement quand c'est utile : ce fichier (toujours char
 | Écrire un `*.test.ts(x)` | `docs/testing/frontend.md` |
 | Déploiement, variables d'environnement | `README.md` §"Configuration" |
 
-**Skills** : `create-feature` orchestre une fonctionnalité de bout en bout. Back : `create-entity`, `add-migration`, `create-repository`, `create-use-case`, `create-route`. Front : `create-domain`, `create-page`, `create-form`, `create-table`. Tests : `write-backend-tests`, `write-frontend-tests`. Fin : `feature-dod`, `commit`. Sentinel : `add-manifest-parser`, `add-realtime-resource`.
+**Skills** : `create-feature` orchestre une fonctionnalité de bout en bout et porte la Definition of Done. `backend-feature` (entité, migration, repository, use case, route, temps réel), `frontend-feature` (domaine, page, tableau, formulaire), `write-tests` (cas proposés puis écrits), `add-manifest-parser` (nouveau format au scan).
 
 # Commandes
 
@@ -92,7 +92,7 @@ Aucun commentaire dans le code : ni ligne, ni bloc, ni `///` XML doc, ni JSDoc/T
 
 ## Branches
 
-L'utilisateur travaille directement sur `main` dans ce projet. Commits Gitmoji en français (skill `commit`). Aucun push sans demande explicite.
+L'utilisateur travaille directement sur `main` dans ce projet. Commits Gitmoji en français (skill `FTEL:git:commit`). Aucun push sans demande explicite.
 
 # Pièges connus
 
