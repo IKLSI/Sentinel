@@ -32,7 +32,8 @@ public class ApiKeyRepository(SentinelContext context)
         {
             ApiKeySortField.Name => query.OrderBy(k => k.Name, descending),
             ApiKeySortField.Prefix => query.OrderBy(k => k.Prefix, descending),
-            ApiKeySortField.CreatedBy => query.OrderBy(k => k.CreatedBy.FullName, descending),
+            ApiKeySortField.CreatedBy => query.OrderBy(k => k.CreatedBy.FirstName, descending)
+                .ThenBy(k => k.CreatedBy.LastName, descending),
             ApiKeySortField.Expires => query.OrderBy(k => k.ExpiresAt == null)
                 .ThenBy(k => k.ExpiresAt, descending),
             ApiKeySortField.LastUsed => query.OrderBy(k => k.LastUsedAt, descending),

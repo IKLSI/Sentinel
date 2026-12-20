@@ -13,7 +13,7 @@ public class ApiKeyDto
         ExpiresAt = apiKey.ExpiresAt,
         LastUsedAt = apiKey.LastUsedAt,
         CreatedAt = apiKey.CreatedAt,
-        CreatedByName = apiKey.CreatedBy.FullName
+        CreatedByName = PersonName.Format(apiKey.CreatedBy.FirstName, apiKey.CreatedBy.LastName) ?? string.Empty
     };
 
     public Guid Id { get; set; }
