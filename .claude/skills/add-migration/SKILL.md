@@ -1,13 +1,33 @@
 ---
 name: add-migration
-description: Create an EF Core migration in Sentinel. Use when the schema or entity configuration changes.
+description: "Créer une migration EF Core dans Sentinel (colonne, table, index, policy RLS). Déclencher pour « crée une migration », « ajoute une colonne à X », « modifie le schéma », « la table X doit avoir… »."
 ---
 
-1. Prerequisite: `dotnet ef` is not installed on this machine. Check `dotnet ef --version`; if absent, ask the user before installing it (`dotnet tool install --global dotnet-ef`).
-2. `ConnectionStrings__DefaultConnection` must be set in the environment, otherwise EF falls back to `localhost` while the dev database is remote. Never print its value.
-3. Generate from the repository root:
-   `dotnet ef migrations add <Name> --project server/src/Infrastructure --startup-project server/src/API`
-4. Read the generated migration and the updated model snapshot in `server/src/Infrastructure/Migrations/`. Check there is no unrelated drift.
-5. Never edit a migration already applied; add a new one.
-6. Never rename or change the namespace of a type targeted by Hangfire jobs (names are persisted).
-7. `dotnet build server/Sentinel.slnx -c Release`, then the backend tests. Migrations are applied at API startup, so do not start the API without telling the user (shared dev database).
+# Ajouter une migration EF Core
+
+Contexte : lire `docs/backend/migrations.md` (commande, règles) et `docs/backend/multi-tenant.md` §2 « Row Level Security PostgreSQL » si une table d'organisation est créée.
+
+Périmètre : **génération et relecture de la migration**. L'entité et sa configuration existent déjà (`create-entity`).
+
+## Étapes
+
+1. **Prérequis** : `dotnet ef --version`. Absent → demander via `AskUserQuestion` avant `dotnet tool install --global dotnet-ef`.
+2. **Connexion** : `ConnectionStrings__DefaultConnection` doit être défini, sinon EF retombe sur `localhost` alors que la base de dev est distante. Ne jamais afficher sa valeur.
+3. **Générer**, une seule migration pour toute la feature, depuis la racine :
+   ```bash
+   dotnet ef migrations add <NomExplicite> --project server/src/Infrastructure --startup-project server/src/API
+   ```
+4. **Nouvelle table d'organisation** : ajouter dans `Up()` l'activation RLS et la policy `tenant_isolation`, en copiant `server/src/Infrastructure/Migrations/20261218094345_AddUserSessions.cs` (constantes `TenantTable` / `TenantPolicy`, `ENABLE` + `FORCE ROW LEVEL SECURITY`), et leur retrait dans `Down()`.
+5. **Relire** `server/src/Infrastructure/Migrations/{timestamp}_{Nom}.cs` (`Up()` **et** `Down()`) et `SentinelContextModelSnapshot.cs` : aucune dérive sans rapport avec la feature.
+6. **Vérifier** : `dotnet build server/Sentinel.slnx -c Release` puis `dotnet run --project server/tests/Sentinel.Tests/Sentinel.Tests.csproj`.
+
+## Règles
+
+- Ne jamais rééditer une migration déjà appliquée : en ajouter une nouvelle.
+- Les migrations s'appliquent au démarrage de l'API, `DataSeeder` tourne en Development : **ne pas démarrer l'API sans prévenir** (base de dev partagée).
+- Ne jamais renommer un type cible ou argument de job Hangfire.
+- Les tests d'intégration RLS (`server/tests/Sentinel.Tests/Integration/TenantIsolationTests.cs`) se proposent, ils ne s'écrivent pas d'office → `create-feature` Étape 3.
+
+## Étape suivante
+
+Requête réutilisée → `create-repository`, sinon → `create-use-case`.
