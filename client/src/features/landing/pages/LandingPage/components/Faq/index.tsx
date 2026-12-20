@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import {
   FAQ_ITEM_IDS,

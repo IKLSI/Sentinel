@@ -1,17 +1,17 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
-import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
+import type React from "react";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
+import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { useI18n } from "@/contexts/I18nContext";
 import { ChartCardSkeleton } from "@/features/dashboard/pages/DashboardPage/components/ChartCardSkeleton";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
-import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
 import {
   DASHBOARD_BOTTOM_ROW_SX,
   DASHBOARD_LAYOUT_SX,
   DASHBOARD_TOP_ROW_SX,
 } from "@/features/dashboard/pages/DashboardPage/constants";
+import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
 
 const TILES = ["critical", "high", "eol", "major"];
 

@@ -1,12 +1,12 @@
-import type React from "react";
+import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
-import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
+import type React from "react";
 import { TonePill } from "@/components/ui/common/TonePill";
 import { VersionChange } from "@/components/ui/common/VersionChange";
-import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
-import { ecosystemLabel } from "@/constants/ecosystems";
 import { NO_VALUE } from "@/constants/display";
+import { ecosystemLabel } from "@/constants/ecosystems";
+import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
 import { useT } from "@/contexts/I18nContext";
 import type { TicketFinding } from "@/domains/tickets/types";
 import { DEPENDENCY_TYPE_PROD } from "@/features/projects/pages/ProjectDetailPage/filters";

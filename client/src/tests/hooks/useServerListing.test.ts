@@ -3,9 +3,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { SortDirection, TicketSortField } from "@/enums";
 import {
-  TICKETS_DEFAULT_SORT,
   initialTicketsListParams,
   queryFromCriterion,
+  TICKETS_DEFAULT_SORT,
 } from "@/features/tickets/pages/TicketsPage/filterParams";
 import { useServerListing } from "@/hooks/useServerListing";
 

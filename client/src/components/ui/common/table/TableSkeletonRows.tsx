@@ -1,8 +1,8 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
+import type React from "react";
 import {
   chipWidthAt,
   skeletonRowIds,

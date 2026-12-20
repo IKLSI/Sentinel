@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
 import { EASE_OUT_EXPO, pageItemIn, REDUCED_MOTION } from "@/styles/keyframes";
 
 const STAGGER_STEP = 0.07;

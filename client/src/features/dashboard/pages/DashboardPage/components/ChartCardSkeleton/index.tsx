@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
+import type React from "react";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
 import { RESPONSIVE_CHART_MIN_HEIGHT } from "@/features/dashboard/pages/DashboardPage/constants";
 import { skeletonPulse } from "@/styles/keyframes";

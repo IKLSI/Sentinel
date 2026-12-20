@@ -1,24 +1,24 @@
-import type React from "react";
-import { useDeferredValue, useMemo, useState } from "react";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
-import { useT } from "@/contexts/I18nContext";
+import type React from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
+import { SearchInput } from "@/components/ui/forms/SearchInput";
+import { useT } from "@/contexts/I18nContext";
 import { useAvailableReposQuery } from "@/domains/projects/queries";
 import { ScanFrequency } from "@/enums";
-import { SearchInput } from "@/components/ui/forms/SearchInput";
-import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
 import { RepoList } from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal/components/RepoList";
-import {
-  useImportRepos,
-  useRepoSelection,
-} from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal/hooks";
 import {
   emptyRepoListSubtitle,
   emptyRepoListTitle,
   importButtonLabel,
 } from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal/helpers";
+import {
+  useImportRepos,
+  useRepoSelection,
+} from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal/hooks";
 
 const sectionLabelSx = {
   typography: "label",

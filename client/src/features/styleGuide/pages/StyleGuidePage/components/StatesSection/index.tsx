@@ -1,6 +1,6 @@
-import type React from "react";
-import Box from "@mui/material/Box";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
+import Box from "@mui/material/Box";
+import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import { Specimen } from "@/features/styleGuide/pages/StyleGuidePage/components/Specimen";

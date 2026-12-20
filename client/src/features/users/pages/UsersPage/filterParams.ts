@@ -1,13 +1,13 @@
+import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
+import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import { createFilterSearchParams } from "@/components/ui/forms/FilterBuilder/searchParams";
 import type {
   FilterBuilderLabels,
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
-import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
-import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
+import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
 import type { Translate } from "@/contexts/I18nContext";
 import type { UserCriteriaFilters } from "@/domains/users/types";
-import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
 import { UserAccessStatus } from "@/enums";
 
 const USER_FILTER_FIELDS = {

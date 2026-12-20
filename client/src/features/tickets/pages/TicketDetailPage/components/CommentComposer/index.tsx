@@ -1,11 +1,11 @@
-import type React from "react";
-import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
-import { useT } from "@/contexts/I18nContext";
-import { CommentEditor } from "@/components/ui/forms/CommentEditor";
+import type React from "react";
+import { useEffect, useRef } from "react";
 import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
+import { CommentEditor } from "@/components/ui/forms/CommentEditor";
+import { useT } from "@/contexts/I18nContext";
 import { AttachmentButton } from "@/features/tickets/pages/TicketDetailPage/components/CommentComposer/components/AttachmentButton";
 import {
   buildCommentContent,

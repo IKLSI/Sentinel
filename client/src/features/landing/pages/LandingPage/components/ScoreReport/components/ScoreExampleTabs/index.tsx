@@ -1,7 +1,7 @@
-import type React from "react";
-import { useRef } from "react";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
+import type React from "react";
+import { useRef } from "react";
 import { useT } from "@/contexts/I18nContext";
 import type { ScoringExample } from "@/domains/publicScan/types";
 import { landingGradeColorOf } from "@/features/landing/helpers";

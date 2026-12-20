@@ -1,5 +1,4 @@
 import { ROUTES_API } from "@/configs/api-routes.gen";
-import { useMutationWrapper, usePostMutation } from "@/domains/helpers";
 import type {
   ApiMessageResponse,
   AuthUser,
@@ -11,6 +10,7 @@ import type {
   ResetPasswordRequest,
   VerifyEmailRequest,
 } from "@/domains/auth/types";
+import { useMutationWrapper, usePostMutation } from "@/domains/helpers";
 
 export const useLoginMutation = () =>
   usePostMutation<LoginResponse, LoginResponse, { data: LoginRequest }>(

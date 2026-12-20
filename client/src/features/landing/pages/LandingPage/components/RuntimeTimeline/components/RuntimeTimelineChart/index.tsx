@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useI18n } from "@/contexts/I18nContext";
 import type { RuntimeLifecycles } from "@/domains/publicScan/types";
 import { RUNTIME_STATUSES } from "@/features/landing/constants";

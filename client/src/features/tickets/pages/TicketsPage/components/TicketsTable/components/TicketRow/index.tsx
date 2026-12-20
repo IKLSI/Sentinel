@@ -1,24 +1,24 @@
-import React from "react";
+import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
+import EditOutlined from "@mui/icons-material/EditOutlined";
 import Box from "@mui/material/Box";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
-import EditOutlined from "@mui/icons-material/EditOutlined";
-import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
+import React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
-import { useT } from "@/contexts/I18nContext";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
-import type { Ticket } from "@/domains/tickets/types";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
+import { useT } from "@/contexts/I18nContext";
+import type { Ticket } from "@/domains/tickets/types";
 import { TicketPriorityPill } from "@/features/tickets/components/TicketPriorityPill";
 import { TicketStatusPill } from "@/features/tickets/components/TicketStatusPill";
 import {
   typeIconOf,
   typeTileSx,
 } from "@/features/tickets/pages/TicketsPage/helpers";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 const ASSIGNEE_SX = {
   display: "flex",

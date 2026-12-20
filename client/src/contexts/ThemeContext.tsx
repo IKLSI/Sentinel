@@ -1,19 +1,19 @@
+import { CssBaseline, ThemeProvider as MuiThemeProvider } from "@mui/material";
 import type React from "react";
 import {
   createContext,
-  useContext,
-  useState,
-  useEffect,
   useCallback,
+  useContext,
+  useEffect,
   useMemo,
+  useState,
 } from "react";
-import { ThemeProvider as MuiThemeProvider, CssBaseline } from "@mui/material";
 import { darkTheme, lightTheme } from "@/configs/themes";
-import { useUpdatePreferencesMutation } from "@/domains/users/mutations";
-import { useAuth } from "@/hooks/useAuth";
-import { Theme } from "@/enums";
 import { STORAGE_KEYS } from "@/constants/storage";
+import { useUpdatePreferencesMutation } from "@/domains/users/mutations";
+import { Theme } from "@/enums";
 import { readStoredValue, writeStorage } from "@/helpers/storage";
+import { useAuth } from "@/hooks/useAuth";
 
 interface ThemeContextValue {
   theme: Theme;

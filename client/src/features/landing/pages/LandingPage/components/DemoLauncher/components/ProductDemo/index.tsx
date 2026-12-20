@@ -1,6 +1,6 @@
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useState } from "react";
-import Box from "@mui/material/Box";
 import { useT } from "@/contexts/I18nContext";
 import {
   DEMO_CANVAS_HEIGHT,
@@ -12,8 +12,8 @@ import {
   createDemoRouter,
   type DemoRouter,
 } from "@/features/landing/demo/router";
-import { DemoCanvas } from "@/features/landing/pages/LandingPage/components/DemoLauncher/components/ProductDemo/components/DemoCanvas";
 import { DemoFullscreenButton } from "@/features/landing/pages/LandingPage/components/DemoLauncher/components/DemoFullscreenButton";
+import { DemoCanvas } from "@/features/landing/pages/LandingPage/components/DemoLauncher/components/ProductDemo/components/DemoCanvas";
 import { DemoFullscreen } from "@/features/landing/pages/LandingPage/components/DemoLauncher/components/ProductDemo/components/DemoFullscreen";
 import { DemoScope } from "@/features/landing/pages/LandingPage/components/DemoLauncher/components/ProductDemo/components/DemoScope";
 

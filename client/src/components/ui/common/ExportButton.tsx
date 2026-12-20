@@ -1,8 +1,8 @@
-import type React from "react";
+import FileDownloadOutlined from "@mui/icons-material/FileDownloadOutlined";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
-import FileDownloadOutlined from "@mui/icons-material/FileDownloadOutlined";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
 
 interface Props {
   onClick: () => void;

@@ -1,9 +1,9 @@
-import type React from "react";
-import { Link } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
+import { Link } from "@tanstack/react-router";
+import type React from "react";
+import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
-import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { NAV_LINKS } from "@/features/landing/constants";
 import { LanguageToggle } from "@/features/landing/pages/LandingPage/components/LandingNav/components/LanguageToggle";
 import {

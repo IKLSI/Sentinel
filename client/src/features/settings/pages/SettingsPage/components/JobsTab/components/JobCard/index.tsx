@@ -1,20 +1,20 @@
-import type React from "react";
+import CheckCircleOutlineRounded from "@mui/icons-material/CheckCircleOutlineRounded";
+import ErrorOutlineRounded from "@mui/icons-material/ErrorOutlineRounded";
+import PlayArrowOutlined from "@mui/icons-material/PlayArrowOutlined";
+import ScheduleRounded from "@mui/icons-material/ScheduleRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
-import PlayArrowOutlined from "@mui/icons-material/PlayArrowOutlined";
-import CheckCircleOutlineRounded from "@mui/icons-material/CheckCircleOutlineRounded";
-import ErrorOutlineRounded from "@mui/icons-material/ErrorOutlineRounded";
-import ScheduleRounded from "@mui/icons-material/ScheduleRounded";
+import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { type Translate, useI18n } from "@/contexts/I18nContext";
 import type { RecurringJobStatus } from "@/domains/jobs/types";
 import { JobState } from "@/enums";
-import { formatDateTime } from "@/formatters/date";
 import {
   JOB_CARD_SX,
   JOB_LAST_RUN_SX,
 } from "@/features/settings/pages/SettingsPage/constants";
+import { formatDateTime } from "@/formatters/date";
 
 const TITLE_SX = {
   typography: "displayTitle",

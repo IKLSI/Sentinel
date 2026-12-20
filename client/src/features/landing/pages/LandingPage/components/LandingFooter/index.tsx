@@ -1,6 +1,7 @@
-import type React from "react";
-import { Link } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
+import { Link } from "@tanstack/react-router";
+import type React from "react";
+import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import {
@@ -8,7 +9,6 @@ import {
   LANDING_SECTION_IDS,
   LANDING_WRAP_SX,
 } from "@/features/landing/constants";
-import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { FooterColumn } from "@/features/landing/pages/LandingPage/components/LandingFooter/components/FooterColumn";
 
 const linkSx = {

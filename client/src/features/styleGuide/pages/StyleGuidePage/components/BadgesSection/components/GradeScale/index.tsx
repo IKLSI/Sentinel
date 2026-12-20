@@ -1,7 +1,7 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { GradeRing } from "@/components/ui/common/GradeRing";
-import { NO_GRADE_TONE, gradeToneOf } from "@/constants/grades";
+import { gradeToneOf, NO_GRADE_TONE } from "@/constants/grades";
 import { useT } from "@/contexts/I18nContext";
 import { HealthGrade } from "@/enums";
 import {

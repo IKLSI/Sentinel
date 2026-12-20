@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
+  activityTimeLabel,
   arcPath,
   formatDelta,
-  activityTimeLabel,
 } from "@/features/dashboard/pages/DashboardPage/helpers";
-import { pluralKey } from "@/helpers/plural";
 import { nextActionLabel } from "@/helpers/nextAction";
+import { pluralKey } from "@/helpers/plural";
 
 const EMPTY_ACTION = {
   target: null,

@@ -1,24 +1,24 @@
+import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
+import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import type {
   FilterBuilderLabels,
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
-import type { ProjectOption } from "@/domains/projects/types";
-import type { UserOption } from "@/domains/users/types";
 import {
   PRIORITY_LABEL_KEYS,
+  STATUS_LABEL_KEYS,
   TICKET_PRIORITIES,
   TICKET_STATUSES,
   TICKET_TYPES,
   TYPE_LABEL_KEYS,
-  STATUS_LABEL_KEYS,
 } from "@/constants/tickets";
+import type { Translate } from "@/contexts/I18nContext";
+import type { ProjectOption } from "@/domains/projects/types";
+import type { UserOption } from "@/domains/users/types";
 import {
   TICKET_FILTER_FIELDS,
   UNSET_FILTER_VALUE,
 } from "@/features/tickets/pages/TicketsPage/filterParams";
-import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
-import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
-import type { Translate } from "@/contexts/I18nContext";
 
 export const buildTicketFilterFields = (
   t: Translate,

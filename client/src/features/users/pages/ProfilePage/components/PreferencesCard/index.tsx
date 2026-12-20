@@ -1,17 +1,17 @@
-import type React from "react";
-import Box from "@mui/material/Box";
 import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
 import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import TranslateOutlined from "@mui/icons-material/TranslateOutlined";
-import { useAuth } from "@/hooks/useAuth";
+import Box from "@mui/material/Box";
+import type React from "react";
+import { Card } from "@/components/ui/common/Card";
+import { useI18n, useT } from "@/contexts/I18nContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useUpdatePreferencesMutation } from "@/domains/users/mutations";
-import { useT, useI18n } from "@/contexts/I18nContext";
 import { Language, Theme } from "@/enums";
-import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
-import { Card } from "@/components/ui/common/Card";
 import { LanguageFlag } from "@/features/users/pages/ProfilePage/components/PreferencesCard/components/LanguageFlag";
 import { PreviewOptionCard } from "@/features/users/pages/ProfilePage/components/PreferencesCard/components/PreviewOptionCard";
+import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { useAuth } from "@/hooks/useAuth";
 
 const LANGUAGE_OPTIONS = [
   {

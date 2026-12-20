@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 
 const LIST_TOOLBAR_CONTROL_HEIGHT = "34px";
 

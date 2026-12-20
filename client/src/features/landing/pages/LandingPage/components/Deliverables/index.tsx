@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useI18n } from "@/contexts/I18nContext";
 import { DeliverableAlertPreview } from "@/features/landing/pages/LandingPage/components/Deliverables/components/DeliverableAlertPreview";
 import { DeliverableCard } from "@/features/landing/pages/LandingPage/components/Deliverables/components/DeliverableCard";

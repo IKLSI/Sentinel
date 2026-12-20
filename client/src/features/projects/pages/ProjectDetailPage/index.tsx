@@ -1,30 +1,29 @@
-import type React from "react";
-import { useMemo, useTransition } from "react";
-import { getRouteApi } from "@tanstack/react-router";
-import Box from "@mui/material/Box";
-import { PageContainer } from "@/components/layout/PageContainer";
-import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import GppBadOutlined from "@mui/icons-material/GppBadOutlined";
+import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import RocketLaunchOutlined from "@mui/icons-material/RocketLaunchOutlined";
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
+import Box from "@mui/material/Box";
+import { getRouteApi } from "@tanstack/react-router";
+import type React from "react";
+import { useMemo, useTransition } from "react";
+import { PageContainer } from "@/components/layout/PageContainer";
 import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState";
-import { useT } from "@/contexts/I18nContext";
+import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
 import { ROUTES } from "@/constants/routes";
+import { useT } from "@/contexts/I18nContext";
 import { useProjectOverviewQuery } from "@/domains/projects/queries";
-
-import { toVulnerabilityRows } from "@/features/projects/pages/ProjectDetailPage/filters";
-import { FindingActionsProvider } from "@/features/projects/pages/ProjectDetailPage/findingActions";
+import { DeploymentsTab } from "@/features/deployments/components/DeploymentsTab";
+import { ProjectActions } from "@/features/projects/pages/ProjectDetailPage/components/ProjectActions";
+import { ProjectDependencies } from "@/features/projects/pages/ProjectDetailPage/components/ProjectDependencies";
 import { ProjectDetailSkeleton } from "@/features/projects/pages/ProjectDetailPage/components/ProjectDetailSkeleton";
 import { ProjectHeaderCard } from "@/features/projects/pages/ProjectDetailPage/components/ProjectHeaderCard";
-import { ProjectActions } from "@/features/projects/pages/ProjectDetailPage/components/ProjectActions";
 import { RemediateAllAction } from "@/features/projects/pages/ProjectDetailPage/components/RemediateAllAction";
-import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
-import { VulnerabilitiesTab } from "@/features/projects/pages/ProjectDetailPage/components/VulnerabilitiesTab";
-import { ProjectDependencies } from "@/features/projects/pages/ProjectDetailPage/components/ProjectDependencies";
 import { RuntimesTab } from "@/features/projects/pages/ProjectDetailPage/components/RuntimesTab";
-import { ProjectTab } from "@/features/projects/pages/ProjectDetailPage/searchParams";
+import { VulnerabilitiesTab } from "@/features/projects/pages/ProjectDetailPage/components/VulnerabilitiesTab";
+import { toVulnerabilityRows } from "@/features/projects/pages/ProjectDetailPage/filters";
+import { FindingActionsProvider } from "@/features/projects/pages/ProjectDetailPage/findingActions";
 import { useRescanProject } from "@/features/projects/pages/ProjectDetailPage/hooks";
-import { DeploymentsTab } from "@/features/deployments/components/DeploymentsTab";
+import { ProjectTab } from "@/features/projects/pages/ProjectDetailPage/searchParams";
 
 const routeApi = getRouteApi("/_authenticated/projects/$id");
 

@@ -1,6 +1,6 @@
+import Box from "@mui/material/Box";
 import type React from "react";
 import type { ReactNode } from "react";
-import Box from "@mui/material/Box";
 
 interface Props {
   emptyLabel: string;

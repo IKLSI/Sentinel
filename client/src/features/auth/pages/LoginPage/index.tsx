@@ -1,10 +1,10 @@
-import type React from "react";
-import { useState, useId } from "react";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
-import { useT } from "@/contexts/I18nContext";
+import type React from "react";
+import { useId, useState } from "react";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
+import { useT } from "@/contexts/I18nContext";
 import { AuthFormHeader } from "@/features/auth/components/AuthFormHeader";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
 import { AuthShowcase } from "@/features/auth/components/AuthShowcase";
@@ -12,8 +12,8 @@ import { AuthSubmitButton } from "@/features/auth/components/AuthSubmitButton";
 import { ForgotPasswordModal } from "@/features/auth/pages/LoginPage/components/ForgotPasswordModal";
 import { RegisterModal } from "@/features/auth/pages/LoginPage/components/RegisterModal";
 import { useLoginForm } from "@/features/auth/pages/LoginPage/hooks";
-import { LegalLinks } from "@/features/legal/components/LegalLinks";
 import { AUTH_FORM_SX, riseInSx } from "@/features/auth/styles";
+import { LegalLinks } from "@/features/legal/components/LegalLinks";
 import { tint } from "@/helpers/tint";
 
 const ICON_PROPS = {

@@ -1,5 +1,5 @@
-import type { components } from "@/types/api.gen";
 import type { ApiKeySortField, SortDirection } from "@/enums";
+import type { components } from "@/types/api.gen";
 
 export type ApiKey = components["schemas"]["ApiKeyDto"];
 

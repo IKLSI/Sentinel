@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { IntegrationsCard } from "@/features/settings/pages/OrganisationPage/components/IntegrationsCard";
 import { OrganizationIdentityCard } from "@/features/settings/pages/OrganisationPage/components/OrganizationIdentityCard";

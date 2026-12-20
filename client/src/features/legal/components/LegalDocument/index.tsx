@@ -1,7 +1,7 @@
-import type React from "react";
-import { useCallback, useMemo } from "react";
 import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
+import type React from "react";
+import { useCallback, useMemo } from "react";
 import { useT } from "@/contexts/I18nContext";
 import { BackToTopButton } from "@/features/legal/components/LegalDocument/components/BackToTopButton";
 import { LegalContactCard } from "@/features/legal/components/LegalDocument/components/LegalContactCard";

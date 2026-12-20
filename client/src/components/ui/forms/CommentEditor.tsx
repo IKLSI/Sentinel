@@ -1,7 +1,7 @@
-import type React from "react";
-import { useRef } from "react";
 import Box from "@mui/material/Box";
 import InputBase from "@mui/material/InputBase";
+import type React from "react";
+import { useRef } from "react";
 import {
   AttachmentChip,
   type CommentAttachment,

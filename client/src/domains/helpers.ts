@@ -1,15 +1,14 @@
-import type { AxiosRequestConfig } from "axios";
 import {
-  queryOptions,
-  useMutation,
-  useQuery,
   type QueryKey,
+  queryOptions,
   type UseMutationResult,
   type UseQueryResult,
+  useMutation,
+  useQuery,
 } from "@tanstack/react-query";
+import type { AxiosRequestConfig } from "axios";
 import apiClient from "@/configs/apiClient";
 import { queryClient } from "@/configs/queryClient";
-import { buildUrl, type UrlParams } from "@/helpers/url";
 import type {
   FilterPaginationAndSortType,
   HttpMethod,
@@ -17,6 +16,7 @@ import type {
   MutationWrapperOptions,
   QueryWrapperOptions,
 } from "@/domains/types";
+import { buildUrl, type UrlParams } from "@/helpers/url";
 
 async function apiRequest<TResponse>(
   method: HttpMethod,

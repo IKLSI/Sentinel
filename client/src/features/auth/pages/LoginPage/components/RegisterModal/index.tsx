@@ -1,25 +1,25 @@
-import type React from "react";
-import { useId } from "react";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import type React from "react";
+import { useId } from "react";
+import { useForm } from "react-hook-form";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
 import { ROUTES } from "@/constants/routes";
-import { AuthModalSuccess } from "@/features/auth/components/AuthSuccessPanel";
+import { useT } from "@/contexts/I18nContext";
 import {
   useRegisterMutation,
   useResendVerificationMutation,
 } from "@/domains/auth/mutations";
-import { useToast } from "@/hooks/useToast";
-import { useT } from "@/contexts/I18nContext";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { AuthModalSuccess } from "@/features/auth/components/AuthSuccessPanel";
 import {
-  registerSchema,
   type RegisterFormValues,
+  registerSchema,
 } from "@/features/auth/schemas";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useToast } from "@/hooks/useToast";
 
 interface RegisterModalProps {
   onClose: () => void;

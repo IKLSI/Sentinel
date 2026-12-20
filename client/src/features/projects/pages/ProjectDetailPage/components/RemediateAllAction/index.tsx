@@ -1,15 +1,15 @@
-import type React from "react";
-import { useEffect, useRef } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
+import type React from "react";
+import { useEffect, useRef } from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
 import { useStartRemediationMutation } from "@/domains/projects/mutations";
 import type { Remediation } from "@/domains/projects/types";
+import { pluralKey } from "@/helpers/plural";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useToast } from "@/hooks/useToast";
-import { pluralKey } from "@/helpers/plural";
 
 const IN_PROGRESS_STATUSES = new Set<Remediation["status"]>([
   "Queued",

@@ -1,8 +1,8 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
-import { ROUTES } from "@/constants/routes";
+import type React from "react";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
+import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import {
   LEGAL_CONTENT_SX,

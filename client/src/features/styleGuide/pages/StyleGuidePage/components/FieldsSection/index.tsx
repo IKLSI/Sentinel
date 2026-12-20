@@ -1,6 +1,6 @@
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useId, useState } from "react";
-import Box from "@mui/material/Box";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
@@ -11,9 +11,9 @@ import { FilterBuilderDemo } from "@/features/styleGuide/pages/StyleGuidePage/co
 import {
   FIELD_GRID_SX,
   INVALID_URL_ERROR,
+  priorityOptionsOf,
   SAMPLE_BRANCH,
   SAMPLE_INVALID_URL,
-  priorityOptionsOf,
 } from "@/features/styleGuide/pages/StyleGuidePage/components/FieldsSection/constants";
 import { Specimen } from "@/features/styleGuide/pages/StyleGuidePage/components/Specimen";
 

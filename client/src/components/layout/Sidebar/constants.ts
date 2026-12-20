@@ -4,8 +4,8 @@ import ConfirmationNumberOutlined from "@mui/icons-material/ConfirmationNumberOu
 import DashboardOutlined from "@mui/icons-material/DashboardOutlined";
 import PersonOutlined from "@mui/icons-material/PersonOutlined";
 import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
-import { ROUTES } from "@/constants/routes";
 import type { NavGroup, NavSection } from "@/components/layout/Sidebar/types";
+import { ROUTES } from "@/constants/routes";
 
 export const NAV_SECTIONS: NavSection[] = [
   {

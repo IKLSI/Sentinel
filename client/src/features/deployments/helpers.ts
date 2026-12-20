@@ -1,29 +1,29 @@
-import { pluralKey } from "@/helpers/plural";
 import type { Translate } from "@/contexts/I18nContext";
-import { ReleaseItemSeverity } from "@/enums";
 import type {
-  DependencyChange,
   ConfigurationChange,
+  DependencyChange,
   MigrationChange,
   ReleaseComparison,
   RuntimeChange,
 } from "@/domains/deployments/types";
+import { ReleaseItemSeverity } from "@/enums";
 import {
+  CHECK_STEPS,
+  type CheckKind,
   DependencyChangeKind,
   NOTE_CATEGORIES,
   NOTE_CATEGORY_GITMOJI,
-  CHECK_STEPS,
-  type CheckKind,
 } from "@/features/deployments/constants";
 import type {
   DependencyGroup,
   DependencyListRow,
-  ReleaseVerdict,
-  VersionRow,
   NoteGroup,
   ReleaseCheckBlock,
   ReleaseCheckStep,
+  ReleaseVerdict,
+  VersionRow,
 } from "@/features/deployments/types";
+import { pluralKey } from "@/helpers/plural";
 
 const MIGRATION_TIMESTAMP = /^\d{8,}_/;
 

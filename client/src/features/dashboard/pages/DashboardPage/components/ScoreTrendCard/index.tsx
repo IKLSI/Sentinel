@@ -1,5 +1,5 @@
-import type React from "react";
 import ShowChartOutlined from "@mui/icons-material/ShowChartOutlined";
+import type React from "react";
 import { useMemo } from "react";
 import {
   Area,
@@ -11,7 +11,6 @@ import {
 } from "recharts";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useI18n } from "@/contexts/I18nContext";
-import { formatShortDay } from "@/formatters/date";
 import type { ScorePoint } from "@/domains/dashboard/types";
 import { ChartFrame } from "@/features/dashboard/pages/DashboardPage/components/ChartFrame";
 import { ChartTooltip } from "@/features/dashboard/pages/DashboardPage/components/ChartTooltip";
@@ -21,6 +20,7 @@ import {
   CHART_GRADIENT_ID,
 } from "@/features/dashboard/pages/DashboardPage/constants";
 import { scoreAxis } from "@/features/dashboard/pages/DashboardPage/helpers";
+import { formatShortDay } from "@/formatters/date";
 
 interface Props {
   history: ScorePoint[];

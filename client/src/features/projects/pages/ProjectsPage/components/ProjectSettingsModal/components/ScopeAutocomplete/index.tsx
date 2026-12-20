@@ -1,4 +1,3 @@
-import type React from "react";
 import Autocomplete, {
   type AutocompleteRenderInputParams,
 } from "@mui/material/Autocomplete";
@@ -6,6 +5,7 @@ import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
+import type React from "react";
 
 interface Props {
   id: string;

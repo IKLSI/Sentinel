@@ -1,6 +1,6 @@
-import type React from "react";
-import ButtonBase from "@mui/material/ButtonBase";
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
+import ButtonBase from "@mui/material/ButtonBase";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { useCopyToken } from "@/features/styleGuide/pages/StyleGuidePage/hooks";
 

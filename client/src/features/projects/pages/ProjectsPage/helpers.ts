@@ -1,14 +1,14 @@
-import { type HealthGrade, SortDirection } from "@/enums";
-import { GRADE_TONES, NO_GRADE_TONE, isHealthGrade } from "@/constants/grades";
-import DangerousOutlined from "@mui/icons-material/DangerousOutlined";
-import ReportOutlined from "@mui/icons-material/ReportOutlined";
-import TrendingDownOutlined from "@mui/icons-material/TrendingDownOutlined";
-import LockOpenOutlined from "@mui/icons-material/LockOpenOutlined";
-import ThumbUpAltOutlined from "@mui/icons-material/ThumbUpAltOutlined";
-import WorkspacePremiumOutlined from "@mui/icons-material/WorkspacePremiumOutlined";
-import RemoveCircleOutlineOutlined from "@mui/icons-material/RemoveCircleOutlineOutlined";
 import type { SvgIconComponent } from "@mui/icons-material";
+import DangerousOutlined from "@mui/icons-material/DangerousOutlined";
+import LockOpenOutlined from "@mui/icons-material/LockOpenOutlined";
+import RemoveCircleOutlineOutlined from "@mui/icons-material/RemoveCircleOutlineOutlined";
+import ReportOutlined from "@mui/icons-material/ReportOutlined";
+import ThumbUpAltOutlined from "@mui/icons-material/ThumbUpAltOutlined";
+import TrendingDownOutlined from "@mui/icons-material/TrendingDownOutlined";
+import WorkspacePremiumOutlined from "@mui/icons-material/WorkspacePremiumOutlined";
+import { GRADE_TONES, isHealthGrade, NO_GRADE_TONE } from "@/constants/grades";
 import type { ProjectSummary } from "@/domains/projects/types";
+import { type HealthGrade, SortDirection } from "@/enums";
 import { isCovered } from "@/formatters/coverage";
 import type { SortState } from "@/hooks/useSortState";
 

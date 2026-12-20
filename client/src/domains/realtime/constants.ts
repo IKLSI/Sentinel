@@ -3,14 +3,14 @@ import { API_KEYS_QUERY_KEY } from "@/domains/apiKeys/constants";
 import { DASHBOARD_QUERY_KEY } from "@/domains/dashboard/constants";
 import { JOBS_QUERY_KEY } from "@/domains/jobs/constants";
 import { projectKeys } from "@/domains/projects/constants";
+import { REALTIME_RESOURCES } from "@/domains/realtime/contract.gen";
+import type { RealtimeEvent } from "@/domains/realtime/types";
 import {
   INTEGRATIONS_QUERY_KEY,
   ORGANIZATION_QUERY_KEY,
 } from "@/domains/settings/constants";
 import { ticketKeys } from "@/domains/tickets/constants";
 import { USERS_QUERY_KEY } from "@/domains/users/constants";
-import { REALTIME_RESOURCES } from "@/domains/realtime/contract.gen";
-import type { RealtimeEvent } from "@/domains/realtime/types";
 
 export const REALTIME_RETRY_BASE_DELAY_MS = 5_000;
 

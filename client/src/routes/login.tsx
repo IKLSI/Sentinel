@@ -1,8 +1,8 @@
 import { createFileRoute, Navigate, redirect } from "@tanstack/react-router";
-import { useAuth } from "@/hooks/useAuth";
-import { evaluateGuestGuard } from "@/features/auth/routeGuards";
 import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
+import { evaluateGuestGuard } from "@/features/auth/routeGuards";
+import { useAuth } from "@/hooks/useAuth";
 
 const RouteComponent = () => {
   const { isAuthenticated, loading } = useAuth();

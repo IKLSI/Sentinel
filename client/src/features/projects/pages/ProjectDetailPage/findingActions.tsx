@@ -1,12 +1,12 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useMemo } from "react";
+import { useT } from "@/contexts/I18nContext";
 import { useRemoveSuppressionMutation } from "@/domains/projects/mutations";
 import { useCreateTicketFromFindingMutation } from "@/domains/tickets/mutations";
 import type { FindingKind } from "@/enums";
+import { useTicketCreatedToast } from "@/features/tickets/hooks/useTicketCreatedToast";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useToast } from "@/hooks/useToast";
-import { useT } from "@/contexts/I18nContext";
-import { useTicketCreatedToast } from "@/features/tickets/hooks/useTicketCreatedToast";
 
 interface FindingActions {
   projectId: string;

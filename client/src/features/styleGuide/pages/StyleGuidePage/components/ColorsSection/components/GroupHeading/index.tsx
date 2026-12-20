@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 
 export const GroupHeading: React.FC<{ title: string; hint: string }> = ({
   title,

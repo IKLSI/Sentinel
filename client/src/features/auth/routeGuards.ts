@@ -1,5 +1,5 @@
-import { UserRole } from "@/enums";
 import type { RouterContext } from "@/configs/routerContext";
+import { UserRole } from "@/enums";
 
 type AuthState = RouterContext["auth"];
 

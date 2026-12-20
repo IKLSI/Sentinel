@@ -1,11 +1,12 @@
-import type React from "react";
-import { useMemo } from "react";
+import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
-import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
+import type React from "react";
+import { useMemo } from "react";
+import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import {
   OVERFLOWING_ATTRIBUTE,
@@ -17,20 +18,19 @@ import type {
   ProjectSummary,
   ScanProgress,
 } from "@/domains/projects/types";
+import { ProjectRow } from "@/features/projects/pages/ProjectsPage/components/ProjectsSection/components/ProjectRow";
+import { PROJECT_COLUMNS } from "@/features/projects/pages/ProjectsPage/constants";
 import {
+  averageScore,
   GRADE_VISUAL,
   type SectionKey,
-  UNTRACKED_SECTION,
-  averageScore,
   sortProjects,
+  UNTRACKED_SECTION,
 } from "@/features/projects/pages/ProjectsPage/helpers";
-import { PROJECT_COLUMNS } from "@/features/projects/pages/ProjectsPage/constants";
-import { ProjectRow } from "@/features/projects/pages/ProjectsPage/components/ProjectsSection/components/ProjectRow";
+import { PANEL_SX } from "@/helpers/cardSx";
+import { tint } from "@/helpers/tint";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
 import type { SortState } from "@/hooks/useSortState";
-import { PANEL_SX } from "@/helpers/cardSx";
-import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
-import { tint } from "@/helpers/tint";
 
 const gradeTileSx = (tone: string) =>
   ({

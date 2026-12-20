@@ -1,7 +1,7 @@
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
+import { TICKET_STATUSES } from "@/constants/tickets";
 import type { Ticket } from "@/domains/tickets/types";
 import { SortDirection, TicketPriority, TicketSortField } from "@/enums";
-import { TICKET_STATUSES } from "@/constants/tickets";
 import {
   TICKET_FILTER_FIELDS,
   UNSET_FILTER_VALUE,

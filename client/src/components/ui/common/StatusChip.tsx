@@ -1,5 +1,5 @@
-import type React from "react";
 import Chip from "@mui/material/Chip";
+import type React from "react";
 
 export type StatusVariant =
   "red" | "orange" | "yellow" | "green" | "blue" | "gray" | "slate";

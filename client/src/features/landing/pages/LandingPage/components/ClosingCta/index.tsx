@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { LANDING_WRAP_SX } from "@/features/landing/constants";
 import { GradePicker } from "@/features/landing/pages/LandingPage/components/ClosingCta/components/GradePicker";

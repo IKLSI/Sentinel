@@ -1,9 +1,9 @@
-import type React from "react";
-import { useState } from "react";
-import { useNavigate } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import InputBase from "@mui/material/InputBase";
+import { useNavigate } from "@tanstack/react-router";
+import type React from "react";
+import { useState } from "react";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 

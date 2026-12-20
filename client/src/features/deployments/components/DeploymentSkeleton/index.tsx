@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { useT } from "@/contexts/I18nContext";

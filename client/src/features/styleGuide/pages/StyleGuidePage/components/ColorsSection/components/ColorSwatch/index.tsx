@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";

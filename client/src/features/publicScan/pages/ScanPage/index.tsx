@@ -1,15 +1,15 @@
-import type React from "react";
-import { Link } from "@tanstack/react-router";
+import ArrowForwardOutlined from "@mui/icons-material/ArrowForwardOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import TextField from "@mui/material/TextField";
-import ArrowForwardOutlined from "@mui/icons-material/ArrowForwardOutlined";
+import { Link } from "@tanstack/react-router";
+import type React from "react";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
+import { gradeToneOf } from "@/constants/grades";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { usePublicScan } from "@/features/publicScan/pages/ScanPage/hooks";
-import { gradeToneOf } from "@/constants/grades";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { pluralKey } from "@/helpers/plural";
 

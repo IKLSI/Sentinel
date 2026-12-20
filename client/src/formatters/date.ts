@@ -1,5 +1,5 @@
-import type { Language } from "@/enums";
 import { NO_VALUE } from "@/constants/display";
+import type { Language } from "@/enums";
 
 const UNIT_SECONDS: [Intl.RelativeTimeFormatUnit, number][] = [
   ["year", 31_536_000],

@@ -1,11 +1,11 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import { ROLE_LABEL_KEYS } from "@/constants/roles";
 import { useT } from "@/contexts/I18nContext";
 import type { User } from "@/domains/users/types";
 import type { UserRole } from "@/enums";
-import { ROLE_LABEL_KEYS } from "@/constants/roles";
 
 export type PendingMemberChange =
   | { kind: "suspend"; member: User }

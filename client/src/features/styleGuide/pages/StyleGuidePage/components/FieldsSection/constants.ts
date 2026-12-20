@@ -3,13 +3,13 @@ import type {
   FilterCriterion,
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
-import type { Translate } from "@/contexts/I18nContext";
-import { TicketPriority } from "@/enums";
 import {
   PRIORITY_LABEL_KEYS,
-  TYPE_LABEL_KEYS,
   STATUS_LABEL_KEYS,
+  TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
+import type { Translate } from "@/contexts/I18nContext";
+import { TicketPriority } from "@/enums";
 
 export const FIELD_GRID_SX = {
   display: "grid",

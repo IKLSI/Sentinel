@@ -1,28 +1,28 @@
-import React from "react";
-import Box from "@mui/material/Box";
 import ConfirmationNumberOutlined from "@mui/icons-material/ConfirmationNumberOutlined";
+import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
+import React from "react";
 import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
-import { useT } from "@/contexts/I18nContext";
-import type { Ticket } from "@/domains/tickets/types";
-import { TicketSortField } from "@/enums";
+import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
+import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import {
   ACTIONS_COLUMN_KEY,
   type SortableHeadColumn,
   SortableHeadRow,
 } from "@/components/ui/common/table/SortableHeadRow";
-import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
-import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
-import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
-import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
-import type { SortState } from "@/hooks/useSortState";
 import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
+import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
+import { useT } from "@/contexts/I18nContext";
+import type { Ticket } from "@/domains/tickets/types";
+import { TicketSortField } from "@/enums";
 import { TicketRow } from "@/features/tickets/pages/TicketsPage/components/TicketsTable/components/TicketRow";
-import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
+import type { SortState } from "@/hooks/useSortState";
 
 interface Props {
   tickets: Ticket[];

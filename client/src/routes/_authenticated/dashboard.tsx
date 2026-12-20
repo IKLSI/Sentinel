@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
 import { dashboardQueryOptions } from "@/domains/dashboard/queries";
 import { DashboardPage } from "@/features/dashboard/pages/DashboardPage";
+import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
   loader: ({ context }) => {

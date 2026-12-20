@@ -1,6 +1,6 @@
+import Box from "@mui/material/Box";
 import type React from "react";
 import type { UseFormRegisterReturn } from "react-hook-form";
-import Box from "@mui/material/Box";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectOption } from "@/domains/projects/types";

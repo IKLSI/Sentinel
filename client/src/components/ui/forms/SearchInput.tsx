@@ -1,8 +1,8 @@
-import type React from "react";
+import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import InputAdornment from "@mui/material/InputAdornment";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
 
 interface Props {
   value: string;

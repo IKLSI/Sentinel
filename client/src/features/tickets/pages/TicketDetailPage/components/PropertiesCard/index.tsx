@@ -1,16 +1,16 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import { useAuth } from "@/hooks/useAuth";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useUpdateTicketMutation } from "@/domains/tickets/mutations";
+import type React from "react";
+import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
+import { useUpdateTicketMutation } from "@/domains/tickets/mutations";
 import type { Ticket } from "@/domains/tickets/types";
 import { FindingKind } from "@/enums";
-import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";
-import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { TicketPriorityPill } from "@/features/tickets/components/TicketPriorityPill";
 import { TicketStatusPill } from "@/features/tickets/components/TicketStatusPill";
+import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useAuth } from "@/hooks/useAuth";
 
 const findingKindLabelKeys: Record<string, string> = {
   [FindingKind.Vulnerability]: "tickets.finding_kind.vulnerability",

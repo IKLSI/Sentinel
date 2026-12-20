@@ -1,5 +1,5 @@
-import { createTheme } from "@mui/material/styles";
 import type { ThemeOptions } from "@mui/material/styles";
+import { createTheme } from "@mui/material/styles";
 import { baseComponents } from "./components";
 import { darkCssVars, lightCssVars } from "./cssVars";
 import { darkPalette, lightPalette } from "./palettes";

@@ -1,15 +1,12 @@
-import type React from "react";
-import { Suspense, lazy } from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
+import { lazy, Suspense } from "react";
+import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { useI18n } from "@/contexts/I18nContext";
-import { useAuth } from "@/hooks/useAuth";
-import { DashboardGreeting } from "@/features/dashboard/pages/DashboardPage/components/DashboardGreeting";
-import { latestScanAt } from "@/features/dashboard/pages/DashboardPage/helpers";
 import { useDashboard } from "@/domains/dashboard/queries";
 import { useScoringModelQuery } from "@/domains/publicScan/queries";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
-import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { ChartCardSkeleton } from "@/features/dashboard/pages/DashboardPage/components/ChartCardSkeleton";
+import { DashboardGreeting } from "@/features/dashboard/pages/DashboardPage/components/DashboardGreeting";
 import { DashboardSkeleton } from "@/features/dashboard/pages/DashboardPage/components/DashboardSkeleton";
 import { ParkHero } from "@/features/dashboard/pages/DashboardPage/components/ParkHero";
 import { ProjectsSection } from "@/features/dashboard/pages/DashboardPage/components/ProjectsSection";
@@ -20,6 +17,9 @@ import {
   DASHBOARD_LAYOUT_SX,
   DASHBOARD_TOP_ROW_SX,
 } from "@/features/dashboard/pages/DashboardPage/constants";
+import { latestScanAt } from "@/features/dashboard/pages/DashboardPage/helpers";
+import { useAuth } from "@/hooks/useAuth";
+import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
 
 const ScoreTrendCard = lazy(() =>
   import(

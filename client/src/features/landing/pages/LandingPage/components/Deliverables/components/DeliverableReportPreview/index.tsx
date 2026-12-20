@@ -1,10 +1,10 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useI18n } from "@/contexts/I18nContext";
 import { SHOWCASE, SHOWCASE_REPORT_AXES } from "@/features/landing/constants";
 import { landingGradeColorOf } from "@/features/landing/helpers";
-import { formatShortDate } from "@/formatters/date";
 import { PREVIEW_CARD_SX } from "@/features/landing/pages/LandingPage/components/Deliverables/constants";
+import { formatShortDate } from "@/formatters/date";
 
 export const DeliverableReportPreview: React.FC = () => {
   const { t, culture } = useI18n();

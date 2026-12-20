@@ -1,7 +1,7 @@
-import type React from "react";
+import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import InputAdornment from "@mui/material/InputAdornment";
 import InputBase from "@mui/material/InputBase";
-import SearchOutlined from "@mui/icons-material/SearchOutlined";
+import type React from "react";
 
 interface Props {
   placeholder: string;

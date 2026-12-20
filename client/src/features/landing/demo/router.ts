@@ -1,15 +1,15 @@
-import type { FC } from "react";
 import {
   createMemoryHistory,
   createRootRoute,
   createRoute,
   createRouter,
 } from "@tanstack/react-router";
-import { DEMO_PATHS } from "@/features/landing/demo/constants";
-import { DemoShell } from "@/features/landing/demo/components/DemoShell";
+import type { FC } from "react";
 import { DemoDashboard } from "@/features/landing/demo/components/DemoDashboard";
 import { DemoProject } from "@/features/landing/demo/components/DemoProject";
+import { DemoShell } from "@/features/landing/demo/components/DemoShell";
 import { DemoTickets } from "@/features/landing/demo/components/DemoTickets";
+import { DEMO_PATHS } from "@/features/landing/demo/constants";
 
 const rootRoute = createRootRoute({ component: DemoShell });
 

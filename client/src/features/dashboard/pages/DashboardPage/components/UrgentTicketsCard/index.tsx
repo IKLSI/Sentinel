@@ -1,19 +1,20 @@
-import type React from "react";
-import { useState } from "react";
-import Box from "@mui/material/Box";
-import ButtonBase from "@mui/material/ButtonBase";
 import PersonOffOutlined from "@mui/icons-material/PersonOffOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
+import Box from "@mui/material/Box";
+import ButtonBase from "@mui/material/ButtonBase";
 import { useNavigate } from "@tanstack/react-router";
+import type React from "react";
+import { useState } from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { useI18n } from "@/contexts/I18nContext";
 import type { UrgentTicket } from "@/domains/dashboard/types";
 import { TicketPriority } from "@/enums";
 import { DashboardCard } from "@/features/dashboard/pages/DashboardPage/components/DashboardCard";
+import { TicketPriorityIcon } from "@/features/dashboard/pages/DashboardPage/components/UrgentTicketsCard/components/TicketPriorityIcon";
 import {
   DASHBOARD_CODE_CHIP_SX,
   DASHBOARD_ITEM_META_SX,
@@ -21,7 +22,6 @@ import {
   DASHBOARD_ROW_SX,
   DASHBOARD_TILE_SIZE,
 } from "@/features/dashboard/pages/DashboardPage/constants";
-import { TicketPriorityIcon } from "@/features/dashboard/pages/DashboardPage/components/UrgentTicketsCard/components/TicketPriorityIcon";
 import { initialsFromName } from "@/formatters/initials";
 import { useAuth } from "@/hooks/useAuth";
 

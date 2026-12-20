@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { LANDING_EASING } from "@/features/landing/constants";
 import { useDetailsAnimation } from "@/features/landing/pages/LandingPage/components/Faq/components/FaqItem/hooks";
 

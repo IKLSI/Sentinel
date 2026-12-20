@@ -1,19 +1,19 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import Box from "@mui/material/Box";
-import { useDeleteMyAccountMutation } from "@/domains/users/mutations";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
-import { useT } from "@/contexts/I18nContext";
+import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { endSession } from "@/configs/session";
 import { ROUTES } from "@/constants/routes";
-import { FormTextField } from "@/components/ui/forms/FormTextField";
+import { useT } from "@/contexts/I18nContext";
+import { useDeleteMyAccountMutation } from "@/domains/users/mutations";
 import {
   type DeleteAccountFormValues,
   deleteAccountSchema,
 } from "@/features/users/schemas";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 
 const EMPTY_FORM: DeleteAccountFormValues = { password: "" };
 

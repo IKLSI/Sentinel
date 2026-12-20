@@ -1,7 +1,7 @@
-import type React from "react";
-import { useId, useState } from "react";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
+import type React from "react";
+import { useId, useState } from "react";
 import { useT } from "@/contexts/I18nContext";
 import { useScoringModelQuery } from "@/domains/publicScan/queries";
 import { LANDING_SECTION_IDS } from "@/features/landing/constants";

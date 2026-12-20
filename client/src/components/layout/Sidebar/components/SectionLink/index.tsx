@@ -1,15 +1,15 @@
-import type React from "react";
-import { Link } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
-import { useT } from "@/contexts/I18nContext";
+import { Link } from "@tanstack/react-router";
+import type React from "react";
 import {
   ITEM_SX,
   NAV_BADGE_SX,
   navItemStateSx,
 } from "@/components/layout/Sidebar/constants";
+import { useNavBadgeCount } from "@/components/layout/Sidebar/hooks";
 import type { NavSection } from "@/components/layout/Sidebar/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useNavBadgeCount } from "@/components/layout/Sidebar/hooks";
+import { useT } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
 
 interface Props {

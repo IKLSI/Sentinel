@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import type React from "react";
 
 interface Props {
   onSave: () => void;

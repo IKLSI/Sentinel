@@ -1,8 +1,8 @@
-import { memo } from "react";
-import Box from "@mui/material/Box";
 import CheckOutlined from "@mui/icons-material/CheckOutlined";
-import type { AvailableRepo } from "@/domains/projects/types";
+import Box from "@mui/material/Box";
+import { memo } from "react";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import type { AvailableRepo } from "@/domains/projects/types";
 
 interface Props {
   repo: AvailableRepo;

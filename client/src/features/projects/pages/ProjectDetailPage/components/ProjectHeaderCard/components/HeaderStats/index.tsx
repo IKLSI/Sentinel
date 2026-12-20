@@ -1,13 +1,13 @@
-import type React from "react";
-import Box from "@mui/material/Box";
-import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import GppBadOutlined from "@mui/icons-material/GppBadOutlined";
 import GppMaybeOutlined from "@mui/icons-material/GppMaybeOutlined";
+import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
+import Box from "@mui/material/Box";
+import type React from "react";
+import { NO_VALUE } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
 import type { ProjectHeader } from "@/domains/projects/types";
 import { isCovered } from "@/formatters/coverage";
-import { NO_VALUE } from "@/constants/display";
 
 interface Props {
   project: ProjectHeader;

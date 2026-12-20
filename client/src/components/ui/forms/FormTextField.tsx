@@ -1,8 +1,8 @@
+import type { InputBaseComponentProps } from "@mui/material/InputBase";
+import OutlinedInput from "@mui/material/OutlinedInput";
+import type { SxProps, Theme } from "@mui/material/styles";
 import type React from "react";
 import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import type { InputBaseComponentProps } from "@mui/material/InputBase";
-import type { SxProps, Theme } from "@mui/material/styles";
 import { FormField } from "@/components/ui/forms/FormField";
 import { resolveFieldError } from "@/helpers/validation/resolveFieldError";
 

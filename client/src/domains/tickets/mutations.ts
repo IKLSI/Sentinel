@@ -8,13 +8,13 @@ import {
 } from "@/domains/helpers";
 import { ticketKeys } from "@/domains/tickets/constants";
 import type {
-  TicketPagedResult,
   CreateComment,
   CreateTicket,
   CreateTicketFromFinding,
   Ticket,
   TicketAttachment,
   TicketComment,
+  TicketPagedResult,
   UpdateTicket,
 } from "@/domains/tickets/types";
 

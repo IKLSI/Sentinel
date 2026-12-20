@@ -1,8 +1,8 @@
-import type React from "react";
-import { useState } from "react";
 import Box from "@mui/material/Box";
 import { ThemeProvider } from "@mui/material/styles";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import type React from "react";
+import { useState } from "react";
 import { AuthContext } from "@/contexts/AuthContext";
 import { DEMO_LIGHT_VARIABLES, demoTheme } from "@/features/landing/demo/theme";
 

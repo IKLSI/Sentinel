@@ -1,15 +1,15 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
+import { CopyToken } from "@/features/styleGuide/pages/StyleGuidePage/components/CopyToken";
 import {
   RADIUS_TOKENS,
-  SHADOW_TOKENS,
-  TOKEN_LABEL_SX,
   radiusUsageKeyOf,
+  SHADOW_TOKENS,
   shadowRoleKeyOf,
+  TOKEN_LABEL_SX,
 } from "@/features/styleGuide/pages/StyleGuidePage/components/RadiusElevationSection/constants";
-import { CopyToken } from "@/features/styleGuide/pages/StyleGuidePage/components/CopyToken";
 import { Specimen } from "@/features/styleGuide/pages/StyleGuidePage/components/Specimen";
 import { useResolvedCssVars } from "@/features/styleGuide/pages/StyleGuidePage/hooks";
 

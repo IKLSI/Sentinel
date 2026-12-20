@@ -1,14 +1,14 @@
 import { createFilterSearchParams } from "@/components/ui/forms/FilterBuilder/searchParams";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import type {
-  TicketCriteriaFilters,
-  TicketFilters,
-} from "@/domains/tickets/types";
 import {
   TICKET_PRIORITIES,
   TICKET_STATUSES,
   TICKET_TYPES,
 } from "@/constants/tickets";
+import type {
+  TicketCriteriaFilters,
+  TicketFilters,
+} from "@/domains/tickets/types";
 import { SortDirection, TicketSortField } from "@/enums";
 import { DEFAULT_PAGE_SIZE, FIRST_PAGE } from "@/hooks/usePagination";
 import { buildListParams } from "@/hooks/useServerListing";

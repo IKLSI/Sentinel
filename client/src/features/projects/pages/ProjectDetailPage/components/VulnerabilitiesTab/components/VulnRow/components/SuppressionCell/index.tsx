@@ -1,16 +1,16 @@
-import { memo, useState } from "react";
-import Box from "@mui/material/Box";
-import IconButton from "@mui/material/IconButton";
 import VisibilityOffOutlined from "@mui/icons-material/VisibilityOffOutlined";
 import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
+import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import { memo, useState } from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { NO_VALUE } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
 import type { VulnerabilitySuppression } from "@/domains/projects/types";
-import { formatDate } from "@/formatters/date";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
 import { SuppressionModal } from "@/features/projects/pages/ProjectDetailPage/components/VulnerabilitiesTab/components/VulnRow/components/SuppressionCell/components/SuppressionModal";
 import { useFindingActions } from "@/features/projects/pages/ProjectDetailPage/findingActions";
-import { NO_VALUE } from "@/constants/display";
+import { formatDate } from "@/formatters/date";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 const suppressedIconSx = { fontSize: 15, color: "var(--accent)" } as const;
 

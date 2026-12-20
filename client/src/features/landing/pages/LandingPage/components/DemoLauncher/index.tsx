@@ -1,5 +1,5 @@
 import type React from "react";
-import { Suspense, lazy, useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { DEMO_MODES, type DemoMode } from "@/features/landing/demo/constants";
 import { DemoPlaceholder } from "@/features/landing/pages/LandingPage/components/DemoLauncher/components/DemoPlaceholder";
 

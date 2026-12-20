@@ -3,14 +3,14 @@ import type {
   RuntimeLifecycleItem,
   ScoringExampleLine,
 } from "@/domains/publicScan/types";
-import { formatLongDate, formatShortDate } from "@/formatters/date";
-import { pluralKey } from "@/helpers/plural";
 import {
   LANDING_GRADE_COLORS,
   RUNTIME_STATUSES,
   SCORE_LINE_COLORS,
   SCORE_LINE_KINDS,
 } from "@/features/landing/constants";
+import { formatLongDate, formatShortDate } from "@/formatters/date";
+import { pluralKey } from "@/helpers/plural";
 
 const MINUS_SIGN = "−";
 const MULTIPLIER_SIGN = "×";

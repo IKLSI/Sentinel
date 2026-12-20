@@ -1,17 +1,17 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-import { AuthModalSuccess } from "@/features/auth/components/AuthSuccessPanel";
-import { useForgotPasswordMutation } from "@/domains/auth/mutations";
 import { useT } from "@/contexts/I18nContext";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useForgotPasswordMutation } from "@/domains/auth/mutations";
+import { AuthModalSuccess } from "@/features/auth/components/AuthSuccessPanel";
 import {
-  forgotPasswordSchema,
   type ForgotPasswordFormValues,
+  forgotPasswordSchema,
 } from "@/features/auth/schemas";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 
 interface ForgotPasswordModalProps {
   onClose: () => void;

@@ -1,3 +1,4 @@
+import type { Translate } from "@/contexts/I18nContext";
 import type { ActivityItem } from "@/domains/dashboard/types";
 import {
   SCORE_AXIS_PADDING,
@@ -6,7 +7,6 @@ import {
   SCORE_MIN,
   SCORE_TICK_STEP,
 } from "@/features/dashboard/pages/DashboardPage/constants";
-import type { Translate } from "@/contexts/I18nContext";
 import { formatShortDay, formatTime } from "@/formatters/date";
 
 export const scoreAxis = (scores: number[]) => {

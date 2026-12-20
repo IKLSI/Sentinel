@@ -1,19 +1,19 @@
-import type React from "react";
-import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
+import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
+import type React from "react";
 import { useMemo } from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable";
 import { useT } from "@/contexts/I18nContext";
-import { useGridControls } from "@/hooks/useGridControls";
-import { EMPTY_STATE_SX } from "@/features/projects/pages/ProjectDetailPage/constants";
-import { riskConfigOf } from "@/features/projects/pages/ProjectDetailPage/helpers";
-import {
-  type VulnerabilityRow,
-  buildVulnerabilityFilterFields,
-} from "@/features/projects/pages/ProjectDetailPage/filters";
 import { FindingGrid } from "@/features/projects/pages/ProjectDetailPage/components/FindingGrid";
 import { VulnRow } from "@/features/projects/pages/ProjectDetailPage/components/VulnerabilitiesTab/components/VulnRow";
+import { EMPTY_STATE_SX } from "@/features/projects/pages/ProjectDetailPage/constants";
+import {
+  buildVulnerabilityFilterFields,
+  type VulnerabilityRow,
+} from "@/features/projects/pages/ProjectDetailPage/filters";
+import { riskConfigOf } from "@/features/projects/pages/ProjectDetailPage/helpers";
+import { useGridControls } from "@/hooks/useGridControls";
 
 const COLUMN_KEYS = {
   risk: "risk",

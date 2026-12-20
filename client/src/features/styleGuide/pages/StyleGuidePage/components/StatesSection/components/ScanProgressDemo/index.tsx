@@ -1,6 +1,6 @@
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useEffect, useState } from "react";
-import Box from "@mui/material/Box";
 import { ScanProgressBar } from "@/components/ui/common/feedback/ScanProgressBar";
 import {
   SAMPLE_PROJECT_ID,

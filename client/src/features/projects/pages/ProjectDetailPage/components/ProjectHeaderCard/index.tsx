@@ -1,27 +1,27 @@
-import type React from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import ReplayOutlined from "@mui/icons-material/ReplayOutlined";
-import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
 import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
-import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import EventRepeatOutlined from "@mui/icons-material/EventRepeatOutlined";
 import HistoryOutlined from "@mui/icons-material/HistoryOutlined";
+import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
+import ReplayOutlined from "@mui/icons-material/ReplayOutlined";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import type React from "react";
 import { GradeRing } from "@/components/ui/common/GradeRing";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { LABEL_KEYS } from "@/components/ui/forms/ScanFrequencyPicker";
 import { useI18n } from "@/contexts/I18nContext";
-import type { ProjectHeader } from "@/domains/projects/types";
 import { SCAN_FAILED_ERROR_CODE } from "@/domains/projects/constants";
+import type { ProjectHeader } from "@/domains/projects/types";
+import { ScanFrequency } from "@/enums";
 import { HeaderStats } from "@/features/projects/pages/ProjectDetailPage/components/ProjectHeaderCard/components/HeaderStats";
 import {
   GRADE_VISUAL,
-  UNTRACKED_SECTION,
   getGrade,
+  UNTRACKED_SECTION,
 } from "@/features/projects/pages/ProjectsPage/helpers";
 import { GRADE_NOT_AVAILABLE, isCovered } from "@/formatters/coverage";
 import { formatShortDay, formatTime } from "@/formatters/date";
-import { ScanFrequency } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
 
 interface Props {

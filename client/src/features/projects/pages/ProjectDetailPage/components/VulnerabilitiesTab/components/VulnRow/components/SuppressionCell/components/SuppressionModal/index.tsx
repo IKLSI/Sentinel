@@ -1,20 +1,20 @@
-import type React from "react";
-import { useState } from "react";
-import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import MenuItem from "@mui/material/MenuItem";
 import TextField from "@mui/material/TextField";
-import { isoDateInDays } from "@/formatters/date";
+import type React from "react";
+import { useState } from "react";
+import { Controller, useForm } from "react-hook-form";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { useT } from "@/contexts/I18nContext";
 import { useSuppressVulnerabilityMutation } from "@/domains/projects/mutations";
 import { SuppressionReason } from "@/enums";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useFindingActions } from "@/features/projects/pages/ProjectDetailPage/findingActions";
 import {
   type SuppressionFormValues,
   suppressionSchema,
 } from "@/features/projects/schemas";
-import { useFindingActions } from "@/features/projects/pages/ProjectDetailPage/findingActions";
+import { isoDateInDays } from "@/formatters/date";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 
 interface Props {
   open: boolean;

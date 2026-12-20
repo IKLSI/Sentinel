@@ -1,12 +1,12 @@
+import type { StatusVariant } from "@/components/ui/common/StatusChip";
 import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
 import {
   type DependencyStatus,
   type RiskPriority,
-  type VulnerabilitySeverity,
   RuntimeEolStatus,
+  type VulnerabilitySeverity,
 } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
-import type { StatusVariant } from "@/components/ui/common/StatusChip";
 
 export const GRID_ROW_HEIGHT = 40;
 

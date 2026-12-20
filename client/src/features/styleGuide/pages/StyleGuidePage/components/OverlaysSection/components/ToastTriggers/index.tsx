@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import {
   SAMPLE_PROJECT_NAME,

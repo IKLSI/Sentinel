@@ -1,18 +1,18 @@
-import { memo } from "react";
+import AddTaskOutlined from "@mui/icons-material/AddTaskOutlined";
 import Box from "@mui/material/Box";
-import IconButton from "@mui/material/IconButton";
 import ButtonBase from "@mui/material/ButtonBase";
 import CircularProgress from "@mui/material/CircularProgress";
-import AddTaskOutlined from "@mui/icons-material/AddTaskOutlined";
+import IconButton from "@mui/material/IconButton";
 import { useNavigate } from "@tanstack/react-router";
+import { memo } from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
+import { NO_VALUE } from "@/constants/display";
+import { statusLabel } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
 import type { FindingTicket } from "@/domains/projects/types";
 import { type FindingKind, TicketStatus } from "@/enums";
-import { statusLabel } from "@/constants/tickets";
 import { useFindingActions } from "@/features/projects/pages/ProjectDetailPage/findingActions";
-import { NO_VALUE } from "@/constants/display";
 
 const createButtonSx = {
   p: 0,

@@ -1,15 +1,15 @@
-import type React from "react";
-import { useNavigate } from "@tanstack/react-router";
 import PersonOutlined from "@mui/icons-material/PersonOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
+import { useNavigate } from "@tanstack/react-router";
+import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
-import { useAuth } from "@/hooks/useAuth";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { ROLE_LABEL_KEYS } from "@/constants/roles";
+import { ROUTES } from "@/constants/routes";
+import { useT } from "@/contexts/I18nContext";
 import type { UserRole } from "@/enums";
+import { useAuth } from "@/hooks/useAuth";
 
 interface Props {
   collapsed: boolean;

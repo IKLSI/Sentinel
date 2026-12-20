@@ -1,12 +1,9 @@
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useId } from "react";
 import type { FieldError, UseFormRegister } from "react-hook-form";
-import Box from "@mui/material/Box";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-import { useT } from "@/contexts/I18nContext";
-import type { ProjectOption } from "@/domains/projects/types";
-import type { UserOption } from "@/domains/users/types";
 import {
   PRIORITY_LABEL_KEYS,
   STATUS_LABEL_KEYS,
@@ -15,6 +12,9 @@ import {
   TICKET_TYPES,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
+import { useT } from "@/contexts/I18nContext";
+import type { ProjectOption } from "@/domains/projects/types";
+import type { UserOption } from "@/domains/users/types";
 import { TicketAssignmentFields } from "@/features/tickets/pages/TicketsPage/components/TicketAssignmentFields";
 import type { TicketFormFieldsValues } from "@/features/tickets/pages/TicketsPage/schemas";
 

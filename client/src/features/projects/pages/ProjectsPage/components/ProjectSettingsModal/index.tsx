@@ -1,9 +1,9 @@
-import type React from "react";
-import Box from "@mui/material/Box";
-import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import { zodResolver } from "@hookform/resolvers/zod";
 import CallSplitOutlined from "@mui/icons-material/CallSplitOutlined";
 import FolderOutlined from "@mui/icons-material/FolderOutlined";
-import { zodResolver } from "@hookform/resolvers/zod";
+import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import Box from "@mui/material/Box";
+import type React from "react";
 import { Controller, useController, useForm } from "react-hook-form";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
@@ -15,15 +15,15 @@ import {
 } from "@/domains/projects/mutations";
 import { useProjectRepositoryOptionsQuery } from "@/domains/projects/queries";
 import type { ProjectSummary } from "@/domains/projects/types";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
-import { useUndoToast } from "@/hooks/useUndoToast";
-import { TeamsWebhookSection } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal/components/TeamsWebhookSection";
 import { ScopeAutocomplete } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal/components/ScopeAutocomplete";
+import { TeamsWebhookSection } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal/components/TeamsWebhookSection";
 import {
   type ProjectSettingsFormValues,
   projectSettingsSchema,
 } from "@/features/projects/schemas";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useToast } from "@/hooks/useToast";
+import { useUndoToast } from "@/hooks/useUndoToast";
 
 const BRANCH_MAX_LENGTH = 255;
 

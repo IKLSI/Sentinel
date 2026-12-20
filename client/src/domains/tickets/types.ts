@@ -1,4 +1,3 @@
-import type { components } from "@/types/api.gen";
 import type {
   SortDirection,
   TicketPriority,
@@ -6,6 +5,7 @@ import type {
   TicketStatus,
   TicketType,
 } from "@/enums";
+import type { components } from "@/types/api.gen";
 
 export type TicketFinding = components["schemas"]["TicketFindingDto"];
 

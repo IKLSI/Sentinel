@@ -1,49 +1,49 @@
+import CloudDownloadOutlined from "@mui/icons-material/CloudDownloadOutlined";
+import FolderOutlined from "@mui/icons-material/FolderOutlined";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useMemo, useState } from "react";
-import { getRouteApi } from "@tanstack/react-router";
-import { useExportProjectsExcelMutation } from "@/domains/projects/downloads";
-import {
-  useProjectsQuery,
-  useScanProgressQuery,
-} from "@/domains/projects/queries";
-import Box from "@mui/material/Box";
-import FolderOutlined from "@mui/icons-material/FolderOutlined";
-import Button from "@mui/material/Button";
-import CloudDownloadOutlined from "@mui/icons-material/CloudDownloadOutlined";
-import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { ExportButton } from "@/components/ui/common/ExportButton";
 import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
+import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import {
   LIST_TOOLBAR_BUTTON_SX,
   LIST_TOOLBAR_SECONDARY_BUTTON_SX,
   ListToolbar,
 } from "@/components/ui/common/ListToolbar";
-import { ExportButton } from "@/components/ui/common/ExportButton";
-import { PANEL_SX } from "@/helpers/cardSx";
-import { PageContainer } from "@/components/layout/PageContainer";
-import { useSortState } from "@/hooks/useSortState";
-import { SortDirection } from "@/enums";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
+import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
+import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { useT } from "@/contexts/I18nContext";
+import { useExportProjectsExcelMutation } from "@/domains/projects/downloads";
+import {
+  useProjectsQuery,
+  useScanProgressQuery,
+} from "@/domains/projects/queries";
 import type { ProjectSummary, ScanProgress } from "@/domains/projects/types";
+import { SortDirection } from "@/enums";
+import { GradeFilter } from "@/features/projects/pages/ProjectsPage/components/GradeFilter";
+import { ProjectSettingsModal } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal";
 import { ProjectsSection } from "@/features/projects/pages/ProjectsPage/components/ProjectsSection";
 import { ProjectsSkeleton } from "@/features/projects/pages/ProjectsPage/components/ProjectsSkeleton";
-import { ProjectSettingsModal } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal";
 import { SyncProjectModal } from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal";
-import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
-import { GradeFilter } from "@/features/projects/pages/ProjectsPage/components/GradeFilter";
 import {
   groupProjectsBySection,
   SECTION_ORDER,
   type SectionKey,
 } from "@/features/projects/pages/ProjectsPage/helpers";
-import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import {
   useDeleteProjectDialog,
   useProjectSearch,
   useProjectSections,
   useScanFeedback,
 } from "@/features/projects/pages/ProjectsPage/hooks";
+import { PANEL_SX } from "@/helpers/cardSx";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
+import { useSortState } from "@/hooks/useSortState";
 
 const routeApi = getRouteApi("/_authenticated/projects/");
 

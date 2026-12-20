@@ -1,9 +1,9 @@
-import type { AxiosRequestConfig } from "axios";
 import type {
   QueryKey,
   UseMutationOptions,
   UseQueryOptions,
 } from "@tanstack/react-query";
+import type { AxiosRequestConfig } from "axios";
 
 export type HttpMethod = "GET" | "POST" | "PATCH" | "PUT" | "DELETE";
 

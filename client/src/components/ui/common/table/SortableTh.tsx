@@ -1,8 +1,8 @@
-import type React from "react";
+import ArrowDownwardOutlined from "@mui/icons-material/ArrowDownwardOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import TableCell from "@mui/material/TableCell";
-import ArrowDownwardOutlined from "@mui/icons-material/ArrowDownwardOutlined";
+import type React from "react";
 import type { CellAlign } from "@/components/ui/common/table/VirtualTable/TableCells";
 
 interface SortableThProps {

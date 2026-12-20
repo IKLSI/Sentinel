@@ -1,5 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
+import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
 import type { ScoringExampleLine } from "@/domains/publicScan/types";
 import { LANDING_EASING } from "@/features/landing/constants";
@@ -8,7 +9,6 @@ import {
   formatPoints,
   scoreLineColorOf,
 } from "@/features/landing/helpers";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 interface ScoreLineItemProps {
   line: ScoringExampleLine;

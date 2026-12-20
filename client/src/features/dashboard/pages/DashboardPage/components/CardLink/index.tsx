@@ -1,7 +1,7 @@
-import type React from "react";
 import ChevronRightRounded from "@mui/icons-material/ChevronRightRounded";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
+import type React from "react";
 
 interface Props {
   label: string;

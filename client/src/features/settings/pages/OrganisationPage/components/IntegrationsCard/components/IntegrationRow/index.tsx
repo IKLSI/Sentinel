@@ -1,10 +1,10 @@
-import React from "react";
+import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
-import { useT } from "@/contexts/I18nContext";
+import React from "react";
 import { FormField } from "@/components/ui/forms/FormField";
+import { useT } from "@/contexts/I18nContext";
 
 interface Props {
   iconBackground: string;

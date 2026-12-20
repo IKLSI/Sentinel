@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
+import type React from "react";
 
 export const FullScreenLoader: React.FC = () => (
   <Box

@@ -1,29 +1,29 @@
-import type React from "react";
-import { useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import ListSubheader from "@mui/material/ListSubheader";
-import ListItemIcon from "@mui/material/ListItemIcon";
-import CircularProgress from "@mui/material/CircularProgress";
 import DataObjectOutlined from "@mui/icons-material/DataObjectOutlined";
+import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
 import PictureAsPdfOutlined from "@mui/icons-material/PictureAsPdfOutlined";
 import WorkspacePremiumOutlined from "@mui/icons-material/WorkspacePremiumOutlined";
-import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
-import { useT } from "@/contexts/I18nContext";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import CircularProgress from "@mui/material/CircularProgress";
+import ListItemIcon from "@mui/material/ListItemIcon";
+import ListSubheader from "@mui/material/ListSubheader";
+import Menu from "@mui/material/Menu";
+import MenuItem from "@mui/material/MenuItem";
+import type React from "react";
+import { useState } from "react";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ROUTES } from "@/constants/routes";
-import { buildProjectBadgePath } from "@/domains/publicScan/helpers";
+import { useT } from "@/contexts/I18nContext";
 import { SBOM_FORMAT, type SbomFormat } from "@/domains/projects/constants";
 import {
   useDownloadComplianceReportMutation,
   useDownloadSbomMutation,
 } from "@/domains/projects/downloads";
 import { useEnableProjectBadgeMutation } from "@/domains/projects/mutations";
+import { buildProjectBadgePath } from "@/domains/publicScan/helpers";
 import { BadgeSnippet } from "@/features/projects/pages/ProjectDetailPage/components/ProjectActions/components/BadgeSnippet";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 const groupHeaderSx = {
   typography: "monoCaption",

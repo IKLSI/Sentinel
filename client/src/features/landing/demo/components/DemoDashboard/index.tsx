@@ -1,6 +1,6 @@
-import type React from "react";
-import { Suspense, lazy } from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
+import { lazy, Suspense } from "react";
 import { useI18n } from "@/contexts/I18nContext";
 import { ChartCardSkeleton } from "@/features/dashboard/pages/DashboardPage/components/ChartCardSkeleton";
 import { ParkHero } from "@/features/dashboard/pages/DashboardPage/components/ParkHero";

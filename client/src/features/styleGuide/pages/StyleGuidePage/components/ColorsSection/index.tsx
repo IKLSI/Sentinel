@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { ColorSwatch } from "@/features/styleGuide/pages/StyleGuidePage/components/ColorsSection/components/ColorSwatch";
 import { GroupHeading } from "@/features/styleGuide/pages/StyleGuidePage/components/ColorsSection/components/GroupHeading";

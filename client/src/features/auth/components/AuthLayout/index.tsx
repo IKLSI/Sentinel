@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { riseInSx } from "@/features/auth/styles";
 
 const glowSx = (color: string, size: number) => ({

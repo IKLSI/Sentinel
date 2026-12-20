@@ -1,11 +1,10 @@
-import type React from "react";
-import { useEffect, useId, useState } from "react";
-import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
-import { useToast } from "@/hooks/useToast";
+import type React from "react";
+import { useEffect, useId, useState } from "react";
+import { useForm } from "react-hook-form";
 import { Card } from "@/components/ui/common/Card";
+import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
 import {
@@ -18,11 +17,11 @@ import {
   useDisconnectGithubMutation,
   useDisconnectGitlabMutation,
 } from "@/domains/settings/mutations";
+import { useToast } from "@/hooks/useToast";
 
 type IntegrationName = "GitHub" | "GitLab";
+
 import { useIntegrationSettingsQuery } from "@/domains/settings/queries";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 import { IntegrationRow } from "@/features/settings/pages/OrganisationPage/components/IntegrationsCard/components/IntegrationRow";
 import {
   type GithubIntegrationFormValues,
@@ -30,6 +29,8 @@ import {
   githubIntegrationSchema,
   gitlabIntegrationSchema,
 } from "@/features/settings/pages/OrganisationPage/schemas";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 
 export const IntegrationsCard: React.FC = () => {
   const { showToast } = useToast();

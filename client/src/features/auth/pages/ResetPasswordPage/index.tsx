@@ -1,26 +1,26 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import Box from "@mui/material/Box";
+import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useId, useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { getRouteApi } from "@tanstack/react-router";
-import Box from "@mui/material/Box";
-import { useResetPasswordMutation } from "@/domains/auth/mutations";
-import { useT } from "@/contexts/I18nContext";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { ROUTES } from "@/constants/routes";
-import { useTokenPageLifecycle } from "@/features/auth/hooks/useTokenPageLifecycle";
+import { useT } from "@/contexts/I18nContext";
+import { useResetPasswordMutation } from "@/domains/auth/mutations";
 import { AuthFormHeader } from "@/features/auth/components/AuthFormHeader";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
 import { AuthShowcase } from "@/features/auth/components/AuthShowcase";
-import { AuthPageSuccess } from "@/features/auth/components/AuthSuccessPanel";
 import { AuthSubmitButton } from "@/features/auth/components/AuthSubmitButton";
+import { AuthPageSuccess } from "@/features/auth/components/AuthSuccessPanel";
 import { NewPasswordFields } from "@/features/auth/components/NewPasswordFields";
+import { useTokenPageLifecycle } from "@/features/auth/hooks/useTokenPageLifecycle";
 import {
-  resetPasswordSchema,
   type ResetPasswordFormValues,
+  resetPasswordSchema,
 } from "@/features/auth/schemas";
 import { AUTH_FORM_SX } from "@/features/auth/styles";
 import { tint } from "@/helpers/tint";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 
 const RINGS = [
   { r: 80, opacity: 0.3, width: 1.2 },

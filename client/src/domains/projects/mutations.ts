@@ -6,7 +6,6 @@ import {
   usePostMutation,
   usePutMutation,
 } from "@/domains/helpers";
-import type { ScanFrequency } from "@/enums";
 import { projectKeys } from "@/domains/projects/constants";
 import type {
   ImportProjects,
@@ -15,12 +14,13 @@ import type {
   ProjectScanSettings,
   ProjectSummary,
   Remediation,
-  TeamsWebhookStatus,
-  UpdateTeamsWebhook,
   SuppressVulnerability,
+  TeamsWebhookStatus,
   UpdateProject,
+  UpdateTeamsWebhook,
   VulnerabilitySuppression,
 } from "@/domains/projects/types";
+import type { ScanFrequency } from "@/enums";
 
 const updateCachedProjects = (
   update: (projects: ProjectSummary[]) => ProjectSummary[],

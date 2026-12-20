@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Tooltip, { type TooltipProps } from "@mui/material/Tooltip";
+import type React from "react";
 
 const TOOLTIP_BACKGROUND = "rgba(97, 97, 97, 0.92)";
 

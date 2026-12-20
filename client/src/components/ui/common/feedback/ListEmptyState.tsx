@@ -1,6 +1,6 @@
-import type React from "react";
 import type { SvgIconComponent } from "@mui/icons-material";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
+import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 

@@ -1,15 +1,15 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { useRuntimeLifecyclesQuery } from "@/domains/publicScan/queries";
 import type { RuntimeLifecycles } from "@/domains/publicScan/types";
-import { pluralKey } from "@/helpers/plural";
 import { LANDING_SECTION_IDS } from "@/features/landing/constants";
 import { joinNames } from "@/features/landing/helpers";
 import { LandingSection } from "@/features/landing/pages/LandingPage/components/LandingSection";
 import { RuntimeTimelineChart } from "@/features/landing/pages/LandingPage/components/RuntimeTimeline/components/RuntimeTimelineChart";
 import { SectionIntro } from "@/features/landing/pages/LandingPage/components/SectionIntro";
+import { pluralKey } from "@/helpers/plural";
 
 const TITLE_ID = "landing-timeline-title";
 

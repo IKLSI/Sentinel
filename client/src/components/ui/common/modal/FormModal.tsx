@@ -1,11 +1,11 @@
-import type React from "react";
-import { useId } from "react";
 import Box from "@mui/material/Box";
 import Button, { type ButtonProps } from "@mui/material/Button";
 import type { SxProps, Theme } from "@mui/material/styles";
-import { useT } from "@/contexts/I18nContext";
+import type React from "react";
+import { useId } from "react";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import { useT } from "@/contexts/I18nContext";
 
 interface FormModalSuccess {
   content: React.ReactNode;

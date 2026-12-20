@@ -1,5 +1,5 @@
-import type { components } from "@/types/api.gen";
 import type { SortDirection, UserSortField } from "@/enums";
+import type { components } from "@/types/api.gen";
 
 export type User = components["schemas"]["UserDto"];
 

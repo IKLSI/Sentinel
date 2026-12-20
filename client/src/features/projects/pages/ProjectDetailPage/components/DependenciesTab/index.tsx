@@ -1,20 +1,20 @@
-import type React from "react";
 import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
+import type React from "react";
 import { useMemo } from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import type { Dependency } from "@/domains/projects/types";
-import { useGridControls } from "@/hooks/useGridControls";
-import { EMPTY_STATE_SX } from "@/features/projects/pages/ProjectDetailPage/constants";
-import { buildDependencyFilterFields } from "@/features/projects/pages/ProjectDetailPage/filters";
-import { FindingGrid } from "@/features/projects/pages/ProjectDetailPage/components/FindingGrid";
 import { DependencyRow } from "@/features/projects/pages/ProjectDetailPage/components/DependenciesTab/components/DependencyRow";
 import {
-  DEFAULT_SORT,
   buildDependencyColumns,
   comparators,
+  DEFAULT_SORT,
   searchableValues,
 } from "@/features/projects/pages/ProjectDetailPage/components/DependenciesTab/helpers";
+import { FindingGrid } from "@/features/projects/pages/ProjectDetailPage/components/FindingGrid";
+import { EMPTY_STATE_SX } from "@/features/projects/pages/ProjectDetailPage/constants";
+import { buildDependencyFilterFields } from "@/features/projects/pages/ProjectDetailPage/filters";
+import { useGridControls } from "@/hooks/useGridControls";
 
 interface Props {
   dependencies: Dependency[];

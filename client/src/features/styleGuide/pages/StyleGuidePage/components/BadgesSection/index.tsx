@@ -1,10 +1,10 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { PRIORITY_TONES } from "@/constants/severities";
+import { PRIORITY_LABEL_KEYS } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
 import { TicketPriority } from "@/enums";
-import { PRIORITY_LABEL_KEYS } from "@/constants/tickets";
 import { GradeScale } from "@/features/styleGuide/pages/StyleGuidePage/components/BadgesSection/components/GradeScale";
 import { STATUS_GROUPS } from "@/features/styleGuide/pages/StyleGuidePage/components/BadgesSection/constants";
 import { LabelledRow } from "@/features/styleGuide/pages/StyleGuidePage/components/LabelledRow";

@@ -1,9 +1,9 @@
-import type React from "react";
-import { useState } from "react";
+import VisibilityOffOutlined from "@mui/icons-material/VisibilityOffOutlined";
+import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
 import IconButton from "@mui/material/IconButton";
 import InputAdornment from "@mui/material/InputAdornment";
-import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
-import VisibilityOffOutlined from "@mui/icons-material/VisibilityOffOutlined";
+import type React from "react";
+import { useState } from "react";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 
 type PasswordTextFieldProps = Omit<

@@ -1,15 +1,15 @@
 import { z } from "zod";
-import type { TicketHistory } from "@/domains/tickets/types";
 import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
+import { NO_VALUE } from "@/constants/display";
 import {
   PRIORITY_LABEL_KEYS,
   STATUS_LABEL_KEYS,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
-import { type Language, TicketHistoryKind } from "@/enums";
 import type { Translate } from "@/contexts/I18nContext";
+import type { TicketHistory } from "@/domains/tickets/types";
+import { type Language, TicketHistoryKind } from "@/enums";
 import { HISTORY_TONES } from "@/features/tickets/pages/TicketDetailPage/constants";
-import { NO_VALUE } from "@/constants/display";
 import { formatRelativeToNow, formatShortDay } from "@/formatters/date";
 
 export const commentContentSchema = z.string().trim().min(1);

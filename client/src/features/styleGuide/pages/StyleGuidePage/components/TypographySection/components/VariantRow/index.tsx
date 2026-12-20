@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { typographyVariants } from "@/configs/themes/typography";
 import type { ThemeVariantName } from "@/features/styleGuide/pages/StyleGuidePage/components/TypographySection/constants";
 

@@ -1,8 +1,8 @@
-import type React from "react";
-import type { UseFormRegisterReturn } from "react-hook-form";
 import NativeSelect from "@mui/material/NativeSelect";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
+import type { UseFormRegisterReturn } from "react-hook-form";
 import { FormField } from "@/components/ui/forms/FormField";
 
 interface FormSelectFieldProps {

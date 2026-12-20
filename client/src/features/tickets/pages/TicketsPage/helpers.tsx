@@ -1,7 +1,7 @@
 import type React from "react";
-import { TicketPriority, TicketType } from "@/enums";
 import { TYPE_ICONS } from "@/constants/tickets";
 import type { Ticket, UpdateTicket } from "@/domains/tickets/types";
+import { TicketPriority, TicketType } from "@/enums";
 import type { CreateTicketFormValues } from "@/features/tickets/pages/TicketsPage/schemas";
 
 export const EMPTY_CREATE_TICKET_FORM: CreateTicketFormValues = {

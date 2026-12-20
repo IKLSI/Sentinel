@@ -1,16 +1,16 @@
-import type React from "react";
-import { useRef } from "react";
-import Box from "@mui/material/Box";
-import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
 import FolderOutlined from "@mui/icons-material/FolderOutlined";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
-import { useT } from "@/contexts/I18nContext";
-import type { AvailableRepo } from "@/domains/projects/types";
-import { useVirtualRows } from "@/hooks/useVirtualRows";
-import { RepoRow } from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal/components/RepoList/components/RepoRow";
+import Box from "@mui/material/Box";
+import type React from "react";
+import { useRef } from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
+import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
+import { useT } from "@/contexts/I18nContext";
+import type { AvailableRepo } from "@/domains/projects/types";
+import { RepoRow } from "@/features/projects/pages/ProjectsPage/components/SyncProjectModal/components/RepoList/components/RepoRow";
+import { useVirtualRows } from "@/hooks/useVirtualRows";
 
 const REPO_ROW_ESTIMATED_HEIGHT_PX = 56;
 

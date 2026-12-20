@@ -1,7 +1,7 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { Link } from "@tanstack/react-router";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { LEGAL_DOCUMENTS } from "@/features/legal/constants";
 

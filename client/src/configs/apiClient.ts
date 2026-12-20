@@ -1,18 +1,18 @@
 import axios, {
   type AxiosInstance,
-  type InternalAxiosRequestConfig,
   type AxiosResponse,
+  type InternalAxiosRequestConfig,
 } from "axios";
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { API_BASE_URL } from "@/configs/env";
-import { CONTENT_TYPES, HTTP_HEADERS, bearerToken } from "@/constants/http";
 import {
   endSession,
-  markSessionExpired,
   getAccessToken,
+  markSessionExpired,
   startSession,
   subjectOf,
 } from "@/configs/session";
+import { bearerToken, CONTENT_TYPES, HTTP_HEADERS } from "@/constants/http";
 import { ROUTES } from "@/constants/routes";
 import type { AuthUser, LoginResponse } from "@/domains/auth/types";
 

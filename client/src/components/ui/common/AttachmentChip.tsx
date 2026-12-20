@@ -1,12 +1,12 @@
-import type React from "react";
-import { useT } from "@/contexts/I18nContext";
+import CloseRounded from "@mui/icons-material/CloseRounded";
+import ImageOutlined from "@mui/icons-material/ImageOutlined";
+import InsertDriveFileOutlined from "@mui/icons-material/InsertDriveFileOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
-import ImageOutlined from "@mui/icons-material/ImageOutlined";
-import InsertDriveFileOutlined from "@mui/icons-material/InsertDriveFileOutlined";
-import CloseRounded from "@mui/icons-material/CloseRounded";
+import type React from "react";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { useT } from "@/contexts/I18nContext";
 
 export interface CommentAttachment {
   fileName: string;

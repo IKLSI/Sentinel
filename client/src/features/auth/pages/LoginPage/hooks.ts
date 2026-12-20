@@ -1,12 +1,12 @@
-import { useEffect, useState } from "react";
-import { useForm, type UseFormRegisterReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@tanstack/react-router";
-import { ROUTES } from "@/constants/routes";
+import { useEffect, useState } from "react";
+import { type UseFormRegisterReturn, useForm } from "react-hook-form";
 import { clearExpiredSession, expiredSessionReturnTo } from "@/configs/session";
+import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { useResendVerificationMutation } from "@/domains/auth/mutations";
-import { loginSchema, type LoginFormValues } from "@/features/auth/schemas";
+import { type LoginFormValues, loginSchema } from "@/features/auth/schemas";
 import { useApiError } from "@/hooks/useApiError";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useAuth } from "@/hooks/useAuth";

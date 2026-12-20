@@ -1,21 +1,21 @@
-import type React from "react";
-import Box from "@mui/material/Box";
 import AutoModeOutlined from "@mui/icons-material/AutoModeOutlined";
+import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
+import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { titleWidthAt } from "@/components/ui/common/feedback/skeletonShapes";
-import { useToast } from "@/hooks/useToast";
 import { useT } from "@/contexts/I18nContext";
 import { useTriggerTechHealthScanMutation } from "@/domains/jobs/mutations";
 import { useRecurringJobsQuery } from "@/domains/jobs/queries";
 import { JobCard } from "@/features/settings/pages/SettingsPage/components/JobsTab/components/JobCard";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import {
-  JOBS_GRID_SX,
   JOB_CARD_SX,
+  JOBS_GRID_SX,
 } from "@/features/settings/pages/SettingsPage/constants";
 import { PANEL_SX } from "@/helpers/cardSx";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useToast } from "@/hooks/useToast";
 
 const TECH_HEALTH_SCAN_JOB_ID = "tech-health-scan";
 const SKELETON_CARDS = [0];

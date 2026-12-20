@@ -1,8 +1,8 @@
-import type React from "react";
+import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
 
 interface Props {
   selected: boolean;

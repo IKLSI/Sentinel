@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
 
 interface Props {

@@ -1,10 +1,10 @@
-import type React from "react";
-import Box from "@mui/material/Box";
-import IconButton from "@mui/material/IconButton";
-import ButtonBase from "@mui/material/ButtonBase";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import FilterListRounded from "@mui/icons-material/FilterListRounded";
 import KeyboardArrowDownOutlined from "@mui/icons-material/KeyboardArrowDownOutlined";
+import Box from "@mui/material/Box";
+import ButtonBase from "@mui/material/ButtonBase";
+import IconButton from "@mui/material/IconButton";
+import type React from "react";
 import type {
   FilterBuilderLabels,
   FilterCriterion,

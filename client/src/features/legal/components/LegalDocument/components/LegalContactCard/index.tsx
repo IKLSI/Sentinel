@@ -1,6 +1,6 @@
-import type React from "react";
-import Box from "@mui/material/Box";
 import MailOutlineOutlined from "@mui/icons-material/MailOutlineOutlined";
+import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { useAppConfigQuery } from "@/domains/settings/queries";
 

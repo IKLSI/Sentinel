@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 interface Props {

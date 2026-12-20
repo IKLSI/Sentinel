@@ -1,22 +1,21 @@
-import type React from "react";
-import { useMemo, useState } from "react";
-import { useNavigate, useParams } from "@tanstack/react-router";
-import Box from "@mui/material/Box";
 import GppBadOutlined from "@mui/icons-material/GppBadOutlined";
 import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
+import Box from "@mui/material/Box";
+import { useNavigate, useParams } from "@tanstack/react-router";
+import type React from "react";
+import { useMemo, useState } from "react";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
 import { useT } from "@/contexts/I18nContext";
 import { DEMO_PATHS } from "@/features/landing/demo/constants";
 import { findDemoProject } from "@/features/landing/demo/fixtures/projects";
-import { FindingActionsContext } from "@/features/projects/pages/ProjectDetailPage/findingActions";
-import { toVulnerabilityRows } from "@/features/projects/pages/ProjectDetailPage/filters";
-
 import { DependenciesTab } from "@/features/projects/pages/ProjectDetailPage/components/DependenciesTab";
 import { ProjectHeaderCard } from "@/features/projects/pages/ProjectDetailPage/components/ProjectHeaderCard";
 import { RuntimesTab } from "@/features/projects/pages/ProjectDetailPage/components/RuntimesTab";
-import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
 import { VulnerabilitiesTab } from "@/features/projects/pages/ProjectDetailPage/components/VulnerabilitiesTab";
+import { toVulnerabilityRows } from "@/features/projects/pages/ProjectDetailPage/filters";
+import { FindingActionsContext } from "@/features/projects/pages/ProjectDetailPage/findingActions";
 
 const TAB_INDEX = { vulnerabilities: 0, dependencies: 1, runtimes: 2 } as const;
 

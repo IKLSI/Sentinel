@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { SHOWCASE, STEP_CHIP_SX } from "@/features/landing/constants";
 import { landingGradeColorOf } from "@/features/landing/helpers";

@@ -1,9 +1,9 @@
-import type React from "react";
-import { useState } from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import type React from "react";
+import { useState } from "react";
 import { useT } from "@/contexts/I18nContext";
 import { buildBadgeMarkdown } from "@/domains/publicScan/helpers";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";

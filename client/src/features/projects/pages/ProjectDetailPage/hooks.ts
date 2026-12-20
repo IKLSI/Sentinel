@@ -1,6 +1,6 @@
 import { useCallback } from "react";
-import { useScanProjectMutation } from "@/domains/projects/mutations";
 import { useT } from "@/contexts/I18nContext";
+import { useScanProjectMutation } from "@/domains/projects/mutations";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useToast } from "@/hooks/useToast";
 

@@ -1,18 +1,18 @@
+import { zodResolver } from "@hookform/resolvers/zod";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useCreateApiKeyMutation } from "@/domains/apiKeys/mutations";
 import type { CreatedApiKey } from "@/domains/apiKeys/types";
-import { isoDateInDays } from "@/formatters/date";
 import {
   type CreateApiKeyFormValues,
   createApiKeySchema,
 } from "@/features/settings/pages/SettingsPage/schemas";
+import { isoDateInDays } from "@/formatters/date";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 
 interface Props {
   open: boolean;

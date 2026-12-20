@@ -1,10 +1,10 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
+import type React from "react";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
 import {

@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { ROUTES_API } from "@/configs/api-routes.gen";
-import { MIME_TYPES, downloadFile } from "@/helpers/download";
+import type { ApiMessageResponse } from "@/domains/auth/types";
 import {
   invalidateKeys,
   useDeleteMutation,
@@ -21,7 +21,7 @@ import type {
   UpdateUser,
   User,
 } from "@/domains/users/types";
-import type { ApiMessageResponse } from "@/domains/auth/types";
+import { downloadFile, MIME_TYPES } from "@/helpers/download";
 
 export const useInviteUserMutation = () =>
   usePostMutation<ApiMessageResponse, ApiMessageResponse, { data: CreateUser }>(

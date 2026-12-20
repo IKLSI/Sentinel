@@ -1,14 +1,14 @@
+import KeyOutlined from "@mui/icons-material/KeyOutlined";
+import TerminalOutlined from "@mui/icons-material/TerminalOutlined";
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useState } from "react";
-import Box from "@mui/material/Box";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
-import TerminalOutlined from "@mui/icons-material/TerminalOutlined";
-import KeyOutlined from "@mui/icons-material/KeyOutlined";
 import { useT } from "@/contexts/I18nContext";
 import { SettingsTab } from "@/enums";
-import { JobsTab } from "@/features/settings/pages/SettingsPage/components/JobsTab";
 import { ApiKeysTab } from "@/features/settings/pages/SettingsPage/components/ApiKeysTab";
+import { JobsTab } from "@/features/settings/pages/SettingsPage/components/JobsTab";
 
 export const SettingsPage: React.FC = () => {
   const t = useT();

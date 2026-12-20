@@ -1,10 +1,10 @@
-import type React from "react";
-import { useEffect, useRef } from "react";
+import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import Backdrop from "@mui/material/Backdrop";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Modal from "@mui/material/Modal";
-import CloseOutlined from "@mui/icons-material/CloseOutlined";
+import type React from "react";
+import { useEffect, useRef } from "react";
 import { useT } from "@/contexts/I18nContext";
 import {
   DEMO_CANVAS_HEIGHT,

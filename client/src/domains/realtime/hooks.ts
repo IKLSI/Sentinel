@@ -1,5 +1,5 @@
-import { useEffect } from "react";
 import type { HubConnection } from "@microsoft/signalr";
+import { useEffect } from "react";
 import { queryClient } from "@/configs/queryClient";
 import { createRealtimeConnection } from "@/configs/realtime";
 import { invalidateKeys } from "@/domains/helpers";

@@ -1,26 +1,26 @@
-import type React from "react";
-import { Fragment } from "react";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
+import type React from "react";
+import { Fragment } from "react";
+import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
+import {
+  OVERFLOWING_ATTRIBUTE,
+  STICKY_ACTIONS_COLUMN_SX,
+} from "@/components/ui/common/table/stickyActionsColumn";
 import {
   type CellAlign,
   type SortDirection,
   VirtualRowMeasureContext,
 } from "@/components/ui/common/table/VirtualTable/TableCells";
-import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import { VirtualRowSpacer } from "@/components/ui/common/table/VirtualTable/VirtualRowSpacer";
-import { useVirtualRows } from "@/hooks/useVirtualRows";
-import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
-import {
-  OVERFLOWING_ATTRIBUTE,
-  STICKY_ACTIONS_COLUMN_SX,
-} from "@/components/ui/common/table/stickyActionsColumn";
-import { PANEL_SX } from "@/helpers/cardSx";
 import { SortDirection as HeadSortDirection } from "@/enums";
+import { PANEL_SX } from "@/helpers/cardSx";
+import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
+import { useVirtualRows } from "@/hooks/useVirtualRows";
 
 export interface VirtualTableColumn {
   key: string;

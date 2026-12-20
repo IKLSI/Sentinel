@@ -1,13 +1,12 @@
-import type React from "react";
-import { Outlet, useLocation } from "@tanstack/react-router";
 import MenuOutlined from "@mui/icons-material/MenuOutlined";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
-import { useT } from "@/contexts/I18nContext";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { SidebarProvider } from "@/contexts/SidebarContext";
-import { useSidebar } from "@/contexts/SidebarContext";
+import { Outlet, useLocation } from "@tanstack/react-router";
+import type React from "react";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { Sidebar } from "@/components/layout/Sidebar";
+import { useT } from "@/contexts/I18nContext";
+import { SidebarProvider, useSidebar } from "@/contexts/SidebarContext";
 import {
   EASE_OUT_EXPO,
   pageProgress,

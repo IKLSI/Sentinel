@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useI18n } from "@/contexts/I18nContext";
 import type { Ticket } from "@/domains/tickets/types";
 import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";

@@ -7,8 +7,8 @@ import {
   usersQueryKey,
 } from "@/domains/users/constants";
 import type {
-  UserPagedResult,
   UserOption,
+  UserPagedResult,
   UserSession,
   UsersFilters,
 } from "@/domains/users/types";

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
 import { projectsQueryOptions } from "@/domains/projects/queries";
 import { ProjectsPage } from "@/features/projects/pages/ProjectsPage";
+import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
 
 type ProjectsSearch = { openImport?: boolean };
 

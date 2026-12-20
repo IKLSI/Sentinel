@@ -1,11 +1,11 @@
-import type React from "react";
 import Box from "@mui/material/Box";
-import IconButton from "@mui/material/IconButton";
 import ButtonBase from "@mui/material/ButtonBase";
+import IconButton from "@mui/material/IconButton";
 import SvgIcon from "@mui/material/SvgIcon";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import type React from "react";
 import { SentinelLogo } from "@/components/layout/SentinelLogo";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
+import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
 
 interface Props {

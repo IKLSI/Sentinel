@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it } from "vitest";
 import type { InternalAxiosRequestConfig } from "axios";
+import { afterEach, describe, expect, it } from "vitest";
 import apiClient from "@/configs/apiClient";
 import { endSession, startSession } from "@/configs/session";
 

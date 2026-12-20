@@ -1,15 +1,15 @@
-import type React from "react";
-import { useCallback, useEffect, useState } from "react";
 import Box from "@mui/material/Box";
 import ClickAwayListener from "@mui/material/ClickAwayListener";
+import type React from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FieldStep } from "@/components/ui/forms/FilterBuilder/FieldStep";
 import { FilterControl } from "@/components/ui/forms/FilterBuilder/FilterControl";
-import { ValueStep } from "@/components/ui/forms/FilterBuilder/ValueStep";
 import type {
   FilterBuilderLabels,
   FilterCriterion,
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
+import { ValueStep } from "@/components/ui/forms/FilterBuilder/ValueStep";
 import { fadeInUp } from "@/styles/keyframes";
 
 interface Props {

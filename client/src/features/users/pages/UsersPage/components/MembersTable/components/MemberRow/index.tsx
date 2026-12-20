@@ -1,20 +1,19 @@
-import type React from "react";
+import BlockOutlined from "@mui/icons-material/BlockOutlined";
+import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import MenuItem from "@mui/material/MenuItem";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
-import BlockOutlined from "@mui/icons-material/BlockOutlined";
-import CheckCircleOutlineOutlined from "@mui/icons-material/CheckCircleOutlineOutlined";
-import { formatRelativeToNow } from "@/formatters/date";
+import type React from "react";
 import { RowActions } from "@/components/ui/common/table/RowActions";
+import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
 import { useI18n } from "@/contexts/I18nContext";
 import type { User } from "@/domains/users/types";
 import { UserAccessStatus, type UserRole } from "@/enums";
-import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { NO_VALUE } from "@/constants/display";
+import { formatRelativeToNow } from "@/formatters/date";
 
 interface Props {
   member: User;

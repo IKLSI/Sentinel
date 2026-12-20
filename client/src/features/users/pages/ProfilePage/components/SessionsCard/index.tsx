@@ -1,20 +1,20 @@
-import type React from "react";
+import CloseRounded from "@mui/icons-material/CloseRounded";
+import DevicesOutlined from "@mui/icons-material/DevicesOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import Skeleton from "@mui/material/Skeleton";
-import DevicesOutlined from "@mui/icons-material/DevicesOutlined";
-import { Card } from "@/components/ui/common/Card";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import IconButton from "@mui/material/IconButton";
-import CloseRounded from "@mui/icons-material/CloseRounded";
+import Skeleton from "@mui/material/Skeleton";
+import type React from "react";
+import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { Card } from "@/components/ui/common/Card";
 import { useI18n } from "@/contexts/I18nContext";
 import {
   useRevokeOtherSessionsMutation,
   useRevokeSessionMutation,
 } from "@/domains/users/mutations";
 import { useMySessionsQuery } from "@/domains/users/queries";
-import { formatShortDateTime } from "@/formatters/date";
 import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { formatShortDateTime } from "@/formatters/date";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useToast } from "@/hooks/useToast";
 

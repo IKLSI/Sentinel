@@ -1,13 +1,13 @@
-import type React from "react";
-import Box from "@mui/material/Box";
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
-import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
+import Box from "@mui/material/Box";
+import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { useT } from "@/contexts/I18nContext";
 import type { ReleaseComparison } from "@/domains/deployments/types";
-import { SectionCard } from "@/features/deployments/components/SectionCard";
 import { ReleaseItemSeverity } from "@/enums";
+import { SectionCard } from "@/features/deployments/components/SectionCard";
 import {
   CHECK_SEVERITY_TONES,
   VERDICT_STYLES,

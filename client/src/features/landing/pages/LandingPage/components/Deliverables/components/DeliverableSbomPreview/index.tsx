@@ -1,9 +1,9 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
+import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
 import { SHOWCASE } from "@/features/landing/constants";
 import { PREVIEW_CARD_SX } from "@/features/landing/pages/LandingPage/components/Deliverables/constants";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 export const DeliverableSbomPreview: React.FC = () => {
   const { t } = useI18n();

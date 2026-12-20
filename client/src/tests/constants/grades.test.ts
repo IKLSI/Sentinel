@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { NO_GRADE_TONE, gradeToneOf, isHealthGrade } from "@/constants/grades";
+import { gradeToneOf, isHealthGrade, NO_GRADE_TONE } from "@/constants/grades";
 
 describe("gradeToneOf", () => {
   it("maps a known grade whatever its case", () => {

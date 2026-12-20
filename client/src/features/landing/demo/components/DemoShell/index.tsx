@@ -1,7 +1,6 @@
-import type React from "react";
-import { Outlet } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
-import { useT } from "@/contexts/I18nContext";
+import { Outlet } from "@tanstack/react-router";
+import type React from "react";
 import { Header } from "@/components/layout/Sidebar/components/Header";
 import { SectionHeader } from "@/components/layout/Sidebar/components/SectionHeader";
 import { SectionLink } from "@/components/layout/Sidebar/components/SectionLink";
@@ -11,6 +10,7 @@ import {
   NAV_SECTIONS,
 } from "@/components/layout/Sidebar/constants";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { useT } from "@/contexts/I18nContext";
 import {
   DEMO_SIDEBAR_GAP,
   DEMO_SIDEBAR_TOP,

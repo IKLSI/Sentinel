@@ -1,26 +1,26 @@
-import type React from "react";
-import { useEffect, useId } from "react";
-import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
-import { useToast } from "@/hooks/useToast";
+import type React from "react";
+import { useEffect, useId } from "react";
+import { useForm } from "react-hook-form";
 import { Card } from "@/components/ui/common/Card";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { SaveFooter } from "@/components/ui/forms/SaveFooter";
-import { useT } from "@/contexts/I18nContext";
-import { VulnerabilitySeverity } from "@/enums";
 import { SEVERITY_LABEL_KEYS } from "@/constants/severities";
+import { useT } from "@/contexts/I18nContext";
 import { useUpdateOrganizationSettingsMutation } from "@/domains/settings/mutations";
 import { useOrganizationSettingsQuery } from "@/domains/settings/queries";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useWarnFirstError } from "@/hooks/useWarnFirstError";
+import { VulnerabilitySeverity } from "@/enums";
 import {
   type OrganizationFormValues,
   organizationSchema,
 } from "@/features/settings/pages/OrganisationPage/schemas";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useToast } from "@/hooks/useToast";
+import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 
 const SEVERITY_VALUES = Object.values(VulnerabilitySeverity);
 

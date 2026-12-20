@@ -1,8 +1,8 @@
-import type React from "react";
 import Box from "@mui/material/Box";
-import { useT } from "@/contexts/I18nContext";
+import type React from "react";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import { useT } from "@/contexts/I18nContext";
 
 interface DeleteModalProps {
   open: boolean;

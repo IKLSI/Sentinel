@@ -1,5 +1,5 @@
-import { memo } from "react";
 import Box from "@mui/material/Box";
+import { memo } from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
@@ -7,13 +7,13 @@ import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
 import { useT } from "@/contexts/I18nContext";
 import type { Runtime } from "@/domains/projects/types";
 import { FindingKind } from "@/enums";
-import { formatDate } from "@/formatters/date";
+import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
 import {
   EOL_COLOR,
   RUNTIME_STATUS,
 } from "@/features/projects/pages/ProjectDetailPage/constants";
 import { getDaysLabel } from "@/features/projects/pages/ProjectDetailPage/helpers";
-import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
+import { formatDate } from "@/formatters/date";
 
 const versionSx = { fontFamily: "var(--font-mono)", fontSize: "11px" } as const;
 

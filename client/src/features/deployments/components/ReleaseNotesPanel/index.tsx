@@ -1,10 +1,10 @@
-import type React from "react";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import CheckRounded from "@mui/icons-material/CheckRounded";
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import NotesOutlined from "@mui/icons-material/NotesOutlined";
 import WarningAmberOutlined from "@mui/icons-material/WarningAmberOutlined";
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
+import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
@@ -16,9 +16,9 @@ import {
   releaseNotesHtml,
   releaseNotesText,
 } from "@/features/deployments/helpers";
+import { tint } from "@/helpers/tint";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { iconPop, REDUCED_MOTION } from "@/styles/keyframes";
-import { tint } from "@/helpers/tint";
 
 const COPIED_DURATION_MS = 1800;
 

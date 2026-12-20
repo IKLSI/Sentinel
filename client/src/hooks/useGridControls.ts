@@ -1,10 +1,10 @@
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
-import { usePagination } from "@/hooks/usePagination";
+import type { VirtualTableSort } from "@/components/ui/common/table/VirtualTable";
 import type {
   FilterCriterion,
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
-import type { VirtualTableSort } from "@/components/ui/common/table/VirtualTable";
+import { usePagination } from "@/hooks/usePagination";
 
 export interface GridFilterField<T> extends FilterFieldDefinition {
   valueOf: (row: T) => string;

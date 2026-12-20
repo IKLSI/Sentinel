@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { CopyToken } from "@/features/styleGuide/pages/StyleGuidePage/components/CopyToken";
 
 interface Props {

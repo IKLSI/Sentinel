@@ -1,9 +1,9 @@
-import type React from "react";
 import type { SvgIconComponent } from "@mui/icons-material";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
-import { EASE_OUT_EXPO, fadeInUp, REDUCED_MOTION } from "@/styles/keyframes";
+import type React from "react";
 import { tint } from "@/helpers/tint";
+import { EASE_OUT_EXPO, fadeInUp, REDUCED_MOTION } from "@/styles/keyframes";
 
 type EmptyStateSize = "compact" | "regular";
 type EmptyStateTone = "neutral" | "success" | "danger";

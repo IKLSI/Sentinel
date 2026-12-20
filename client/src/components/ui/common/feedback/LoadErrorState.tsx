@@ -1,7 +1,7 @@
-import type React from "react";
-import Box from "@mui/material/Box";
 import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
+import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
+import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 

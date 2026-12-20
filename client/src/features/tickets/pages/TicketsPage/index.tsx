@@ -1,23 +1,26 @@
+import AddOutlined from "@mui/icons-material/AddOutlined";
+import Button from "@mui/material/Button";
+import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useMemo } from "react";
-import { getRouteApi } from "@tanstack/react-router";
-import Button from "@mui/material/Button";
-import AddOutlined from "@mui/icons-material/AddOutlined";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { ExportButton } from "@/components/ui/common/ExportButton";
+import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { ListPanel } from "@/components/ui/common/ListPanel";
 import {
   LIST_TOOLBAR_BUTTON_SX,
   LIST_TOOLBAR_SECONDARY_BUTTON_SX,
 } from "@/components/ui/common/ListToolbar";
-import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
-import { ExportButton } from "@/components/ui/common/ExportButton";
-import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
-import { PageContainer } from "@/components/layout/PageContainer";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { Pagination } from "@/components/ui/common/table/Pagination";
+import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { useT } from "@/contexts/I18nContext";
 import { useProjectOptionsQuery } from "@/domains/projects/queries";
 import { useUserOptionsQuery } from "@/domains/users/queries";
-import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
+import { CreateTicketModal } from "@/features/tickets/pages/TicketsPage/components/CreateTicketModal";
+import { EditTicketModal } from "@/features/tickets/pages/TicketsPage/components/EditTicketModal";
+import { TicketsTable } from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
+import { TicketsToolbar } from "@/features/tickets/pages/TicketsPage/components/TicketsToolbar";
 import {
   criterionFromSearch,
   searchFromCriterion,
@@ -28,12 +31,9 @@ import {
   useEditTicketDialog,
   useTicketsListing,
 } from "@/features/tickets/pages/TicketsPage/hooks";
-import { TicketsToolbar } from "@/features/tickets/pages/TicketsPage/components/TicketsToolbar";
-import { TicketsTable } from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
-import { Pagination } from "@/components/ui/common/table/Pagination";
-import { CreateTicketModal } from "@/features/tickets/pages/TicketsPage/components/CreateTicketModal";
-import { EditTicketModal } from "@/features/tickets/pages/TicketsPage/components/EditTicketModal";
 import { pluralKey } from "@/helpers/plural";
+import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
+import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
 
 const routeApi = getRouteApi("/_authenticated/tickets/");
 

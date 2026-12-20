@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import {
   VirtualTable,
@@ -9,10 +9,10 @@ import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import type { FilterFieldDefinition } from "@/components/ui/forms/FilterBuilder/types";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
 import { useT } from "@/contexts/I18nContext";
-import type { useGridControls } from "@/hooks/useGridControls";
 import { GRID_ROW_HEIGHT } from "@/features/projects/pages/ProjectDetailPage/constants";
 import { buildGridFilterLabels } from "@/features/projects/pages/ProjectDetailPage/filters";
 import { pluralKey } from "@/helpers/plural";
+import type { useGridControls } from "@/hooks/useGridControls";
 
 interface Props<T> {
   controls: ReturnType<typeof useGridControls<T>>;

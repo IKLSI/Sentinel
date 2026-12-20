@@ -1,10 +1,10 @@
 import { ROUTES_API } from "@/configs/api-routes.gen";
-import { useGetQuery } from "@/domains/helpers";
 import { deploymentKeys } from "@/domains/deployments/constants";
 import type {
   ReleaseComparison,
   ReleaseRefs,
 } from "@/domains/deployments/types";
+import { useGetQuery } from "@/domains/helpers";
 
 export const useDeploymentRefsQuery = (projectId: string | undefined) =>
   useGetQuery<ReleaseRefs>(

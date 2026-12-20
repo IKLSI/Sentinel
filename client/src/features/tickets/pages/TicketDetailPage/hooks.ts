@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useToast } from "@/hooks/useToast";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
 import { useT } from "@/contexts/I18nContext";
 import {
   useAddCommentMutation,
@@ -8,11 +7,12 @@ import {
   useUpdateCommentMutation,
 } from "@/domains/tickets/mutations";
 import type { Ticket } from "@/domains/tickets/types";
-import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
 import {
   commentContentSchema,
   parseCommentContent,
 } from "@/features/tickets/pages/TicketDetailPage/helpers";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useToast } from "@/hooks/useToast";
 
 interface ComposerDraft {
   value: string;

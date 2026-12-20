@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
 

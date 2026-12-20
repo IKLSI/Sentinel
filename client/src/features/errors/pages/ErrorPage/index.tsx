@@ -1,12 +1,12 @@
-import type React from "react";
-import { useNavigate } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Divider from "@mui/material/Divider";
 import Link from "@mui/material/Link";
+import { useNavigate } from "@tanstack/react-router";
+import type React from "react";
+import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { useAppConfigQuery } from "@/domains/settings/queries";
-import { ROUTES } from "@/constants/routes";
 import {
   ERROR_CONTENT_SX,
   ERROR_DIVIDER_SX,

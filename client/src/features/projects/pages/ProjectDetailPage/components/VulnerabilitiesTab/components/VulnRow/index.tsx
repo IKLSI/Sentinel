@@ -1,25 +1,25 @@
-import { memo } from "react";
-import Box from "@mui/material/Box";
 import LocalFireDepartmentOutlined from "@mui/icons-material/LocalFireDepartmentOutlined";
+import Box from "@mui/material/Box";
+import { memo } from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
-import { VersionChange } from "@/components/ui/common/VersionChange";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
+import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
 import { type Translate, useT } from "@/contexts/I18nContext";
 import { FindingKind } from "@/enums";
+import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
+import { SuppressionCell } from "@/features/projects/pages/ProjectDetailPage/components/VulnerabilitiesTab/components/VulnRow/components/SuppressionCell";
 import { SEVERITY_REASON_LABEL_KEYS } from "@/features/projects/pages/ProjectDetailPage/constants";
-import { formatPercent } from "@/formatters/number";
-import {
-  riskConfigOf,
-  vulnerabilityReferenceUrl,
-} from "@/features/projects/pages/ProjectDetailPage/helpers";
 import {
   DEPENDENCY_TYPE_PROD,
   type VulnerabilityRow,
 } from "@/features/projects/pages/ProjectDetailPage/filters";
-import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
-import { SuppressionCell } from "@/features/projects/pages/ProjectDetailPage/components/VulnerabilitiesTab/components/VulnRow/components/SuppressionCell";
+import {
+  riskConfigOf,
+  vulnerabilityReferenceUrl,
+} from "@/features/projects/pages/ProjectDetailPage/helpers";
+import { formatPercent } from "@/formatters/number";
 
 const referenceSx = {
   fontFamily: "var(--font-mono)",

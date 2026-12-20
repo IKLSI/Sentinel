@@ -1,20 +1,20 @@
-import React from "react";
-import Box from "@mui/material/Box";
-import EditOutlined from "@mui/icons-material/EditOutlined";
 import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
-import { useI18n, useT } from "@/contexts/I18nContext";
-import type { Ticket } from "@/domains/tickets/types";
-import { RowActions } from "@/components/ui/common/table/RowActions";
+import EditOutlined from "@mui/icons-material/EditOutlined";
+import Box from "@mui/material/Box";
+import React from "react";
 import {
   AttachmentChip,
   type CommentAttachment,
 } from "@/components/ui/common/AttachmentChip";
+import { RowActions } from "@/components/ui/common/table/RowActions";
+import { useI18n, useT } from "@/contexts/I18nContext";
 import { useDownloadAttachmentMutation } from "@/domains/tickets/downloads";
+import type { Ticket } from "@/domains/tickets/types";
 import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";
 import { parseCommentContent } from "@/features/tickets/pages/TicketDetailPage/helpers";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { initialsFromName } from "@/formatters/initials";
 import { formatShortDateTime } from "@/formatters/date";
+import { initialsFromName } from "@/formatters/initials";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 
 type Comment = Ticket["comments"][number];
 

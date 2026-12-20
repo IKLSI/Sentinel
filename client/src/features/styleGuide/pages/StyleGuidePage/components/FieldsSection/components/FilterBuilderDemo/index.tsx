@@ -5,8 +5,8 @@ import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { useT } from "@/contexts/I18nContext";
 import {
-  INITIAL_FILTER,
   buildFilterFields,
+  INITIAL_FILTER,
 } from "@/features/styleGuide/pages/StyleGuidePage/components/FieldsSection/constants";
 
 const TICKET_FILTER_PREFIX = "tickets.list.filter_";

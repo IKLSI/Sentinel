@@ -4,9 +4,9 @@ import {
   Outlet,
   redirect,
 } from "@tanstack/react-router";
-import { useAuth } from "@/hooks/useAuth";
-import { evaluateAdminGuard } from "@/features/auth/routeGuards";
 import type { UserRole } from "@/enums";
+import { evaluateAdminGuard } from "@/features/auth/routeGuards";
+import { useAuth } from "@/hooks/useAuth";
 
 const RouteComponent = () => {
   const { user } = useAuth();

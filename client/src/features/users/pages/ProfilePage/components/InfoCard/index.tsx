@@ -1,24 +1,24 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import Box from "@mui/material/Box";
+import { Card } from "@/components/ui/common/Card";
+import { FormTextField } from "@/components/ui/forms/FormTextField";
+import { SaveFooter } from "@/components/ui/forms/SaveFooter";
+import { ROLE_LABEL_KEYS } from "@/constants/roles";
+import { useT } from "@/contexts/I18nContext";
+import { useUpdateMyProfileMutation } from "@/domains/users/mutations";
+import type { UserRole } from "@/enums";
+import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import {
+  type ProfileInfoFormValues,
+  profileInfoSchema,
+} from "@/features/users/schemas";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
-import { useUpdateMyProfileMutation } from "@/domains/users/mutations";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useWarnFirstError } from "@/hooks/useWarnFirstError";
-import { useT } from "@/contexts/I18nContext";
-import { FormTextField } from "@/components/ui/forms/FormTextField";
-import type { UserRole } from "@/enums";
-import { ROLE_LABEL_KEYS } from "@/constants/roles";
-import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
-import { Card } from "@/components/ui/common/Card";
-import { SaveFooter } from "@/components/ui/forms/SaveFooter";
-import {
-  profileInfoSchema,
-  type ProfileInfoFormValues,
-} from "@/features/users/schemas";
 
 export const InfoCard: React.FC = () => {
   const { user, setUser } = useAuth();

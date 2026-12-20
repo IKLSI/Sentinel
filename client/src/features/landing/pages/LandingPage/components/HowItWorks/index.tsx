@@ -1,7 +1,7 @@
-import type React from "react";
 import Box from "@mui/material/Box";
-import { useT } from "@/contexts/I18nContext";
+import type React from "react";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { useT } from "@/contexts/I18nContext";
 import {
   LANDING_SECTION_IDS,
   SHOWCASE,
@@ -9,9 +9,9 @@ import {
   STEP_SOURCES,
 } from "@/features/landing/constants";
 import { REPOSITORY_HOST_LOGOS } from "@/features/landing/ecosystemLogos";
+import { StepResult } from "@/features/landing/pages/LandingPage/components/HowItWorks/components/StepResult";
 import { LandingSection } from "@/features/landing/pages/LandingPage/components/LandingSection";
 import { SectionIntro } from "@/features/landing/pages/LandingPage/components/SectionIntro";
-import { StepResult } from "@/features/landing/pages/LandingPage/components/HowItWorks/components/StepResult";
 
 const TITLE_ID = "landing-how-it-works-title";
 

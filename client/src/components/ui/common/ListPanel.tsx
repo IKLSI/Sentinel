@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { PANEL_SX } from "@/helpers/cardSx";
 
 const LIST_PANEL_SX = {

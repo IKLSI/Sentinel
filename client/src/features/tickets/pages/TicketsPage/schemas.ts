@@ -1,5 +1,5 @@
-import { TicketPriority, TicketStatus, TicketType } from "@/enums";
 import { z } from "zod";
+import { TicketPriority, TicketStatus, TicketType } from "@/enums";
 
 const ticketBaseSchema = z.object({
   title: z.string().trim().min(1, { message: "tickets.list.title_required" }),

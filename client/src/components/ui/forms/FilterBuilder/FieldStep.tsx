@@ -1,7 +1,7 @@
+import CheckOutlined from "@mui/icons-material/CheckOutlined";
+import Box from "@mui/material/Box";
 import type React from "react";
 import { useMemo, useState } from "react";
-import Box from "@mui/material/Box";
-import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import { OptionList } from "@/components/ui/forms/FilterBuilder/OptionList";
 import { OptionRow } from "@/components/ui/forms/FilterBuilder/OptionRow";
 import { PopoverSearch } from "@/components/ui/forms/FilterBuilder/PopoverSearch";

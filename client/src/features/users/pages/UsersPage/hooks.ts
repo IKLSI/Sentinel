@@ -1,19 +1,19 @@
 import { useState } from "react";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import type { PendingMemberChange } from "@/features/users/pages/UsersPage/components/MemberAccessConfirmModal";
-import { queryFromCriterion } from "@/features/users/pages/UsersPage/filterParams";
-import type { User } from "@/domains/users/types";
 import { useUpdateUserMutation } from "@/domains/users/mutations";
 import { useUsersQuery } from "@/domains/users/queries";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useServerListing } from "@/hooks/useServerListing";
-import type { SortState } from "@/hooks/useSortState";
+import type { User } from "@/domains/users/types";
 import {
   SortDirection,
   UserAccessStatus,
   type UserRole,
   UserSortField,
 } from "@/enums";
+import type { PendingMemberChange } from "@/features/users/pages/UsersPage/components/MemberAccessConfirmModal";
+import { queryFromCriterion } from "@/features/users/pages/UsersPage/filterParams";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useServerListing } from "@/hooks/useServerListing";
+import type { SortState } from "@/hooks/useSortState";
 
 const MEMBERS_DEFAULT_SORT: SortState<UserSortField> = {
   col: UserSortField.Member,

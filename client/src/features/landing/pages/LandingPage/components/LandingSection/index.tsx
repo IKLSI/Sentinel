@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import {
   LANDING_NAV_OFFSET,
   LANDING_WRAP_SX,

@@ -1,9 +1,9 @@
-import type React from "react";
+import InfoOutlined from "@mui/icons-material/InfoOutlined";
+import SearchRounded from "@mui/icons-material/SearchRounded";
 import Box from "@mui/material/Box";
 import InputAdornment from "@mui/material/InputAdornment";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import InfoOutlined from "@mui/icons-material/InfoOutlined";
-import SearchRounded from "@mui/icons-material/SearchRounded";
+import type React from "react";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 
 const INPUT_SX = {

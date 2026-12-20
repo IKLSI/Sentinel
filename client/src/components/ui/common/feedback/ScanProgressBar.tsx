@@ -1,8 +1,8 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
+import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
 import type { ScanProgress } from "@/domains/projects/types";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { fadeInUp, progressSweep, REDUCED_MOTION } from "@/styles/keyframes";
 
 interface Props {

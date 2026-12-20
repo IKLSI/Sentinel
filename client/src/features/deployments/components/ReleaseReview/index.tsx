@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import type { ReleaseComparison } from "@/domains/deployments/types";
 import { DependenciesPanel } from "@/features/deployments/components/DependenciesPanel";
 import { ReleaseChecksPanel } from "@/features/deployments/components/ReleaseChecksPanel";

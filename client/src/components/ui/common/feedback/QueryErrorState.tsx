@@ -1,8 +1,8 @@
-import type React from "react";
-import { Link } from "@tanstack/react-router";
+import SearchOffOutlined from "@mui/icons-material/SearchOffOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import SearchOffOutlined from "@mui/icons-material/SearchOffOutlined";
+import { Link } from "@tanstack/react-router";
+import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { isNotFoundError } from "@/helpers/apiError";

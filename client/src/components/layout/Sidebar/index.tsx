@@ -1,27 +1,27 @@
-import type React from "react";
-import { Fragment, useEffect, useMemo } from "react";
-import { useLocation, useNavigate } from "@tanstack/react-router";
 import LogoutOutlined from "@mui/icons-material/LogoutOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
-import { useAuth } from "@/hooks/useAuth";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
-import { useSidebar } from "@/contexts/SidebarContext";
+import { useLocation, useNavigate } from "@tanstack/react-router";
+import type React from "react";
+import { Fragment, useEffect, useMemo } from "react";
 import { Header } from "@/components/layout/Sidebar/components/Header";
 import { ProfileButton } from "@/components/layout/Sidebar/components/ProfileButton";
 import { SectionHeader } from "@/components/layout/Sidebar/components/SectionHeader";
 import { SectionLink } from "@/components/layout/Sidebar/components/SectionLink";
 import {
+  ITEM_SX,
   NAV_GROUPS,
   NAV_SECTIONS,
-  ITEM_SX,
   navItemStateSx,
 } from "@/components/layout/Sidebar/constants";
 import type { NavItem } from "@/components/layout/Sidebar/types";
+import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import { ROUTES } from "@/constants/routes";
+import { useT } from "@/contexts/I18nContext";
+import { useSidebar } from "@/contexts/SidebarContext";
+import { useAuth } from "@/hooks/useAuth";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 function isItemActive(item: NavItem, pathname: string): boolean {
   if (item.activeFor?.test(pathname)) return true;

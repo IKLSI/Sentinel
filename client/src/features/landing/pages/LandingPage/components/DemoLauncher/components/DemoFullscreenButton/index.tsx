@@ -1,7 +1,7 @@
-import type React from "react";
+import OpenInFullOutlined from "@mui/icons-material/OpenInFullOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import OpenInFullOutlined from "@mui/icons-material/OpenInFullOutlined";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 
 interface Props {

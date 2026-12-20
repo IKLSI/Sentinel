@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  UNTRACKED_SECTION,
   getGrade,
+  UNTRACKED_SECTION,
 } from "@/features/projects/pages/ProjectsPage/helpers";
 
 describe("getGrade", () => {

@@ -1,15 +1,15 @@
-import type React from "react";
-import { useEffect, useRef, useState } from "react";
-import { getRouteApi } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
-import { useVerifyEmailMutation } from "@/domains/auth/mutations";
+import { getRouteApi } from "@tanstack/react-router";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
-import { useT } from "@/contexts/I18nContext";
 import { ROUTES } from "@/constants/routes";
+import { useT } from "@/contexts/I18nContext";
+import { useVerifyEmailMutation } from "@/domains/auth/mutations";
 import { AuthLayout } from "@/features/auth/components/AuthLayout";
-import { AuthPageSuccess } from "@/features/auth/components/AuthSuccessPanel";
 import { AuthSubmitButton } from "@/features/auth/components/AuthSubmitButton";
+import { AuthPageSuccess } from "@/features/auth/components/AuthSuccessPanel";
 
 type Status = "loading" | "success" | "error";
 

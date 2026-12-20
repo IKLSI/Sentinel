@@ -1,18 +1,17 @@
-import React from "react";
+import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
+import EditOutlined from "@mui/icons-material/EditOutlined";
+import RefreshOutlined from "@mui/icons-material/RefreshOutlined";
+import StopCircleOutlined from "@mui/icons-material/StopCircleOutlined";
 import Box from "@mui/material/Box";
 import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
-import RefreshOutlined from "@mui/icons-material/RefreshOutlined";
-import StopCircleOutlined from "@mui/icons-material/StopCircleOutlined";
-import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
-import EditOutlined from "@mui/icons-material/EditOutlined";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
+import React from "react";
+import { ScanProgressBar } from "@/components/ui/common/feedback/ScanProgressBar";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
-import { ScanProgressBar } from "@/components/ui/common/feedback/ScanProgressBar";
+import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { gradeToneOf } from "@/constants/grades";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { nextActionLabel } from "@/helpers/nextAction";
 import { useT } from "@/contexts/I18nContext";
 import type {
   ProjectSearchMatch,
@@ -20,9 +19,9 @@ import type {
   ScanProgress,
 } from "@/domains/projects/types";
 import { DependencyStatus } from "@/enums";
-import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { nextActionLabel } from "@/helpers/nextAction";
 import { pluralKey } from "@/helpers/plural";
-import { NO_VALUE } from "@/constants/display";
+import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 interface Props {
   project: ProjectSummary;

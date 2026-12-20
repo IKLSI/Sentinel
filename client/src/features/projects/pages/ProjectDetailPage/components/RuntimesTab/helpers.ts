@@ -1,7 +1,7 @@
-import { RUNTIME_STATUS } from "@/features/projects/pages/ProjectDetailPage/constants";
+import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable";
 import type { Translate } from "@/contexts/I18nContext";
 import type { Runtime } from "@/domains/projects/types";
-import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable";
+import { RUNTIME_STATUS } from "@/features/projects/pages/ProjectDetailPage/constants";
 
 const COLUMN_KEYS = {
   runtime: "runtime",

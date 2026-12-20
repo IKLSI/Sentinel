@@ -1,18 +1,18 @@
-import { memo } from "react";
-import { ecosystemLabel } from "@/constants/ecosystems";
 import Box from "@mui/material/Box";
+import { memo } from "react";
+import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { VersionChange } from "@/components/ui/common/VersionChange";
+import { NO_VALUE } from "@/constants/display";
+import { ecosystemLabel } from "@/constants/ecosystems";
 import { useT } from "@/contexts/I18nContext";
 import type { Dependency } from "@/domains/projects/types";
 import { FindingKind } from "@/enums";
-import { DEPENDENCY_TYPE_PROD } from "@/features/projects/pages/ProjectDetailPage/filters";
 import { statusOf } from "@/features/projects/pages/ProjectDetailPage/components/DependenciesTab/helpers";
 import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
-import { NO_VALUE } from "@/constants/display";
+import { DEPENDENCY_TYPE_PROD } from "@/features/projects/pages/ProjectDetailPage/filters";
 
 const ecosystemSx = {
   fontVariantNumeric: "tabular-nums",

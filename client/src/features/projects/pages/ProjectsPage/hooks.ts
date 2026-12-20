@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useT } from "@/contexts/I18nContext";
 import { invalidateKeys } from "@/domains/helpers";
 import { projectKeys } from "@/domains/projects/constants";
 import {
@@ -12,20 +13,19 @@ import type {
   ProjectSearchMatch,
   ProjectSummary,
 } from "@/domains/projects/types";
-import { useT } from "@/contexts/I18nContext";
+import { ToastSeverity } from "@/enums";
+import {
+  groupProjectsBySection,
+  SECTION_ORDER,
+  type SectionKey,
+  UNTRACKED_SECTION,
+} from "@/features/projects/pages/ProjectsPage/helpers";
 import { useApiError } from "@/hooks/useApiError";
 import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useDeleteDialog } from "@/hooks/useDeleteDialog";
 import { useToast } from "@/hooks/useToast";
 import { useUndoToast } from "@/hooks/useUndoToast";
-import { ToastSeverity } from "@/enums";
-import {
-  SECTION_ORDER,
-  type SectionKey,
-  UNTRACKED_SECTION,
-  groupProjectsBySection,
-} from "@/features/projects/pages/ProjectsPage/helpers";
 
 export function useScanFeedback(projects: ProjectSummary[]) {
   const { showToast } = useToast();

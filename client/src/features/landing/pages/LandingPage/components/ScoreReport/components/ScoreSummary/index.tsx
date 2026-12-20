@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import type { ScoringExample, ScoringModel } from "@/domains/publicScan/types";
 import { LANDING_EASING } from "@/features/landing/constants";

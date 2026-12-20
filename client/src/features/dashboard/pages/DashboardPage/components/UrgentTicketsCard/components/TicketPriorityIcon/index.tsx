@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { PRIORITY_TONES } from "@/constants/severities";
 import { PRIORITY_LABEL_KEYS } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";

@@ -1,7 +1,7 @@
-import type React from "react";
+import KeyboardArrowUpOutlined from "@mui/icons-material/KeyboardArrowUpOutlined";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
-import KeyboardArrowUpOutlined from "@mui/icons-material/KeyboardArrowUpOutlined";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
 

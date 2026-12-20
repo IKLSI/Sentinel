@@ -1,12 +1,12 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
-import { LEGAL_HEADER_HEIGHT } from "@/features/legal/constants";
 import {
   numbered,
   scrollToSection,
 } from "@/features/legal/components/LegalDocument/helpers";
+import { LEGAL_HEADER_HEIGHT } from "@/features/legal/constants";
 import type { LegalSection } from "@/features/legal/types";
 
 interface Props {

@@ -6,12 +6,12 @@ import type {
 import {
   dependencyGroups,
   dependencyListRows,
-  releaseVerdict,
+  notesByCategory,
   releaseCheckSteps,
   releaseDataGaps,
-  notesByCategory,
   releaseNotesHtml,
   releaseNotesText,
+  releaseVerdict,
 } from "@/features/deployments/helpers";
 import { sanitizeProjectDetailSearch } from "@/features/projects/pages/ProjectDetailPage/searchParams";
 

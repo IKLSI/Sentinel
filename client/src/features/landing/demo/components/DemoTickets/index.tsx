@@ -1,11 +1,11 @@
 import type React from "react";
 import { useMemo, useState } from "react";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { ListPanel } from "@/components/ui/common/ListPanel";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { useT } from "@/contexts/I18nContext";
 import { SortDirection, TicketSortField } from "@/enums";
-import { useSortState } from "@/hooks/useSortState";
 import { DEMO_PROJECT_OPTIONS } from "@/features/landing/demo/fixtures/projects";
 import {
   DEMO_TICKETS,
@@ -14,10 +14,10 @@ import {
   DEMO_USERS,
 } from "@/features/landing/demo/fixtures/tickets";
 import { selectDemoTickets } from "@/features/landing/demo/ticketList";
-import { TicketsToolbar } from "@/features/tickets/pages/TicketsPage/components/TicketsToolbar";
 import { TicketsTable } from "@/features/tickets/pages/TicketsPage/components/TicketsTable";
-import { ListPanel } from "@/components/ui/common/ListPanel";
+import { TicketsToolbar } from "@/features/tickets/pages/TicketsPage/components/TicketsToolbar";
 import { pluralKey } from "@/helpers/plural";
+import { useSortState } from "@/hooks/useSortState";
 
 const FIRST_PAGE = 1;
 

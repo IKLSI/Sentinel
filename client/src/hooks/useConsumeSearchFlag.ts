@@ -1,5 +1,5 @@
-import { useEffect, useEffectEvent } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useEffect, useEffectEvent } from "react";
 
 export function useConsumeSearchFlag(
   flag: string,

@@ -1,7 +1,7 @@
-import type React from "react";
-import Box from "@mui/material/Box";
 import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
+import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 
 export interface UsageRule {

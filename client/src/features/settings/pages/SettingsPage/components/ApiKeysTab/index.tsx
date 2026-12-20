@@ -1,21 +1,21 @@
-import type React from "react";
-import { useState } from "react";
+import KeyOutlined from "@mui/icons-material/KeyOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
-import KeyOutlined from "@mui/icons-material/KeyOutlined";
-import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
-import { ListPanel } from "@/components/ui/common/ListPanel";
+import type React from "react";
+import { useState } from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import { ListPanel } from "@/components/ui/common/ListPanel";
+import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { useT } from "@/contexts/I18nContext";
-import { useDeleteDialog } from "@/hooks/useDeleteDialog";
-import { useSortState } from "@/hooks/useSortState";
-import { ApiKeySortField, SortDirection } from "@/enums";
 import { useRevokeApiKeyMutation } from "@/domains/apiKeys/mutations";
 import { useApiKeysQuery } from "@/domains/apiKeys/queries";
 import type { ApiKey, CreatedApiKey } from "@/domains/apiKeys/types";
+import { ApiKeySortField, SortDirection } from "@/enums";
 import { ApiKeyCreateDialog } from "@/features/settings/pages/SettingsPage/components/ApiKeysTab/components/ApiKeyCreateDialog";
 import { ApiKeySecretDialog } from "@/features/settings/pages/SettingsPage/components/ApiKeysTab/components/ApiKeySecretDialog";
 import { ApiKeyTable } from "@/features/settings/pages/SettingsPage/components/ApiKeysTab/components/ApiKeyTable";
+import { useDeleteDialog } from "@/hooks/useDeleteDialog";
+import { useSortState } from "@/hooks/useSortState";
 
 export const ApiKeysTab: React.FC = () => {
   const t = useT();

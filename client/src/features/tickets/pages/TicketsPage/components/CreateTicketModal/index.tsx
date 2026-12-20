@@ -1,7 +1,7 @@
-import type React from "react";
-import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
+import type React from "react";
+import type { FieldErrors, UseFormRegister } from "react-hook-form";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { useT } from "@/contexts/I18nContext";

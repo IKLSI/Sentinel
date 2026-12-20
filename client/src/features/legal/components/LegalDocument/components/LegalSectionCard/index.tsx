@@ -1,13 +1,13 @@
-import type React from "react";
+import ArrowForwardOutlined from "@mui/icons-material/ArrowForwardOutlined";
+import LinkOutlined from "@mui/icons-material/LinkOutlined";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
-import ArrowForwardOutlined from "@mui/icons-material/ArrowForwardOutlined";
-import LinkOutlined from "@mui/icons-material/LinkOutlined";
 import { Link } from "@tanstack/react-router";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
-import { LEGAL_SCROLL_OFFSET } from "@/features/legal/constants";
 import { numbered } from "@/features/legal/components/LegalDocument/helpers";
+import { LEGAL_SCROLL_OFFSET } from "@/features/legal/constants";
 import type { LegalSection } from "@/features/legal/types";
 
 interface Props {

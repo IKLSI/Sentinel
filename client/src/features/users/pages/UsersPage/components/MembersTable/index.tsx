@@ -1,9 +1,9 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
-import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+import type React from "react";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
+import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import {
   ACTIONS_COLUMN_KEY,

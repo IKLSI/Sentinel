@@ -1,6 +1,6 @@
-import type React from "react";
 import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
+import type React from "react";
 
 interface Props {
   current: React.ReactNode;

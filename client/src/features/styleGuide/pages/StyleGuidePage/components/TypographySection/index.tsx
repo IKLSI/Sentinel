@@ -1,5 +1,5 @@
-import type React from "react";
 import Box from "@mui/material/Box";
+import type React from "react";
 import { useT } from "@/contexts/I18nContext";
 import { Specimen } from "@/features/styleGuide/pages/StyleGuidePage/components/Specimen";
 import { FontFamilyCard } from "@/features/styleGuide/pages/StyleGuidePage/components/TypographySection/components/FontFamilyCard";

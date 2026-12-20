@@ -1,20 +1,20 @@
+import Box from "@mui/material/Box";
+import Button from "@mui/material/Button";
 import type React from "react";
 import { useState } from "react";
 import { version } from "@/../package.json";
-import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { SessionsCard } from "@/features/users/pages/ProfilePage/components/SessionsCard";
 import { Card } from "@/components/ui/common/Card";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { useT } from "@/contexts/I18nContext";
 import { useExportMyDataMutation } from "@/domains/users/mutations";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { LegalLinks } from "@/features/legal/components/LegalLinks";
+import { DeleteAccountModal } from "@/features/users/pages/ProfilePage/components/DeleteAccountModal";
 import { InfoCard } from "@/features/users/pages/ProfilePage/components/InfoCard";
 import { PreferencesCard } from "@/features/users/pages/ProfilePage/components/PreferencesCard";
-import { DeleteAccountModal } from "@/features/users/pages/ProfilePage/components/DeleteAccountModal";
-import { LegalLinks } from "@/features/legal/components/LegalLinks";
+import { SessionsCard } from "@/features/users/pages/ProfilePage/components/SessionsCard";
+import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
+import { useApiErrorToast } from "@/hooks/useApiErrorToast";
 
 const SCROLL_AREA_SX = {
   flex: 1,

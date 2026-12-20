@@ -1,6 +1,6 @@
-import type React from "react";
-import { useLocation } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
+import { useLocation } from "@tanstack/react-router";
+import type React from "react";
 import {
   contentEnter,
   EASE_OUT_EXPO,

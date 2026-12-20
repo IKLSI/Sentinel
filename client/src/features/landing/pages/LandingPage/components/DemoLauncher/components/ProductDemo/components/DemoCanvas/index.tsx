@@ -1,6 +1,6 @@
-import type React from "react";
-import { RouterProvider } from "@tanstack/react-router";
 import Box from "@mui/material/Box";
+import { RouterProvider } from "@tanstack/react-router";
+import type React from "react";
 import {
   DEMO_CANVAS_HEIGHT,
   DEMO_CANVAS_WIDTH,
