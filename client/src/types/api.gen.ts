@@ -1366,16 +1366,6 @@ export interface paths {
       };
     };
   };
-  "/api/users/me/sessions/others": {
-    delete: {
-      responses: {
-        /** @description OK */
-        200: {
-          content: never;
-        };
-      };
-    };
-  };
   "/api/users/options": {
     get: {
       responses: {

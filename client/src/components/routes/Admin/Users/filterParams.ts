@@ -1,3 +1,5 @@
+import BadgeOutlined from "@mui/icons-material/BadgeOutlined";
+import ToggleOnOutlined from "@mui/icons-material/ToggleOnOutlined";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import { createFilterSearchParams } from "@/components/ui/forms/FilterBuilder/searchParams";
@@ -35,11 +37,13 @@ export const buildUserFilterFields = (
   {
     key: USER_FILTER_FIELDS.role,
     label: t("settings.members.col_role"),
+    icon: BadgeOutlined,
     options: labelledOptions(t, USER_ROLES, ROLE_LABEL_KEYS),
   },
   {
     key: USER_FILTER_FIELDS.status,
     label: t("settings.members.col_status"),
+    icon: ToggleOnOutlined,
     options: [
       {
         value: UserAccessStatus.Active,

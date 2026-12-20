@@ -6,6 +6,7 @@ import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 export const OptionRow: React.FC<OptionRowProps> = ({
   label,
+  leading,
   active,
   selected,
   checkbox,
@@ -51,6 +52,7 @@ export const OptionRow: React.FC<OptionRowProps> = ({
         {selected && <CheckOutlined sx={{ fontSize: 11, color: "#fff" }} />}
       </Box>
     )}
+    {leading}
     <Box
       component="span"
       sx={{

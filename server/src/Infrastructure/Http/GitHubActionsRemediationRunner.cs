@@ -38,6 +38,14 @@ public class GitHubActionsRemediationRunner(
 
         try
         {
+            if (!await IsWorkflowRepositoryPrivateAsync(cancellationToken))
+            {
+                logger.LogError(
+                    "Remediation dispatch refused for {RemediationId}: workflow repository {Repository} is not private, run inputs and logs would be public",
+                    remediationId, settings.Value.WorkflowRepository);
+                return null;
+            }
+
             using HttpRequestMessage request = BuildRequest(HttpMethod.Post, $"{WorkflowUrl()}/dispatches");
             request.Content = JsonContent.Create(new
             {
@@ -123,8 +131,26 @@ public class GitHubActionsRemediationRunner(
         return conclusion == "success" ? RemediationRunState.Succeeded : RemediationRunState.Failed;
     }
 
+    private async Task<bool> IsWorkflowRepositoryPrivateAsync(CancellationToken cancellationToken)
+    {
+        using HttpRequestMessage request = BuildRequest(HttpMethod.Get, RepositoryUrl());
+
+        using HttpResponseMessage response = await httpClientFactory
+            .CreateClient(HttpClientNames.RemediationRunner)
+            .SendAsync(request, cancellationToken);
+
+        if (response.StatusCode != HttpStatusCode.OK) return false;
+
+        JsonElement repository = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken);
+
+        return repository.TryGetProperty("private", out JsonElement isPrivate)
+            && isPrivate.ValueKind == JsonValueKind.True;
+    }
+
+    private string RepositoryUrl() => $"{GitHubApiBaseUrl}/repos/{settings.Value.WorkflowRepository}";
+
     private string WorkflowUrl() =>
-        $"{GitHubApiBaseUrl}/repos/{settings.Value.WorkflowRepository}/actions/workflows/{Uri.EscapeDataString(settings.Value.WorkflowFile)}";
+        $"{RepositoryUrl()}/actions/workflows/{Uri.EscapeDataString(settings.Value.WorkflowFile)}";
 
     private HttpRequestMessage BuildRequest(HttpMethod method, string url)
     {

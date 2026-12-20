@@ -10,7 +10,6 @@ using Sentinel.Application.Users.Grid;
 using Sentinel.Application.Users.Invite;
 using Sentinel.Application.Users.ListSessions;
 using Sentinel.Application.Users.Options;
-using Sentinel.Application.Users.RevokeOtherSessions;
 using Sentinel.Application.Users.RevokeSession;
 using Sentinel.Application.Users.Update;
 using Sentinel.Application.Users.UpdatePreferences;
@@ -99,12 +98,6 @@ public class UsersController : BaseController
         [FromServices] UserSessionRevokeService service,
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(id, cancellationToken));
-
-    [HttpDelete("me/sessions/others")]
-    public async Task<IActionResult> RevokeMyOtherSessions(
-        [FromServices] UserOtherSessionsRevokeService service,
-        CancellationToken cancellationToken) =>
-        ToActionResult(await service.ExecuteAsync(cancellationToken));
 
     [HttpDelete("me")]
     public async Task<IActionResult> DeleteMyAccount(

@@ -1,14 +1,17 @@
+import type { SvgIconComponent } from "@mui/icons-material";
 import type React from "react";
 import type { ReactNode } from "react";
 
 interface FilterOption {
   value: string;
   label: string;
+  count?: number;
 }
 
 export interface FilterFieldDefinition {
   key: string;
   label: string;
+  icon?: SvgIconComponent;
   options: FilterOption[];
 }
 
@@ -24,6 +27,8 @@ export interface FilterBuilderLabels {
   noValue: string;
   title: string;
   valuePlaceholder: string;
+  back: string;
+  clearSelection: string;
   edit: (label: string) => string;
   remove: (label: string) => string;
 }
@@ -31,6 +36,7 @@ export interface FilterBuilderLabels {
 export interface FieldStepProps {
   fields: FilterFieldDefinition[];
   selectedField: string | undefined;
+  selectedCount: number;
   labels: FilterBuilderLabels;
   onSelect: (fieldKey: string) => void;
 }
@@ -64,6 +70,7 @@ export interface OptionListProps {
 
 export interface OptionRowProps {
   label: string;
+  leading?: ReactNode;
   active?: boolean;
   selected?: boolean;
   checkbox?: boolean;
@@ -85,4 +92,6 @@ export interface ValueStepProps {
   values: string[];
   labels: FilterBuilderLabels;
   onToggle: (value: string) => void;
+  onClear: () => void;
+  onBack?: () => void;
 }

@@ -50,6 +50,15 @@ public class GitHubActionsRemediationRunnerTests
         Content = new StringContent($$"""{ "workflow_runs": {{runsJson}} }""", Encoding.UTF8, "application/json")
     };
 
+    private static HttpResponseMessage Repository(bool isPrivate) => new(HttpStatusCode.OK)
+    {
+        Content = new StringContent($$"""{ "private": {{(isPrivate ? "true" : "false")}} }""", Encoding.UTF8,
+            "application/json")
+    };
+
+    private static bool IsRepositoryLookup(HttpRequestMessage request) =>
+        request.Method == HttpMethod.Get && request.RequestUri!.AbsolutePath == "/repos/IKLSI/Sentinel";
+
     [Fact]
     public void IsConfigured_MissingToken_ReturnsFalse()
     {
@@ -63,14 +72,16 @@ public class GitHubActionsRemediationRunnerTests
     [Fact]
     public async Task StartAsync_DispatchesWorkflowWithConfigAndCompletionCallbacks()
     {
-        StubHandler handler = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.NoContent));
+        StubHandler handler = new StubHandler(request => IsRepositoryLookup(request)
+            ? Repository(isPrivate: true)
+            : new HttpResponseMessage(HttpStatusCode.NoContent));
         Guid remediationId = Guid.NewGuid();
 
         string? dispatchId = await Runner(handler).StartAsync(remediationId, "ticket-value", "completion-value",
             TestContext.Current.CancellationToken);
 
         dispatchId.Should().NotBeNullOrEmpty();
-        (HttpMethod method, Uri uri, string? body) = handler.Requests.Single();
+        (HttpMethod method, Uri uri, string? body) = handler.Requests.Single(request => request.Method == HttpMethod.Post);
         method.Should().Be(HttpMethod.Post);
         uri.ToString().Should().Be($"{WorkflowUrl}/dispatches");
 
@@ -89,7 +100,9 @@ public class GitHubActionsRemediationRunnerTests
     [Fact]
     public async Task StartAsync_DispatchRejected_ReturnsNull()
     {
-        StubHandler handler = new StubHandler(_ => new HttpResponseMessage(HttpStatusCode.NotFound));
+        StubHandler handler = new StubHandler(request => IsRepositoryLookup(request)
+            ? Repository(isPrivate: true)
+            : new HttpResponseMessage(HttpStatusCode.NotFound));
 
         string? dispatchId = await Runner(handler).StartAsync(Guid.NewGuid(), "ticket-value", "completion-value",
             TestContext.Current.CancellationToken);

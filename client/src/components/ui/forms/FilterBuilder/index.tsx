@@ -39,10 +39,16 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
   const fieldOf = (key: string | undefined) =>
     fields.find((field) => field.key === key) ?? null;
 
+  const [singleField] = fields.length === 1 ? fields : [];
+
   const openField = () =>
-    setPopover((current) =>
-      current.step === "field" ? CLOSED : { step: "field" },
-    );
+    setPopover((current) => {
+      if (singleField)
+        return current.step === "closed"
+          ? { step: "value", field: singleField.key }
+          : CLOSED;
+      return current.step === "field" ? CLOSED : { step: "field" };
+    });
 
   const openValues = () => {
     if (!value) return;
@@ -69,6 +75,7 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
           <FieldStep
             fields={fields}
             selectedField={value?.field}
+            selectedCount={value?.values.length ?? 0}
             labels={labels}
             onSelect={(fieldKey) =>
               setPopover({ step: "value", field: fieldKey })
@@ -88,6 +95,8 @@ export const FilterBuilder: React.FC<FilterBuilderProps> = ({
           values={value?.field === field.key ? value.values : []}
           labels={labels}
           onToggle={(option) => toggleValue(field.key, option)}
+          onClear={() => onChange(null)}
+          onBack={singleField ? undefined : () => setPopover({ step: "field" })}
         />
       </Box>
     );

@@ -126,7 +126,7 @@ Les tests d'intégration démarrent un PostgreSQL via Testcontainers (Docker req
 
 Le bouton « Tout corriger » de la fiche projet ouvre une seule merge/pull request qui monte chaque dépendance directe vulnérable à sa version corrective. Le travail est fait par [Renovate](https://github.com/renovatebot/renovate) (AGPL-3.0, non modifié) dans un run GitHub Actions éphémère (`.github/workflows/renovate-fix.yml`), jamais dans l'API.
 
-1. Le workflow doit être présent sur la branche par défaut du dépôt qui l'héberge (ce dépôt, ou un dépôt **privé** dédié qui en reprend une copie : les paramètres d'un run sont visibles dans l'onglet Actions).
+1. Le workflow doit être présent sur la branche par défaut d'un dépôt **privé** dédié qui en reprend une copie : les paramètres et les logs d'un run sont visibles dans l'onglet Actions. L'API vérifie la visibilité du dépôt avant chaque déclenchement et refuse de lancer le run sur un dépôt public.
 2. Créer un token GitHub fine-grained limité à ce dépôt (**Actions : Read and write**) et le renseigner dans `Remediation__GitHubToken`, avec les autres variables `Remediation__*` ci-dessus.
 3. Les organisations doivent fournir un token **en écriture** : scope `api` sur GitLab, `Contents` et `Pull requests` en écriture sur GitHub.
 

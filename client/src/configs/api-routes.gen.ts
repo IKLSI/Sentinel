@@ -224,9 +224,6 @@ export const ROUTES_API = {
         },
         sessions: {
           __path: "/api/users/me/sessions",
-          others: {
-            __path: "/api/users/me/sessions/others",
-          },
           ":id": {
             __path: "/api/users/me/sessions/:id",
           },

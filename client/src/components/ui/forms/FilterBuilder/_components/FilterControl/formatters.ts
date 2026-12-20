@@ -12,9 +12,9 @@ export const summaryOf = (
     (value) =>
       field.options.find((option) => option.value === value)?.label ?? value,
   );
-  const overflow = selectedLabels.length - INLINE_VALUES_MAX;
 
-  return overflow > 0
-    ? `${selectedLabels.slice(0, INLINE_VALUES_MAX).join(", ")} +${overflow}`
-    : selectedLabels.join(", ");
+  return {
+    text: selectedLabels.slice(0, INLINE_VALUES_MAX).join(", "),
+    overflow: Math.max(selectedLabels.length - INLINE_VALUES_MAX, 0),
+  };
 };

@@ -57,7 +57,7 @@ export const MembersTable: React.FC<Props> = ({
 
   return (
     <Box sx={{ position: "relative", flex: 1, overflow: "hidden" }}>
-      <Table sx={{ tableLayout: "fixed", fontSize: "12px" }}>
+      <Table sx={{ tableLayout: "fixed" }}>
         <TableHead sx={COLUMN_HEAD_SX}>
           <SortableHeadRow columns={columns} sort={sort} onSort={onSort} />
         </TableHead>

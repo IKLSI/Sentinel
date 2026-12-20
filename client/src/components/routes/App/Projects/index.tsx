@@ -12,11 +12,14 @@ import {
   type SectionKey,
 } from "@/components/features/Projects/projectSections";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { GradeFilter } from "@/components/routes/App/Projects/_components/GradeFilter";
 import { ProjectSettingsModal } from "@/components/routes/App/Projects/_components/ProjectSettingsModal";
 import { ProjectsSection } from "@/components/routes/App/Projects/_components/ProjectsSection";
 import { ProjectsSkeleton } from "@/components/routes/App/Projects/_components/ProjectsSkeleton";
 import { SyncProjectModal } from "@/components/routes/App/Projects/_components/SyncProjectModal";
+import {
+  buildGradeFilterFields,
+  buildGradeFilterLabels,
+} from "@/components/routes/App/Projects/filters";
 import {
   useDeleteProjectDialog,
   useProjectSearch,
@@ -32,6 +35,8 @@ import {
   LIST_TOOLBAR_SECONDARY_BUTTON_SX,
 } from "@/components/ui/common/ListToolbar/constants";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
+import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
+import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { useExportProjectsExcelMutation } from "@/domains/projects/downloads";
 import {
@@ -66,7 +71,9 @@ export const ProjectsPage: React.FC = () => {
   const deleteDialog = useDeleteProjectDialog();
   const [editTarget, setEditTarget] = useState<ProjectSummary | null>(null);
   const [showSyncModal, setShowSyncModal] = useState(() => !!openImport);
-  const [gradeFilter, setGradeFilter] = useState<SectionKey | null>(null);
+  const [gradeCriterion, setGradeCriterion] = useState<FilterCriterion | null>(
+    null,
+  );
 
   const onExportError = useApiErrorSnackbar("projects.toast.export_error");
 
@@ -105,8 +112,14 @@ export const ProjectsPage: React.FC = () => {
   const gradeCounts = Object.fromEntries(
     SECTION_ORDER.map((grade) => [grade, projectsByGrade[grade].length]),
   ) as Record<SectionKey, number>;
-  const displayedSections = gradeFilter
-    ? visibleSections.filter((grade) => grade === gradeFilter)
+  const gradeFilterFields = buildGradeFilterFields(
+    t,
+    availableGrades,
+    gradeCounts,
+  );
+  const gradeFilterLabels = buildGradeFilterLabels(t);
+  const displayedSections = gradeCriterion
+    ? visibleSections.filter((grade) => gradeCriterion.values.includes(grade))
     : visibleSections;
 
   const renderContent = () => {
@@ -216,12 +229,11 @@ export const ProjectsPage: React.FC = () => {
             ]}
           />
           {projects.length > 0 && (
-            <GradeFilter
-              grades={availableGrades}
-              counts={gradeCounts}
-              total={projects.length}
-              value={gradeFilter}
-              onChange={setGradeFilter}
+            <FilterBuilder
+              fields={gradeFilterFields}
+              value={gradeCriterion}
+              onChange={setGradeCriterion}
+              labels={gradeFilterLabels}
             />
           )}
         </ListToolbar>

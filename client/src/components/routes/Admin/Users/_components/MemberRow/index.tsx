@@ -8,9 +8,18 @@ import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  CELL_TEXT_SX,
+  EMAIL_SX,
+  NAME_SX,
+  ROLE_OPTION_SX,
+  ROLE_SELECT_SX,
+  ROW_SX,
+} from "@/components/routes/Admin/Users/_components/MemberRow/constants";
 import type { Props } from "@/components/routes/Admin/Users/_components/MemberRow/types";
+import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { RowActions } from "@/components/ui/common/table/RowActions";
-import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
+import { NO_VALUE } from "@/constants/display";
 import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
 import { UserAccessStatus } from "@/enums";
 import { formatRelativeToNow } from "@/formatters/date";
@@ -28,35 +37,20 @@ export const MemberRow: React.FC<Props> = ({
   const isActive = member.accessStatus === UserAccessStatus.Active;
 
   return (
-    <TableRow hover>
+    <TableRow hover sx={ROW_SX}>
       <TableCell>
-        <Box sx={{ minWidth: 0 }}>
-          <Box
-            sx={{
-              fontWeight: 600,
-              color: "var(--text)",
-              lineHeight: 1.3,
-              ...TEXT_ELLIPSIS_SX,
-            }}
-          >
-            {member.firstName} {member.lastName}
-          </Box>
-          <Box
-            sx={{
-              color: "var(--muted2)",
-              fontSize: "11px",
-              ...TEXT_ELLIPSIS_SX,
-            }}
-          >
-            {member.email}
-          </Box>
+        <Box sx={NAME_SX}>
+          <TruncatedText
+            text={`${member.firstName} ${member.lastName}`}
+            fontSize="13px"
+            strong
+          />
+          <Box sx={EMAIL_SX}>{member.email}</Box>
         </Box>
       </TableCell>
-      <TableCell sx={{ py: "6px" }}>
+      <TableCell>
         {isCurrentUser ? (
-          <Box sx={{ color: "var(--text)", lineHeight: 1.3 }}>
-            {t(ROLE_LABEL_KEYS[member.role])}
-          </Box>
+          <Box sx={CELL_TEXT_SX}>{t(ROLE_LABEL_KEYS[member.role])}</Box>
         ) : (
           <TextField
             select
@@ -71,10 +65,10 @@ export const MemberRow: React.FC<Props> = ({
             slotProps={{
               htmlInput: { "aria-label": t("settings.members.col_role") },
             }}
-            sx={{ "& .MuiSelect-select": { fontSize: "12px", py: "4px" } }}
+            sx={ROLE_SELECT_SX}
           >
             {USER_ROLES.map((role) => (
-              <MenuItem key={role} value={role} sx={{ fontSize: "12px" }}>
+              <MenuItem key={role} value={role} sx={ROLE_OPTION_SX}>
                 {t(ROLE_LABEL_KEYS[role])}
               </MenuItem>
             ))}
@@ -82,22 +76,18 @@ export const MemberRow: React.FC<Props> = ({
         )}
       </TableCell>
       <TableCell>
-        <Box
-          sx={{
-            fontWeight: 400,
-            color: "var(--text)",
-            lineHeight: 1.3,
-          }}
-        >
+        <Box sx={CELL_TEXT_SX}>
           {isActive
             ? t("settings.members.status_active")
             : t("settings.members.status_suspended")}
         </Box>
       </TableCell>
-      <TableCell sx={{ color: "var(--muted2)", fontSize: "11px" }}>
-        {member.lastLoginAt
-          ? formatRelativeToNow(member.lastLoginAt, culture)
-          : NO_VALUE}
+      <TableCell>
+        <Box sx={CELL_TEXT_SX}>
+          {member.lastLoginAt
+            ? formatRelativeToNow(member.lastLoginAt, culture)
+            : NO_VALUE}
+        </Box>
       </TableCell>
       <TableCell align="center">
         {!isCurrentUser &&

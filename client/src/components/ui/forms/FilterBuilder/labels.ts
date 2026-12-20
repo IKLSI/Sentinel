@@ -11,6 +11,8 @@ export const buildFilterLabels = (
   noField: t(`${keyPrefix}no_field`),
   noValue: t(`${keyPrefix}no_value`),
   valuePlaceholder: t(`${keyPrefix}value_placeholder`),
+  back: t("common.back"),
+  clearSelection: t("common.clear_selection"),
   edit: (label: string) => t(`${keyPrefix}edit`, { label }),
   remove: (label: string) => t(`${keyPrefix}remove`, { label }),
 });

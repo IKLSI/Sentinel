@@ -1,15 +1,21 @@
-import CheckOutlined from "@mui/icons-material/CheckOutlined";
+import ChevronRightRounded from "@mui/icons-material/ChevronRightRounded";
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { OptionList } from "@/components/ui/forms/FilterBuilder/_components/OptionList";
 import { OptionRow } from "@/components/ui/forms/FilterBuilder/_components/OptionRow";
 import { PopoverSearch } from "@/components/ui/forms/FilterBuilder/_components/PopoverSearch";
+import {
+  CHEVRON_SX,
+  FIELD_ICON_SX,
+  SELECTED_BADGE_SX,
+} from "@/components/ui/forms/FilterBuilder/constants";
 import type { FieldStepProps } from "@/components/ui/forms/FilterBuilder/types";
 
 export const FieldStep: React.FC<FieldStepProps> = ({
   fields,
   selectedField,
+  selectedCount,
   labels,
   onSelect,
 }) => {
@@ -56,32 +62,29 @@ export const FieldStep: React.FC<FieldStepProps> = ({
       />
 
       <OptionList emptyLabel={labels.noField} isEmpty={matches.length === 0}>
-        {matches.map((field, index) => (
-          <OptionRow
-            key={field.key}
-            label={field.label}
-            active={index === activeIndex}
-            selected={field.key === selectedField}
-            trailing={
-              field.key === selectedField ? (
-                <CheckOutlined sx={{ fontSize: 13, color: "var(--accent)" }} />
-              ) : (
-                <Box
-                  component="span"
-                  sx={{
-                    fontVariantNumeric: "tabular-nums",
-                    fontSize: "10px",
-                    color: "var(--muted)",
-                  }}
-                >
-                  {field.options.length}
-                </Box>
-              )
-            }
-            onClick={() => onSelect(field.key)}
-            onMouseEnter={() => setActiveIndex(index)}
-          />
-        ))}
+        {matches.map((field, index) => {
+          const FieldIcon = field.icon;
+          return (
+            <OptionRow
+              key={field.key}
+              label={field.label}
+              active={index === activeIndex}
+              selected={field.key === selectedField}
+              leading={FieldIcon && <FieldIcon sx={FIELD_ICON_SX} />}
+              trailing={
+                field.key === selectedField && selectedCount > 0 ? (
+                  <Box component="span" sx={SELECTED_BADGE_SX}>
+                    {selectedCount}
+                  </Box>
+                ) : (
+                  <ChevronRightRounded sx={CHEVRON_SX} />
+                )
+              }
+              onClick={() => onSelect(field.key)}
+              onMouseEnter={() => setActiveIndex(index)}
+            />
+          );
+        })}
       </OptionList>
     </>
   );

@@ -56,12 +56,6 @@ export const useRevokeSessionMutation = () =>
     { onSuccess: () => invalidateKeys([mySessionsQueryKey]) },
   );
 
-export const useRevokeOtherSessionsMutation = () =>
-  useDeleteMutation<void, void, Record<string, never>>(
-    ROUTES_API.api.users.me.sessions.others.__path,
-    { onSuccess: () => invalidateKeys([mySessionsQueryKey]) },
-  );
-
 export const useDeleteMyAccountMutation = () =>
   useDeleteMutation<void, void, { data: DeleteAccount }>(
     ROUTES_API.api.users.me.__path,

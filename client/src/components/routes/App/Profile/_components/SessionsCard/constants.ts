@@ -22,12 +22,6 @@ export const ICON_SX = {
   flexShrink: 0,
 } as const;
 
-export const REVOKE_OTHERS_SX = {
-  px: "10px",
-  color: "var(--text-secondary)",
-  "&:hover": { color: "var(--red)", background: "transparent" },
-} as const;
-
 export const REVOKE_SX = {
   color: "var(--muted)",
   "&:hover": {

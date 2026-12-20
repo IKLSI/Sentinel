@@ -27,7 +27,7 @@ export const TITLE_LINK_SX = {
 
 export const META_SX = {
   display: "flex",
-  alignItems: "center",
+  alignItems: "baseline",
   gap: "6px",
   mt: "2px",
   fontSize: "11.5px",

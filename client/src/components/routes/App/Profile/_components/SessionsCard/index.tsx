@@ -1,14 +1,12 @@
 import CloseRounded from "@mui/icons-material/CloseRounded";
 import DevicesOutlined from "@mui/icons-material/DevicesOutlined";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import {
   ICON_SX,
-  REVOKE_OTHERS_SX,
   REVOKE_SX,
   ROW_SX,
   SESSIONS_CARD_SX,
@@ -18,10 +16,7 @@ import {
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { Card } from "@/components/ui/common/Card";
 import { useSnackbar } from "@/contexts/SnackbarContext";
-import {
-  useRevokeOtherSessionsMutation,
-  useRevokeSessionMutation,
-} from "@/domains/users/mutations";
+import { useRevokeSessionMutation } from "@/domains/users/mutations";
 import { useMySessionsQuery } from "@/domains/users/queries";
 import { formatShortDateTime } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
@@ -33,10 +28,8 @@ export const SessionsCard: React.FC = () => {
   const { popSnackbar } = useSnackbar();
   const sessionsQuery = useMySessionsQuery();
   const revokeSession = useRevokeSessionMutation();
-  const revokeOthers = useRevokeOtherSessionsMutation();
   const onRevokeError = useApiErrorSnackbar("profile.sessions.revoke_error");
   const sessions = sessionsQuery.data ?? [];
-  const hasOthers = sessions.some((session) => !session.isCurrent);
 
   const handleRevoke = (id: string) =>
     revokeSession.mutate(
@@ -47,34 +40,8 @@ export const SessionsCard: React.FC = () => {
       },
     );
 
-  const handleRevokeOthers = () =>
-    revokeOthers.mutate(
-      {},
-      {
-        onSuccess: () =>
-          popSnackbar(t("profile.sessions.others_revoked"), "success"),
-        onError: onRevokeError,
-      },
-    );
-
   return (
-    <Card
-      title={t("profile.section.sessions")}
-      sx={SESSIONS_CARD_SX}
-      action={
-        hasOthers ? (
-          <Button
-            size="small"
-            color="inherit"
-            onClick={handleRevokeOthers}
-            disabled={revokeOthers.isPending}
-            sx={REVOKE_OTHERS_SX}
-          >
-            {t("profile.sessions.revoke_others")}
-          </Button>
-        ) : undefined
-      }
-    >
+    <Card title={t("profile.section.sessions")} sx={SESSIONS_CARD_SX}>
       <Box sx={SESSIONS_LIST_SX}>
         {sessionsQuery.isLoading
           ? SKELETON_ROWS.map((row) => (
