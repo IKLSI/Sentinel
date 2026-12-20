@@ -1,8 +1,31 @@
+using System.Linq.Expressions;
 using Sentinel.Domain.Entities;
 namespace Sentinel.Application.Tickets;
 
 public class TicketDto
 {
+    public static readonly Expression<Func<Ticket, TicketDto>> FromTicket = ticket => new TicketDto
+    {
+        Id = ticket.Id,
+        Reference = TicketReference.For(ticket.Number),
+        ProjectId = ticket.ProjectId,
+        ProjectName = ticket.Project != null ? ticket.Project.Name : null,
+        Title = ticket.Title,
+        Description = ticket.Description,
+        Priority = ticket.Priority,
+        Type = ticket.Type,
+        Status = ticket.Status,
+        AssignedToId = ticket.AssignedToId,
+        AssignedToName = PersonName.Format(
+            ticket.AssignedTo != null ? ticket.AssignedTo.FirstName : null,
+            ticket.AssignedTo != null ? ticket.AssignedTo.LastName : null),
+        CreatedByName = PersonName.Format(
+            ticket.CreatedBy != null ? ticket.CreatedBy.FirstName : null,
+            ticket.CreatedBy != null ? ticket.CreatedBy.LastName : null) ?? string.Empty,
+        CreatedAt = ticket.CreatedAt,
+        CommentCount = ticket.Comments.Count
+    };
+
     public Guid Id { get; set; }
     public string Reference { get; set; } = string.Empty;
     public Guid? ProjectId { get; set; }

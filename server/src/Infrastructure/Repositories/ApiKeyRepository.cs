@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
@@ -9,22 +10,16 @@ namespace Sentinel.Infrastructure.Repositories;
 public class ApiKeyRepository(SentinelContext context)
     : CrudEntityWithIdRepository<ApiKey>(context), IApiKeyRepository
 {
-    public async Task<IReadOnlyList<ApiKeyListRow>> ListForOrganizationAsync(Guid organizationId,
-        ApiKeySortField sortBy, SortDirection sortDirection, CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<TModel>> ListForOrganizationAsync<TModel>(Guid organizationId,
+        ApiKeySortField sortBy, SortDirection sortDirection, Expression<Func<ApiKey, TModel>> projection,
+        CancellationToken cancellationToken)
     {
         IQueryable<ApiKey> query = Query(NoTracking)
             .Where(k => k.OrganizationId == organizationId)
             .Where(k => !k.IsRevoked);
 
         return await ApplySort(query, sortBy, sortDirection)
-            .Select(k => new ApiKeyListRow(
-                k.Id,
-                k.Name,
-                k.Prefix,
-                k.ExpiresAt,
-                k.LastUsedAt,
-                k.CreatedAt,
-                k.CreatedBy.FullName))
+            .Select(projection)
             .ToListAsync(cancellationToken);
     }
 

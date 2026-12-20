@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 
@@ -5,8 +6,9 @@ namespace Sentinel.Domain.Repositories;
 
 public interface IApiKeyRepository : ICrudEntityWithIdRepository<ApiKey>
 {
-    Task<IReadOnlyList<ApiKeyListRow>> ListForOrganizationAsync(Guid organizationId, ApiKeySortField sortBy,
-        SortDirection sortDirection, CancellationToken cancellationToken);
+    Task<IReadOnlyList<TModel>> ListForOrganizationAsync<TModel>(Guid organizationId, ApiKeySortField sortBy,
+        SortDirection sortDirection, Expression<Func<ApiKey, TModel>> projection,
+        CancellationToken cancellationToken);
 
     Task<ApiKey?> GetOrDefaultActiveInOrganizationAsync(Guid apiKeyId, Guid organizationId,
         CancellationToken cancellationToken);

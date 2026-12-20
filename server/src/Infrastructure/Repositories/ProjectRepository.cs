@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using System.Text.RegularExpressions;
 using Microsoft.EntityFrameworkCore;
 using Sentinel.Domain.Abstractions.Persistence;
@@ -99,12 +100,12 @@ public class ProjectRepository(SentinelContext context)
         Query(NoTracking)
             .AnyAsync(p => p.Id == projectId && p.OrganizationId == organizationId, cancellationToken);
 
-    public async Task<IReadOnlyList<ProjectOptionRow>> ListOptionsByNameAsync(Guid organizationId,
-        CancellationToken cancellationToken) =>
+    public async Task<IReadOnlyList<TModel>> ListOptionsByNameAsync<TModel>(Guid organizationId,
+        Expression<Func<Project, TModel>> projection, CancellationToken cancellationToken) =>
         await Query(NoTracking)
             .Where(p => p.OrganizationId == organizationId)
             .OrderBy(p => p.Name)
-            .Select(p => new ProjectOptionRow(p.Id, p.Name))
+            .Select(projection)
             .ToListAsync(cancellationToken);
 
     private const string PyPiSeparatorPattern = "[-_.]+";

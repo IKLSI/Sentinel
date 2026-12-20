@@ -23,13 +23,13 @@ public class TicketGridService(
         if (!validationResult.IsSuccess)
             return Result<PagedResult<TicketDto>>.From(validationResult);
 
-        PagedList<TicketGridRow> page = await ticketRepository.SearchAsync(organizationId,
+        PagedList<TicketDto> page = await ticketRepository.SearchAsync(organizationId,
             TicketFilterParser.Build(model), model.SortBy, model.SortDirection, model.NormalizedPage,
-            model.NormalizedPageSize, cancellationToken);
+            model.NormalizedPageSize, TicketDto.FromTicket, cancellationToken);
 
         return new PagedResult<TicketDto>
         {
-            Items = page.Items.Select(TicketMapper.ToDto).ToList(),
+            Items = page.Items.ToList(),
             TotalCount = page.TotalCount,
             Page = model.NormalizedPage,
             PageSize = model.NormalizedPageSize

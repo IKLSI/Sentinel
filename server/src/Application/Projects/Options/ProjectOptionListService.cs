@@ -14,9 +14,9 @@ public class ProjectOptionListService(
         if (tenant.OrganizationId is not Guid organizationId)
             return Result<List<ProjectOptionDto>>.Unauthorized();
 
-        IReadOnlyList<ProjectOptionRow> projects =
-            await projectRepository.ListOptionsByNameAsync(organizationId, cancellationToken);
+        IReadOnlyList<ProjectOptionDto> projects = await projectRepository.ListOptionsByNameAsync(organizationId,
+            ProjectOptionDto.FromProject, cancellationToken);
 
-        return projects.Select(project => new ProjectOptionDto { Id = project.Id, Name = project.Name }).ToList();
+        return projects.ToList();
     }
 }

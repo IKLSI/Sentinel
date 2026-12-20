@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 
@@ -7,8 +8,9 @@ public interface ITicketRepository : ICrudEntityWithIdRepository<Ticket>
 {
     Task<TicketDetailRow?> GetOrDefaultDetailAsync(Guid ticketId, CancellationToken cancellationToken);
 
-    Task<PagedList<TicketGridRow>> SearchAsync(Guid organizationId, TicketFilter filter, TicketSortField sortBy,
-        SortDirection sortDirection, int page, int pageSize, CancellationToken cancellationToken);
+    Task<PagedList<TModel>> SearchAsync<TModel>(Guid organizationId, TicketFilter filter, TicketSortField sortBy,
+        SortDirection sortDirection, int page, int pageSize, Expression<Func<Ticket, TModel>> projection,
+        CancellationToken cancellationToken);
 
     Task<IReadOnlyList<TicketExportRow>> ListForExportAsync(Guid organizationId, TicketFilter filter, int maxRows,
         CancellationToken cancellationToken);

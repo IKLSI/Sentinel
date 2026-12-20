@@ -1,7 +1,21 @@
+using System.Linq.Expressions;
+using Sentinel.Domain.Entities;
+
 namespace Sentinel.Application.ApiKeys.GetAll;
 
 public class ApiKeyDto
 {
+    public static readonly Expression<Func<ApiKey, ApiKeyDto>> FromApiKey = apiKey => new ApiKeyDto
+    {
+        Id = apiKey.Id,
+        Name = apiKey.Name,
+        Prefix = apiKey.Prefix,
+        ExpiresAt = apiKey.ExpiresAt,
+        LastUsedAt = apiKey.LastUsedAt,
+        CreatedAt = apiKey.CreatedAt,
+        CreatedByName = apiKey.CreatedBy.FullName
+    };
+
     public Guid Id { get; set; }
     public string Name { get; set; } = string.Empty;
     public string Prefix { get; set; } = string.Empty;

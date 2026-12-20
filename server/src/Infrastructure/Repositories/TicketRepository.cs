@@ -19,9 +19,9 @@ public class TicketRepository(SentinelContext context)
             .Select(ToDetailRow)
             .FirstOrDefaultAsync(cancellationToken);
 
-    public Task<PagedList<TicketGridRow>> SearchAsync(Guid organizationId, TicketFilter filter,
+    public Task<PagedList<TModel>> SearchAsync<TModel>(Guid organizationId, TicketFilter filter,
         TicketSortField sortBy, SortDirection sortDirection, int page, int pageSize,
-        CancellationToken cancellationToken)
+        Expression<Func<Ticket, TModel>> projection, CancellationToken cancellationToken)
     {
         IQueryable<Ticket> query = ApplySearch(ApplyFilter(FilteredQuery(organizationId), filter), filter.Search);
 
@@ -29,7 +29,7 @@ public class TicketRepository(SentinelContext context)
             sorted => ApplySort(sorted, sortBy, sortDirection)
                 .ThenByDescending(t => t.CreatedAt)
                 .ThenBy(t => t.Id),
-            ToGridRow, page, pageSize, cancellationToken);
+            projection, page, pageSize, cancellationToken);
     }
 
     public async Task<IReadOnlyList<TicketExportRow>> ListForExportAsync(Guid organizationId, TicketFilter filter,
@@ -191,25 +191,6 @@ public class TicketRepository(SentinelContext context)
 
         return query;
     }
-
-    private static readonly Expression<Func<Ticket, TicketGridRow>> ToGridRow = t => new TicketGridRow(
-        t.Id,
-        t.Number,
-        t.ProjectId,
-        t.Project != null ? t.Project.Name : null,
-        t.Title,
-        t.Description,
-        t.Priority,
-        t.Type,
-        t.Status,
-        t.AssignedToId,
-        t.AssignedTo != null ? t.AssignedTo.FirstName : null,
-        t.AssignedTo != null ? t.AssignedTo.LastName : null,
-        t.CreatedBy != null ? t.CreatedBy.FirstName : null,
-        t.CreatedBy != null ? t.CreatedBy.LastName : null,
-        t.CreatedAt,
-        t.UpdatedAt,
-        t.Comments.Count);
 
     private static readonly Expression<Func<Ticket, TicketDetailRow>> ToDetailRow = t => new TicketDetailRow(
         t.Id,

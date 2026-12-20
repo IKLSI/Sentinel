@@ -14,18 +14,9 @@ public class ApiKeyListService(IApiKeyRepository apiKeyRepository, ITenantContex
         if (tenant.OrganizationId is not Guid organizationId)
             return Result<List<ApiKeyDto>>.Unauthorized();
 
-        IReadOnlyList<ApiKeyListRow> rows = await apiKeyRepository.ListForOrganizationAsync(organizationId, sortBy,
-            sortDirection, cancellationToken);
+        IReadOnlyList<ApiKeyDto> apiKeys = await apiKeyRepository.ListForOrganizationAsync(organizationId, sortBy,
+            sortDirection, ApiKeyDto.FromApiKey, cancellationToken);
 
-        return rows.Select(row => new ApiKeyDto
-        {
-            Id = row.Id,
-            Name = row.Name,
-            Prefix = row.Prefix,
-            ExpiresAt = row.ExpiresAt,
-            LastUsedAt = row.LastUsedAt,
-            CreatedAt = row.CreatedAt,
-            CreatedByName = row.CreatedByName
-        }).ToList();
+        return apiKeys.ToList();
     }
 }

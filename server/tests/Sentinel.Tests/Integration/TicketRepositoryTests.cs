@@ -1,5 +1,6 @@
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
+using Sentinel.Application.Tickets;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
@@ -26,9 +27,9 @@ public class TicketRepositoryTests
         await scope.SeedAsync(scope.NewOrganization(), scope.NewUser());
         await scope.SeedAsync(scope.NewTicket("Fuite mémoire sur le Scanner"));
 
-        PagedList<TicketGridRow> page = await scope.Tickets.SearchAsync(
+        PagedList<TicketDto> page = await scope.Tickets.SearchAsync(
             scope.OrganizationId, new TicketFilter { Search = "SCANNER" }, TicketSortField.Priority,
-            SortDirection.Desc, 1, 20, CancellationToken.None);
+            SortDirection.Desc, 1, 20, TicketDto.FromTicket, CancellationToken.None);
 
         page.TotalCount.Should().Be(1);
     }
@@ -50,9 +51,9 @@ public class TicketRepositoryTests
             Content = "La régression vient du parseur de manifeste"
         });
 
-        PagedList<TicketGridRow> page = await scope.Tickets.SearchAsync(
+        PagedList<TicketDto> page = await scope.Tickets.SearchAsync(
             scope.OrganizationId, new TicketFilter { Search = "parseur" }, TicketSortField.Priority,
-            SortDirection.Desc, 1, 20, CancellationToken.None);
+            SortDirection.Desc, 1, 20, TicketDto.FromTicket, CancellationToken.None);
 
         page.TotalCount.Should().Be(1);
         page.Items.Single().Id.Should().Be(ticket.Id);
@@ -67,9 +68,9 @@ public class TicketRepositoryTests
         await scope.SeedAsync(scope.NewOrganization(), scope.NewUser());
         await scope.SeedAsync(scope.NewTicket("Un titre quelconque"));
 
-        PagedList<TicketGridRow> page = await scope.Tickets.SearchAsync(
+        PagedList<TicketDto> page = await scope.Tickets.SearchAsync(
             scope.OrganizationId, new TicketFilter { Search = "%" }, TicketSortField.Priority,
-            SortDirection.Desc, 1, 20, CancellationToken.None);
+            SortDirection.Desc, 1, 20, TicketDto.FromTicket, CancellationToken.None);
 
         page.TotalCount.Should().Be(0);
     }

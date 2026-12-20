@@ -27,24 +27,6 @@ public static class TicketMapper
         History = ticket.History.Select(entry => TicketHistoryMapper.ToDto(entry, userNames)).ToList()
     };
 
-    public static TicketDto ToDto(TicketGridRow row) => new()
-    {
-        Id = row.Id,
-        Reference = TicketReference.For(row.Number),
-        ProjectId = row.ProjectId,
-        ProjectName = row.ProjectName,
-        Title = row.Title,
-        Description = row.Description,
-        Priority = row.Priority,
-        Type = row.Type,
-        Status = row.Status,
-        AssignedToId = row.AssignedToId,
-        AssignedToName = PersonName.Format(row.AssignedToFirstName, row.AssignedToLastName),
-        CreatedByName = PersonName.Format(row.CreatedByFirstName, row.CreatedByLastName) ?? string.Empty,
-        CreatedAt = row.CreatedAt,
-        CommentCount = row.CommentCount
-    };
-
     public static TicketCommentDto ToDto(TicketComment comment) => new()
     {
         Id = comment.Id,

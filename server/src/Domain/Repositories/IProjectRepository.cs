@@ -1,3 +1,4 @@
+using System.Linq.Expressions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 
@@ -60,6 +61,6 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
     Task<ProjectBadgeRow?> GetOrDefaultBadgeByTokenAcrossTenantsAsync(string badgeToken,
         CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<ProjectOptionRow>> ListOptionsByNameAsync(Guid organizationId,
-        CancellationToken cancellationToken);
+    Task<IReadOnlyList<TModel>> ListOptionsByNameAsync<TModel>(Guid organizationId,
+        Expression<Func<Project, TModel>> projection, CancellationToken cancellationToken);
 }
