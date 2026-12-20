@@ -5,7 +5,7 @@ using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.TechHealth;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.PublicScan.Scan;
 

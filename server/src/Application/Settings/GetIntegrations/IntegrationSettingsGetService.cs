@@ -3,7 +3,7 @@ using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Settings.GetIntegrations;
 

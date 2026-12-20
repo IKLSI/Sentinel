@@ -2,7 +2,7 @@ using System.Diagnostics.CodeAnalysis;
 using FluentAssertions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Abstractions;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 using Sentinel.Tests.Helpers;
 
 namespace Sentinel.Tests.Configuration;

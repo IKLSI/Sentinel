@@ -10,7 +10,6 @@ using Sentinel.Domain.Git;
 using Sentinel.Domain.Realtime;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
-using Sentinel.SharedKernel.Helpers;
 
 namespace Sentinel.Application.Jobs;
 

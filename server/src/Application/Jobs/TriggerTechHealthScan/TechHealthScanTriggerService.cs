@@ -5,7 +5,7 @@ using Sentinel.Application.Scanning;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Jobs.TriggerTechHealthScan;
 

@@ -10,8 +10,7 @@ using Sentinel.Domain.Realtime;
 using Sentinel.Domain.Repositories;
 using Sentinel.Application.Common.Contracts;
 using Sentinel.Application.Auth;
-using Sentinel.SharedKernel.Abstractions;
-using Sentinel.SharedKernel.Helpers;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Users.Invite;
 

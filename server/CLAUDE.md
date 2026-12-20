@@ -2,7 +2,7 @@
 
 ## Backend
 
-`SharedKernel` ← `Domain` ← `Application` ← `Infrastructure`/`API`. `src/SharedKernel` ne dépend de rien : `Abstractions/` (`IService`, `IValidator`), `Extensions/`, `Helpers/`, `Constants/` — ni `Result`, ni constante métier, ni `Realtime{Constants,Resources}`.
+`Domain` ← `Application` ← `Infrastructure`/`API`.
 
 DI par couche : `Application/DependencyInjection.cs` (`AddApplication()`, scan automatique `IService`/`IValidator`), `Infrastructure/DependencyInjection.cs` (`AddInfrastructure(configuration)` : DbContext, intercepteurs, repositories, clients HTTP, adaptateurs). `API/Extensions/ServiceCollectionExtensions.*.cs` ne garde que présentation et hébergement (settings, auth, CORS, Hangfire, Data Protection, SignalR, OpenAPI, rate limiting) ; `Program.cs` compose, aucun enregistrement direct.
 

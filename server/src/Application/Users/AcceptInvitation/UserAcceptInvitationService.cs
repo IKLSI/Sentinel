@@ -7,8 +7,8 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Realtime;
 using Sentinel.Domain.Repositories;
 using Sentinel.Application.Common.Contracts;
-using Sentinel.SharedKernel.Abstractions;
-using Sentinel.SharedKernel.Helpers;
+using Sentinel.Application.Abstractions;
+using Sentinel.Application.Security;
 
 namespace Sentinel.Application.Users.AcceptInvitation;
 

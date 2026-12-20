@@ -4,7 +4,7 @@ using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Dashboard.GetStats;
 

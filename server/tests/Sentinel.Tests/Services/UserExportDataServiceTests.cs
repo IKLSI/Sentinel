@@ -7,7 +7,6 @@ using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Infrastructure.Repositories;
-using Sentinel.SharedKernel.Constants;
 using Sentinel.Tests.Helpers;
 
 namespace Sentinel.Tests.Services;

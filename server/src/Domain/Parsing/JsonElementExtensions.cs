@@ -1,6 +1,6 @@
 using System.Text.Json;
 
-namespace Sentinel.SharedKernel.Extensions;
+namespace Sentinel.Domain.Parsing;
 
 public static class JsonElementExtensions
 {

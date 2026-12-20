@@ -2,7 +2,7 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.TechHealth;
-using Sentinel.SharedKernel.Extensions;
+using Sentinel.Domain.Parsing;
 
 namespace Sentinel.Infrastructure.Http;
 

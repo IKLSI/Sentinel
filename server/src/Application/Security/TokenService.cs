@@ -7,7 +7,6 @@ using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Application.Common;
 using Sentinel.Application.Options;
-using Sentinel.SharedKernel.Helpers;
 
 namespace Sentinel.Application.Security;
 

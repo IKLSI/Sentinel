@@ -21,7 +21,7 @@ using Sentinel.Application.Suppressions;
 using Sentinel.Application.TechHealth.Scan;
 using Sentinel.Application.Tickets;
 using Sentinel.Application.Users;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application;
 

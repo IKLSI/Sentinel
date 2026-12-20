@@ -3,7 +3,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Git;
-using Sentinel.SharedKernel.Extensions;
+using Sentinel.Domain.Parsing;
 using static Sentinel.Infrastructure.Http.RepositoryHosting.RepositoryHostHttp;
 
 namespace Sentinel.Infrastructure.Http.RepositoryHosting;

@@ -7,8 +7,7 @@ using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Versioning;
-using Sentinel.SharedKernel.Extensions;
-using Sentinel.SharedKernel.Helpers;
+using Sentinel.Domain.Parsing;
 
 namespace Sentinel.Infrastructure.Http;
 

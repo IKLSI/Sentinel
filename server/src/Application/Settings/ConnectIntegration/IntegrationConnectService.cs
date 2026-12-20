@@ -8,7 +8,7 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.Realtime;
 using Sentinel.Domain.Repositories;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Settings.ConnectIntegration;
 

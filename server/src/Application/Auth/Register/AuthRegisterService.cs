@@ -9,8 +9,7 @@ using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Application.Common.Contracts;
-using Sentinel.SharedKernel.Abstractions;
-using Sentinel.SharedKernel.Helpers;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Auth.Register;
 

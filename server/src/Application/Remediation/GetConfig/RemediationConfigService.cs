@@ -9,8 +9,7 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
-using Sentinel.SharedKernel.Abstractions;
-using Sentinel.SharedKernel.Helpers;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Remediation.GetConfig;
 

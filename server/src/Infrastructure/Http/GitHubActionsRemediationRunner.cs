@@ -5,7 +5,7 @@ using System.Text.Json;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Sentinel.Domain.Abstractions;
-using Sentinel.SharedKernel.Extensions;
+using Sentinel.Domain.Parsing;
 
 namespace Sentinel.Infrastructure.Http;
 

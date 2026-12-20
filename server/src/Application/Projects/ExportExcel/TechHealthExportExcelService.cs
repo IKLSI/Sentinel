@@ -1,8 +1,7 @@
 using Sentinel.Application.Common;
 using Sentinel.Application.Exports;
 using Sentinel.Domain.Abstractions;
-using Sentinel.SharedKernel.Abstractions;
-using Sentinel.SharedKernel.Constants;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Projects.ExportExcel;
 

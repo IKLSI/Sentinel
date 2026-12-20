@@ -11,7 +11,7 @@ using Sentinel.API.Extensions;
 using Sentinel.Application.Common;
 using Sentinel.Application;
 using Sentinel.Infrastructure;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Tests.Configuration;
 

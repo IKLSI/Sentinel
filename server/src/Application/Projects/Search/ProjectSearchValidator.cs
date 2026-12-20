@@ -1,5 +1,5 @@
 using Sentinel.Application.Common;
-using Sentinel.SharedKernel.Abstractions;
+using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Projects.Search;
 
