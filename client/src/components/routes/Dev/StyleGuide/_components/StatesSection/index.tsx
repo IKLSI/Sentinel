@@ -25,7 +25,7 @@ export const StatesSection: React.FC = () => {
       <Specimen
         title={t("style_guide.empty_states.title")}
         note={t("style_guide.empty_states.note")}
-        source="components/ui/common/feedback/EmptyState.tsx"
+        source="components/ui/common/feedback/EmptyState"
       >
         <Box sx={TWO_COLUMNS_SX}>
           <EmptyState

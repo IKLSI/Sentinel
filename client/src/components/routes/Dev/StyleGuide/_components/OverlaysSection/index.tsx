@@ -22,7 +22,7 @@ export const OverlaysSection: React.FC = () => {
       <Specimen
         title={t("style_guide.overlays.tooltip")}
         note={t("style_guide.overlays.tooltip_note")}
-        source="components/ui/common/AppTooltip.tsx"
+        source="components/ui/common/AppTooltip"
       >
         <LabelledRow label={t("style_guide.overlays.placements")}>
           {TOOLTIP_PLACEMENTS.map(({ placement, labelKey }) => (

@@ -77,7 +77,7 @@ export const ButtonsSection: React.FC = () => {
       <Specimen
         title={t("style_guide.buttons.sizes_states")}
         note={t("style_guide.buttons.states_note")}
-        source="components/ui/common/modal/ModalActions.tsx"
+        source="components/ui/common/modal/ModalActions"
       >
         <LabelledRow label={t("style_guide.buttons.sizes")}>
           <Button variant="contained" size="small">

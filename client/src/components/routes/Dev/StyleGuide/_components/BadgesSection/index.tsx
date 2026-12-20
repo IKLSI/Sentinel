@@ -18,7 +18,7 @@ export const BadgesSection: React.FC = () => {
       <Specimen
         title={t("style_guide.badges.status")}
         note={t("style_guide.badges.status_note")}
-        source="components/ui/common/StatusChip.tsx"
+        source="components/ui/common/StatusChip"
       >
         {STATUS_GROUPS.map((group) => (
           <LabelledRow key={group.labelKey} label={t(group.labelKey)}>
@@ -60,7 +60,7 @@ export const BadgesSection: React.FC = () => {
       <Specimen
         title={t("style_guide.badges.grade")}
         note={t("style_guide.badges.grade_note")}
-        source="components/ui/common/GradeRing.tsx"
+        source="components/ui/common/GradeRing"
       >
         <GradeScale />
       </Specimen>
