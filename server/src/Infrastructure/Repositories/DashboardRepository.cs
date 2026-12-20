@@ -24,9 +24,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
                 t.Priority,
                 t.Type,
                 t.Project != null ? t.Project.Name : null,
-                t.AssignedToId,
-                t.AssignedTo != null ? $"{t.AssignedTo.FirstName} {t.AssignedTo.LastName}" : null,
-                t.Comments.Count))
+                t.AssignedTo != null ? $"{t.AssignedTo.FirstName} {t.AssignedTo.LastName}" : null))
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<ClosedTicketActivityRow>> ListClosedTicketActivityAsync(Guid organizationId,

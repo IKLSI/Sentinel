@@ -9,9 +9,7 @@ public sealed record UrgentTicketRow(
     TicketPriority Priority,
     TicketType Type,
     string? ProjectName,
-    Guid? AssignedToId,
-    string? AssignedToName,
-    int CommentCount);
+    string? AssignedToName);
 
 public sealed record ClosedTicketActivityRow(
     Guid Id,

@@ -119,9 +119,7 @@ public class DashboardStatsService(
             Priority = row.Priority,
             Type = row.Type,
             ProjectName = row.ProjectName,
-            AssignedToId = row.AssignedToId,
             AssignedToName = row.AssignedToName,
-            CommentCount = row.CommentCount,
         }).ToList();
     }
 

@@ -3,29 +3,7 @@ import {
   DASHBOARD_ROW_SX,
   DASHBOARD_TILE_SIZE,
 } from "@/components/features/Dashboard/constants";
-import type { TicketTab } from "@/components/features/Dashboard/UrgentTicketsCard/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import type { UrgentTicket } from "@/domains/dashboard/types";
-import { TicketPriority } from "@/enums";
-
-export const TABS: TicketTab[] = ["urgent", "unassigned", "mine"];
-
-export const TAB_LABEL_KEYS: Record<TicketTab, string> = {
-  urgent: "dashboard.tickets.tab_urgent",
-  unassigned: "dashboard.tickets.tab_unassigned",
-  mine: "dashboard.tickets.tab_mine",
-};
-
-export const TAB_TONES: Record<TicketTab, string> = {
-  urgent: "var(--red)",
-  unassigned: "var(--orange)",
-  mine: "var(--accent)",
-};
-
-export const URGENT_PRIORITIES = new Set<UrgentTicket["priority"]>([
-  TicketPriority.Critical,
-  TicketPriority.High,
-]);
 
 export const LIST_SX = {
   display: "flex",

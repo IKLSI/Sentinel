@@ -10,7 +10,6 @@ import {
   DEMO_RUNTIME_EOL_DATES,
   DEMO_TICKET_IDS,
   DEMO_TICKET_REFERENCES,
-  DEMO_USER_IDS,
   DEMO_USER_NAMES,
 } from "@/components/features/Landing/Demo/fixtures/ids";
 import type {
@@ -143,9 +142,7 @@ const urgentTickets: UrgentTicket[] = [
     projectName: DEMO_PROJECT_NAMES.storefront,
     priority: TicketPriority.Critical,
     type: TicketType.Security,
-    assignedToId: DEMO_USER_IDS.camille,
     assignedToName: DEMO_USER_NAMES.camille,
-    commentCount: 4,
   },
   {
     id: DEMO_TICKET_IDS.dotnet,
@@ -154,9 +151,7 @@ const urgentTickets: UrgentTicket[] = [
     projectName: DEMO_PROJECT_NAMES.payments,
     priority: TicketPriority.Critical,
     type: TicketType.Maintenance,
-    assignedToId: null,
     assignedToName: null,
-    commentCount: 2,
   },
   {
     id: DEMO_TICKET_IDS.safari,
@@ -165,9 +160,7 @@ const urgentTickets: UrgentTicket[] = [
     projectName: DEMO_PROJECT_NAMES.portal,
     priority: TicketPriority.High,
     type: TicketType.Bug,
-    assignedToId: DEMO_USER_IDS.mathis,
     assignedToName: DEMO_USER_NAMES.mathis,
-    commentCount: 3,
   },
   {
     id: DEMO_TICKET_IDS.catalog,
@@ -176,9 +169,7 @@ const urgentTickets: UrgentTicket[] = [
     projectName: DEMO_PROJECT_NAMES.storefront,
     priority: TicketPriority.Medium,
     type: TicketType.Performance,
-    assignedToId: DEMO_USER_IDS.ines,
     assignedToName: DEMO_USER_NAMES.ines,
-    commentCount: 1,
   },
 ];
 

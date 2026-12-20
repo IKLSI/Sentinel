@@ -65,21 +65,6 @@ export interface ListToolbarProps {
   actions?: React.ReactNode;
 }
 
-interface SegmentedFilterOption<TKey extends string> {
-  key: TKey;
-  label: string;
-  count: number;
-  tone?: string;
-}
-
-export interface SegmentedFilterProps<TKey extends string> {
-  label: string;
-  options: SegmentedFilterOption<TKey>[];
-  value: TKey;
-  onChange: (key: TKey) => void;
-  size?: "medium" | "small";
-}
-
 export type StatusVariant =
   "red" | "orange" | "yellow" | "green" | "blue" | "gray" | "slate";
 

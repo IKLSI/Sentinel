@@ -9,7 +9,5 @@ public class UrgentTicketDto
     public TicketPriority Priority { get; set; }
     public TicketType Type { get; set; }
     public string? ProjectName { get; set; }
-    public Guid? AssignedToId { get; set; }
     public string? AssignedToName { get; set; }
-    public int CommentCount { get; set; }
 }
