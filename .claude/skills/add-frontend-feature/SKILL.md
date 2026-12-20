@@ -16,7 +16,9 @@ UI, PascalCase folders, named exports only:
 - Pages: `components/routes/<Zone>/<Page>/index.tsx`, zones `External` (public), `App` (`_authenticated`), `Admin` (`_admin`), `Error`, `Dev`. `routes/*.tsx` (TanStack) only imports the page and declares its search params (their types live in the page's `types.ts`)
 - Shared business components: `components/features/<Feature>/<Component>/index.tsx`, plus `schemas.ts`, `helpers.ts`, `hooks.ts`, `routeGuards.ts`. Anything used outside its page moves here
 - Private sub-components: `_components/<Name>/index.tsx`, **one level only**; a sub-component that grows becomes a sibling in the same `_components/`
-- No type or interface in a `.tsx`: colocated `types.ts`
+- One component per folder: `index.tsx` holds only that component (plus `lazy()` declarations, `getRouteApi(...)`, `memo`/`displayName`). `ui/` and `layout/` components are folders too (`<Name>/index.tsx`)
+- Colocated files, ASK style: `types.ts` (no type or interface in a `.tsx`), `constants.ts` (every top-level constant, even one line, `sx` objects included; `constants.tsx` if one holds JSX, never both), `helpers.ts` (pure functions; `.tsx` if they return JSX), `formatters.ts` (functions producing displayed text), `hooks.ts` (UI orchestration: state, navigation, snackbar), `service.ts` (composition of `domains/` queries with no UI state). `styles.ts` only for `keyframes`
+- A secondary component goes to `_components/<Name>/index.tsx`; what only one sub-component uses moves with it, shared items stay in the parent folder. Export only what another file consumes (knip)
 - `schemas.ts`: zod + `<Name>FormValues` via `z.infer`, used with `useForm({ resolver: zodResolver(schema) })`; no shared form wrapper
 
 Cross-cutting:
