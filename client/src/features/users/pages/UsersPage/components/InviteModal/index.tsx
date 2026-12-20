@@ -7,14 +7,14 @@ import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useInviteUserMutation } from "@/domains/users/mutations";
 import { UserRole } from "@/enums";
 import {
   type InviteUserFormValues,
   inviteUserSchema,
 } from "@/features/users/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface Props {
   open: boolean;
@@ -22,9 +22,9 @@ interface Props {
 }
 
 export const InviteModal: React.FC<Props> = ({ open, onClose }) => {
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const t = useT();
-  const onError = useApiErrorToast("settings.toast.invite_error");
+  const onError = useApiErrorSnackbar("settings.toast.invite_error");
   const fieldId = useId();
 
   const {
@@ -49,7 +49,7 @@ export const InviteModal: React.FC<Props> = ({ open, onClose }) => {
       { data },
       {
         onSuccess: () => {
-          showToast(t("settings.toast.invite_sent"), "success");
+          popSnackbar(t("settings.toast.invite_sent"), "success");
           handleClose();
         },
         onError,

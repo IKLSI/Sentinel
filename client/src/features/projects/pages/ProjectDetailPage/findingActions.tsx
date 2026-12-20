@@ -1,12 +1,12 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useMemo } from "react";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useRemoveSuppressionMutation } from "@/domains/projects/mutations";
 import { useCreateTicketFromFindingMutation } from "@/domains/tickets/mutations";
 import type { FindingKind } from "@/enums";
-import { useTicketCreatedToast } from "@/features/tickets/hooks/useTicketCreatedToast";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useTicketCreatedSnackbar } from "@/features/tickets/hooks/useTicketCreatedSnackbar";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface FindingActions {
   projectId: string;
@@ -23,12 +23,12 @@ export const FindingActionsProvider: React.FC<{
   children: React.ReactNode;
 }> = ({ projectId, children }) => {
   const t = useT();
-  const { showToast } = useToast();
-  const showTicketCreatedToast = useTicketCreatedToast();
+  const { popSnackbar } = useSnackbar();
+  const popTicketCreatedSnackbar = useTicketCreatedSnackbar();
   const createMutation = useCreateTicketFromFindingMutation();
   const removeMutation = useRemoveSuppressionMutation();
-  const onCreateError = useApiErrorToast("tech_health.ticket.create_error");
-  const onRemoveError = useApiErrorToast("tech_health.suppression.error");
+  const onCreateError = useApiErrorSnackbar("tech_health.ticket.create_error");
+  const onRemoveError = useApiErrorSnackbar("tech_health.suppression.error");
 
   const createTicketMutate = createMutation.mutate;
   const removeSuppressionMutate = removeMutation.mutate;
@@ -38,11 +38,11 @@ export const FindingActionsProvider: React.FC<{
       createTicketMutate(
         { data: { projectId, kind, findingKey } },
         {
-          onSuccess: showTicketCreatedToast,
+          onSuccess: popTicketCreatedSnackbar,
           onError: onCreateError,
         },
       ),
-    [createTicketMutate, projectId, onCreateError, showTicketCreatedToast],
+    [createTicketMutate, projectId, onCreateError, popTicketCreatedSnackbar],
   );
 
   const removeSuppression = useCallback(
@@ -51,11 +51,11 @@ export const FindingActionsProvider: React.FC<{
         { id: projectId, suppressionId },
         {
           onSuccess: () =>
-            showToast(t("tech_health.suppression.reactivated"), "success"),
+            popSnackbar(t("tech_health.suppression.reactivated"), "success"),
           onError: onRemoveError,
         },
       ),
-    [removeSuppressionMutate, projectId, onRemoveError, showToast, t],
+    [removeSuppressionMutate, projectId, onRemoveError, popSnackbar, t],
   );
 
   const creatingFindingKey = createMutation.isPending

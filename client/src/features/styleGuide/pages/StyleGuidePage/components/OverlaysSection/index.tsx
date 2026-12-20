@@ -6,7 +6,7 @@ import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { useT } from "@/contexts/I18nContext";
 import { LabelledRow } from "@/features/styleGuide/pages/StyleGuidePage/components/LabelledRow";
 import { ModalTriggers } from "@/features/styleGuide/pages/StyleGuidePage/components/OverlaysSection/components/ModalTriggers";
-import { ToastTriggers } from "@/features/styleGuide/pages/StyleGuidePage/components/OverlaysSection/components/ToastTriggers";
+import { SnackbarTriggers } from "@/features/styleGuide/pages/StyleGuidePage/components/OverlaysSection/components/SnackbarTriggers";
 import {
   TOOLTIP_PLACEMENTS,
   TRUNCATED_SAMPLE,
@@ -65,7 +65,7 @@ export const OverlaysSection: React.FC = () => {
           title={t("style_guide.overlays.toasts")}
           note={t("style_guide.overlays.toasts_note")}
         >
-          <ToastTriggers />
+          <SnackbarTriggers />
         </Specimen>
       </Box>
     </>

@@ -8,6 +8,7 @@ import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { Card } from "@/components/ui/common/Card";
 import { useI18n } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useRevokeOtherSessionsMutation,
   useRevokeSessionMutation,
@@ -15,8 +16,7 @@ import {
 import { useMySessionsQuery } from "@/domains/users/queries";
 import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
 import { formatShortDateTime } from "@/formatters/date";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const ROW_SX = {
   px: "16px",
@@ -69,11 +69,11 @@ const SESSIONS_LIST_SX = {
 
 export const SessionsCard: React.FC = () => {
   const { t, culture } = useI18n();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const sessionsQuery = useMySessionsQuery();
   const revokeSession = useRevokeSessionMutation();
   const revokeOthers = useRevokeOtherSessionsMutation();
-  const onRevokeError = useApiErrorToast("profile.sessions.revoke_error");
+  const onRevokeError = useApiErrorSnackbar("profile.sessions.revoke_error");
   const sessions = sessionsQuery.data ?? [];
   const hasOthers = sessions.some((session) => !session.isCurrent);
 
@@ -81,7 +81,7 @@ export const SessionsCard: React.FC = () => {
     revokeSession.mutate(
       { id },
       {
-        onSuccess: () => showToast(t("profile.sessions.revoked"), "success"),
+        onSuccess: () => popSnackbar(t("profile.sessions.revoked"), "success"),
         onError: onRevokeError,
       },
     );
@@ -91,7 +91,7 @@ export const SessionsCard: React.FC = () => {
       {},
       {
         onSuccess: () =>
-          showToast(t("profile.sessions.others_revoked"), "success"),
+          popSnackbar(t("profile.sessions.others_revoked"), "success"),
         onError: onRevokeError,
       },
     );

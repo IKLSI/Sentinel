@@ -4,8 +4,8 @@ import userEvent from "@testing-library/user-event";
 import type { ReactElement, ReactNode } from "react";
 import { AuthProvider } from "@/contexts/AuthContext";
 import { I18nProvider } from "@/contexts/I18nContext";
+import { SnackbarProvider } from "@/contexts/SnackbarContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { ToastProvider } from "@/contexts/ToastProvider";
 import { Language } from "@/enums";
 
 function createTestQueryClient(): QueryClient {
@@ -29,7 +29,7 @@ function AllProviders({ children, queryClient, language }: AllProvidersProps) {
       <I18nProvider initialLanguage={language}>
         <AuthProvider>
           <ThemeProvider>
-            <ToastProvider>{children}</ToastProvider>
+            <SnackbarProvider>{children}</SnackbarProvider>
           </ThemeProvider>
         </AuthProvider>
       </I18nProvider>

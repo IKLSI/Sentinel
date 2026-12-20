@@ -14,7 +14,7 @@ import {
   suppressionSchema,
 } from "@/features/projects/schemas";
 import { isoDateInDays } from "@/formatters/date";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface Props {
   open: boolean;
@@ -38,7 +38,7 @@ export const SuppressionModal: React.FC<Props> = ({
   const { projectId } = useFindingActions();
   const [dateFocused, setDateFocused] = useState(false);
   const suppressMutation = useSuppressVulnerabilityMutation();
-  const onSuppressError = useApiErrorToast("tech_health.suppression.error");
+  const onSuppressError = useApiErrorSnackbar("tech_health.suppression.error");
 
   const {
     control,

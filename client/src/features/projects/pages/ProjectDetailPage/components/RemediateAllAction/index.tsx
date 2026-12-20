@@ -5,23 +5,23 @@ import type React from "react";
 import { useEffect, useRef } from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useStartRemediationMutation } from "@/domains/projects/mutations";
 import type { Remediation } from "@/domains/projects/types";
 import { pluralKey } from "@/helpers/plural";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const IN_PROGRESS_STATUSES = new Set<Remediation["status"]>([
   "Queued",
   "Running",
 ]);
 
-const useMergeRequestOpenedToast = (
+const useMergeRequestOpenedSnackbar = (
   status: Remediation["status"] | undefined,
   mergeRequestUrl: string | null,
 ) => {
   const t = useT();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const previousStatus = useRef(status);
 
   useEffect(() => {
@@ -30,12 +30,12 @@ const useMergeRequestOpenedToast = (
       IN_PROGRESS_STATUSES.has(previousStatus.current);
     previousStatus.current = status;
     if (!wasInProgress || !mergeRequestUrl) return;
-    showToast(t("tech_health.remediation.opened"), "success", {
+    popSnackbar(t("tech_health.remediation.opened"), "success", {
       label: t("common.view"),
       onClick: () =>
         window.open(mergeRequestUrl, "_blank", "noopener,noreferrer"),
     });
-  }, [status, mergeRequestUrl, showToast, t]);
+  }, [status, mergeRequestUrl, popSnackbar, t]);
 };
 
 const tooltipLinesSx = {
@@ -60,9 +60,9 @@ export const RemediateAllAction: React.FC<Props> = ({
   remediation,
 }) => {
   const t = useT();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const startMutation = useStartRemediationMutation();
-  const onStartError = useApiErrorToast("tech_health.remediation.error");
+  const onStartError = useApiErrorSnackbar("tech_health.remediation.error");
 
   const inProgress =
     startMutation.isPending ||
@@ -73,7 +73,7 @@ export const RemediateAllAction: React.FC<Props> = ({
   const mergeRequestUrl = mergeRequestOpened
     ? remediation.mergeRequestUrl
     : null;
-  useMergeRequestOpenedToast(remediation?.status, mergeRequestUrl);
+  useMergeRequestOpenedSnackbar(remediation?.status, mergeRequestUrl);
 
   const canStart =
     remediationAvailable && remediableVulnerabilities > 0 && !inProgress;
@@ -83,7 +83,7 @@ export const RemediateAllAction: React.FC<Props> = ({
       { id: projectId },
       {
         onSuccess: () =>
-          showToast(t("tech_health.remediation.started"), "success"),
+          popSnackbar(t("tech_health.remediation.started"), "success"),
         onError: onStartError,
       },
     );

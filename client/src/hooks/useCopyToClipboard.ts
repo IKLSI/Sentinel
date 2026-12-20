@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useT } from "@/contexts/I18nContext";
-import { ToastSeverity } from "@/enums";
-import { useToast } from "@/hooks/useToast";
+import { useSnackbar } from "@/contexts/SnackbarContext";
+import { SnackbarSeverity } from "@/enums";
 
 const DEFAULT_ERROR_KEY = "common.copy_error";
 
@@ -28,7 +28,7 @@ export const useCopyToClipboard = ({
   errorKey = DEFAULT_ERROR_KEY,
 }: CopyToClipboardOptions = {}) => {
   const t = useT();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -44,11 +44,11 @@ export const useCopyToClipboard = ({
         setCopied(true);
         return true;
       } catch {
-        showToast(t(errorKey), ToastSeverity.Error);
+        popSnackbar(t(errorKey), SnackbarSeverity.Error);
         return false;
       }
     },
-    [errorKey, showToast, t],
+    [errorKey, popSnackbar, t],
   );
 
   const reset = useCallback(() => setCopied(false), []);

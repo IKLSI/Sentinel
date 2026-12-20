@@ -14,7 +14,7 @@ import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/consta
 import { parseCommentContent } from "@/features/tickets/pages/TicketDetailPage/helpers";
 import { formatShortDateTime } from "@/formatters/date";
 import { initialsFromName } from "@/formatters/initials";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 type Comment = Ticket["comments"][number];
 
@@ -37,7 +37,7 @@ export const CommentItem: React.FC<Props> = React.memo(function CommentItem({
 }) {
   const { culture } = useI18n();
   const t = useT();
-  const onDownloadError = useApiErrorToast(
+  const onDownloadError = useApiErrorSnackbar(
     "tickets.detail.attachments_download_error",
   );
   const { text: mainText, attachments } = parseCommentContent(c.content);

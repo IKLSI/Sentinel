@@ -13,75 +13,77 @@ import type { TransitionProps } from "@mui/material/transitions";
 import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
-import { ToastActionKind, ToastSeverity } from "@/enums";
-import type { ToastState } from "@/hooks/useToast";
-import { REDUCED_MOTION, toastCountdown } from "@/styles/keyframes";
+import type { SnackbarState } from "@/contexts/types";
+import { SnackbarActionKind, SnackbarSeverity } from "@/enums";
+import { REDUCED_MOTION, snackbarCountdown } from "@/styles/keyframes";
 
-const TOAST_DURATION_MS = 4000;
-const TOAST_WITH_ACTION_DURATION_MS = 7000;
-const COUNTDOWN_CLASS = "toast-countdown";
+const SNACKBAR_DURATION_MS = 4000;
+const SNACKBAR_WITH_ACTION_DURATION_MS = 7000;
+const COUNTDOWN_CLASS = "snackbar-countdown";
 
-const TOAST_TONES: Record<
-  ToastSeverity,
+const SNACKBAR_TONES: Record<
+  SnackbarSeverity,
   { color: string; Icon: typeof InfoOutlined }
 > = {
-  [ToastSeverity.Success]: {
+  [SnackbarSeverity.Success]: {
     color: "var(--green)",
     Icon: CheckCircleOutlined,
   },
-  [ToastSeverity.Error]: {
+  [SnackbarSeverity.Error]: {
     color: "var(--red)",
     Icon: ErrorOutlineOutlined,
   },
-  [ToastSeverity.Warning]: {
+  [SnackbarSeverity.Warning]: {
     color: "var(--yellow)",
     Icon: WarningAmberOutlined,
   },
-  [ToastSeverity.Info]: {
+  [SnackbarSeverity.Info]: {
     color: "var(--accent)",
     Icon: InfoOutlined,
   },
 };
 
-const ACTION_ICONS: Record<ToastActionKind, typeof InfoOutlined> = {
-  [ToastActionKind.View]: VisibilityOutlined,
-  [ToastActionKind.Undo]: UndoOutlined,
+const ACTION_ICONS: Record<SnackbarActionKind, typeof InfoOutlined> = {
+  [SnackbarActionKind.View]: VisibilityOutlined,
+  [SnackbarActionKind.Undo]: UndoOutlined,
 };
 
 const SlideFromRight = (
   props: TransitionProps & { children: React.ReactElement },
 ) => <Slide {...props} direction="left" />;
 
-const isUrgent = (severity: ToastSeverity) =>
-  severity === ToastSeverity.Error || severity === ToastSeverity.Warning;
+const isUrgent = (severity: SnackbarSeverity) =>
+  severity === SnackbarSeverity.Error || severity === SnackbarSeverity.Warning;
 
-interface ToastViewportProps {
-  toast: ToastState;
-  closeToast: () => void;
+interface SnackbarViewportProps {
+  snackbar: SnackbarState;
+  closeSnackbar: () => void;
   runAction: () => void;
 }
 
-export const ToastViewport: React.FC<ToastViewportProps> = ({
-  toast,
-  closeToast,
+export const SnackbarViewport: React.FC<SnackbarViewportProps> = ({
+  snackbar,
+  closeSnackbar,
   runAction,
 }) => {
   const t = useT();
-  const { action } = toast;
-  const ActionIcon = ACTION_ICONS[action?.kind ?? ToastActionKind.View];
-  const tone = TOAST_TONES[toast.severity];
-  const duration = action ? TOAST_WITH_ACTION_DURATION_MS : TOAST_DURATION_MS;
+  const { action } = snackbar;
+  const ActionIcon = ACTION_ICONS[action?.kind ?? SnackbarActionKind.View];
+  const tone = SNACKBAR_TONES[snackbar.severity];
+  const duration = action
+    ? SNACKBAR_WITH_ACTION_DURATION_MS
+    : SNACKBAR_DURATION_MS;
 
   return (
     <Snackbar
-      key={toast.id}
-      open={toast.open}
-      onClose={(_, reason) => reason !== "clickaway" && closeToast()}
+      key={snackbar.id}
+      open={snackbar.open}
+      onClose={(_, reason) => reason !== "clickaway" && closeSnackbar()}
       anchorOrigin={{ vertical: "bottom", horizontal: "right" }}
       slots={{ transition: SlideFromRight }}
     >
       <Box
-        role={isUrgent(toast.severity) ? "alert" : "status"}
+        role={isUrgent(snackbar.severity) ? "alert" : "status"}
         sx={{
           position: "relative",
           display: "flex",
@@ -121,7 +123,7 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({
             color: "var(--text)",
           }}
         >
-          {toast.message}
+          {snackbar.message}
         </Box>
 
         {action && (
@@ -147,7 +149,7 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({
         <IconButton
           size="small"
           aria-label={t("common.close")}
-          onClick={closeToast}
+          onClick={closeSnackbar}
           sx={{ flexShrink: 0 }}
         >
           <CloseOutlined sx={{ fontSize: 16 }} />
@@ -156,7 +158,7 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({
         <Box
           aria-hidden
           className={COUNTDOWN_CLASS}
-          onAnimationEnd={closeToast}
+          onAnimationEnd={closeSnackbar}
           sx={{
             position: "absolute",
             left: 0,
@@ -166,7 +168,7 @@ export const ToastViewport: React.FC<ToastViewportProps> = ({
             background: tone.color,
             opacity: 0.55,
             transformOrigin: "left center",
-            animation: `${toastCountdown} ${duration}ms linear forwards`,
+            animation: `${snackbarCountdown} ${duration}ms linear forwards`,
             [REDUCED_MOTION]: { opacity: 0 },
           }}
         />

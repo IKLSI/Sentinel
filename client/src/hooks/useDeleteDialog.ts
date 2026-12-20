@@ -1,8 +1,8 @@
 import type { UseMutationResult } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
-import { useUndoToast } from "@/hooks/useUndoToast";
+import { useSnackbar } from "@/contexts/SnackbarContext";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
+import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
 
 interface DeferredDeletion<T> {
   hide: (target: T) => void;
@@ -15,9 +15,9 @@ export function useDeleteDialog<T extends { id: string }>(
   successMessage: (target: T) => string,
   deferred?: DeferredDeletion<T>,
 ) {
-  const { showToast } = useToast();
-  const showUndoToast = useUndoToast();
-  const onError = useApiErrorToast(errorKey);
+  const { popSnackbar } = useSnackbar();
+  const popUndoSnackbar = useUndoSnackbar();
+  const onError = useApiErrorSnackbar(errorKey);
   const [target, setTarget] = useState<T | null>(null);
 
   const closeDialog = useCallback(() => setTarget(null), []);
@@ -28,7 +28,7 @@ export function useDeleteDialog<T extends { id: string }>(
     if (deferred) {
       setTarget(null);
       deferred.hide(deleted);
-      showUndoToast(successMessage(deleted), deferred.restore, {
+      popUndoSnackbar(successMessage(deleted), deferred.restore, {
         onExpire: () =>
           mutation.mutateAsync({ id: deleted.id }).catch((err) => {
             deferred.restore();
@@ -42,7 +42,7 @@ export function useDeleteDialog<T extends { id: string }>(
       {
         onSuccess: () => {
           setTarget(null);
-          showToast(successMessage(deleted), "success");
+          popSnackbar(successMessage(deleted), "success");
         },
         onError,
       },

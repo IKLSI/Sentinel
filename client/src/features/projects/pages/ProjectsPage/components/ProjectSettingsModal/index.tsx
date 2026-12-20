@@ -9,6 +9,7 @@ import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useUpdateProjectSettingsMutation,
   useUpdateTeamsWebhookMutation,
@@ -21,9 +22,8 @@ import {
   type ProjectSettingsFormValues,
   projectSettingsSchema,
 } from "@/features/projects/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
-import { useUndoToast } from "@/hooks/useUndoToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
+import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
 
 const BRANCH_MAX_LENGTH = 255;
 
@@ -72,9 +72,9 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
   const updateWebhookMutation = useUpdateTeamsWebhookMutation();
   const saving =
     updateSettingsMutation.isPending || updateWebhookMutation.isPending;
-  const onSaveError = useApiErrorToast("projects.modal.frequency_error");
-  const showUndoToast = useUndoToast();
-  const { showToast } = useToast();
+  const onSaveError = useApiErrorSnackbar("projects.modal.frequency_error");
+  const popUndoSnackbar = useUndoSnackbar();
+  const { popSnackbar } = useSnackbar();
 
   const { control, handleSubmit, formState } =
     useForm<ProjectSettingsFormValues>({
@@ -136,7 +136,7 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
     if (!settingsChanged) {
       saveWebhook(values.teamsWebhookUrl).then(() => {
         onClose();
-        showToast(t("projects.teams.saved"), "success");
+        popSnackbar(t("projects.teams.saved"), "success");
       }, onSaveError);
       return;
     }
@@ -156,7 +156,7 @@ export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
             saveWebhook(values.teamsWebhookUrl).catch(onSaveError);
           }
           onClose();
-          showUndoToast(
+          popUndoSnackbar(
             t("projects.toast.settings_updated", { name: project.name }),
             () =>
               updateSettingsMutation

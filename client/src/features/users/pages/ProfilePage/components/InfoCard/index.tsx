@@ -8,6 +8,7 @@ import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { SaveFooter } from "@/components/ui/forms/SaveFooter";
 import { ROLE_LABEL_KEYS } from "@/constants/roles";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useUpdateMyProfileMutation } from "@/domains/users/mutations";
 import type { UserRole } from "@/enums";
 import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
@@ -15,17 +16,16 @@ import {
   type ProfileInfoFormValues,
   profileInfoSchema,
 } from "@/features/users/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useAuth } from "@/hooks/useAuth";
-import { useToast } from "@/hooks/useToast";
 import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 
 export const InfoCard: React.FC = () => {
   const { user, setUser } = useAuth();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const t = useT();
   const fieldId = useId();
-  const onUpdateError = useApiErrorToast("profile.toast.update_error");
+  const onUpdateError = useApiErrorSnackbar("profile.toast.update_error");
   const warnFirstError = useWarnFirstError();
 
   const {
@@ -54,7 +54,7 @@ export const InfoCard: React.FC = () => {
                 firstName: updated.firstName,
                 lastName: updated.lastName,
               });
-            showToast(t("profile.toast.updated"), "success");
+            popSnackbar(t("profile.toast.updated"), "success");
           },
           onError: onUpdateError,
         },

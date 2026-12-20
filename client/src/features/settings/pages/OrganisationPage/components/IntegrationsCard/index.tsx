@@ -7,6 +7,7 @@ import { Card } from "@/components/ui/common/Card";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   DEFAULT_GITLAB_BASE_URL,
   EMPTY_INTEGRATION_SETTINGS,
@@ -17,7 +18,6 @@ import {
   useDisconnectGithubMutation,
   useDisconnectGitlabMutation,
 } from "@/domains/settings/mutations";
-import { useToast } from "@/hooks/useToast";
 
 type IntegrationName = "GitHub" | "GitLab";
 
@@ -29,15 +29,15 @@ import {
   githubIntegrationSchema,
   gitlabIntegrationSchema,
 } from "@/features/settings/pages/OrganisationPage/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 
 export const IntegrationsCard: React.FC = () => {
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const t = useT();
   const gitlabUrlId = useId();
-  const onGithubError = useApiErrorToast("settings.toast.github_error");
-  const onGitlabError = useApiErrorToast("settings.toast.gitlab_error");
+  const onGithubError = useApiErrorSnackbar("settings.toast.github_error");
+  const onGitlabError = useApiErrorSnackbar("settings.toast.gitlab_error");
   const warnFirstError = useWarnFirstError();
 
   const integrationsQuery = useIntegrationSettingsQuery();
@@ -46,7 +46,7 @@ export const IntegrationsCard: React.FC = () => {
   const connectGitlabMutation = useConnectGitlabMutation();
   const disconnectGithubMutation = useDisconnectGithubMutation();
   const disconnectGitlabMutation = useDisconnectGitlabMutation();
-  const onDisconnectError = useApiErrorToast(
+  const onDisconnectError = useApiErrorSnackbar(
     "settings.toast.integration_disconnect_error",
   );
   const [disconnectTarget, setDisconnectTarget] =
@@ -64,7 +64,7 @@ export const IntegrationsCard: React.FC = () => {
       {},
       {
         onSuccess: () => {
-          showToast(
+          popSnackbar(
             t("settings.toast.integration_disconnected", {
               name: disconnectTarget,
             }),
@@ -101,7 +101,7 @@ export const IntegrationsCard: React.FC = () => {
       {
         onSuccess: () => {
           githubForm.setValue("token", "");
-          showToast(t("settings.toast.github_connected"), "success");
+          popSnackbar(t("settings.toast.github_connected"), "success");
         },
         onError: onGithubError,
       },
@@ -114,7 +114,7 @@ export const IntegrationsCard: React.FC = () => {
       {
         onSuccess: () => {
           gitlabForm.setValue("token", "");
-          showToast(t("settings.toast.gitlab_connected"), "success");
+          popSnackbar(t("settings.toast.gitlab_connected"), "success");
         },
         onError: onGitlabError,
       },

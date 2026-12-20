@@ -19,7 +19,7 @@ import {
 } from "@/features/dashboard/pages/DashboardPage/constants";
 import { latestScanAt } from "@/features/dashboard/pages/DashboardPage/helpers";
 import { useAuth } from "@/hooks/useAuth";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { useQueryErrorSnackbar } from "@/hooks/useQueryErrorSnackbar";
 
 const ScoreTrendCard = lazy(() =>
   import(
@@ -39,7 +39,7 @@ export const DashboardPage: React.FC = () => {
   const { data: stats, error, isLoading, isFetching, refetch } = useDashboard();
   const { data: scoringModel } = useScoringModelQuery();
 
-  useQueryErrorToast(!!error && !!stats, "dashboard.toast.stats_load_error");
+  useQueryErrorSnackbar(!!error && !!stats, "dashboard.toast.stats_load_error");
 
   if (isLoading) return <DashboardSkeleton />;
 

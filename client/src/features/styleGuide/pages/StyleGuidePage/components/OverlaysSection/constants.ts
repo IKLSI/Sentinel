@@ -1,4 +1,4 @@
-import { ToastSeverity } from "@/enums";
+import { SnackbarSeverity } from "@/enums";
 
 export const TOOLTIP_PLACEMENTS = [
   { placement: "top", labelKey: "style_guide.overlays.placement_top" },
@@ -13,24 +13,24 @@ export const SAMPLE_TICKET_REFERENCE = "TCK-128";
 
 export const TRUNCATED_SAMPLE = "billing-worker-legacy-monolith-migration";
 
-export const TOAST_SAMPLES = [
+export const SNACKBAR_SAMPLES = [
   {
-    severity: ToastSeverity.Success,
+    severity: SnackbarSeverity.Success,
     labelKey: "style_guide.overlays.toast_success",
     messageKey: "projects.toast.scan_started",
   },
   {
-    severity: ToastSeverity.Info,
+    severity: SnackbarSeverity.Info,
     labelKey: "style_guide.overlays.toast_info",
     messageKey: "projects.toast.scan_cancelled",
   },
   {
-    severity: ToastSeverity.Warning,
+    severity: SnackbarSeverity.Warning,
     labelKey: "style_guide.overlays.toast_warning",
     messageKey: "settings.toast.required_fields",
   },
   {
-    severity: ToastSeverity.Error,
+    severity: SnackbarSeverity.Error,
     labelKey: "style_guide.overlays.toast_error",
     messageKey: "projects.toast.scan_start_error",
   },

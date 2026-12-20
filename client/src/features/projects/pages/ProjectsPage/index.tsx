@@ -41,7 +41,7 @@ import {
   useScanFeedback,
 } from "@/features/projects/pages/ProjectsPage/hooks";
 import { PANEL_SX } from "@/helpers/cardSx";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
 import { useSortState } from "@/hooks/useSortState";
 
@@ -68,7 +68,7 @@ export const ProjectsPage: React.FC = () => {
   const [showSyncModal, setShowSyncModal] = useState(() => !!openImport);
   const [gradeFilter, setGradeFilter] = useState<SectionKey | null>(null);
 
-  const onExportError = useApiErrorToast("projects.toast.export_error");
+  const onExportError = useApiErrorSnackbar("projects.toast.export_error");
 
   useConsumeSearchFlag("openImport", openImport);
 

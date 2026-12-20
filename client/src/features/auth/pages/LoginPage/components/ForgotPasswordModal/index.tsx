@@ -11,7 +11,7 @@ import {
   type ForgotPasswordFormValues,
   forgotPasswordSchema,
 } from "@/features/auth/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface ForgotPasswordModalProps {
   onClose: () => void;
@@ -21,7 +21,7 @@ export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
   onClose,
 }) => {
   const t = useT();
-  const onError = useApiErrorToast("auth.forgot_password.error_generic");
+  const onError = useApiErrorSnackbar("auth.forgot_password.error_generic");
   const {
     register,
     handleSubmit: handleFormSubmit,

@@ -3,17 +3,17 @@ import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   PUBLIC_SCAN_DEFAULT_ERROR_KEY,
   PUBLIC_SCAN_ERROR_KEYS,
 } from "@/domains/publicScan/constants";
 import { usePublicScanMutation } from "@/domains/publicScan/mutations";
 import { extractApiErrorCode } from "@/helpers/apiError";
-import { useToast } from "@/hooks/useToast";
 
 export const usePublicScan = () => {
   const t = useT();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const navigate = useNavigate();
   const { repo } = useSearch({ from: "/scan" });
   const [repositoryUrl, setRepositoryUrl] = useState(repo ?? "");
@@ -28,7 +28,7 @@ export const usePublicScan = () => {
         {
           onError: (err) => {
             const code = extractApiErrorCode(err)?.code;
-            showToast(
+            popSnackbar(
               t(
                 (code && PUBLIC_SCAN_ERROR_KEYS[code]) ||
                   PUBLIC_SCAN_DEFAULT_ERROR_KEY,
@@ -38,7 +38,7 @@ export const usePublicScan = () => {
           },
         },
       ),
-    [scanMutate, showToast, t],
+    [scanMutate, popSnackbar, t],
   );
 
   useEffect(() => {

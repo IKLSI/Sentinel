@@ -6,6 +6,7 @@ import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { titleWidthAt } from "@/components/ui/common/feedback/skeletonShapes";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useTriggerTechHealthScanMutation } from "@/domains/jobs/mutations";
 import { useRecurringJobsQuery } from "@/domains/jobs/queries";
 import { JobCard } from "@/features/settings/pages/SettingsPage/components/JobsTab/components/JobCard";
@@ -14,16 +15,15 @@ import {
   JOBS_GRID_SX,
 } from "@/features/settings/pages/SettingsPage/constants";
 import { PANEL_SX } from "@/helpers/cardSx";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const TECH_HEALTH_SCAN_JOB_ID = "tech-health-scan";
 const SKELETON_CARDS = [0];
 
 export const JobsTab: React.FC = () => {
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const t = useT();
-  const onTriggerError = useApiErrorToast("settings.jobs.trigger_error");
+  const onTriggerError = useApiErrorSnackbar("settings.jobs.trigger_error");
 
   const jobsQuery = useRecurringJobsQuery();
   const jobs = (jobsQuery.data ?? []).filter(
@@ -37,7 +37,7 @@ export const JobsTab: React.FC = () => {
       {},
       {
         onSuccess: () =>
-          showToast(t("settings.jobs.trigger_success"), "success"),
+          popSnackbar(t("settings.jobs.trigger_success"), "success"),
         onError: onTriggerError,
       },
     );

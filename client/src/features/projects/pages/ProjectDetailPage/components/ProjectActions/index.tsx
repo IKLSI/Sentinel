@@ -22,7 +22,7 @@ import {
 import { useEnableProjectBadgeMutation } from "@/domains/projects/mutations";
 import { buildProjectBadgePath } from "@/domains/publicScan/helpers";
 import { BadgeSnippet } from "@/features/projects/pages/ProjectDetailPage/components/ProjectActions/components/BadgeSnippet";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 const groupHeaderSx = {
@@ -68,8 +68,8 @@ interface Props {
 export const ProjectActions: React.FC<Props> = ({ projectId }) => {
   const t = useT();
   const isAdmin = useIsAdmin();
-  const onExportError = useApiErrorToast("tech_health.export.error");
-  const onBadgeError = useApiErrorToast("tech_health.badge.error");
+  const onExportError = useApiErrorSnackbar("tech_health.export.error");
+  const onBadgeError = useApiErrorSnackbar("tech_health.badge.error");
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const [badgeOpen, setBadgeOpen] = useState(false);
   const downloadSbomMutation = useDownloadSbomMutation();

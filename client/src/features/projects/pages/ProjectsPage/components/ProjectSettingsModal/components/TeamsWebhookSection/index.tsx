@@ -5,12 +5,12 @@ import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import type React from "react";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useTestTeamsWebhookMutation,
   useUpdateTeamsWebhookMutation,
 } from "@/domains/projects/mutations";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface Props {
   projectId: string;
@@ -47,18 +47,18 @@ export const TeamsWebhookSection: React.FC<Props> = ({
   disabled,
 }) => {
   const t = useT();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const updateMutation = useUpdateTeamsWebhookMutation();
   const testMutation = useTestTeamsWebhookMutation();
-  const onSaveError = useApiErrorToast("projects.teams.save_error");
-  const onTestError = useApiErrorToast("projects.teams.test_error");
+  const onSaveError = useApiErrorSnackbar("projects.teams.save_error");
+  const onTestError = useApiErrorSnackbar("projects.teams.test_error");
   const busy = updateMutation.isPending || testMutation.isPending || disabled;
 
   const remove = () =>
     updateMutation.mutate(
       { id: projectId, data: { url: null } },
       {
-        onSuccess: () => showToast(t("projects.teams.removed"), "success"),
+        onSuccess: () => popSnackbar(t("projects.teams.removed"), "success"),
         onError: onSaveError,
       },
     );
@@ -67,7 +67,7 @@ export const TeamsWebhookSection: React.FC<Props> = ({
     testMutation.mutate(
       { id: projectId },
       {
-        onSuccess: () => showToast(t("projects.teams.test_sent"), "success"),
+        onSuccess: () => popSnackbar(t("projects.teams.test_sent"), "success"),
         onError: onTestError,
       },
     );

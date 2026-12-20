@@ -192,20 +192,21 @@ export const SettingsTab = {
 } as const;
 export type SettingsTab = (typeof SettingsTab)[keyof typeof SettingsTab];
 
-export const ToastSeverity = {
+export const SnackbarSeverity = {
   Success: "success",
   Error: "error",
   Warning: "warning",
   Info: "info",
 } as const;
-export type ToastSeverity = (typeof ToastSeverity)[keyof typeof ToastSeverity];
+export type SnackbarSeverity =
+  (typeof SnackbarSeverity)[keyof typeof SnackbarSeverity];
 
-export const ToastActionKind = {
+export const SnackbarActionKind = {
   View: "view",
   Undo: "undo",
 } as const;
-export type ToastActionKind =
-  (typeof ToastActionKind)[keyof typeof ToastActionKind];
+export type SnackbarActionKind =
+  (typeof SnackbarActionKind)[keyof typeof SnackbarActionKind];
 
 export const ReleaseItemSeverity = {
   Blocking: "Blocking",

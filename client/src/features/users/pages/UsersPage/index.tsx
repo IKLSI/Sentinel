@@ -32,7 +32,7 @@ import {
 } from "@/features/users/pages/UsersPage/hooks";
 import { pluralKey } from "@/helpers/plural";
 import { useAuth } from "@/hooks/useAuth";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { useQueryErrorSnackbar } from "@/hooks/useQueryErrorSnackbar";
 
 const routeApi = getRouteApi("/_authenticated/_admin/users");
 
@@ -75,7 +75,7 @@ export const UsersPage: React.FC = () => {
   const loadingMembers = usersQuery.isLoading;
   const loadFailed = !!usersQuery.error;
 
-  useQueryErrorToast(loadFailed, "settings.members.load_error");
+  useQueryErrorSnackbar(loadFailed, "settings.members.load_error");
 
   return (
     <>

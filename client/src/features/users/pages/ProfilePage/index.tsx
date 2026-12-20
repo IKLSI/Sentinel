@@ -14,7 +14,7 @@ import { InfoCard } from "@/features/users/pages/ProfilePage/components/InfoCard
 import { PreferencesCard } from "@/features/users/pages/ProfilePage/components/PreferencesCard";
 import { SessionsCard } from "@/features/users/pages/ProfilePage/components/SessionsCard";
 import { PROFILE_CARD_SX } from "@/features/users/pages/ProfilePage/constants";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const SCROLL_AREA_SX = {
   flex: 1,
@@ -51,7 +51,7 @@ const VERSION_BADGE_SX = {
 export const ProfilePage: React.FC = () => {
   const t = useT();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
-  const onExportError = useApiErrorToast("profile.gdpr.export_error");
+  const onExportError = useApiErrorSnackbar("profile.gdpr.export_error");
   const exportGdpr = useExportMyDataMutation();
 
   const handleExportGdpr = () => {

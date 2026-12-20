@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useMemo } from "react";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { BackToTopButton } from "@/features/legal/components/LegalDocument/components/BackToTopButton";
 import { LegalContactCard } from "@/features/legal/components/LegalDocument/components/LegalContactCard";
 import { LegalHeader } from "@/features/legal/components/LegalDocument/components/LegalHeader";
@@ -16,7 +17,6 @@ import {
 import type { LegalSection } from "@/features/legal/types";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-import { useToast } from "@/hooks/useToast";
 
 interface Props {
   documentId: string;
@@ -30,7 +30,7 @@ export const LegalDocument: React.FC<Props> = ({
   sections,
 }) => {
   const t = useT();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const { copy } = useCopyToClipboard();
   const sectionIds = useMemo(
     () => sections.map((section) => section.id),
@@ -41,9 +41,9 @@ export const LegalDocument: React.FC<Props> = ({
   const copyAnchor = useCallback(
     async (id: string) => {
       const url = `${window.location.origin}${window.location.pathname}#${id}`;
-      if (await copy(url)) showToast(t("legal.shell.link_copied"), "success");
+      if (await copy(url)) popSnackbar(t("legal.shell.link_copied"), "success");
     },
-    [copy, showToast, t],
+    [copy, popSnackbar, t],
   );
 
   return (

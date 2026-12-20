@@ -5,23 +5,23 @@ import { type UseFormRegisterReturn, useForm } from "react-hook-form";
 import { clearExpiredSession, expiredSessionReturnTo } from "@/configs/session";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useResendVerificationMutation } from "@/domains/auth/mutations";
 import { type LoginFormValues, loginSchema } from "@/features/auth/schemas";
 import { useApiError } from "@/hooks/useApiError";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useAuth } from "@/hooks/useAuth";
-import { useToast } from "@/hooks/useToast";
 
 const LOGIN_FOCUS_DELAY_MS = 750;
 
 export function useLoginForm() {
   const { login } = useAuth();
   const resendVerificationMutation = useResendVerificationMutation();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const navigate = useNavigate();
   const t = useT();
   const apiError = useApiError();
-  const onResendError = useApiErrorToast("auth.login.invalid_credentials");
+  const onResendError = useApiErrorSnackbar("auth.login.invalid_credentials");
   const {
     register,
     handleSubmit: handleFormSubmit,
@@ -65,10 +65,13 @@ export function useLoginForm() {
         ?.status;
       if (status === 403) {
         setShowResend(true);
-        showToast(apiError(err, t("auth.login.email_not_verified")), "warning");
+        popSnackbar(
+          apiError(err, t("auth.login.email_not_verified")),
+          "warning",
+        );
       } else {
         setHasError(status === 401);
-        showToast(
+        popSnackbar(
           apiError(
             err,
             status === 401
@@ -86,13 +89,13 @@ export function useLoginForm() {
   const handleResend = () => {
     const email = getValues("email");
     if (!email) {
-      showToast(t("auth.login.email_required_for_resend"), "warning");
+      popSnackbar(t("auth.login.email_required_for_resend"), "warning");
       return;
     }
     resendVerificationMutation.mutate(
       { data: { email } },
       {
-        onSuccess: () => showToast(t("auth.login.resend_done"), "success"),
+        onSuccess: () => popSnackbar(t("auth.login.resend_done"), "success"),
         onError: onResendError,
       },
     );

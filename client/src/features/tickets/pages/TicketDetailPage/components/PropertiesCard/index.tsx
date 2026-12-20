@@ -9,7 +9,7 @@ import { FindingKind } from "@/enums";
 import { TicketPriorityPill } from "@/features/tickets/components/TicketPriorityPill";
 import { TicketStatusPill } from "@/features/tickets/components/TicketStatusPill";
 import { DETAIL_PALETTE } from "@/features/tickets/pages/TicketDetailPage/constants";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useAuth } from "@/hooks/useAuth";
 
 const findingKindLabelKeys: Record<string, string> = {
@@ -40,7 +40,7 @@ export const PropertiesCard: React.FC<Props> = ({ ticket }) => {
   const t = useT();
   const { user } = useAuth();
   const updateTicket = useUpdateTicketMutation();
-  const onAssignError = useApiErrorToast("tickets.detail.assign_error");
+  const onAssignError = useApiErrorSnackbar("tickets.detail.assign_error");
 
   const assignToMe = () => {
     if (!user) return;

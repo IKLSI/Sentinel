@@ -21,7 +21,7 @@ import {
 } from "@/features/auth/schemas";
 import { AUTH_FORM_SX } from "@/features/auth/styles";
 import { LegalLinks } from "@/features/legal/components/LegalLinks";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const NAME_ROW_SX = {
   display: "grid",
@@ -49,7 +49,7 @@ export const AcceptInvitationPage: React.FC = () => {
   const { token = "" } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
   const t = useT();
-  const onError = useApiErrorToast(
+  const onError = useApiErrorSnackbar(
     "auth.accept_invitation.error_invalid_token",
   );
 

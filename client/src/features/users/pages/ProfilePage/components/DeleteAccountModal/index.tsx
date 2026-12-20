@@ -13,7 +13,7 @@ import {
   type DeleteAccountFormValues,
   deleteAccountSchema,
 } from "@/features/users/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const EMPTY_FORM: DeleteAccountFormValues = { password: "" };
 
@@ -24,7 +24,7 @@ interface Props {
 
 export const DeleteAccountModal: React.FC<Props> = ({ open, onClose }) => {
   const t = useT();
-  const onDeleteError = useApiErrorToast("profile.gdpr.delete_error");
+  const onDeleteError = useApiErrorSnackbar("profile.gdpr.delete_error");
   const fieldId = useId();
   const { register, handleSubmit, reset, watch } =
     useForm<DeleteAccountFormValues>({

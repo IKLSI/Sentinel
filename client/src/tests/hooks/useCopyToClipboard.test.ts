@@ -2,10 +2,10 @@ import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 
-const showToast = vi.fn();
+const popSnackbar = vi.fn();
 
-vi.mock("@/hooks/useToast", () => ({
-  useToast: () => ({ showToast }),
+vi.mock("@/contexts/SnackbarContext", () => ({
+  useSnackbar: () => ({ popSnackbar }),
 }));
 
 const writeText = vi.fn();
@@ -35,7 +35,7 @@ describe("useCopyToClipboard", () => {
     expect(copied).toBe(true);
     expect(writeText).toHaveBeenCalledWith("secret");
     expect(result.current.copied).toBe(true);
-    expect(showToast).not.toHaveBeenCalled();
+    expect(popSnackbar).not.toHaveBeenCalled();
   });
 
   it("affiche un toast d'erreur sans rejeter quand la copie échoue", async () => {
@@ -51,7 +51,7 @@ describe("useCopyToClipboard", () => {
 
     expect(copied).toBe(false);
     expect(result.current.copied).toBe(false);
-    expect(showToast).toHaveBeenCalledWith("custom.error", "error");
+    expect(popSnackbar).toHaveBeenCalledWith("custom.error", "error");
   });
 
   it("réinitialise l'état copié après le délai", async () => {

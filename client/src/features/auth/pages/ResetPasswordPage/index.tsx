@@ -20,7 +20,7 @@ import {
 } from "@/features/auth/schemas";
 import { AUTH_FORM_SX } from "@/features/auth/styles";
 import { tint } from "@/helpers/tint";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const RINGS = [
   { r: 80, opacity: 0.3, width: 1.2 },
@@ -34,7 +34,9 @@ export const ResetPasswordPage: React.FC = () => {
   const { token = "" } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
   const t = useT();
-  const onError = useApiErrorToast("auth.reset_password.error_invalid_token");
+  const onError = useApiErrorSnackbar(
+    "auth.reset_password.error_invalid_token",
+  );
 
   const {
     register,

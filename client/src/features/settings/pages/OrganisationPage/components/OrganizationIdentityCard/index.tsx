@@ -11,6 +11,7 @@ import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { SaveFooter } from "@/components/ui/forms/SaveFooter";
 import { SEVERITY_LABEL_KEYS } from "@/constants/severities";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useUpdateOrganizationSettingsMutation } from "@/domains/settings/mutations";
 import { useOrganizationSettingsQuery } from "@/domains/settings/queries";
 import { VulnerabilitySeverity } from "@/enums";
@@ -18,8 +19,7 @@ import {
   type OrganizationFormValues,
   organizationSchema,
 } from "@/features/settings/pages/OrganisationPage/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 
 const SEVERITY_VALUES = Object.values(VulnerabilitySeverity);
@@ -50,10 +50,12 @@ const DEFAULT_ORGANIZATION_FORM: OrganizationFormValues = {
 };
 
 export const OrganizationIdentityCard: React.FC = () => {
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const t = useT();
   const fieldId = useId();
-  const onOrgUpdateError = useApiErrorToast("settings.toast.org_update_error");
+  const onOrgUpdateError = useApiErrorSnackbar(
+    "settings.toast.org_update_error",
+  );
   const warnFirstError = useWarnFirstError();
 
   const severities = [
@@ -96,7 +98,8 @@ export const OrganizationIdentityCard: React.FC = () => {
         },
       },
       {
-        onSuccess: () => showToast(t("settings.toast.org_updated"), "success"),
+        onSuccess: () =>
+          popSnackbar(t("settings.toast.org_updated"), "success"),
         onError: onOrgUpdateError,
       },
     );

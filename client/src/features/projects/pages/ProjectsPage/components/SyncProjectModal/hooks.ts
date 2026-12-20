@@ -1,10 +1,10 @@
 import { useCallback, useState } from "react";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useImportProjectsMutation } from "@/domains/projects/mutations";
 import type { AvailableRepo } from "@/domains/projects/types";
 import type { ScanFrequency } from "@/enums";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 export const useRepoSelection = (visibleUrls: string[]) => {
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -38,8 +38,8 @@ export const useRepoSelection = (visibleUrls: string[]) => {
 
 export const useImportRepos = (onImported: () => void) => {
   const t = useT();
-  const { showToast } = useToast();
-  const onImportError = useApiErrorToast("projects.toast.import_error");
+  const { popSnackbar } = useSnackbar();
+  const onImportError = useApiErrorSnackbar("projects.toast.import_error");
   const importProjectsMutation = useImportProjectsMutation();
 
   const importRepos = async (
@@ -56,7 +56,7 @@ export const useImportRepos = (onImported: () => void) => {
           })),
         },
       });
-      showToast(
+      popSnackbar(
         t("projects.toast.import_success", { count: toImport.length }),
         "success",
       );

@@ -12,7 +12,7 @@ import {
   createApiKeySchema,
 } from "@/features/settings/pages/SettingsPage/schemas";
 import { isoDateInDays } from "@/formatters/date";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface Props {
   open: boolean;
@@ -37,7 +37,7 @@ export const ApiKeyCreateDialog: React.FC<Props> = ({
   onCreated,
 }) => {
   const t = useT();
-  const onCreateError = useApiErrorToast("settings.api_keys.create_error");
+  const onCreateError = useApiErrorSnackbar("settings.api_keys.create_error");
   const fieldId = useId();
 
   const createKeyMutation = useCreateApiKeyMutation();

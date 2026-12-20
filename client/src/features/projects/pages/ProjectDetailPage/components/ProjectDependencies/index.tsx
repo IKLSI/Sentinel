@@ -6,7 +6,7 @@ import { useT } from "@/contexts/I18nContext";
 import { useDependenciesWithoutVulnerabilitiesQuery } from "@/domains/projects/queries";
 import type { Dependency } from "@/domains/projects/types";
 import { DependenciesTab } from "@/features/projects/pages/ProjectDetailPage/components/DependenciesTab";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { useQueryErrorSnackbar } from "@/hooks/useQueryErrorSnackbar";
 
 interface Props {
   projectId: string;
@@ -29,7 +29,7 @@ export const ProjectDependencies: React.FC<Props> = ({
     ];
   }, [vulnerableDependencies, otherDependencies]);
 
-  useQueryErrorToast(isError, "tech_health.error.load_failed");
+  useQueryErrorSnackbar(isError, "tech_health.error.load_failed");
 
   if (!dependencies)
     return (

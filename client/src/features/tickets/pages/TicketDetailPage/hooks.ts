@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useAddCommentMutation,
   useDeleteCommentMutation,
@@ -11,8 +12,7 @@ import {
   commentContentSchema,
   parseCommentContent,
 } from "@/features/tickets/pages/TicketDetailPage/helpers";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface ComposerDraft {
   value: string;
@@ -21,12 +21,16 @@ interface ComposerDraft {
 
 export const useTicketComments = (ticketId: string, ticket: Ticket | null) => {
   const t = useT();
-  const { showToast } = useToast();
-  const onAddCommentError = useApiErrorToast(
+  const { popSnackbar } = useSnackbar();
+  const onAddCommentError = useApiErrorSnackbar(
     "tickets.detail.add_comment_error",
   );
-  const onUpdateCommentError = useApiErrorToast("tickets.detail.update_error");
-  const onDeleteCommentError = useApiErrorToast("tickets.detail.delete_error");
+  const onUpdateCommentError = useApiErrorSnackbar(
+    "tickets.detail.update_error",
+  );
+  const onDeleteCommentError = useApiErrorSnackbar(
+    "tickets.detail.delete_error",
+  );
 
   const addCommentMutation = useAddCommentMutation(ticketId);
   const updateCommentMutation = useUpdateCommentMutation(ticketId);
@@ -79,7 +83,7 @@ export const useTicketComments = (ticketId: string, ticket: Ticket | null) => {
         {
           onSuccess: () => {
             cancelEditComment();
-            showToast(t("tickets.detail.comment_updated"), "success");
+            popSnackbar(t("tickets.detail.comment_updated"), "success");
           },
           onError: onUpdateCommentError,
         },
@@ -93,7 +97,7 @@ export const useTicketComments = (ticketId: string, ticket: Ticket | null) => {
         onSuccess: () => {
           setComposerValue("");
           setComposerAttachments([]);
-          showToast(t("tickets.detail.reply_sent"), "success");
+          popSnackbar(t("tickets.detail.reply_sent"), "success");
         },
         onError: onAddCommentError,
       },
@@ -108,7 +112,7 @@ export const useTicketComments = (ticketId: string, ticket: Ticket | null) => {
         onSuccess: () => {
           if (editingCommentId === deleteCommentTarget) cancelEditComment();
           setDeleteCommentTarget(null);
-          showToast(t("tickets.detail.comment_deleted"), "success");
+          popSnackbar(t("tickets.detail.comment_deleted"), "success");
         },
         onError: onDeleteCommentError,
       },

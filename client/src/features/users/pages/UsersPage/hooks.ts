@@ -11,7 +11,7 @@ import {
 } from "@/enums";
 import type { PendingMemberChange } from "@/features/users/pages/UsersPage/components/MemberAccessConfirmModal";
 import { queryFromCriterion } from "@/features/users/pages/UsersPage/filterParams";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useServerListing } from "@/hooks/useServerListing";
 import type { SortState } from "@/hooks/useSortState";
 
@@ -36,7 +36,7 @@ export const useMembersListing = (
 };
 
 export const useMemberAccessChanges = () => {
-  const onToggleError = useApiErrorToast("settings.toast.toggle_error");
+  const onToggleError = useApiErrorSnackbar("settings.toast.toggle_error");
   const updateAccessStatus = useUpdateUserMutation();
   const [pendingChange, setPendingChange] =
     useState<PendingMemberChange | null>(null);

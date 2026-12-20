@@ -19,7 +19,7 @@ import type {
   UpdateTicket,
 } from "@/domains/tickets/types";
 import { TicketPriority, TicketStatus, TicketType } from "@/enums";
-import { useTicketCreatedToast } from "@/features/tickets/hooks/useTicketCreatedToast";
+import { useTicketCreatedSnackbar } from "@/features/tickets/hooks/useTicketCreatedSnackbar";
 import {
   queryFromCriterion,
   TICKETS_DEFAULT_SORT,
@@ -34,10 +34,10 @@ import {
   type EditTicketFormValues,
   editTicketSchema,
 } from "@/features/tickets/pages/TicketsPage/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useDeleteDialog } from "@/hooks/useDeleteDialog";
 import { useServerListing } from "@/hooks/useServerListing";
-import { useUndoToast } from "@/hooks/useUndoToast";
+import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
 
 export const useTicketsListing = (
   criterion: FilterCriterion | null,
@@ -51,7 +51,7 @@ export const useTicketsListing = (
       criteriaOf: queryFromCriterion,
     });
   const exportTicketsMutation = useExportTicketsExcelMutation();
-  const onExportError = useApiErrorToast("tickets.list.export_error");
+  const onExportError = useApiErrorSnackbar("tickets.list.export_error");
 
   const handleExport = () => {
     exportTicketsMutation.mutate(
@@ -96,8 +96,8 @@ export const useDeleteTicketDialog = () => {
 };
 
 export const useCreateTicketDialog = () => {
-  const showTicketCreatedToast = useTicketCreatedToast();
-  const onCreateError = useApiErrorToast("tickets.list.create_error");
+  const popTicketCreatedSnackbar = useTicketCreatedSnackbar();
+  const onCreateError = useApiErrorSnackbar("tickets.list.create_error");
   const createTicketMutation = useCreateTicketMutation();
   const [open, setOpen] = useState(false);
   const [createAnother, setCreateAnother] = useState(false);
@@ -133,7 +133,7 @@ export const useCreateTicketDialog = () => {
         onSuccess: (created) => {
           if (createAnother) reset(EMPTY_CREATE_TICKET_FORM);
           else setOpen(false);
-          showTicketCreatedToast(created);
+          popTicketCreatedSnackbar(created);
         },
         onError: onCreateError,
       },
@@ -155,8 +155,8 @@ export const useCreateTicketDialog = () => {
 
 export const useEditTicketDialog = () => {
   const t = useT();
-  const showUndoToast = useUndoToast();
-  const onEditError = useApiErrorToast("tickets.list.edit_error");
+  const popUndoSnackbar = useUndoSnackbar();
+  const onEditError = useApiErrorSnackbar("tickets.list.edit_error");
   const updateTicketMutation = useUpdateTicketMutation();
   const [target, setTarget] = useState<Ticket | null>(null);
   const {
@@ -215,7 +215,7 @@ export const useEditTicketDialog = () => {
         data: payload,
       });
       setTarget(null);
-      showUndoToast(
+      popUndoSnackbar(
         t("tickets.list.edit_success", { reference: target.reference }),
         () =>
           updateTicketMutation

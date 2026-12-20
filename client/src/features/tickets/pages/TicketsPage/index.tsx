@@ -33,7 +33,7 @@ import {
 } from "@/features/tickets/pages/TicketsPage/hooks";
 import { pluralKey } from "@/helpers/plural";
 import { useConsumeSearchFlag } from "@/hooks/useConsumeSearchFlag";
-import { useQueryErrorToast } from "@/hooks/useQueryErrorToast";
+import { useQueryErrorSnackbar } from "@/hooks/useQueryErrorSnackbar";
 
 const routeApi = getRouteApi("/_authenticated/tickets/");
 
@@ -74,7 +74,7 @@ export const TicketsPage: React.FC = () => {
   const error = ticketsQuery.error;
   const totalCount = tickets?.totalCount ?? 0;
 
-  useQueryErrorToast(!!error, "tickets.list.load_error");
+  useQueryErrorSnackbar(!!error, "tickets.list.load_error");
 
   useConsumeSearchFlag("openCreate", openCreate, openCreateDialog);
 

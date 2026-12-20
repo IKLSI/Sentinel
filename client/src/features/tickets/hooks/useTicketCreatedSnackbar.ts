@@ -1,17 +1,17 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import type { Ticket } from "@/domains/tickets/types";
-import { useToast } from "@/hooks/useToast";
 
-export const useTicketCreatedToast = () => {
+export const useTicketCreatedSnackbar = () => {
   const t = useT();
   const navigate = useNavigate();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
 
   return useCallback(
     (ticket: Pick<Ticket, "id" | "reference">) =>
-      showToast(
+      popSnackbar(
         t("tickets.list.create_success", { reference: ticket.reference }),
         "success",
         {
@@ -20,6 +20,6 @@ export const useTicketCreatedToast = () => {
             navigate({ to: "/tickets/$id", params: { id: ticket.id } }),
         },
       ),
-    [navigate, showToast, t],
+    [navigate, popSnackbar, t],
   );
 };

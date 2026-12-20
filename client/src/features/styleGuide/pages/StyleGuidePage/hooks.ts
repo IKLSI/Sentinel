@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import type { Theme } from "@/enums";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-import { useToast } from "@/hooks/useToast";
 
 interface ResolvedVars {
   theme: Theme | null;
@@ -33,14 +33,17 @@ export const useResolvedCssVars = (names: readonly string[]) => {
 
 export const useCopyToken = () => {
   const t = useT();
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const { copy } = useCopyToClipboard();
 
   return useCallback(
     async (token: string) => {
       if (await copy(`var(--${token})`))
-        showToast(t("style_guide.copied", { token: `--${token}` }), "success");
+        popSnackbar(
+          t("style_guide.copied", { token: `--${token}` }),
+          "success",
+        );
     },
-    [copy, t, showToast],
+    [copy, t, popSnackbar],
   );
 };

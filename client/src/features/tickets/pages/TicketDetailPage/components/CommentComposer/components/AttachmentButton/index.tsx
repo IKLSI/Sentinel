@@ -10,7 +10,7 @@ import { API_BASE_URL } from "@/configs/env";
 import { useT } from "@/contexts/I18nContext";
 import { useUploadAttachmentMutation } from "@/domains/tickets/mutations";
 import { buildUrl } from "@/helpers/url";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface Props {
   ticketId: string;
@@ -23,7 +23,7 @@ const ACCEPTED_FILE_TYPES = "image/*,.pdf,.txt,.zip,.doc,.docx,.xls,.xlsx";
 
 export const AttachmentButton: React.FC<Props> = ({ ticketId, onUploaded }) => {
   const t = useT();
-  const onUploadError = useApiErrorToast(
+  const onUploadError = useApiErrorSnackbar(
     "tickets.detail.attachments_upload_error",
   );
   const fileInputRef = useRef<HTMLInputElement>(null);

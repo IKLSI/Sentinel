@@ -93,7 +93,7 @@ export const DELAYED_REVEAL_SX = {
   [REDUCED_MOTION]: { animationDuration: "0.01s" },
 } as const;
 
-export const toastCountdown = keyframes`
+export const snackbarCountdown = keyframes`
   from {
     transform: scaleX(1);
   }

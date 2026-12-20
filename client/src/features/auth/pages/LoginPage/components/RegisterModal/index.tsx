@@ -9,6 +9,7 @@ import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useRegisterMutation,
   useResendVerificationMutation,
@@ -18,8 +19,7 @@ import {
   type RegisterFormValues,
   registerSchema,
 } from "@/features/auth/schemas";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
-import { useToast } from "@/hooks/useToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 interface RegisterModalProps {
   onClose: () => void;
@@ -45,9 +45,9 @@ const LEGAL_LINK_PROPS = {
 } as const;
 
 export const RegisterModal: React.FC<RegisterModalProps> = ({ onClose }) => {
-  const { showToast } = useToast();
+  const { popSnackbar } = useSnackbar();
   const t = useT();
-  const onError = useApiErrorToast("auth.register.error_generic");
+  const onError = useApiErrorSnackbar("auth.register.error_generic");
   const {
     register,
     handleSubmit: handleFormSubmit,
@@ -73,7 +73,7 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ onClose }) => {
     resendVerificationMutation.mutate(
       { data: { email: getValues("email") } },
       {
-        onSuccess: () => showToast(t("auth.register.resend_done"), "success"),
+        onSuccess: () => popSnackbar(t("auth.register.resend_done"), "success"),
         onError,
       },
     );

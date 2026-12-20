@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useT } from "@/contexts/I18nContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { invalidateKeys } from "@/domains/helpers";
 import { projectKeys } from "@/domains/projects/constants";
 import {
@@ -13,7 +14,7 @@ import type {
   ProjectSearchMatch,
   ProjectSummary,
 } from "@/domains/projects/types";
-import { ToastSeverity } from "@/enums";
+import { SnackbarSeverity } from "@/enums";
 import {
   groupProjectsBySection,
   SECTION_ORDER,
@@ -21,18 +22,17 @@ import {
   UNTRACKED_SECTION,
 } from "@/features/projects/pages/ProjectsPage/helpers";
 import { useApiError } from "@/hooks/useApiError";
-import { useApiErrorToast } from "@/hooks/useApiErrorToast";
+import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useDeleteDialog } from "@/hooks/useDeleteDialog";
-import { useToast } from "@/hooks/useToast";
-import { useUndoToast } from "@/hooks/useUndoToast";
+import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
 
 export function useScanFeedback(projects: ProjectSummary[]) {
-  const { showToast } = useToast();
-  const showUndoToast = useUndoToast();
+  const { popSnackbar } = useSnackbar();
+  const popUndoSnackbar = useUndoSnackbar();
   const t = useT();
-  const onScanError = useApiErrorToast("projects.toast.scan_start_error");
-  const onCancelError = useApiErrorToast("projects.toast.scan_cancel_error");
+  const onScanError = useApiErrorSnackbar("projects.toast.scan_start_error");
+  const onCancelError = useApiErrorSnackbar("projects.toast.scan_cancel_error");
   const { mutate: scanProject } = useScanProjectMutation();
   const { mutate: cancelProjectScan } = useCancelProjectScanMutation();
   const [scanningIds, setScanningIds] = useState<ReadonlySet<string>>(
@@ -70,7 +70,7 @@ export function useScanFeedback(projects: ProjectSummary[]) {
         { id },
         {
           onSuccess: () =>
-            showToast(
+            popSnackbar(
               t("projects.toast.scan_started", { name: project?.name ?? "" }),
               "info",
             ),
@@ -81,7 +81,7 @@ export function useScanFeedback(projects: ProjectSummary[]) {
         },
       );
     },
-    [findProject, showToast, t, scanProject, onScanError, stopTracking],
+    [findProject, popSnackbar, t, scanProject, onScanError, stopTracking],
   );
 
   const cancelScan = useCallback(
@@ -93,10 +93,10 @@ export function useScanFeedback(projects: ProjectSummary[]) {
         {
           onSuccess: () => {
             stopTracking(id);
-            showUndoToast(
+            popUndoSnackbar(
               t("projects.toast.scan_cancelled", { name: project?.name ?? "" }),
               () => startScan(id),
-              { severity: ToastSeverity.Info },
+              { severity: SnackbarSeverity.Info },
             );
           },
           onError: onCancelError,
@@ -105,7 +105,7 @@ export function useScanFeedback(projects: ProjectSummary[]) {
     },
     [
       findProject,
-      showUndoToast,
+      popUndoSnackbar,
       t,
       cancelProjectScan,
       onCancelError,
@@ -121,17 +121,17 @@ export function useScanFeedback(projects: ProjectSummary[]) {
 
       stopTracking(id);
       if (scanned.lastScanError)
-        showToast(
+        popSnackbar(
           t("projects.toast.scan_done_with_errors", { name: scanned.name }),
           "warning",
         );
       else
-        showToast(
+        popSnackbar(
           t("projects.toast.scan_done", { name: scanned.name }),
           "success",
         );
     }
-  }, [projects, stopTracking, showToast, t]);
+  }, [projects, stopTracking, popSnackbar, t]);
 
   return { scanningIds, startScan, cancelScan };
 }
