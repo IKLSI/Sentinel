@@ -7,11 +7,11 @@ import {
   LEGAL_DOCUMENTS,
   LEGAL_SCROLL_OFFSET,
 } from "@/components/features/Legal/constants";
-import { BackToTopButton } from "@/components/features/Legal/LegalDocument/components/BackToTopButton";
-import { LegalContactCard } from "@/components/features/Legal/LegalDocument/components/LegalContactCard";
-import { LegalHeader } from "@/components/features/Legal/LegalDocument/components/LegalHeader";
-import { LegalSectionCard } from "@/components/features/Legal/LegalDocument/components/LegalSectionCard";
-import { LegalSummary } from "@/components/features/Legal/LegalDocument/components/LegalSummary";
+import { BackToTopButton } from "@/components/features/Legal/LegalDocument/_components/BackToTopButton";
+import { LegalContactCard } from "@/components/features/Legal/LegalDocument/_components/LegalContactCard";
+import { LegalHeader } from "@/components/features/Legal/LegalDocument/_components/LegalHeader";
+import { LegalSectionCard } from "@/components/features/Legal/LegalDocument/_components/LegalSectionCard";
+import { LegalSummary } from "@/components/features/Legal/LegalDocument/_components/LegalSummary";
 import type { LegalSection } from "@/components/features/Legal/types";
 import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";

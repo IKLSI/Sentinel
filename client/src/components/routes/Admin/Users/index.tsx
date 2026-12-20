@@ -5,9 +5,9 @@ import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useMemo, useState } from "react";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { InviteModal } from "@/components/routes/Admin/Users/components/InviteModal";
-import { MemberAccessConfirmModal } from "@/components/routes/Admin/Users/components/MemberAccessConfirmModal";
-import { MembersTable } from "@/components/routes/Admin/Users/components/MembersTable";
+import { InviteModal } from "@/components/routes/Admin/Users/_components/InviteModal";
+import { MemberAccessConfirmModal } from "@/components/routes/Admin/Users/_components/MemberAccessConfirmModal";
+import { MembersTable } from "@/components/routes/Admin/Users/_components/MembersTable";
 import {
   buildUserFilterFields,
   buildUserFilterLabels,

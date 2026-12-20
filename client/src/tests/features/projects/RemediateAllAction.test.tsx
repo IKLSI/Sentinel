@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { RemediateAllAction } from "@/components/routes/App/ProjectDetail/components/RemediateAllAction";
+import { RemediateAllAction } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction";
 import type { Remediation } from "@/domains/projects/types";
 import { render, screen } from "@/tests/test-utils";
 

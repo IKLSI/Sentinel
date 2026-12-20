@@ -13,10 +13,10 @@ import { ProjectHeaderCard } from "@/components/features/Projects/ProjectHeaderC
 import { RuntimesTab } from "@/components/features/Projects/RuntimesTab";
 import { VulnerabilitiesTab } from "@/components/features/Projects/VulnerabilitiesTab";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { ProjectActions } from "@/components/routes/App/ProjectDetail/components/ProjectActions";
-import { ProjectDependencies } from "@/components/routes/App/ProjectDetail/components/ProjectDependencies";
-import { ProjectDetailSkeleton } from "@/components/routes/App/ProjectDetail/components/ProjectDetailSkeleton";
-import { RemediateAllAction } from "@/components/routes/App/ProjectDetail/components/RemediateAllAction";
+import { ProjectActions } from "@/components/routes/App/ProjectDetail/_components/ProjectActions";
+import { ProjectDependencies } from "@/components/routes/App/ProjectDetail/_components/ProjectDependencies";
+import { ProjectDetailSkeleton } from "@/components/routes/App/ProjectDetail/_components/ProjectDetailSkeleton";
+import { RemediateAllAction } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction";
 import { useRescanProject } from "@/components/routes/App/ProjectDetail/hooks";
 import { ProjectTab } from "@/components/routes/App/ProjectDetail/searchParams";
 import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState";

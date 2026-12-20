@@ -4,17 +4,17 @@ import {
   LANDING_THEME,
   LANDING_WRAP_SX,
 } from "@/components/features/Landing/constants";
-import { ClosingCta } from "@/components/routes/External/Landing/components/ClosingCta";
-import { Deliverables } from "@/components/routes/External/Landing/components/Deliverables";
-import { DemoLauncher } from "@/components/routes/External/Landing/components/DemoLauncher";
-import { EcosystemLogos } from "@/components/routes/External/Landing/components/EcosystemLogos";
-import { Faq } from "@/components/routes/External/Landing/components/Faq";
-import { HowItWorks } from "@/components/routes/External/Landing/components/HowItWorks";
-import { LandingFooter } from "@/components/routes/External/Landing/components/LandingFooter";
-import { LandingNav } from "@/components/routes/External/Landing/components/LandingNav";
-import { RuntimeTimeline } from "@/components/routes/External/Landing/components/RuntimeTimeline";
-import { ScanForm } from "@/components/routes/External/Landing/components/ScanForm";
-import { ScoreReport } from "@/components/routes/External/Landing/components/ScoreReport";
+import { ClosingCta } from "@/components/routes/External/Landing/_components/ClosingCta";
+import { Deliverables } from "@/components/routes/External/Landing/_components/Deliverables";
+import { DemoLauncher } from "@/components/routes/External/Landing/_components/DemoLauncher";
+import { EcosystemLogos } from "@/components/routes/External/Landing/_components/EcosystemLogos";
+import { Faq } from "@/components/routes/External/Landing/_components/Faq";
+import { HowItWorks } from "@/components/routes/External/Landing/_components/HowItWorks";
+import { LandingFooter } from "@/components/routes/External/Landing/_components/LandingFooter";
+import { LandingNav } from "@/components/routes/External/Landing/_components/LandingNav";
+import { RuntimeTimeline } from "@/components/routes/External/Landing/_components/RuntimeTimeline";
+import { ScanForm } from "@/components/routes/External/Landing/_components/ScanForm";
+import { ScoreReport } from "@/components/routes/External/Landing/_components/ScoreReport";
 import { useI18n } from "@/contexts/I18nContext";
 
 const REDUCED_MOTION_STYLES = {

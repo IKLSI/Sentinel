@@ -11,11 +11,11 @@ import {
   type SectionKey,
 } from "@/components/features/Projects/projectSections";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { GradeFilter } from "@/components/routes/App/Projects/components/GradeFilter";
-import { ProjectSettingsModal } from "@/components/routes/App/Projects/components/ProjectSettingsModal";
-import { ProjectsSection } from "@/components/routes/App/Projects/components/ProjectsSection";
-import { ProjectsSkeleton } from "@/components/routes/App/Projects/components/ProjectsSkeleton";
-import { SyncProjectModal } from "@/components/routes/App/Projects/components/SyncProjectModal";
+import { GradeFilter } from "@/components/routes/App/Projects/_components/GradeFilter";
+import { ProjectSettingsModal } from "@/components/routes/App/Projects/_components/ProjectSettingsModal";
+import { ProjectsSection } from "@/components/routes/App/Projects/_components/ProjectsSection";
+import { ProjectsSkeleton } from "@/components/routes/App/Projects/_components/ProjectsSkeleton";
+import { SyncProjectModal } from "@/components/routes/App/Projects/_components/SyncProjectModal";
 import {
   useDeleteProjectDialog,
   useProjectSearch,

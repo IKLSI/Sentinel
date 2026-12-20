@@ -13,7 +13,7 @@ import {
   DASHBOARD_TILE_SIZE,
 } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
-import { TicketPriorityIcon } from "@/components/features/Dashboard/UrgentTicketsCard/components/TicketPriorityIcon";
+import { TicketPriorityIcon } from "@/components/features/Dashboard/UrgentTicketsCard/_components/TicketPriorityIcon";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";

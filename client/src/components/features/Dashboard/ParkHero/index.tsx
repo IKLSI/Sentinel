@@ -11,8 +11,8 @@ import {
   arcPoint,
   formatDelta,
 } from "@/components/features/Dashboard/helpers";
-import { DependencyDonut } from "@/components/features/Dashboard/ParkHero/components/DependencyDonut";
-import { RiskTile } from "@/components/features/Dashboard/ParkHero/components/RiskTile";
+import { DependencyDonut } from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut";
+import { RiskTile } from "@/components/features/Dashboard/ParkHero/_components/RiskTile";
 import { NO_VALUE } from "@/constants/display";
 import { SEVERITY_TONES } from "@/constants/severities";
 import { useI18n } from "@/contexts/I18nContext";

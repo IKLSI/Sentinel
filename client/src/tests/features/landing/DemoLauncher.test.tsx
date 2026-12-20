@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { DemoLauncher } from "@/components/routes/External/Landing/components/DemoLauncher";
+import { DemoLauncher } from "@/components/routes/External/Landing/_components/DemoLauncher";
 import apiClient from "@/configs/apiClient";
 import { render, screen } from "@/tests/test-utils";
 
@@ -18,9 +18,7 @@ beforeAll(async () => {
   apiClient.defaults.adapter = (config) =>
     Promise.reject(new Error(`Unmocked HTTP call: ${config.url}`));
   await Promise.all([
-    import(
-      "@/components/routes/External/Landing/components/DemoLauncher/components/ProductDemo"
-    ),
+    import("@/components/routes/External/Landing/_components/ProductDemo"),
     import("@/components/features/Dashboard/ScoreTrendCard"),
     import("@/components/features/Dashboard/VulnerabilityFlowCard"),
   ]);

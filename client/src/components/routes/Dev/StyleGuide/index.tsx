@@ -1,18 +1,18 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
-import { BadgesSection } from "@/components/routes/Dev/StyleGuide/components/BadgesSection";
-import { ButtonsSection } from "@/components/routes/Dev/StyleGuide/components/ButtonsSection";
-import { ColorsSection } from "@/components/routes/Dev/StyleGuide/components/ColorsSection";
-import { FieldsSection } from "@/components/routes/Dev/StyleGuide/components/FieldsSection";
-import { IconsSection } from "@/components/routes/Dev/StyleGuide/components/IconsSection";
-import { OverlaysSection } from "@/components/routes/Dev/StyleGuide/components/OverlaysSection";
-import { RadiusElevationSection } from "@/components/routes/Dev/StyleGuide/components/RadiusElevationSection";
-import { Section } from "@/components/routes/Dev/StyleGuide/components/Section";
-import { StatesSection } from "@/components/routes/Dev/StyleGuide/components/StatesSection";
-import { TablesSection } from "@/components/routes/Dev/StyleGuide/components/TablesSection";
-import { ThemeSwitch } from "@/components/routes/Dev/StyleGuide/components/ThemeSwitch";
-import { TypographySection } from "@/components/routes/Dev/StyleGuide/components/TypographySection";
+import { BadgesSection } from "@/components/routes/Dev/StyleGuide/_components/BadgesSection";
+import { ButtonsSection } from "@/components/routes/Dev/StyleGuide/_components/ButtonsSection";
+import { ColorsSection } from "@/components/routes/Dev/StyleGuide/_components/ColorsSection";
+import { FieldsSection } from "@/components/routes/Dev/StyleGuide/_components/FieldsSection";
+import { IconsSection } from "@/components/routes/Dev/StyleGuide/_components/IconsSection";
+import { OverlaysSection } from "@/components/routes/Dev/StyleGuide/_components/OverlaysSection";
+import { RadiusElevationSection } from "@/components/routes/Dev/StyleGuide/_components/RadiusElevationSection";
+import { Section } from "@/components/routes/Dev/StyleGuide/_components/Section";
+import { StatesSection } from "@/components/routes/Dev/StyleGuide/_components/StatesSection";
+import { TablesSection } from "@/components/routes/Dev/StyleGuide/_components/TablesSection";
+import { ThemeSwitch } from "@/components/routes/Dev/StyleGuide/_components/ThemeSwitch";
+import { TypographySection } from "@/components/routes/Dev/StyleGuide/_components/TypographySection";
 import { useT } from "@/contexts/I18nContext";
 
 const SECTIONS = [

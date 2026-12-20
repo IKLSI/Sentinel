@@ -2,7 +2,7 @@ import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import type React from "react";
 import { useMemo } from "react";
 import { EMPTY_STATE_SX } from "@/components/features/Projects/constants";
-import { DependencyRow } from "@/components/features/Projects/DependenciesTab/components/DependencyRow";
+import { DependencyRow } from "@/components/features/Projects/DependenciesTab/_components/DependencyRow";
 import {
   buildDependencyColumns,
   comparators,

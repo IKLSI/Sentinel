@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { RuntimeTimeline } from "@/components/routes/External/Landing/components/RuntimeTimeline";
+import { RuntimeTimeline } from "@/components/routes/External/Landing/_components/RuntimeTimeline";
 import apiClient from "@/configs/apiClient";
 import type { RuntimeLifecycles } from "@/domains/publicScan/types";
 import { render, screen } from "@/tests/test-utils";

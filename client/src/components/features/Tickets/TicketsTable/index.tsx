@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
 import React from "react";
-import { TicketRow } from "@/components/features/Tickets/TicketsTable/components/TicketRow";
+import { TicketRow } from "@/components/features/Tickets/TicketsTable/_components/TicketRow";
 import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";

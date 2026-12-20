@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { DEMO_PROJECT_NAMES } from "@/components/features/Landing/Demo/fixtures/ids";
-import { ProductDemo } from "@/components/routes/External/Landing/components/DemoLauncher/components/ProductDemo";
+import { ProductDemo } from "@/components/routes/External/Landing/_components/ProductDemo";
 import apiClient from "@/configs/apiClient";
 import { render, screen, waitFor, within } from "@/tests/test-utils";
 

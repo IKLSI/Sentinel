@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { ScanForm } from "@/components/routes/External/Landing/components/ScanForm";
+import { ScanForm } from "@/components/routes/External/Landing/_components/ScanForm";
 import { ROUTES } from "@/constants/routes";
 import { render, screen } from "@/tests/test-utils";
 

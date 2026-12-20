@@ -5,10 +5,10 @@ import IconButton from "@mui/material/IconButton";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import type React from "react";
 import { Fragment, useEffect, useMemo } from "react";
-import { Header } from "@/components/layout/Sidebar/components/Header";
-import { ProfileButton } from "@/components/layout/Sidebar/components/ProfileButton";
-import { SectionHeader } from "@/components/layout/Sidebar/components/SectionHeader";
-import { SectionLink } from "@/components/layout/Sidebar/components/SectionLink";
+import { Header } from "@/components/layout/Sidebar/_components/Header";
+import { ProfileButton } from "@/components/layout/Sidebar/_components/ProfileButton";
+import { SectionHeader } from "@/components/layout/Sidebar/_components/SectionHeader";
+import { SectionLink } from "@/components/layout/Sidebar/_components/SectionLink";
 import {
   ITEM_SX,
   NAV_GROUPS,

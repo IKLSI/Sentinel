@@ -4,7 +4,7 @@ import { useMemo } from "react";
 import { EMPTY_STATE_SX } from "@/components/features/Projects/constants";
 import { FindingGrid } from "@/components/features/Projects/FindingGrid";
 import { buildRuntimeFilterFields } from "@/components/features/Projects/filters";
-import { RuntimeRow } from "@/components/features/Projects/RuntimesTab/components/RuntimeRow";
+import { RuntimeRow } from "@/components/features/Projects/RuntimesTab/_components/RuntimeRow";
 import {
   buildRuntimeColumns,
   comparators,

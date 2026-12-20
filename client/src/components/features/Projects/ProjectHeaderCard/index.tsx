@@ -7,7 +7,7 @@ import ReplayOutlined from "@mui/icons-material/ReplayOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
-import { HeaderStats } from "@/components/features/Projects/ProjectHeaderCard/components/HeaderStats";
+import { HeaderStats } from "@/components/features/Projects/ProjectHeaderCard/_components/HeaderStats";
 import {
   GRADE_VISUAL,
   getGrade,

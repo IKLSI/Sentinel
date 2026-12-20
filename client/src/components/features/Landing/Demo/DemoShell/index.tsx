@@ -7,9 +7,9 @@ import {
   DEMO_SIDEBAR_WIDTH,
 } from "@/components/features/Landing/Demo/constants";
 import { DEMO_USER_NAMES } from "@/components/features/Landing/Demo/fixtures/ids";
-import { Header } from "@/components/layout/Sidebar/components/Header";
-import { SectionHeader } from "@/components/layout/Sidebar/components/SectionHeader";
-import { SectionLink } from "@/components/layout/Sidebar/components/SectionLink";
+import { Header } from "@/components/layout/Sidebar/_components/Header";
+import { SectionHeader } from "@/components/layout/Sidebar/_components/SectionHeader";
+import { SectionLink } from "@/components/layout/Sidebar/_components/SectionLink";
 import {
   ITEM_SX,
   NAV_GROUPS,

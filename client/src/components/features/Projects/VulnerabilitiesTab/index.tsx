@@ -9,7 +9,7 @@ import {
   type VulnerabilityRow,
 } from "@/components/features/Projects/filters";
 import { riskConfigOf } from "@/components/features/Projects/helpers";
-import { VulnRow } from "@/components/features/Projects/VulnerabilitiesTab/components/VulnRow";
+import { VulnRow } from "@/components/features/Projects/VulnerabilitiesTab/_components/VulnRow";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable";
 import { useT } from "@/contexts/I18nContext";

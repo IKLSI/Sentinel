@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { LanguageToggle } from "@/components/routes/External/Landing/components/LandingNav/components/LanguageToggle";
+import { LanguageToggle } from "@/components/routes/External/Landing/_components/LanguageToggle";
 import { STORAGE_KEYS } from "@/constants/storage";
 import { Language } from "@/enums";
 import { render, screen } from "@/tests/test-utils";
