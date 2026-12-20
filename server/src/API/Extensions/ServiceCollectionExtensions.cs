@@ -3,6 +3,7 @@ using Microsoft.Extensions.Options;
 using Sentinel.Domain.Constants;
 using Sentinel.API.Options;
 using Sentinel.Application.Options;
+using Sentinel.Infrastructure.Data;
 using Sentinel.Infrastructure.Email;
 using Sentinel.Infrastructure.Http;
 

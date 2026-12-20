@@ -1,6 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 
-namespace Sentinel.API.Options;
+namespace Sentinel.Infrastructure.Data;
 
 public class DatabaseSettings
 {

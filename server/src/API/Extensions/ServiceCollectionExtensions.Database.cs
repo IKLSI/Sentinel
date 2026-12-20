@@ -3,7 +3,6 @@ using System.Security.Cryptography.X509Certificates;
 using Hangfire;
 using Hangfire.PostgreSql;
 using Microsoft.AspNetCore.DataProtection;
-using Microsoft.EntityFrameworkCore;
 using Npgsql;
 using Sentinel.API.Options;
 using Sentinel.Domain.Constants;
@@ -13,58 +12,9 @@ namespace Sentinel.API.Extensions;
 
 public static partial class ServiceCollectionExtensions
 {
-    public static IServiceCollection AddDatabase(this IServiceCollection services, IConfiguration configuration)
-    {
-        string connectionString = RequiredDefaultConnectionString(configuration);
-
-        services.AddScoped<TenantSessionState>();
-        services.AddScoped<TenantCommandInterceptor>();
-        services.AddScoped<TenantConnectionInterceptor>();
-        services.AddScoped<TenantTransactionInterceptor>();
-
-        DatabaseSettings database = ReadSettings<DatabaseSettings>(configuration, ConfigurationKeys.Sections.Database);
-
-        NpgsqlConnectionStringBuilder dbBuilder = new NpgsqlConnectionStringBuilder(connectionString)
-        {
-            MaxPoolSize = database.MaxPoolSize,
-            MinPoolSize = database.MinPoolSize,
-            KeepAlive = database.KeepAliveSeconds
-        };
-
-        EnsureSessionScopedConnection(dbBuilder);
-
-        services.AddDbContext<SentinelContext>((sp, options) =>
-        {
-            options.UseNpgsql(dbBuilder.ToString(), npgsqlOptions =>
-            {
-                npgsqlOptions.EnableRetryOnFailure(database.RetryCount, TimeSpan.FromSeconds(5), null);
-                npgsqlOptions.CommandTimeout(database.CommandTimeoutSeconds);
-            });
-            options.AddInterceptors(
-                sp.GetRequiredService<TenantCommandInterceptor>(),
-                sp.GetRequiredService<TenantConnectionInterceptor>(),
-                sp.GetRequiredService<TenantTransactionInterceptor>());
-        });
-
-        return services;
-    }
-
     private static string RequiredDefaultConnectionString(IConfiguration configuration) =>
         configuration.GetConnectionString(ConfigurationKeys.DefaultConnectionString)
         ?? throw new InvalidOperationException("The DefaultConnection connection string is missing");
-
-    private const int TransactionPoolingPort = 6543;
-
-    private static void EnsureSessionScopedConnection(NpgsqlConnectionStringBuilder builder)
-    {
-        if (builder.Port != TransactionPoolingPort) return;
-
-        throw new InvalidOperationException(
-            $"The connection string targets port {TransactionPoolingPort}, reserved for transaction pooling mode. " +
-            "Multi-tenant isolation relies on set_config('app.current_org', …) applied to the session: " +
-            "in transaction mode, the physical connection changes between two transactions without the application being notified, " +
-            "and a query may run under another customer's organization. Use port 5432 (session mode)");
-    }
 
     private const string HangfireApplicationName = "sentinel-hangfire";
     private const int HangfireMaxPoolSize = 8;

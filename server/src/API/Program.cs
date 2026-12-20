@@ -3,7 +3,8 @@ using Scalar.AspNetCore;
 using Serilog;
 using Serilog.AspNetCore;
 using Sentinel.Infrastructure.Data;
-using Sentinel.Infrastructure.Repositories;
+using Sentinel.Application;
+using Sentinel.Infrastructure;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.API.Extensions;
@@ -39,17 +40,13 @@ public static class Program
         builder.Services
             .AddSettings(builder.Configuration, builder.Environment)
             .AddTenantContext()
-            .AddDatabase(builder.Configuration)
-            .AddRepositories()
             .AddJwtAuthentication(builder.Configuration)
             .AddCorsPolicy(builder.Configuration)
             .AddHangfireServices(builder.Configuration)
-            .AddHttpRegistryClients()
             .AddRealtimeServices()
             .AddHealthCheckServices()
-            .AddApplicationServices()
-            .AddInfrastructureServices()
-            .AddUseCases()
+            .AddApplication()
+            .AddInfrastructure(builder.Configuration)
             .AddSwaggerWithJwt()
             .AddControllersWithJsonOptions()
             .AddForwardedHeadersPolicy(builder.Configuration, builder.Environment)

@@ -9,7 +9,8 @@ using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Sentinel.API.Extensions;
 using Sentinel.Application.Common;
-using Sentinel.Infrastructure.Repositories;
+using Sentinel.Application;
+using Sentinel.Infrastructure;
 using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Tests.Configuration;
@@ -126,13 +127,9 @@ public class DependencyInjectionTests
         services
             .AddSettings(configuration, environment)
             .AddTenantContext()
-            .AddDatabase(configuration)
-            .AddRepositories()
-            .AddHttpRegistryClients()
             .AddRealtimeServices()
-            .AddApplicationServices()
-            .AddInfrastructureServices()
-            .AddUseCases()
+            .AddApplication()
+            .AddInfrastructure(configuration)
             .AddMemoryCache();
 
         return services;
