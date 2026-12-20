@@ -1,4 +1,4 @@
-name: Sentinel remediation
+name: Renovate fix
 run-name: Sentinel remediation ${{ inputs.dispatch_id }}
 
 on:

@@ -31,10 +31,9 @@ dotnet ef migrations add <Nom> --project server/src/Infrastructure --startup-pro
 
 - **Avant de rendre une tâche** : faire passer les `gate` concernés par la modification
 - Si `Domain/Constants/Realtime{Constants,Resources}.cs` a bougé : regénérer le contrat et committer `contract.gen.ts`, sinon la CI échoue
-- La CI (`.github/workflows/ci.yml`) rejoue cette même chaîne et ajoute : `pnpm audit --audit-level high`, audit NuGet (`--vulnerable --include-transitive`), gitleaks sur tout l'historique, dependency-review sur PR. Aucun seuil de couverture — artifacts seulement
+- La CI (`.github/workflows/build-test-audit.yml`) rejoue cette même chaîne et ajoute : `pnpm audit --audit-level high`, audit NuGet (`--vulnerable --include-transitive`), gitleaks sur tout l'historique, dependency-review sur PR. Aucun seuil de couverture — artifacts seulement
 - Migrations appliquées au démarrage, `DataSeeder` en Development. Ne jamais rééditer une migration déjà appliquée : en ajouter une nouvelle
 - **Config de démarrage** : pas de `UserSecretsId`, tout passe par variables d'environnement. Obligatoires même en Development : `ConnectionStrings__DefaultConnection`, `Jwt__Secret` (≥ 32 octets), `DataProtection__CertBase64` (PFX base64 protégeant le key ring). Hors Development en plus : `Frontend__BaseUrl`, `ForwardedHeaders__KnownProxies`/`KnownNetworks`. Optionnels : `ConnectionStrings__Migrations` (propriétaire du schéma distinct du rôle applicatif), `RepositoryHosts__GitHubToken`, `Remediation__{GitHubToken,WorkflowRepository,WorkflowFile,WorkflowRef,CallbackBaseUrl}` (correction automatique via Renovate dans un run GitHub Actions, cf. README)
-- Workflow `backup-database.yml` : dump nocturne chiffré, restauration vérifiée (policies RLS, clés Data Protection), conservé 7 jours en artifact GitHub
 - `client/scripts/release.mjs` (`pnpm --prefix client release`) : bump de `client/package.json`, tag et push sur la branche courante
 
 Détails backend : `server/CLAUDE.md`. Détails frontend : skill `add-frontend-feature`. Skills de projet : `add-endpoint`, `add-migration`, `add-frontend-feature`.

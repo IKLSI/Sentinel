@@ -3,7 +3,7 @@
 <p align="center"><strong>Ne laissez plus une dépendance devenir une faille.</strong><br>Suivi de la santé technique de vos dépôts GitHub et GitLab, avec un score de A à F par projet.</p>
 
 <p align="center">
-  <a href="https://github.com/IKLSI/Sentinel/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/IKLSI/Sentinel/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/IKLSI/Sentinel/actions/workflows/build-test-audit.yml"><img alt="CI" src="https://github.com/IKLSI/Sentinel/actions/workflows/build-test-audit.yml/badge.svg"></a>
   <a href="LICENSE"><img alt="Licence MIT" src="https://img.shields.io/badge/licence-MIT-blue.svg"></a>
   <img alt=".NET 11" src="https://img.shields.io/badge/.NET-11-512bd4.svg">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-149eca.svg">
@@ -87,7 +87,7 @@ Au démarrage hors Development, l'API refuse aussi un rôle Postgres superuser o
 | --- | --- | --- |
 | `ConnectionStrings__Migrations` | `DefaultConnection` | Rôle propriétaire du schéma, utilisé pour appliquer les migrations |
 | `RepositoryHosts__GitHubToken` | vide | Token GitHub serveur, utilisé uniquement pour lever le quota sur les dépôts **publics** |
-| `Remediation__GitHubToken`, `Remediation__WorkflowRepository`, `Remediation__WorkflowFile`, `Remediation__WorkflowRef`, `Remediation__CallbackBaseUrl` | vide / vide / `remediation.yml` / `main` / vide | Correction automatique des vulnérabilités (voir [Correction automatique](#correction-automatique)). Toutes requises pour activer le bouton ; `CallbackBaseUrl` = URL HTTPS publique de l'API |
+| `Remediation__GitHubToken`, `Remediation__WorkflowRepository`, `Remediation__WorkflowFile`, `Remediation__WorkflowRef`, `Remediation__CallbackBaseUrl` | vide / vide / `renovate-fix.yml` / `main` / vide | Correction automatique des vulnérabilités (voir [Correction automatique](#correction-automatique)). Toutes requises pour activer le bouton ; `CallbackBaseUrl` = URL HTTPS publique de l'API |
 | `Email__Host`, `Email__Port`, `Email__Username`, `Email__Password`, `Email__FromAddress`, `Email__FromName` | port 587 | SMTP des e-mails transactionnels |
 | `Cors__AllowedOrigins__0`, `Support__Email` | `Frontend__BaseUrl` / vide | Origines CORS supplémentaires, adresse de support |
 | `Jwt__*`, `Cookie__*`, `Database__*` | voir `appsettings.json` | Durées des jetons, cookie du refresh token, réglages du pool Npgsql |
@@ -124,7 +124,7 @@ Les tests d'intégration démarrent un PostgreSQL via Testcontainers (Docker req
 
 ## Correction automatique
 
-Le bouton « Tout corriger » de la fiche projet ouvre une seule merge/pull request qui monte chaque dépendance directe vulnérable à sa version corrective. Le travail est fait par [Renovate](https://github.com/renovatebot/renovate) (AGPL-3.0, non modifié) dans un run GitHub Actions éphémère (`.github/workflows/remediation.yml`), jamais dans l'API.
+Le bouton « Tout corriger » de la fiche projet ouvre une seule merge/pull request qui monte chaque dépendance directe vulnérable à sa version corrective. Le travail est fait par [Renovate](https://github.com/renovatebot/renovate) (AGPL-3.0, non modifié) dans un run GitHub Actions éphémère (`.github/workflows/renovate-fix.yml`), jamais dans l'API.
 
 1. Le workflow doit être présent sur la branche par défaut du dépôt qui l'héberge (ce dépôt, ou un dépôt **privé** dédié qui en reprend une copie : les paramètres d'un run sont visibles dans l'onglet Actions).
 2. Créer un token GitHub fine-grained limité à ce dépôt (**Actions : Read and write**) et le renseigner dans `Remediation__GitHubToken`, avec les autres variables `Remediation__*` ci-dessus.

@@ -12,7 +12,7 @@ namespace Sentinel.Tests.Services;
 public class GitHubActionsRemediationRunnerTests
 {
     private const string WorkflowUrl =
-        "https://api.github.com/repos/IKLSI/Sentinel/actions/workflows/remediation.yml";
+        "https://api.github.com/repos/IKLSI/Sentinel/actions/workflows/renovate-fix.yml";
 
     private sealed class StubHandler(Func<HttpRequestMessage, HttpResponseMessage> respond) : HttpMessageHandler
     {
@@ -36,7 +36,7 @@ public class GitHubActionsRemediationRunnerTests
     {
         GitHubToken = "github-token",
         WorkflowRepository = "IKLSI/Sentinel",
-        WorkflowFile = "remediation.yml",
+        WorkflowFile = "renovate-fix.yml",
         WorkflowRef = "main",
         CallbackBaseUrl = "https://api.sentinel.example/"
     };
