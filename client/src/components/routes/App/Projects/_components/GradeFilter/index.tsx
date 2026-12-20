@@ -1,11 +1,11 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   GRADE_VISUAL,
   type SectionKey,
 } from "@/components/features/Projects/projectSections";
 import type { Props } from "@/components/routes/App/Projects/_components/GradeFilter/types";
 import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
-import { useT } from "@/contexts/I18nContext";
 
 const ALL_GRADES = "all";
 
@@ -16,7 +16,7 @@ export const GradeFilter: React.FC<Props> = ({
   value,
   onChange,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <SegmentedFilter<SectionKey | typeof ALL_GRADES>

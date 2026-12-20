@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { CopyToken } from "@/components/routes/Dev/StyleGuide/_components/CopyToken";
 import {
   RADIUS_TOKENS,
@@ -11,12 +12,11 @@ import {
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { useResolvedCssVars } from "@/components/routes/Dev/StyleGuide/hooks";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { useT } from "@/contexts/I18nContext";
 
 const SOURCE = "configs/themes/cssVars.ts";
 
 export const RadiusElevationSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const values = useResolvedCssVars(RADIUS_TOKENS);
 
   return (

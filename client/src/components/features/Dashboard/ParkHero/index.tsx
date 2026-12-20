@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   GAUGE_BAND_GAP,
   GAUGE_BANDS,
@@ -16,7 +17,6 @@ import { RiskTile } from "@/components/features/Dashboard/ParkHero/_components/R
 import type { Props } from "@/components/features/Dashboard/ParkHero/types";
 import { NO_VALUE } from "@/constants/display";
 import { SEVERITY_TONES } from "@/constants/severities";
-import { useI18n } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
 
 const GAUGE_CENTER = GAUGE_SIZE / 2;
@@ -24,7 +24,7 @@ const GAUGE_RADIUS = (GAUGE_SIZE - GAUGE_THICKNESS) / 2;
 const GAUGE_MARKER_RADIUS = GAUGE_THICKNESS / 2 + 3;
 
 export const ParkHero: React.FC<Props> = ({ overview }) => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const { vulnerabilities } = overview;
   const delta = formatDelta(t, overview.scoreDelta);
   const score = overview.averageScore ?? null;

@@ -1,7 +1,7 @@
 import { DEP_STATUS } from "@/components/features/Projects/constants";
 import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable/types";
-import type { Translate } from "@/contexts/types";
 import type { Dependency } from "@/domains/projects/types";
+import type { Translate } from "@/types/i18n";
 
 const COLUMN_KEYS = {
   library: "library",

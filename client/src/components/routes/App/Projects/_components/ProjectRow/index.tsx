@@ -7,13 +7,13 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/Projects/_components/ProjectRow/types";
 import { ScanProgressBar } from "@/components/ui/common/feedback/ScanProgressBar";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
 import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { gradeToneOf } from "@/constants/grades";
-import { useT } from "@/contexts/I18nContext";
 import type { ProjectSearchMatch } from "@/domains/projects/types";
 import { DependencyStatus } from "@/enums";
 import { nextActionLabel } from "@/helpers/nextAction";
@@ -56,7 +56,7 @@ export const ProjectRow: React.FC<Props> = React.memo(
     dependencyMatch,
     scanProgress,
   }) => {
-    const t = useT();
+    const { t } = useTranslation();
     const isAdmin = useIsAdmin();
     const navigate = useNavigate();
     const router = useRouter();

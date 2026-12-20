@@ -1,9 +1,9 @@
 import { useCallback } from "react";
-import { useI18n } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { extractApiErrorCode } from "@/helpers/apiError";
 
 export const useApiError = () => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
 
   return useCallback(
     (err: unknown, fallback: string): string => {
@@ -11,7 +11,7 @@ export const useApiError = () => {
 
       if (!translation) return fallback;
 
-      const message = t(translation.code, translation.params);
+      const message = t(translation.code, translation.params ?? {});
 
       return message === translation.code ? fallback : message;
     },

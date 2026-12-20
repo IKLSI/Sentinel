@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { useEffect, useId, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { IntegrationRow } from "@/components/routes/Admin/Organisation/_components/IntegrationRow";
 import type { IntegrationName } from "@/components/routes/Admin/Organisation/_components/IntegrationsCard/types";
 import {
@@ -14,7 +15,6 @@ import {
 import { Card } from "@/components/ui/common/Card";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   DEFAULT_GITLAB_BASE_URL,
@@ -32,7 +32,7 @@ import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 
 export const IntegrationsCard: React.FC = () => {
   const { popSnackbar } = useSnackbar();
-  const t = useT();
+  const { t } = useTranslation();
   const gitlabUrlId = useId();
   const onGithubError = useApiErrorSnackbar("settings.toast.github_error");
   const onGitlabError = useApiErrorSnackbar("settings.toast.gitlab_error");

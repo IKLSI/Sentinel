@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   type InviteUserFormValues,
   inviteUserSchema,
@@ -11,7 +12,6 @@ import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useInviteUserMutation } from "@/domains/users/mutations";
 import { UserRole } from "@/enums";
@@ -19,7 +19,7 @@ import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 export const InviteModal: React.FC<Props> = ({ open, onClose }) => {
   const { popSnackbar } = useSnackbar();
-  const t = useT();
+  const { t } = useTranslation();
   const onError = useApiErrorSnackbar("settings.toast.invite_error");
   const fieldId = useId();
 

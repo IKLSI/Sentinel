@@ -4,9 +4,9 @@ import Divider from "@mui/material/Divider";
 import Link from "@mui/material/Link";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { ErrorPageProps } from "@/components/routes/Error/types";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useAppConfigQuery } from "@/domains/settings/queries";
 import {
   ERROR_CONTENT_SX,
@@ -26,7 +26,7 @@ export const ErrorPage: React.FC<ErrorPageProps> = ({
   onRetry,
 }) => {
   const navigate = useNavigate();
-  const t = useT();
+  const { t } = useTranslation();
   const supportEmail = useAppConfigQuery().data?.supportEmail ?? "";
 
   const is404 = status === 404;

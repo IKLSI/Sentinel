@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   commentContentSchema,
   parseCommentContent,
 } from "@/components/routes/App/TicketDetail/helpers";
 import type { CommentAttachment } from "@/components/ui/common/types";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useAddCommentMutation,
@@ -20,7 +20,7 @@ interface ComposerDraft {
 }
 
 export const useTicketComments = (ticketId: string, ticket: Ticket | null) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const onAddCommentError = useApiErrorSnackbar(
     "tickets.detail.add_comment_error",

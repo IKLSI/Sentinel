@@ -10,6 +10,7 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   DEPENDENCY_PREVIEW_SIZE,
   DependencyChangeKind,
@@ -25,7 +26,6 @@ import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { NO_VALUE } from "@/constants/display";
 import { ecosystemLabel } from "@/constants/ecosystems";
-import { useT } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
 
 const VERSION_SX = {
@@ -62,7 +62,7 @@ const DependencyRowView: React.FC<{
   row: DependencyListRow;
   showEcosystem: boolean;
 }> = ({ row, showEcosystem }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const removed = row.change === DependencyChangeKind.Removed;
   const added = row.change === DependencyChangeKind.Added;
   const tone = rowStatus(row)?.tone;
@@ -194,7 +194,7 @@ const SubHeading: React.FC<{
 );
 
 export const DependenciesPanel: React.FC<Props> = ({ comparison }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const groups = dependencyGroups(comparison);
   const [showAll, setShowAll] = useState(false);
   const [closed, setClosed] = useState<Record<string, boolean>>({});

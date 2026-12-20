@@ -8,7 +8,7 @@ import {
 } from "@/components/features/Landing/helpers";
 import type { ScoreLineItemProps } from "@/components/routes/External/Landing/_components/ScoreLineItem/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useI18n } from "@/contexts/I18nContext";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export const ScoreLineItem: React.FC<ScoreLineItemProps> = ({
   line,
@@ -17,7 +17,7 @@ export const ScoreLineItem: React.FC<ScoreLineItemProps> = ({
   maxPoints,
   isFirst,
 }) => {
-  const { culture } = useI18n();
+  const { culture } = useLanguage();
   const color = scoreLineColorOf(line.kind);
   const width = maxPoints > 0 ? (line.points / maxPoints) * 100 : 0;
 

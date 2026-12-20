@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Admin/Settings/_components/ApiKeyCreateDialog/types";
 import {
   type CreateApiKeyFormValues,
@@ -9,7 +10,6 @@ import {
 } from "@/components/routes/Admin/Settings/schemas";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-import { useT } from "@/contexts/I18nContext";
 import { useCreateApiKeyMutation } from "@/domains/apiKeys/mutations";
 import { isoDateInDays } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
@@ -30,7 +30,7 @@ export const ApiKeyCreateDialog: React.FC<Props> = ({
   onClose,
   onCreated,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const onCreateError = useApiErrorSnackbar("settings.api_keys.create_error");
   const fieldId = useId();
 

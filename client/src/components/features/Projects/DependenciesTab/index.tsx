@@ -1,6 +1,7 @@
 import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import type React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { EMPTY_STATE_SX } from "@/components/features/Projects/constants";
 import { DependencyRow } from "@/components/features/Projects/DependenciesTab/_components/DependencyRow";
 import {
@@ -13,12 +14,11 @@ import type { Props } from "@/components/features/Projects/DependenciesTab/types
 import { FindingGrid } from "@/components/features/Projects/FindingGrid";
 import { buildDependencyFilterFields } from "@/components/features/Projects/filters";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import { useT } from "@/contexts/I18nContext";
 import type { Dependency } from "@/domains/projects/types";
 import { useGridControls } from "@/hooks/useGridControls";
 
 export const DependenciesTab: React.FC<Props> = ({ dependencies }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   const fields = useMemo(
     () => buildDependencyFilterFields(t, dependencies),

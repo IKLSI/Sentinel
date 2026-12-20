@@ -1,13 +1,13 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { ICONS } from "@/components/routes/Dev/StyleGuide/_components/IconsSection/constants";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 
 export const IconsSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Specimen

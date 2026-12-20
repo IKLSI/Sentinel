@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { FontFamilyCard } from "@/components/routes/Dev/StyleGuide/_components/FontFamilyCard";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { TypeScaleRow } from "@/components/routes/Dev/StyleGuide/_components/TypeScaleRow";
@@ -9,7 +10,6 @@ import {
   TYPE_SCALE,
 } from "@/components/routes/Dev/StyleGuide/_components/TypographySection/constants";
 import { VariantRow } from "@/components/routes/Dev/StyleGuide/_components/VariantRow";
-import { useT } from "@/contexts/I18nContext";
 
 const LIST_CANVAS_SX = {
   p: { xs: "4px 16px", md: "4px 20px" },
@@ -18,7 +18,7 @@ const LIST_CANVAS_SX = {
 } as const;
 
 export const TypographySection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <>

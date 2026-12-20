@@ -6,6 +6,7 @@ import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import type React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   averageScore,
   GRADE_VISUAL,
@@ -21,7 +22,6 @@ import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
-import { useT } from "@/contexts/I18nContext";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { tint } from "@/helpers/tint";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
@@ -84,7 +84,7 @@ export const ProjectsSection: React.FC<Props> = ({
   sort,
   onToggleSort,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { bodyRef, overflowing } = useHorizontalScrollSync();
   const sortedItems = useMemo(() => sortProjects(items, sort), [items, sort]);
   const cfg = GRADE_VISUAL[grade];

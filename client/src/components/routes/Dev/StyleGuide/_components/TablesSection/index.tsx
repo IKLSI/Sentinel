@@ -1,10 +1,10 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { ProjectsTable } from "@/components/routes/Dev/StyleGuide/_components/ProjectsTable";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
-import { useT } from "@/contexts/I18nContext";
 
 export const TablesSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Specimen

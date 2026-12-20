@@ -4,8 +4,8 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { PaginationProps } from "@/components/ui/common/table/types";
-import { useT } from "@/contexts/I18nContext";
 import {
   getPageNumbers,
   navBtnSx,
@@ -32,7 +32,7 @@ export const Pagination: React.FC<PaginationProps> = ({
   pageSize,
   onPageSizeChange,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const pages = getPageNumbers(page, totalPages);
   const hasPageSizeMenu = pageSize !== undefined && !!onPageSizeChange;
 

@@ -1,9 +1,9 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { LANDING_EASING } from "@/components/features/Landing/constants";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
 import type { ScoreSummaryProps } from "@/components/routes/External/Landing/_components/ScoreSummary/types";
-import { useT } from "@/contexts/I18nContext";
 
 const ceilingKeyOf = (reason: string | null) =>
   reason ? `landing.score.ceiling.${reason}` : "landing.score.ceiling.none";
@@ -12,7 +12,7 @@ export const ScoreSummary: React.FC<ScoreSummaryProps> = ({
   example,
   grades,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const color = landingGradeColorOf(example.grade);
 
   return (

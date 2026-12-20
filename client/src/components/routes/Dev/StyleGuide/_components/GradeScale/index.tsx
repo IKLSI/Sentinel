@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   GRADE_LABEL_SX,
   GRADE_RING_SIZE,
@@ -8,7 +9,6 @@ import {
 } from "@/components/routes/Dev/StyleGuide/_components/BadgesSection/constants";
 import { GradeRing } from "@/components/ui/common/GradeRing";
 import { gradeToneOf, NO_GRADE_TONE } from "@/constants/grades";
-import { useT } from "@/contexts/I18nContext";
 import { HealthGrade } from "@/enums";
 
 const CAPTION_SX = {
@@ -28,7 +28,7 @@ const ITEM_SX = {
 } as const;
 
 export const GradeScale: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

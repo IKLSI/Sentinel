@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import type React from "react";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { DEMO_PATHS } from "@/components/features/Landing/Demo/constants";
 import { findDemoProject } from "@/components/features/Landing/Demo/fixtures/projects";
 import { DependenciesTab } from "@/components/features/Projects/DependenciesTab";
@@ -16,12 +17,11 @@ import { VulnerabilitiesTab } from "@/components/features/Projects/Vulnerabiliti
 import { PageContainer } from "@/components/layout/PageContainer";
 import { TabBar } from "@/components/ui/common/TabBar";
 import type { TabBarItem } from "@/components/ui/common/types";
-import { useT } from "@/contexts/I18nContext";
 
 const TAB_INDEX = { vulnerabilities: 0, dependencies: 1, runtimes: 2 } as const;
 
 export const DemoProject: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { id } = useParams({ strict: false });
   const project = findDemoProject(id);

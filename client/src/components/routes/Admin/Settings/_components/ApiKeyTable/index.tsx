@@ -5,6 +5,7 @@ import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Admin/Settings/_components/ApiKeyTable/types";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
@@ -16,10 +17,10 @@ import type {
   SkeletonCell,
   SortableHeadColumn,
 } from "@/components/ui/common/table/types";
-import { useI18n } from "@/contexts/I18nContext";
 import type { ApiKey } from "@/domains/apiKeys/types";
 import { ApiKeySortField } from "@/enums";
 import { formatDate as fmtDate } from "@/formatters/date";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const SKELETON_CELLS: readonly SkeletonCell[] = [
   "text",
@@ -38,7 +39,8 @@ export const ApiKeyTable: React.FC<Props> = ({
   onRevoke,
   loading = false,
 }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
 
   const renderExpiry = (apiKey: ApiKey) => {
     if (!apiKey.expiresAt)

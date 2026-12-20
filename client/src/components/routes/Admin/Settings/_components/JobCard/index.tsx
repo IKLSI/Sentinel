@@ -6,16 +6,17 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Admin/Settings/_components/JobCard/types";
 import {
   JOB_CARD_SX,
   JOB_LAST_RUN_SX,
 } from "@/components/routes/Admin/Settings/constants";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { useI18n } from "@/contexts/I18nContext";
-import type { Translate } from "@/contexts/types";
 import { JobState } from "@/enums";
 import { formatDateTime } from "@/formatters/date";
+import { useLanguage } from "@/hooks/useLanguage";
+import type { Translate } from "@/types/i18n";
 
 const TITLE_SX = {
   typography: "displayTitle",
@@ -81,7 +82,8 @@ export const JobCard: React.FC<Props> = ({
   onTrigger,
   triggering = false,
 }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   const visual = stateVisual(job.lastJobState);
   const statusLabel = jobStatusLabel(t, job.lastJobState);
   const statusTooltip = job.error

@@ -1,6 +1,7 @@
 import ShowChartOutlined from "@mui/icons-material/ShowChartOutlined";
 import type React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Area,
   AreaChart,
@@ -19,8 +20,8 @@ import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
 import { scoreAxis } from "@/components/features/Dashboard/helpers";
 import type { Props } from "@/components/features/Dashboard/ScoreTrendCard/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import { useI18n } from "@/contexts/I18nContext";
 import { formatShortDay } from "@/formatters/date";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
 const Y_AXIS_WIDTH = 30;
@@ -34,7 +35,8 @@ const SINGLE_POINT_DOT = {
 };
 
 export const ScoreTrendCard: React.FC<Props> = ({ history }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
 
   const { data, known } = useMemo(() => {
     const data = history.map((point) => ({

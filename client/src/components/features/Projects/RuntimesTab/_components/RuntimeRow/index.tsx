@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   EOL_COLOR,
   RUNTIME_STATUS,
@@ -11,7 +12,6 @@ import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
-import { useT } from "@/contexts/I18nContext";
 import { FindingKind } from "@/enums";
 import { formatDate } from "@/formatters/date";
 
@@ -53,7 +53,7 @@ const daysLabelSx = {
 } as const;
 
 export const RuntimeRow = memo<Props>(({ runtime, index, locale }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const urgency = runtime.eolStatus;
   const colors = EOL_COLOR[urgency];
   const status = RUNTIME_STATUS[urgency];

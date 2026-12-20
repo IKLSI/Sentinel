@@ -1,6 +1,7 @@
 import LocalFireDepartmentOutlined from "@mui/icons-material/LocalFireDepartmentOutlined";
 import Box from "@mui/material/Box";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import { SEVERITY_REASON_LABEL_KEYS } from "@/components/features/Projects/constants";
 import { FindingTicketCell } from "@/components/features/Projects/FindingTicketCell";
 import {
@@ -17,10 +18,9 @@ import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
 import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
-import type { Translate } from "@/contexts/types";
 import { FindingKind } from "@/enums";
 import { formatPercent } from "@/formatters/number";
+import type { Translate } from "@/types/i18n";
 
 const referenceSx = {
   fontFamily: "var(--font-mono)",
@@ -106,7 +106,7 @@ export const VulnRow = memo<{
   vuln: VulnerabilityRow;
   index: number;
 }>(({ vuln, index }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const riskConfig = riskConfigOf(vuln);
 
   return (

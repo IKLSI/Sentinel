@@ -1,8 +1,8 @@
 import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
-import { useT } from "@/contexts/I18nContext";
 
 const ANALYSIS_TOPICS = [
   "dependencies",
@@ -13,7 +13,7 @@ const ANALYSIS_TOPICS = [
 ] as const;
 
 export const AnalysisInfo: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <InfoTooltip

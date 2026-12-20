@@ -7,13 +7,14 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import TextField from "@mui/material/TextField";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Admin/Users/_components/MemberRow/types";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
-import { useI18n } from "@/contexts/I18nContext";
 import { UserAccessStatus } from "@/enums";
 import { formatRelativeToNow } from "@/formatters/date";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export const MemberRow: React.FC<Props> = ({
   member,
@@ -22,7 +23,8 @@ export const MemberRow: React.FC<Props> = ({
   onToggleAccessStatus,
   onRoleChange,
 }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   const isActive = member.accessStatus === UserAccessStatus.Active;
 
   return (

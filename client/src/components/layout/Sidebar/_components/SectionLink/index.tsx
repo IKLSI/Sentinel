@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/layout/Sidebar/_components/SectionLink/types";
 import {
   ITEM_SX,
@@ -9,11 +10,10 @@ import {
 } from "@/components/layout/Sidebar/constants";
 import { useNavBadgeCount } from "@/components/layout/Sidebar/hooks";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
 
 export const SectionLink: React.FC<Props> = ({ section }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const [item] = section.items;
   const Icon = item.icon;
   const badgeCount = useNavBadgeCount(item.badge);

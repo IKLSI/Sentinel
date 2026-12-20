@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { MemberRow } from "@/components/routes/Admin/Users/_components/MemberRow";
 import type { Props } from "@/components/routes/Admin/Users/_components/MembersTable/types";
 
@@ -14,7 +15,6 @@ import type {
   SkeletonCell,
   SortableHeadColumn,
 } from "@/components/ui/common/table/types";
-import { useT } from "@/contexts/I18nContext";
 import { UserSortField } from "@/enums";
 
 const SKELETON_CELLS: readonly SkeletonCell[] = [
@@ -33,7 +33,7 @@ export const MembersTable: React.FC<Props> = ({
   currentUserId,
   accessChanges,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   const columns: SortableHeadColumn<
     UserSortField | typeof ACTIONS_COLUMN_KEY

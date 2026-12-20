@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import type React from "react";
 import { useDeferredValue, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { RepoList } from "@/components/routes/App/Projects/_components/RepoList";
 import {
   emptyRepoListSubtitle,
@@ -17,7 +18,6 @@ import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
-import { useT } from "@/contexts/I18nContext";
 import { useAvailableReposQuery } from "@/domains/projects/queries";
 import { ScanFrequency } from "@/enums";
 
@@ -29,7 +29,7 @@ const sectionLabelSx = {
 const PAPER_SX = { maxHeight: "600px" } as const;
 
 export const SyncProjectModal: React.FC<Props> = ({ onClose }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const availableReposQuery = useAvailableReposQuery();
   const repos = useMemo(
     () => availableReposQuery.data?.repos ?? [],

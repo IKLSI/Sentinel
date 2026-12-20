@@ -1,6 +1,7 @@
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
 import type React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { EMPTY_STATE_SX } from "@/components/features/Projects/constants";
 import { FindingGrid } from "@/components/features/Projects/FindingGrid";
 import { buildRuntimeFilterFields } from "@/components/features/Projects/filters";
@@ -13,12 +14,13 @@ import {
 } from "@/components/features/Projects/RuntimesTab/helpers";
 import type { Props } from "@/components/features/Projects/RuntimesTab/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import { useI18n } from "@/contexts/I18nContext";
 import type { Runtime } from "@/domains/projects/types";
 import { useGridControls } from "@/hooks/useGridControls";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export const RuntimesTab: React.FC<Props> = ({ runtimes }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
 
   const fields = useMemo(() => buildRuntimeFilterFields(t), [t]);
 

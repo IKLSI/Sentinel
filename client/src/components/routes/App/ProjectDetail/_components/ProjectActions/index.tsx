@@ -11,11 +11,11 @@ import Menu from "@mui/material/Menu";
 import MenuItem from "@mui/material/MenuItem";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { BadgeSnippet } from "@/components/routes/App/ProjectDetail/_components/BadgeSnippet";
 import type { Props } from "@/components/routes/App/ProjectDetail/_components/ProjectActions/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { SBOM_FORMAT, type SbomFormat } from "@/domains/projects/constants";
 import {
   useDownloadComplianceReportMutation,
@@ -63,7 +63,7 @@ const SBOM_OPTIONS: { format: SbomFormat; labelKey: string }[] = [
 ];
 
 export const ProjectActions: React.FC<Props> = ({ projectId }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const isAdmin = useIsAdmin();
   const onExportError = useApiErrorSnackbar("tech_health.export.error");
   const onBadgeError = useApiErrorSnackbar("tech_health.badge.error");

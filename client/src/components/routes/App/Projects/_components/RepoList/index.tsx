@@ -3,13 +3,13 @@ import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/Projects/_components/RepoList/types";
 import { RepoRow } from "@/components/routes/App/Projects/_components/RepoRow";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 import { useVirtualRows } from "@/hooks/useVirtualRows";
 
 const REPO_ROW_ESTIMATED_HEIGHT_PX = 56;
@@ -24,7 +24,7 @@ export const RepoList: React.FC<Props> = ({
   emptyTitle,
   emptySubtitle,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const listRef = useRef<HTMLDivElement>(null);
   const emptyContent = hasRepos
     ? ({

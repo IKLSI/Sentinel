@@ -3,13 +3,13 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ApiKeyCreateDialog } from "@/components/routes/Admin/Settings/_components/ApiKeyCreateDialog";
 import { ApiKeySecretDialog } from "@/components/routes/Admin/Settings/_components/ApiKeySecretDialog";
 import { ApiKeyTable } from "@/components/routes/Admin/Settings/_components/ApiKeyTable";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { ListPanel } from "@/components/ui/common/ListPanel";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
-import { useT } from "@/contexts/I18nContext";
 import { useRevokeApiKeyMutation } from "@/domains/apiKeys/mutations";
 import { useApiKeysQuery } from "@/domains/apiKeys/queries";
 import type { ApiKey, CreatedApiKey } from "@/domains/apiKeys/types";
@@ -18,7 +18,7 @@ import { useDeleteDialog } from "@/hooks/useDeleteDialog";
 import { useSortState } from "@/hooks/useSortState";
 
 export const ApiKeysTab: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   const [sort, toggleSort] = useSortState<ApiKeySortField>({
     col: ApiKeySortField.Expires,

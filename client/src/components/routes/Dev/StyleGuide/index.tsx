@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { BadgesSection } from "@/components/routes/Dev/StyleGuide/_components/BadgesSection";
 import { ButtonsSection } from "@/components/routes/Dev/StyleGuide/_components/ButtonsSection";
@@ -13,7 +14,6 @@ import { StatesSection } from "@/components/routes/Dev/StyleGuide/_components/St
 import { TablesSection } from "@/components/routes/Dev/StyleGuide/_components/TablesSection";
 import { ThemeSwitch } from "@/components/routes/Dev/StyleGuide/_components/ThemeSwitch";
 import { TypographySection } from "@/components/routes/Dev/StyleGuide/_components/TypographySection";
-import { useT } from "@/contexts/I18nContext";
 
 const SECTIONS = [
   { id: "colors", key: "colors", Content: ColorsSection },
@@ -39,7 +39,7 @@ const CENTERED_SX = {
 } as const;
 
 export const StyleGuidePage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

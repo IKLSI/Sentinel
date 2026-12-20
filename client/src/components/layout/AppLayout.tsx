@@ -3,9 +3,9 @@ import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import { Outlet, useLocation } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Sidebar } from "@/components/layout/Sidebar";
-import { useT } from "@/contexts/I18nContext";
 import { SidebarProvider, useSidebar } from "@/contexts/SidebarContext";
 import {
   EASE_OUT_EXPO,
@@ -31,7 +31,7 @@ const PROGRESS_BAR_SX = {
 
 const AppContent: React.FC = () => {
   const { isCollapsed, isMobile, isOpen, toggle } = useSidebar();
-  const t = useT();
+  const { t } = useTranslation();
   const pathname = useLocation({ select: (location) => location.pathname });
   const collapsed = isCollapsed && !isMobile;
   const ml = isMobile ? 0 : (collapsed ? 56 : 220) + SIDEBAR_GAP * 2;

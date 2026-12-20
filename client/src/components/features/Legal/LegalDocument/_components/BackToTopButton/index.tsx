@@ -2,13 +2,13 @@ import KeyboardArrowUpOutlined from "@mui/icons-material/KeyboardArrowUpOutlined
 import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import type React from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
 
 const SCROLLED_THRESHOLD = 320;
 
 export const BackToTopButton: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { scrolled } = useReadingProgress(SCROLLED_THRESHOLD);
 
   return (

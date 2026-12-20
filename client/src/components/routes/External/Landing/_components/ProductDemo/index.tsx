@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   DEMO_CANVAS_HEIGHT,
   DEMO_FRAME_SX,
@@ -16,12 +17,11 @@ import { DemoFullscreen } from "@/components/routes/External/Landing/_components
 import { DemoFullscreenButton } from "@/components/routes/External/Landing/_components/DemoFullscreenButton";
 import { DemoScope } from "@/components/routes/External/Landing/_components/DemoScope";
 import type { Props } from "@/components/routes/External/Landing/_components/ProductDemo/types";
-import { useT } from "@/contexts/I18nContext";
 
 export const ProductDemo: React.FC<Props> = ({
   openFullscreenOnMount = false,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const [router] = useState(() => createDemoRouter());
   const [fullscreenRouter, setFullscreenRouter] = useState<DemoRouter | null>(
     () => (openFullscreenOnMount ? createDemoRouter() : null),

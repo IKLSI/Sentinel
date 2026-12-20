@@ -4,11 +4,11 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
+import { useTranslation } from "react-i18next";
 import { ErrorPage } from "@/components/routes/Error";
 import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";
 import type { RouterContext } from "@/configs/routerContext";
 import { ROUTES } from "@/constants/routes";
-import { useI18n } from "@/contexts/I18nContext";
 
 const ReactQueryDevtools = import.meta.env.DEV
   ? lazy(() =>
@@ -19,7 +19,7 @@ const ReactQueryDevtools = import.meta.env.DEV
   : () => null;
 
 const RootComponent = () => {
-  const { ready } = useI18n();
+  const { ready } = useTranslation();
   const pathname = useLocation({ select: (location) => location.pathname });
 
   if (!ready && pathname !== ROUTES.HOME) return <FullScreenLoader />;

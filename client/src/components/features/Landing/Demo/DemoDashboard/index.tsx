@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { lazy, Suspense } from "react";
+import { useTranslation } from "react-i18next";
 import { ChartCardSkeleton } from "@/components/features/Dashboard/ChartCardSkeleton";
 import { ParkHero } from "@/components/features/Dashboard/ParkHero";
 import { ProjectsSection } from "@/components/features/Dashboard/ProjectsSection";
@@ -10,7 +11,6 @@ import {
   DEMO_DASHBOARD,
   DEMO_GRADE_THRESHOLDS,
 } from "@/components/features/Landing/Demo/fixtures/dashboard";
-import { useI18n } from "@/contexts/I18nContext";
 
 const ScoreTrendCard = lazy(() =>
   import("@/components/features/Dashboard/ScoreTrendCard").then((m) => ({
@@ -25,7 +25,7 @@ const VulnerabilityFlowCard = lazy(() =>
 );
 
 export const DemoDashboard: React.FC = () => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const stats = DEMO_DASHBOARD;
 
   return (

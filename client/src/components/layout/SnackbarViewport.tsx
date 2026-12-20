@@ -11,9 +11,9 @@ import Slide from "@mui/material/Slide";
 import Snackbar from "@mui/material/Snackbar";
 import type { TransitionProps } from "@mui/material/transitions";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { SnackbarViewportProps } from "@/components/layout/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { useT } from "@/contexts/I18nContext";
 import { SnackbarActionKind, SnackbarSeverity } from "@/enums";
 import { REDUCED_MOTION, snackbarCountdown } from "@/styles/keyframes";
 
@@ -60,7 +60,7 @@ export const SnackbarViewport: React.FC<SnackbarViewportProps> = ({
   closeSnackbar,
   runAction,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { action } = snackbar;
   const ActionIcon = ACTION_ICONS[action?.kind ?? SnackbarActionKind.View];
   const tone = SNACKBAR_TONES[snackbar.severity];

@@ -1,17 +1,17 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { VERDICT_STYLES } from "@/components/features/Deployments/constants";
 import {
   releaseCheckSteps,
   releaseVerdict,
 } from "@/components/features/Deployments/helpers";
 import type { Props } from "@/components/features/Deployments/ReleaseSummary/types";
-import { useT } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
 import { tint } from "@/helpers/tint";
 
 export const ReleaseSummary: React.FC<Props> = ({ comparison }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const verdict = releaseVerdict(releaseCheckSteps(comparison, t));
   const { Icon, tone } = VERDICT_STYLES[verdict.level];
 

@@ -1,12 +1,13 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   describeScoreLine,
   formatPoints,
 } from "@/components/features/Landing/helpers";
 import { ScoreLineItem } from "@/components/routes/External/Landing/_components/ScoreLineItem";
 import type { ScoreLinesProps } from "@/components/routes/External/Landing/_components/ScoreLines/types";
-import { useI18n } from "@/contexts/I18nContext";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const SMALL_LABEL_SX = {
   display: "inline",
@@ -20,7 +21,8 @@ export const ScoreLines: React.FC<ScoreLinesProps> = ({
   maxScore,
   decayConstant,
 }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   const maxPoints = Math.max(...example.lines.map((line) => line.points), 0);
   const capped = example.score < example.rawScore;
 

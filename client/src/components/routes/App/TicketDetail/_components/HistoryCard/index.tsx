@@ -1,15 +1,17 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/HistoryCard/types";
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
 import {
   formatHistoryDate,
   historyPresentation,
 } from "@/components/routes/App/TicketDetail/helpers";
-import { useI18n } from "@/contexts/I18nContext";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export const HistoryCard: React.FC<Props> = ({ ticket }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   return (
     <Box
       sx={{

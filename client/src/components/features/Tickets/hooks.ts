@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   queryFromCriterion,
   TICKETS_DEFAULT_SORT,
@@ -17,7 +18,6 @@ import {
 } from "@/components/features/Tickets/schemas";
 import { useTicketCreatedSnackbar } from "@/components/features/Tickets/useTicketCreatedSnackbar";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { useT } from "@/contexts/I18nContext";
 import { invalidateKeys } from "@/domains/helpers";
 import { ticketKeys } from "@/domains/tickets/constants";
 import { useExportTicketsExcelMutation } from "@/domains/tickets/downloads";
@@ -75,7 +75,7 @@ export const useTicketsListing = (
 };
 
 export const useDeleteTicketDialog = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const dialog = useDeleteDialog<{ id: string; reference: string }>(
     useDeleteTicketMutation(),
     "tickets.list.delete_error",
@@ -154,7 +154,7 @@ export const useCreateTicketDialog = () => {
 };
 
 export const useEditTicketDialog = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const popUndoSnackbar = useUndoSnackbar();
   const onEditError = useApiErrorSnackbar("tickets.list.edit_error");
   const updateTicketMutation = useUpdateTicketMutation();

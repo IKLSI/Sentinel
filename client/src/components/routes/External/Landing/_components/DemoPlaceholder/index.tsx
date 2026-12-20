@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   DEMO_CANVAS_HEIGHT,
   DEMO_CANVAS_WIDTH,
@@ -12,12 +13,11 @@ import {
 } from "@/components/features/Landing/Demo/constants";
 import { DemoFullscreenButton } from "@/components/routes/External/Landing/_components/DemoFullscreenButton";
 import type { Props } from "@/components/routes/External/Landing/_components/DemoPlaceholder/types";
-import { useT } from "@/contexts/I18nContext";
 
 const ACTIVATION_KEYS = ["Enter", " "];
 
 export const DemoPlaceholder: React.FC<Props> = ({ onActivate }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const activateInline = () => onActivate?.(DEMO_MODES.inline);
 
   return (

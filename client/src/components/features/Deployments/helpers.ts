@@ -14,7 +14,6 @@ import type {
   ReleaseVerdict,
   VersionRow,
 } from "@/components/features/Deployments/types";
-import type { Translate } from "@/contexts/types";
 import type {
   ConfigurationChange,
   DependencyChange,
@@ -24,6 +23,7 @@ import type {
 } from "@/domains/deployments/types";
 import { ReleaseItemSeverity } from "@/enums";
 import { pluralKey } from "@/helpers/plural";
+import type { Translate } from "@/types/i18n";
 
 const MIGRATION_TIMESTAMP = /^\d{8,}_/;
 

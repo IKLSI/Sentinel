@@ -1,17 +1,17 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   CI_INTEGRATION,
   ECOSYSTEMS,
   LANDING_WRAP_SX,
 } from "@/components/features/Landing/constants";
 import { ECOSYSTEM_LOGO_URLS } from "@/components/features/Landing/ecosystemLogos";
-import { useT } from "@/contexts/I18nContext";
 
 const LOGO_NAMES = [...ECOSYSTEMS, CI_INTEGRATION];
 
 export const EcosystemLogos: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

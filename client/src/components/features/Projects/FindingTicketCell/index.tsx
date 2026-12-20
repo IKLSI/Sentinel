@@ -5,13 +5,13 @@ import CircularProgress from "@mui/material/CircularProgress";
 import IconButton from "@mui/material/IconButton";
 import { useNavigate } from "@tanstack/react-router";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/features/Projects/FindingTicketCell/types";
 import { useFindingActions } from "@/components/features/Projects/findingActions";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { NO_VALUE } from "@/constants/display";
 import { statusLabel } from "@/constants/tickets";
-import { useT } from "@/contexts/I18nContext";
 import { TicketStatus } from "@/enums";
 
 const createButtonSx = {
@@ -45,7 +45,7 @@ const variantOf = (status: string) => {
 
 export const FindingTicketCell = memo<Props>(
   ({ kind, findingKey, linkedTicket, actionable }) => {
-    const t = useT();
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const { createTicket, creatingFindingKey } = useFindingActions();
     const creating = creatingFindingKey === findingKey;

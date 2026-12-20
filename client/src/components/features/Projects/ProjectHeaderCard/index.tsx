@@ -7,6 +7,7 @@ import ReplayOutlined from "@mui/icons-material/ReplayOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { HeaderStats } from "@/components/features/Projects/ProjectHeaderCard/_components/HeaderStats";
 import type { Props } from "@/components/features/Projects/ProjectHeaderCard/types";
 import {
@@ -17,12 +18,12 @@ import {
 import { GradeRing } from "@/components/ui/common/GradeRing";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { LABEL_KEYS } from "@/components/ui/forms/ScanFrequencyPicker";
-import { useI18n } from "@/contexts/I18nContext";
 import { SCAN_FAILED_ERROR_CODE } from "@/domains/projects/constants";
 import { ScanFrequency } from "@/enums";
 import { GRADE_NOT_AVAILABLE, isCovered } from "@/formatters/coverage";
 import { formatShortDay, formatTime } from "@/formatters/date";
 import { PANEL_SX } from "@/helpers/cardSx";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const SCAN_DAY_SX = { color: "var(--text)", fontWeight: 600 } as const;
 
@@ -63,7 +64,8 @@ export const ProjectHeaderCard: React.FC<Props> = ({
   onRescan,
   rescanning,
 }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   const covered = isCovered(project);
   const grade = covered ? getGrade(project.healthGrade) : UNTRACKED_SECTION;
   const score = covered ? project.healthScore : null;

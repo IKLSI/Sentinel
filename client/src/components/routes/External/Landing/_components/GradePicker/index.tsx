@@ -2,12 +2,12 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   LANDING_EASING,
   LANDING_GRADES,
 } from "@/components/features/Landing/constants";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
-import { useT } from "@/contexts/I18nContext";
 
 const GRADE_OFFSETS = {
   active: { lowered: 12, raised: -6 },
@@ -20,7 +20,7 @@ const gradeOffset = (active: boolean, lowered: boolean) => {
 };
 
 export const GradePicker: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const [grade, setGrade] = useState(LANDING_GRADES[0]);
 
   return (

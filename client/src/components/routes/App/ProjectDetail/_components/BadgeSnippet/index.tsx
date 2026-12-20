@@ -4,15 +4,15 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/ProjectDetail/_components/BadgeSnippet/types";
-import { useT } from "@/contexts/I18nContext";
 import { buildBadgeMarkdown } from "@/domains/publicScan/helpers";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 
 const COPIED_FEEDBACK_MS = 1500;
 
 export const BadgeSnippet: React.FC<Props> = ({ badgePath, linkPath }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { copy, copied } = useCopyToClipboard({
     resetMs: COPIED_FEEDBACK_MS,
   });

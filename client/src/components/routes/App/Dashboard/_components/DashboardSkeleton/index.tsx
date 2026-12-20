@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { ChartCardSkeleton } from "@/components/features/Dashboard/ChartCardSkeleton";
 import {
   DASHBOARD_BOTTOM_ROW_SX,
@@ -10,7 +11,6 @@ import {
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
-import { useI18n } from "@/contexts/I18nContext";
 import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
 
 const TILES = ["critical", "high", "eol", "major"];
@@ -22,7 +22,7 @@ const ListCardSkeleton: React.FC<{ title: string }> = ({ title }) => (
 );
 
 export const DashboardSkeleton: React.FC = () => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
 
   return (
     <Box

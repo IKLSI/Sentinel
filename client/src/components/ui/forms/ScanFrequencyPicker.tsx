@@ -1,8 +1,8 @@
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { ScanFrequencyPickerProps } from "@/components/ui/forms/types";
-import { useT } from "@/contexts/I18nContext";
 import { ScanFrequency } from "@/enums";
 
 export const LABEL_KEYS: Record<ScanFrequency, string> = {
@@ -17,7 +17,7 @@ export const ScanFrequencyPicker: React.FC<ScanFrequencyPickerProps> = ({
   onChange,
   disabled = false,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

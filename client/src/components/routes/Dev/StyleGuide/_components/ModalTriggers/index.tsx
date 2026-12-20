@@ -2,15 +2,15 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { SAMPLE_TICKET_REFERENCE } from "@/components/routes/Dev/StyleGuide/_components/OverlaysSection/constants";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-import { useT } from "@/contexts/I18nContext";
 
 export const ModalTriggers: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const [editOpen, setEditOpen] = useState(false);
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [title, setTitle] = useState<string | null>(null);

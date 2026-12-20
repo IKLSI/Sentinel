@@ -5,6 +5,7 @@ import IconButton from "@mui/material/IconButton";
 import { useLocation, useNavigate } from "@tanstack/react-router";
 import type React from "react";
 import { Fragment, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Header } from "@/components/layout/Sidebar/_components/Header";
 import { ProfileButton } from "@/components/layout/Sidebar/_components/ProfileButton";
 import { SectionHeader } from "@/components/layout/Sidebar/_components/SectionHeader";
@@ -18,7 +19,6 @@ import {
 import type { NavItem } from "@/components/layout/Sidebar/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useSidebar } from "@/contexts/SidebarContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
@@ -34,7 +34,7 @@ export const Sidebar: React.FC = () => {
   const { isOpen, isMobile, isCollapsed, close, toggleCollapse } = useSidebar();
   const navigate = useNavigate();
   const { logout } = useAuth();
-  const t = useT();
+  const { t } = useTranslation();
 
   const collapsed = isCollapsed && !isMobile;
 

@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { TicketPriorityPill } from "@/components/features/Tickets/TicketPriorityPill";
 import { TicketStatusPill } from "@/components/features/Tickets/TicketStatusPill";
 import type {
@@ -9,7 +10,6 @@ import type {
 } from "@/components/routes/App/TicketDetail/_components/PropertiesCard/types";
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
-import { useT } from "@/contexts/I18nContext";
 import { useUpdateTicketMutation } from "@/domains/tickets/mutations";
 import { FindingKind } from "@/enums";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
@@ -30,7 +30,7 @@ const valueSx = {
 const emptyValueSx = { ...valueSx, color: DETAIL_PALETTE.muted };
 
 export const PropertiesCard: React.FC<Props> = ({ ticket }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const updateTicket = useUpdateTicketMutation();
   const onAssignError = useApiErrorSnackbar("tickets.detail.assign_error");

@@ -5,6 +5,7 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { CardLink } from "@/components/features/Dashboard/CardLink";
 import {
   DASHBOARD_ROW_SX,
@@ -18,7 +19,6 @@ import type { Props } from "@/components/features/Dashboard/ProjectsSection/type
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { gradeToneOf } from "@/constants/grades";
-import { useI18n } from "@/contexts/I18nContext";
 import type { ProjectHealth } from "@/domains/dashboard/types";
 
 const RISE_TONE = "var(--green)";
@@ -138,7 +138,7 @@ const ScoreBar: React.FC<{
 );
 
 const ScoreSignal: React.FC<{ project: ProjectHealth }> = ({ project }) => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const delta = project.scoreDelta;
 
   if (project.hasScanError)
@@ -165,7 +165,7 @@ export const ProjectsSection: React.FC<Props> = ({
   projects,
   gradeThresholds,
 }) => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const navigate = useNavigate();
 
   const openTarget = (project: ProjectHealth) => {

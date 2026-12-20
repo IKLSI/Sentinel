@@ -1,5 +1,6 @@
 import type React from "react";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { DEMO_PROJECT_OPTIONS } from "@/components/features/Landing/Demo/fixtures/projects";
 import {
   DEMO_TICKETS,
@@ -14,7 +15,6 @@ import { PageContainer } from "@/components/layout/PageContainer";
 import { ListPanel } from "@/components/ui/common/ListPanel";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { useT } from "@/contexts/I18nContext";
 import { SortDirection, TicketSortField } from "@/enums";
 import { pluralKey } from "@/helpers/plural";
 import { useSortState } from "@/hooks/useSortState";
@@ -24,7 +24,7 @@ const FIRST_PAGE = 1;
 const noop = () => {};
 
 export const DemoTickets: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const [search, setSearch] = useState("");
   const [criterion, setCriterion] = useState<FilterCriterion | null>(null);
   const [sort, toggleSort] = useSortState<TicketSortField>({

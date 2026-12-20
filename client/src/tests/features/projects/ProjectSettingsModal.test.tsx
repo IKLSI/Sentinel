@@ -7,11 +7,6 @@ const updateSettings = { mutate: vi.fn(), mutateAsync: vi.fn() };
 const updateWebhook = { mutate: vi.fn(), mutateAsync: vi.fn() };
 const testWebhook = { mutate: vi.fn() };
 
-vi.mock("@/contexts/I18nContext", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/contexts/I18nContext")>()),
-  useT: () => (key: string) => key,
-}));
-
 vi.mock("@/domains/projects/mutations", () => ({
   useUpdateProjectSettingsMutation: () => ({
     ...updateSettings,

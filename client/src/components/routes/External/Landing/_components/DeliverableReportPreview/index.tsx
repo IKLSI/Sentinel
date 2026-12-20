@@ -1,16 +1,18 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   SHOWCASE,
   SHOWCASE_REPORT_AXES,
 } from "@/components/features/Landing/constants";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
 import { PREVIEW_CARD_SX } from "@/components/routes/External/Landing/_components/Deliverables/constants";
-import { useI18n } from "@/contexts/I18nContext";
 import { formatShortDate } from "@/formatters/date";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export const DeliverableReportPreview: React.FC = () => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
 
   return (
     <Box sx={{ ...PREVIEW_CARD_SX, p: "14px 16px" }}>

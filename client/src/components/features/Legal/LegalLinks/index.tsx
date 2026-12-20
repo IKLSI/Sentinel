@@ -2,9 +2,9 @@ import Box from "@mui/material/Box";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { LEGAL_DOCUMENTS } from "@/components/features/Legal/constants";
 import type { Props } from "@/components/features/Legal/LegalLinks/types";
-import { useT } from "@/contexts/I18nContext";
 
 const TONES = {
   auth: {
@@ -30,7 +30,7 @@ const BASE_SX = {
 } as const;
 
 export const LegalLinks: React.FC<Props> = ({ tone, sx }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const palette = TONES[tone];
   const labelSx = {
     fontSize: palette.fontSize,

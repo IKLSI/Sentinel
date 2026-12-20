@@ -3,15 +3,16 @@ import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import TranslateOutlined from "@mui/icons-material/TranslateOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { LanguageFlag } from "@/components/routes/App/Profile/_components/LanguageFlag";
 import { PreviewOptionCard } from "@/components/routes/App/Profile/_components/PreviewOptionCard";
 import { PROFILE_CARD_SX } from "@/components/routes/App/Profile/constants";
 import { Card } from "@/components/ui/common/Card";
-import { useI18n, useT } from "@/contexts/I18nContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useUpdatePreferencesMutation } from "@/domains/users/mutations";
 import { Language, Theme } from "@/enums";
 import { useAuth } from "@/hooks/useAuth";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const LANGUAGE_OPTIONS = [
   {
@@ -68,8 +69,8 @@ const OPTIONS_ROW_SX = { display: "flex", gap: "8px" } as const;
 export const PreferencesCard: React.FC = () => {
   const { user, setUser } = useAuth();
   const { theme, toggleTheme } = useTheme();
-  const t = useT();
-  const { culture, setLanguage } = useI18n();
+  const { t } = useTranslation();
+  const { culture, setLanguage } = useLanguage();
 
   const updatePrefs = useUpdatePreferencesMutation();
 

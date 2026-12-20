@@ -4,13 +4,13 @@ import {
   SCORE_LINE_COLORS,
   SCORE_LINE_KINDS,
 } from "@/components/features/Landing/constants";
-import type { Translate } from "@/contexts/types";
 import type {
   RuntimeLifecycleItem,
   ScoringExampleLine,
 } from "@/domains/publicScan/types";
 import { formatLongDate, formatShortDate } from "@/formatters/date";
 import { pluralKey } from "@/helpers/plural";
+import type { Translate } from "@/types/i18n";
 
 const MINUS_SIGN = "−";
 const MULTIPLIER_SIGN = "×";

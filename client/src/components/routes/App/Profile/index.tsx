@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { version } from "@/../package.json";
 import { LegalLinks } from "@/components/features/Legal/LegalLinks";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -12,7 +13,6 @@ import { SessionsCard } from "@/components/routes/App/Profile/_components/Sessio
 import { PROFILE_CARD_SX } from "@/components/routes/App/Profile/constants";
 import { Card } from "@/components/ui/common/Card";
 import { ExportButton } from "@/components/ui/common/ExportButton";
-import { useT } from "@/contexts/I18nContext";
 import { useExportMyDataMutation } from "@/domains/users/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
@@ -49,7 +49,7 @@ const VERSION_BADGE_SX = {
 } as const;
 
 export const ProfilePage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
   const onExportError = useApiErrorSnackbar("profile.gdpr.export_error");
   const exportGdpr = useExportMyDataMutation();

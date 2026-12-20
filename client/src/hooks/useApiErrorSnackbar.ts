@@ -1,10 +1,10 @@
 import { useCallback } from "react";
-import { useI18n } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useApiError } from "@/hooks/useApiError";
 
 export function useApiErrorSnackbar(fallbackKey: string) {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const apiError = useApiError();
   const { popSnackbar } = useSnackbar();
 

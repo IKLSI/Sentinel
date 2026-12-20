@@ -2,17 +2,18 @@ import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
 import EditOutlined from "@mui/icons-material/EditOutlined";
 import Box from "@mui/material/Box";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/CommentItem/types";
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
 import { parseCommentContent } from "@/components/routes/App/TicketDetail/helpers";
 import { AttachmentChip } from "@/components/ui/common/AttachmentChip";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import type { CommentAttachment } from "@/components/ui/common/types";
-import { useI18n, useT } from "@/contexts/I18nContext";
 import { useDownloadAttachmentMutation } from "@/domains/tickets/downloads";
 import { formatShortDateTime } from "@/formatters/date";
 import { initialsFromName } from "@/formatters/initials";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
+import { useLanguage } from "@/hooks/useLanguage";
 
 export const CommentItem: React.FC<Props> = React.memo(function CommentItem({
   comment: c,
@@ -22,8 +23,8 @@ export const CommentItem: React.FC<Props> = React.memo(function CommentItem({
   onEdit,
   onDelete,
 }) {
-  const { culture } = useI18n();
-  const t = useT();
+  const { culture } = useLanguage();
+  const { t } = useTranslation();
   const onDownloadError = useApiErrorSnackbar(
     "tickets.detail.attachments_download_error",
   );

@@ -4,6 +4,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useId, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { AuthFormHeader } from "@/components/features/Auth/AuthFormHeader";
 import { AuthLayout } from "@/components/features/Auth/AuthLayout";
 import { AuthShowcase } from "@/components/features/Auth/AuthShowcase";
@@ -17,7 +18,6 @@ import {
 import { AUTH_FORM_SX } from "@/components/features/Auth/styles";
 import { useTokenPageLifecycle } from "@/components/features/Auth/useTokenPageLifecycle";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useResetPasswordMutation } from "@/domains/auth/mutations";
 import { tint } from "@/helpers/tint";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
@@ -33,7 +33,7 @@ const routeApi = getRouteApi("/reset-password");
 export const ResetPasswordPage: React.FC = () => {
   const { token = "" } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const t = useT();
+  const { t } = useTranslation();
   const onError = useApiErrorSnackbar(
     "auth.reset_password.error_invalid_token",
   );

@@ -6,6 +6,7 @@ import Box from "@mui/material/Box";
 import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useMemo, useTransition } from "react";
+import { useTranslation } from "react-i18next";
 import { DeploymentsTab } from "@/components/features/Deployments/DeploymentsTab";
 import { toVulnerabilityRows } from "@/components/features/Projects/filters";
 import { FindingActionsProvider } from "@/components/features/Projects/findingActions";
@@ -23,7 +24,6 @@ import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState
 import { TabBar } from "@/components/ui/common/TabBar";
 import type { TabBarItem } from "@/components/ui/common/types";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useProjectOverviewQuery } from "@/domains/projects/queries";
 
 const routeApi = getRouteApi("/_authenticated/projects/$id");
@@ -32,7 +32,7 @@ export const ProjectDetailPage: React.FC = () => {
   const { id } = routeApi.useParams();
   const search = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const t = useT();
+  const { t } = useTranslation();
 
   const [, startTransition] = useTransition();
 

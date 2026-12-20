@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useImportProjectsMutation } from "@/domains/projects/mutations";
 import type { AvailableRepo } from "@/domains/projects/types";
@@ -37,7 +37,7 @@ export const useRepoSelection = (visibleUrls: string[]) => {
 };
 
 export const useImportRepos = (onImported: () => void) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const onImportError = useApiErrorSnackbar("projects.toast.import_error");
   const importProjectsMutation = useImportProjectsMutation();

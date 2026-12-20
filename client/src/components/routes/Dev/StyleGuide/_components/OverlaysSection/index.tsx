@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { LabelledRow } from "@/components/routes/Dev/StyleGuide/_components/LabelledRow";
 import { ModalTriggers } from "@/components/routes/Dev/StyleGuide/_components/ModalTriggers";
 import {
@@ -11,12 +12,11 @@ import { SnackbarTriggers } from "@/components/routes/Dev/StyleGuide/_components
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
-import { useT } from "@/contexts/I18nContext";
 
 const TRUNCATION_WIDTH = 200;
 
 export const OverlaysSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <>

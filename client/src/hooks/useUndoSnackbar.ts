@@ -1,5 +1,5 @@
 import { useCallback } from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { SnackbarActionKind, SnackbarSeverity } from "@/enums";
 
@@ -9,7 +9,7 @@ interface UndoSnackbarOptions {
 }
 
 export function useUndoSnackbar() {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
 
   return useCallback(

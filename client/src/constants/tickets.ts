@@ -5,8 +5,8 @@ import BuildOutlined from "@mui/icons-material/BuildOutlined";
 import HelpOutlineOutlined from "@mui/icons-material/HelpOutlineOutlined";
 import SecurityOutlined from "@mui/icons-material/SecurityOutlined";
 import SpeedOutlined from "@mui/icons-material/SpeedOutlined";
-import type { Translate } from "@/contexts/types";
 import { TicketPriority, TicketStatus, TicketType } from "@/enums";
+import type { Translate } from "@/types/i18n";
 
 export const TICKET_STATUSES: TicketStatus[] = [
   TicketStatus.New,

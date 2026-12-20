@@ -14,7 +14,6 @@ import {
   markSessionExpired,
   startSession,
 } from "@/configs/session";
-import { useI18n } from "@/contexts/I18nContext";
 import type { AuthContextValue } from "@/contexts/types";
 import {
   useLoginMutation,
@@ -23,6 +22,7 @@ import {
 } from "@/domains/auth/mutations";
 import type { AuthUser } from "@/domains/auth/types";
 import { Language } from "@/enums";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const HTTP_UNAUTHORIZED = 401;
 
@@ -45,7 +45,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
-  const { setLanguage } = useI18n();
+  const { setLanguage } = useLanguage();
   const queryClient = useQueryClient();
   const meMutation = useMeMutation();
   const loginMutation = useLoginMutation();

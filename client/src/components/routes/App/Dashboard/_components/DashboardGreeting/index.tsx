@@ -1,9 +1,10 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/Dashboard/_components/DashboardGreeting/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useI18n } from "@/contexts/I18nContext";
 import { formatShortDay, formatTime } from "@/formatters/date";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const ROOT_SX = {
   display: "flex",
@@ -79,7 +80,8 @@ export const DashboardGreeting: React.FC<Props> = ({
   firstName,
   lastScanAt,
 }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
 
   return (
     <Box sx={ROOT_SX}>

@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import { useTranslation } from "react-i18next";
 
 import { GRID_ROW_HEIGHT } from "@/components/features/Projects/constants";
 import type { Props } from "@/components/features/Projects/FindingGrid/types";
@@ -7,7 +8,6 @@ import { Pagination } from "@/components/ui/common/table/Pagination";
 import { VirtualTable } from "@/components/ui/common/table/VirtualTable";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
-import { useT } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
 
 export function FindingGrid<T>({
@@ -19,7 +19,7 @@ export function FindingGrid<T>({
   countKey,
   action,
 }: Props<T>) {
-  const t = useT();
+  const { t } = useTranslation();
   const {
     search,
     setSearch,

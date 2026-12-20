@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { EditTicketModal } from "@/components/features/Tickets/EditTicketModal";
 import {
   criterionFromSearch,
@@ -28,7 +29,6 @@ import {
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { useT } from "@/contexts/I18nContext";
 import { useProjectOptionsQuery } from "@/domains/projects/queries";
 import { useUserOptionsQuery } from "@/domains/users/queries";
 import { pluralKey } from "@/helpers/plural";
@@ -38,7 +38,7 @@ import { useQueryErrorSnackbar } from "@/hooks/useQueryErrorSnackbar";
 const routeApi = getRouteApi("/_authenticated/tickets/");
 
 export const TicketsPage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const navigate = routeApi.useNavigate();
   const searchParams = routeApi.useSearch();
   const { openCreate } = searchParams;

@@ -5,10 +5,10 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { LEGAL_SCROLL_OFFSET } from "@/components/features/Legal/constants";
 import type { Props } from "@/components/features/Legal/LegalDocument/_components/LegalSectionCard/types";
 import { numbered } from "@/components/features/Legal/LegalDocument/helpers";
-import { useT } from "@/contexts/I18nContext";
 
 export const LegalSectionCard: React.FC<Props> = ({
   prefix,
@@ -16,7 +16,7 @@ export const LegalSectionCard: React.FC<Props> = ({
   index,
   onCopyAnchor,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const sectionKey = `${prefix}.${section.id}`;
 
   return (

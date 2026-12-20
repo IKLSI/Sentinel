@@ -1,8 +1,8 @@
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { ModalActionsProps } from "@/components/ui/common/modal/types";
-import { useT } from "@/contexts/I18nContext";
 
 export const ModalActions: React.FC<ModalActionsProps> = ({
   onCancel,
@@ -16,7 +16,7 @@ export const ModalActions: React.FC<ModalActionsProps> = ({
   onConfirm,
   color,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const pendingContent = pendingLabel ?? (
     <CircularProgress size={14} sx={{ color: "var(--s1)" }} />
   );

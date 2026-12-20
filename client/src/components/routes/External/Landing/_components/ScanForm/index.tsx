@@ -4,9 +4,9 @@ import InputBase from "@mui/material/InputBase";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { ScanFormProps } from "@/components/routes/External/Landing/_components/ScanForm/types";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 
 const TONES = {
   light: {
@@ -43,7 +43,7 @@ const TONES = {
 } as const;
 
 export const ScanForm: React.FC<ScanFormProps> = ({ tone }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [repository, setRepository] = useState("");
   const palette = TONES[tone];

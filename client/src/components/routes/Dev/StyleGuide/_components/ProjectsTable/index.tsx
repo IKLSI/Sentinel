@@ -9,6 +9,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   ACTIONS_COLUMN_WIDTH,
   PROJECT_COLUMNS,
@@ -28,7 +29,6 @@ import { RowActions } from "@/components/ui/common/table/RowActions";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
 import { gradeToneOf } from "@/constants/grades";
-import { useT } from "@/contexts/I18nContext";
 import { PANEL_SX } from "@/helpers/cardSx";
 
 const ignore = () => undefined;
@@ -42,7 +42,7 @@ const metricSx = (emphasized: boolean, color: string | undefined) => ({
 });
 
 export const ProjectsTable: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const [sort, setSort] = useState<ProjectSort>({
     key: "score",
     direction: "desc",

@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import type React from "react";
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { AuthFormHeader } from "@/components/features/Auth/AuthFormHeader";
 import { AuthLayout } from "@/components/features/Auth/AuthLayout";
 import { AuthShowcase } from "@/components/features/Auth/AuthShowcase";
@@ -13,7 +14,6 @@ import { RegisterModal } from "@/components/routes/External/Login/_components/Re
 import { useLoginForm } from "@/components/routes/External/Login/hooks";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
-import { useT } from "@/contexts/I18nContext";
 import { tint } from "@/helpers/tint";
 
 const ICON_PROPS = {
@@ -62,7 +62,7 @@ const LEGAL_LINKS_SX = {
 } as const;
 
 export const LoginPage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const {
     register,
     errors,

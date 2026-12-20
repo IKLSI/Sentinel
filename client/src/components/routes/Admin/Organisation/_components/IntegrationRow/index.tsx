@@ -3,9 +3,9 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Admin/Organisation/_components/IntegrationRow/types";
 import { FormField } from "@/components/ui/forms/FormField";
-import { useT } from "@/contexts/I18nContext";
 
 export const IntegrationRow: React.FC<Props> = ({
   iconBackground,
@@ -27,7 +27,7 @@ export const IntegrationRow: React.FC<Props> = ({
   disconnecting,
   children,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const tokenId = React.useId();
   const connectedText = tokenHint
     ? t("settings.integrations.token_hint", { hint: tokenHint })

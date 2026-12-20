@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { AuthModalSuccess } from "@/components/features/Auth/AuthSuccessPanel";
 import {
   type RegisterFormValues,
@@ -14,7 +15,6 @@ import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useRegisterMutation,
@@ -43,7 +43,7 @@ const LEGAL_LINK_PROPS = {
 
 export const RegisterModal: React.FC<RegisterModalProps> = ({ onClose }) => {
   const { popSnackbar } = useSnackbar();
-  const t = useT();
+  const { t } = useTranslation();
   const onError = useApiErrorSnackbar("auth.register.error_generic");
   const {
     register,

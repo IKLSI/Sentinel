@@ -1,8 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/features/Tickets/TicketAssignmentFields/types";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
-import { useT } from "@/contexts/I18nContext";
 
 export const TicketAssignmentFields: React.FC<Props> = ({
   fieldId,
@@ -12,7 +12,7 @@ export const TicketAssignmentFields: React.FC<Props> = ({
   users,
   noProjectLabel,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "14px" }}>

@@ -7,10 +7,10 @@ import {
   STATUS_LABEL_KEYS,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
-import type { Translate } from "@/contexts/types";
 import type { TicketHistory } from "@/domains/tickets/types";
 import { type Language, TicketHistoryKind } from "@/enums";
 import { formatRelativeToNow, formatShortDay } from "@/formatters/date";
+import type { Translate } from "@/types/i18n";
 
 export const commentContentSchema = z.string().trim().min(1);
 

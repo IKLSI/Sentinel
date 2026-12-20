@@ -3,12 +3,12 @@ import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import { useOptimistic, useTransition } from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useTheme } from "@/contexts/ThemeContext";
 import { Theme } from "@/enums";
 
 export const ThemeSwitch: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { theme, toggleTheme } = useTheme();
   const [, startTransition] = useTransition();
   const [shownTheme, setShownTheme] = useOptimistic(theme);

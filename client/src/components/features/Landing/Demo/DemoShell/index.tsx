@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { Outlet } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   DEMO_SIDEBAR_GAP,
   DEMO_SIDEBAR_TOP,
@@ -16,7 +17,6 @@ import {
   NAV_SECTIONS,
 } from "@/components/layout/Sidebar/constants";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 import { initialsFromName } from "@/formatters/initials";
 
 const ADMIN_GROUP = "admin";
@@ -30,7 +30,7 @@ const sectionsOf = (groupKey: string) =>
 const noop = () => {};
 
 export const DemoShell: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

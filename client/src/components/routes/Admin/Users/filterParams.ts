@@ -6,9 +6,9 @@ import type {
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
 import { ROLE_LABEL_KEYS, USER_ROLES } from "@/constants/roles";
-import type { Translate } from "@/contexts/types";
 import type { UserCriteriaFilters } from "@/domains/users/types";
 import { UserAccessStatus } from "@/enums";
+import type { Translate } from "@/types/i18n";
 
 const USER_FILTER_FIELDS = {
   role: "role",

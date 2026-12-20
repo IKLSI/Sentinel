@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useId } from "react";
+import { useTranslation } from "react-i18next";
 
 import { TicketAssignmentFields } from "@/components/features/Tickets/TicketAssignmentFields";
 import type { Props } from "@/components/features/Tickets/TicketFormFields/types";
@@ -14,7 +15,6 @@ import {
   TICKET_TYPES,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
-import { useT } from "@/contexts/I18nContext";
 
 export const TicketFormFields: React.FC<Props> = ({
   register,
@@ -26,7 +26,7 @@ export const TicketFormFields: React.FC<Props> = ({
   titlePlaceholder,
   descriptionPlaceholder,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const fieldId = useId();
 
   return (

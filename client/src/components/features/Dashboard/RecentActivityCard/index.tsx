@@ -6,6 +6,7 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   DASHBOARD_CODE_CHIP_SX,
   DASHBOARD_ITEM_META_SX,
@@ -25,10 +26,10 @@ import type { Props } from "@/components/features/Dashboard/RecentActivityCard/t
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useI18n } from "@/contexts/I18nContext";
 import type { ActivityItem } from "@/domains/dashboard/types";
 import { formatDateTime } from "@/formatters/date";
 import { tint } from "@/helpers/tint";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const TONE_COLORS: Record<string, string> = {
   red: "var(--red)",
@@ -132,7 +133,8 @@ const ActivityMeta: React.FC<{ item: ActivityItem; tone: string }> = ({
 };
 
 export const RecentActivityCard: React.FC<Props> = ({ activity }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   const navigate = useNavigate();
 
   return (

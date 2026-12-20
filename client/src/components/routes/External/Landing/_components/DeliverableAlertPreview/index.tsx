@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   SHOWCASE,
   SHOWCASE_VULNERABILITIES,
@@ -8,10 +9,9 @@ import {
   PREVIEW_CARD_SX,
   PREVIEW_TITLE_SX,
 } from "@/components/routes/External/Landing/_components/Deliverables/constants";
-import { useI18n } from "@/contexts/I18nContext";
 
 export const DeliverableAlertPreview: React.FC = () => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
 
   return (
     <Box sx={{ ...PREVIEW_CARD_SX, p: "12px 14px" }}>

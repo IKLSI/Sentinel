@@ -1,12 +1,12 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { SHOWCASE } from "@/components/features/Landing/constants";
 import { PREVIEW_CARD_SX } from "@/components/routes/External/Landing/_components/Deliverables/constants";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useI18n } from "@/contexts/I18nContext";
 
 export const DeliverableSbomPreview: React.FC = () => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
 
   return (
     <Box

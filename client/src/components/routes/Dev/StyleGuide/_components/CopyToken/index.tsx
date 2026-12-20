@@ -1,11 +1,11 @@
 import ContentCopyOutlined from "@mui/icons-material/ContentCopyOutlined";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { useCopyToken } from "@/components/routes/Dev/StyleGuide/hooks";
-import { useT } from "@/contexts/I18nContext";
 
 export const CopyToken: React.FC<{ token: string }> = ({ token }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const copy = useCopyToken();
 
   return (

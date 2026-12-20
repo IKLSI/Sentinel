@@ -3,19 +3,19 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/layout/Sidebar/_components/ProfileButton/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { ROLE_LABEL_KEYS } from "@/constants/roles";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import type { UserRole } from "@/enums";
 import { useAuth } from "@/hooks/useAuth";
 
 export const ProfileButton: React.FC<Props> = ({ collapsed }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const t = useT();
+  const { t } = useTranslation();
   const roleKey = user?.role
     ? ROLE_LABEL_KEYS[user.role as UserRole]
     : undefined;

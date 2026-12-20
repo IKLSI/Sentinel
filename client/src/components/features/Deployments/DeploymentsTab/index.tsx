@@ -4,13 +4,13 @@ import RocketLaunchOutlined from "@mui/icons-material/RocketLaunchOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { DeploymentSkeleton } from "@/components/features/Deployments/DeploymentSkeleton";
 import type { Props } from "@/components/features/Deployments/DeploymentsTab/types";
 import { useDeploymentSelection } from "@/components/features/Deployments/hooks";
 import { ReleaseHeader } from "@/components/features/Deployments/ReleaseHeader";
 import { ReleaseReview } from "@/components/features/Deployments/ReleaseReview";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import { useT } from "@/contexts/I18nContext";
 import { useApiError } from "@/hooks/useApiError";
 
 const CENTERED_SX = {
@@ -21,7 +21,7 @@ const CENTERED_SX = {
 } as const;
 
 export const DeploymentsTab: React.FC<Props> = ({ projectId }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const apiError = useApiError();
   const { base, head, refsQuery, comparisonQuery, compare } =
     useDeploymentSelection(projectId);

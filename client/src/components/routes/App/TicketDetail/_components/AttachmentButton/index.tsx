@@ -3,11 +3,11 @@ import CircularProgress from "@mui/material/CircularProgress";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/AttachmentButton/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { API_BASE_URL } from "@/configs/env";
-import { useT } from "@/contexts/I18nContext";
 import { useUploadAttachmentMutation } from "@/domains/tickets/mutations";
 import { buildUrl } from "@/helpers/url";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
@@ -17,7 +17,7 @@ const IMAGE_MIME_PREFIX = "image/";
 const ACCEPTED_FILE_TYPES = "image/*,.pdf,.txt,.zip,.doc,.docx,.xls,.xlsx";
 
 export const AttachmentButton: React.FC<Props> = ({ ticketId, onUploaded }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const onUploadError = useApiErrorSnackbar(
     "tickets.detail.attachments_upload_error",
   );

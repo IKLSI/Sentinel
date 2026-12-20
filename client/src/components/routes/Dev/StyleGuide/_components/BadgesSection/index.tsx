@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { STATUS_GROUPS } from "@/components/routes/Dev/StyleGuide/_components/BadgesSection/constants";
 import { GradeScale } from "@/components/routes/Dev/StyleGuide/_components/GradeScale";
 import { LabelledRow } from "@/components/routes/Dev/StyleGuide/_components/LabelledRow";
@@ -7,11 +8,10 @@ import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specime
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { PRIORITY_TONES } from "@/constants/severities";
 import { PRIORITY_LABEL_KEYS } from "@/constants/tickets";
-import { useT } from "@/contexts/I18nContext";
 import { TicketPriority } from "@/enums";
 
 export const BadgesSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <>

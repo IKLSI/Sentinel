@@ -2,6 +2,7 @@ import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
 import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { DEPENDENCY_TYPE_PROD } from "@/components/features/Projects/filters";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/FindingDetails/types";
 import { TonePill } from "@/components/ui/common/TonePill";
@@ -9,7 +10,6 @@ import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
 import { ecosystemLabel } from "@/constants/ecosystems";
 import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
-import { useT } from "@/contexts/I18nContext";
 import { formatPercent } from "@/formatters/number";
 
 const GRID_SX = {
@@ -51,7 +51,7 @@ const VERSION_SX = {
 } as const;
 
 export const FindingDetails: React.FC<Props> = ({ finding }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const targetVersion = finding.fixedVersion ?? finding.latestVersion;
   const severity = finding.severity;
 

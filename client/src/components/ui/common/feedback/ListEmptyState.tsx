@@ -1,8 +1,8 @@
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import type { ListEmptyStateProps } from "@/components/ui/common/feedback/types";
-import { useT } from "@/contexts/I18nContext";
 
 export const ListEmptyState: React.FC<ListEmptyStateProps> = ({
   filtered,
@@ -11,7 +11,7 @@ export const ListEmptyState: React.FC<ListEmptyStateProps> = ({
   emptySubtitle,
   filteredSubtitle,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return filtered ? (
     <EmptyState

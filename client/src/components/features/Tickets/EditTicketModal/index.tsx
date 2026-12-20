@@ -1,9 +1,9 @@
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/features/Tickets/EditTicketModal/types";
 import { TicketFormFields } from "@/components/features/Tickets/TicketFormFields";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
-import { useT } from "@/contexts/I18nContext";
 
 export const EditTicketModal: React.FC<Props> = ({
   open,
@@ -15,7 +15,7 @@ export const EditTicketModal: React.FC<Props> = ({
   saving,
   onSubmit,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <AppModal

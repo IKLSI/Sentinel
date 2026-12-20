@@ -1,8 +1,9 @@
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
-import { useI18n } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { Language } from "@/enums";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const OPTIONS = [
   {
@@ -21,7 +22,8 @@ const other = (code: Language) =>
   OPTIONS.find((option) => option.code !== code)?.code ?? code;
 
 export const LanguageToggle: React.FC = () => {
-  const { t, culture, setLanguage } = useI18n();
+  const { t } = useTranslation();
+  const { culture, setLanguage } = useLanguage();
   const activeIndex = Math.max(
     OPTIONS.findIndex(({ code }) => code === culture),
     0,

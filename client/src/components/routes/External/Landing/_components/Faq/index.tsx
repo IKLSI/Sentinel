@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   FAQ_ITEM_IDS,
   LANDING_SECTION_IDS,
@@ -7,12 +8,11 @@ import {
 import { FaqItem } from "@/components/routes/External/Landing/_components/FaqItem";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
-import { useT } from "@/contexts/I18nContext";
 
 const TITLE_ID = "landing-faq-title";
 
 export const Faq: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <LandingSection id={LANDING_SECTION_IDS.faq} labelledBy={TITLE_ID}>

@@ -2,13 +2,13 @@ import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { LANDING_SECTION_IDS } from "@/components/features/Landing/constants";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
 import { ScoreExampleTabs } from "@/components/routes/External/Landing/_components/ScoreExampleTabs";
 import { ScoreLines } from "@/components/routes/External/Landing/_components/ScoreLines";
 import { ScoreSummary } from "@/components/routes/External/Landing/_components/ScoreSummary";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
-import { useT } from "@/contexts/I18nContext";
 import { useScoringModelQuery } from "@/domains/publicScan/queries";
 
 const TITLE_ID = "landing-score-title";
@@ -26,7 +26,7 @@ const cardSx = {
 } as const;
 
 export const ScoreReport: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { data, isPending, isError } = useScoringModelQuery();
   const [selected, setSelected] = useState(0);
   const panelId = useId();

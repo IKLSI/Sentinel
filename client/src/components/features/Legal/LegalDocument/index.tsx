@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   LEGAL_CONTENT_SX,
   LEGAL_DOCUMENTS,
@@ -13,7 +14,6 @@ import { LegalHeader } from "@/components/features/Legal/LegalDocument/_componen
 import { LegalSectionCard } from "@/components/features/Legal/LegalDocument/_components/LegalSectionCard";
 import { LegalSummary } from "@/components/features/Legal/LegalDocument/_components/LegalSummary";
 import type { Props } from "@/components/features/Legal/LegalDocument/types";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
@@ -23,7 +23,7 @@ export const LegalDocument: React.FC<Props> = ({
   prefix,
   sections,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const { copy } = useCopyToClipboard();
   const sectionIds = useMemo(

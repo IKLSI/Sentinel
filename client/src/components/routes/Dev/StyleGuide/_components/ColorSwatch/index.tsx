@@ -1,14 +1,14 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Dev/StyleGuide/_components/ColorSwatch/types";
 import { usageKeyOf } from "@/components/routes/Dev/StyleGuide/_components/ColorsSection/constants";
 import { CopyToken } from "@/components/routes/Dev/StyleGuide/_components/CopyToken";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 
 export const ColorSwatch: React.FC<Props> = ({ token, value }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

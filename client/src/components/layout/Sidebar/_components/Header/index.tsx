@@ -3,18 +3,18 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import SvgIcon from "@mui/material/SvgIcon";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { SentinelLogo } from "@/components/layout/SentinelLogo";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import type { Props } from "@/components/layout/Sidebar/_components/Header/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { useT } from "@/contexts/I18nContext";
 
 export const Header: React.FC<Props> = ({
   collapsed,
   isMobile,
   onToggleCollapse,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   if (collapsed && !isMobile) {
     return (

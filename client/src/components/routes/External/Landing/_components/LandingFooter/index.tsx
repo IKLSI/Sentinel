@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   DATA_SOURCES,
   LANDING_SECTION_IDS,
@@ -9,7 +10,6 @@ import {
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { FooterColumn } from "@/components/routes/External/Landing/_components/FooterColumn";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 
 const linkSx = {
   width: "fit-content",
@@ -25,7 +25,7 @@ const PRODUCT_ANCHORS = [
 ] as const;
 
 export const LandingFooter: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

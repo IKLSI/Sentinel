@@ -8,7 +8,6 @@ import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import type { FilterBuilderLabels } from "@/components/ui/forms/FilterBuilder/types";
 import { ecosystemLabel } from "@/constants/ecosystems";
-import type { Translate } from "@/contexts/types";
 import type {
   Dependency,
   Runtime,
@@ -21,6 +20,7 @@ import {
   VulnerabilitySeverity,
 } from "@/enums";
 import type { GridFilterField } from "@/hooks/useGridControls";
+import type { Translate } from "@/types/i18n";
 
 export type VulnerabilityRow = Vulnerability & {
   dependencyName: string;

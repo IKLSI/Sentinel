@@ -2,6 +2,7 @@ import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   CHECK_SEVERITY_TONES,
   VERDICT_STYLES,
@@ -18,7 +19,6 @@ import type {
 } from "@/components/features/Deployments/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
-import { useT } from "@/contexts/I18nContext";
 import { ReleaseItemSeverity } from "@/enums";
 
 const CheckBlock: React.FC<{ block: ReleaseCheckBlock }> = ({ block }) => (
@@ -56,7 +56,7 @@ const CheckBlock: React.FC<{ block: ReleaseCheckBlock }> = ({ block }) => (
 );
 
 const CheckStep: React.FC<{ step: ReleaseCheckStep }> = ({ step }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const tone = CHECK_SEVERITY_TONES[step.severity];
   const { Icon } =
     VERDICT_STYLES[
@@ -97,7 +97,7 @@ const CheckStep: React.FC<{ step: ReleaseCheckStep }> = ({ step }) => {
 };
 
 const DataGapsNote: React.FC<{ gaps: string[] }> = ({ gaps }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <InfoTooltip
@@ -129,7 +129,7 @@ const DataGapsNote: React.FC<{ gaps: string[] }> = ({ gaps }) => {
 };
 
 export const ReleaseChecksPanel: React.FC<Props> = ({ comparison }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const steps = releaseCheckSteps(comparison, t);
   const gaps = releaseDataGaps(comparison);
 

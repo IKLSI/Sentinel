@@ -5,10 +5,10 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { PROFILE_CARD_SX } from "@/components/routes/App/Profile/constants";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { Card } from "@/components/ui/common/Card";
-import { useI18n } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useRevokeOtherSessionsMutation,
@@ -17,6 +17,7 @@ import {
 import { useMySessionsQuery } from "@/domains/users/queries";
 import { formatShortDateTime } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const ROW_SX = {
   px: "16px",
@@ -68,7 +69,8 @@ const SESSIONS_LIST_SX = {
 } as const;
 
 export const SessionsCard: React.FC = () => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   const { popSnackbar } = useSnackbar();
   const sessionsQuery = useMySessionsQuery();
   const revokeSession = useRevokeSessionMutation();

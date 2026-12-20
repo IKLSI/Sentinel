@@ -1,10 +1,5 @@
 import type { AuthUser } from "@/domains/auth/types";
-import type {
-  Language,
-  SnackbarActionKind,
-  SnackbarSeverity,
-  Theme,
-} from "@/enums";
+import type { SnackbarActionKind, SnackbarSeverity, Theme } from "@/enums";
 
 export interface SnackbarAction {
   label: string;
@@ -39,22 +34,6 @@ export interface AuthContextValue {
   setUser: (user: AuthUser) => void;
   refreshUser: () => void;
 }
-
-export type Translations = Record<string, string>;
-
-export type Translate = (
-  key: string,
-  vars?: Record<string, string | number>,
-) => string;
-
-export interface I18nContextValue {
-  t: Translate;
-  ready: boolean;
-  culture: Language;
-  setLanguage: (lang: Language) => void;
-}
-
-export type CachedTranslations = { raw: string; translations: Translations };
 
 export interface SidebarContextValue {
   isOpen: boolean;

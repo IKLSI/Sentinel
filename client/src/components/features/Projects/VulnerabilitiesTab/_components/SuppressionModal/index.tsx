@@ -4,6 +4,7 @@ import TextField from "@mui/material/TextField";
 import type React from "react";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useFindingActions } from "@/components/features/Projects/findingActions";
 import {
   type SuppressionFormValues,
@@ -11,7 +12,6 @@ import {
 } from "@/components/features/Projects/schemas";
 import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
-import { useT } from "@/contexts/I18nContext";
 import { useSuppressVulnerabilityMutation } from "@/domains/projects/mutations";
 import { SuppressionReason } from "@/enums";
 import { isoDateInDays } from "@/formatters/date";
@@ -28,7 +28,7 @@ export const SuppressionModal: React.FC<Props> = ({
   vulnerabilityLabel,
   onClose,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { projectId } = useFindingActions();
   const [dateFocused, setDateFocused] = useState(false);
   const suppressMutation = useSuppressVulnerabilityMutation();

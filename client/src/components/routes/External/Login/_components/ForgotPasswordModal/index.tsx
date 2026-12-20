@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { AuthModalSuccess } from "@/components/features/Auth/AuthSuccessPanel";
 import {
   type ForgotPasswordFormValues,
@@ -10,14 +11,13 @@ import {
 import type { ForgotPasswordModalProps } from "@/components/routes/External/Login/_components/ForgotPasswordModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-import { useT } from "@/contexts/I18nContext";
 import { useForgotPasswordMutation } from "@/domains/auth/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
   onClose,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const onError = useApiErrorSnackbar("auth.forgot_password.error_generic");
   const {
     register,

@@ -3,16 +3,16 @@ import TerminalOutlined from "@mui/icons-material/TerminalOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ApiKeysTab } from "@/components/routes/Admin/Settings/_components/ApiKeysTab";
 import { JobsTab } from "@/components/routes/Admin/Settings/_components/JobsTab";
 import { TabBar } from "@/components/ui/common/TabBar";
 import type { TabBarItem } from "@/components/ui/common/types";
-import { useT } from "@/contexts/I18nContext";
 import { SettingsTab } from "@/enums";
 
 export const SettingsPage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   const tabs: (TabBarItem & { id: SettingsTab })[] = [
     {

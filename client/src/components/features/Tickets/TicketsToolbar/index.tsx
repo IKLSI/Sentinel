@@ -1,5 +1,6 @@
 import type React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   buildTicketFilterFields,
   buildTicketFilterLabels,
@@ -8,7 +9,6 @@ import type { Props } from "@/components/features/Tickets/TicketsToolbar/types";
 import { ListToolbar } from "@/components/ui/common/ListToolbar";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
-import { useT } from "@/contexts/I18nContext";
 
 export const TicketsToolbar: React.FC<Props> = ({
   search,
@@ -19,7 +19,7 @@ export const TicketsToolbar: React.FC<Props> = ({
   projects,
   actions,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const filterFields = useMemo(
     () => buildTicketFilterFields(t, users, projects),
     [t, users, projects],

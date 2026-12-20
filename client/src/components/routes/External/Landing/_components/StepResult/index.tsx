@@ -1,14 +1,14 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   SHOWCASE,
   STEP_CHIP_SX,
 } from "@/components/features/Landing/constants";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
-import { useT } from "@/contexts/I18nContext";
 
 export const StepResult: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const chips = [
     {
       color: "var(--indigo)",

@@ -2,9 +2,9 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
 import { useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
 import type { Props } from "@/components/routes/External/Landing/_components/ScoreExampleTabs/types";
-import { useT } from "@/contexts/I18nContext";
 
 const KEY_OFFSETS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
@@ -15,7 +15,7 @@ export const ScoreExampleTabs: React.FC<Props> = ({
   onSelect,
   panelId,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const onTabKeyDown = (event: React.KeyboardEvent) => {

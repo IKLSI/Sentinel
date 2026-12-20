@@ -2,13 +2,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { type UseFormRegisterReturn, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   type LoginFormValues,
   loginSchema,
 } from "@/components/features/Auth/schemas";
 import { clearExpiredSession, expiredSessionReturnTo } from "@/configs/session";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useResendVerificationMutation } from "@/domains/auth/mutations";
 import { useApiError } from "@/hooks/useApiError";
@@ -22,7 +22,7 @@ export function useLoginForm() {
   const resendVerificationMutation = useResendVerificationMutation();
   const { popSnackbar } = useSnackbar();
   const navigate = useNavigate();
-  const t = useT();
+  const { t } = useTranslation();
   const apiError = useApiError();
   const onResendError = useApiErrorSnackbar("auth.login.invalid_credentials");
   const {

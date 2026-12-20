@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { EditTicketModal } from "@/components/features/Tickets/EditTicketModal";
 import { useEditTicketDialog } from "@/components/features/Tickets/hooks";
 import { PageContainer } from "@/components/layout/PageContainer";
@@ -21,7 +22,6 @@ import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useProjectOptionsQuery } from "@/domains/projects/queries";
 import { useTicketQuery } from "@/domains/tickets/queries";
 import { useUserOptionsQuery } from "@/domains/users/queries";
@@ -30,7 +30,7 @@ import { useAuth } from "@/hooks/useAuth";
 const routeApi = getRouteApi("/_authenticated/tickets/$id");
 
 export const TicketDetailPage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { id } = routeApi.useParams();
   const { user } = useAuth();
 

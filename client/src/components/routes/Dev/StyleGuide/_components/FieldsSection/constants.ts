@@ -8,8 +8,8 @@ import {
   STATUS_LABEL_KEYS,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
-import type { Translate } from "@/contexts/types";
 import { TicketPriority } from "@/enums";
+import type { Translate } from "@/types/i18n";
 
 export const FIELD_GRID_SX = {
   display: "grid",

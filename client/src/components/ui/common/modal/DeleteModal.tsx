@@ -1,9 +1,9 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import type { DeleteModalProps } from "@/components/ui/common/modal/types";
-import { useT } from "@/contexts/I18nContext";
 
 export const DeleteModal: React.FC<DeleteModalProps> = ({
   open,
@@ -16,7 +16,7 @@ export const DeleteModal: React.FC<DeleteModalProps> = ({
   confirmingLabel,
   irreversible = false,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   return (
     <AppModal
       open={open}

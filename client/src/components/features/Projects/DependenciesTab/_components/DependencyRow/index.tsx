@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import { memo } from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/features/Projects/DependenciesTab/_components/DependencyRow/types";
 import { statusOf } from "@/components/features/Projects/DependenciesTab/helpers";
 import { FindingTicketCell } from "@/components/features/Projects/FindingTicketCell";
@@ -11,7 +12,6 @@ import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
 import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
 import { ecosystemLabel } from "@/constants/ecosystems";
-import { useT } from "@/contexts/I18nContext";
 import { FindingKind } from "@/enums";
 
 const ecosystemSx = {
@@ -49,7 +49,7 @@ const manifestPathSx = {
 const mutedSx = { color: "var(--muted)" } as const;
 
 export const DependencyRow = memo<Props>(({ dependency, index }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const status = statusOf(dependency);
   const vulnCount = dependency.vulnerabilities.length;
 

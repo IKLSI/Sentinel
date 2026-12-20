@@ -1,10 +1,10 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Admin/Users/_components/MemberAccessConfirmModal/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { ROLE_LABEL_KEYS } from "@/constants/roles";
-import { useT } from "@/contexts/I18nContext";
 
 export const MemberAccessConfirmModal: React.FC<Props> = ({
   change,
@@ -12,7 +12,7 @@ export const MemberAccessConfirmModal: React.FC<Props> = ({
   onClose,
   onConfirm,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const name = change
     ? `${change.member.firstName} ${change.member.lastName}`
     : "";

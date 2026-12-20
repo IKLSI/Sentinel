@@ -2,11 +2,11 @@ import OpenInFullOutlined from "@mui/icons-material/OpenInFullOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/External/Landing/_components/DemoFullscreenButton/types";
-import { useT } from "@/contexts/I18nContext";
 
 export const DemoFullscreenButton: React.FC<Props> = ({ onClick }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box sx={{ display: "flex", justifyContent: "center", mt: "20px" }}>

@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   DEPENDENCY_STATUS_COLORS,
   DONUT_GAP_DEGREES,
@@ -10,7 +11,6 @@ import type {
   DependencyStatusKey,
   Props,
 } from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut/types";
-import { useI18n } from "@/contexts/I18nContext";
 
 const FULL_TURN_DEGREES = 360;
 const RADIUS = (DONUT_SIZE - DONUT_THICKNESS) / 2;
@@ -26,7 +26,7 @@ const STATUS_ORDER: DependencyStatusKey[] = [
 ];
 
 export const DependencyDonut: React.FC<Props> = ({ dependencies }) => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const segments = STATUS_ORDER.map((key) => ({
     key,
     value: dependencies[key],

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { SnackbarSeverity } from "@/enums";
 
@@ -27,7 +27,7 @@ export const useCopyToClipboard = ({
   resetMs,
   errorKey = DEFAULT_ERROR_KEY,
 }: CopyToClipboardOptions = {}) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const [copied, setCopied] = useState(false);
 

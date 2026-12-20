@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { NAV_LINKS } from "@/components/features/Landing/constants";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import {
@@ -9,7 +10,6 @@ import {
 } from "@/components/routes/External/Landing/_components/LandingNav/hooks";
 import { LanguageToggle } from "@/components/routes/External/Landing/_components/LanguageToggle";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 
 const LINKS_BREAKPOINT = "@media (min-width:1060px)";
 
@@ -43,7 +43,7 @@ const pillSx = (scrolled: boolean) =>
   }) as const;
 
 export const LandingNav: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const scrolled = useScrolled();
   const activeId = useActiveSection();
 

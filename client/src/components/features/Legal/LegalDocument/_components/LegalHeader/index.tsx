@@ -1,16 +1,16 @@
 import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   LEGAL_CONTENT_SX,
   LEGAL_HEADER_HEIGHT,
 } from "@/components/features/Legal/constants";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 
 export const LegalHeader: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

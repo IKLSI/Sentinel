@@ -5,6 +5,7 @@ import WarningAmberOutlined from "@mui/icons-material/WarningAmberOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { NOTE_CATEGORY_STYLES } from "@/components/features/Deployments/constants";
 import {
   notesByCategory,
@@ -15,7 +16,6 @@ import type { Props } from "@/components/features/Deployments/ReleaseNotesPanel/
 import { SectionCard } from "@/components/features/Deployments/SectionCard";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import { useT } from "@/contexts/I18nContext";
 import { tint } from "@/helpers/tint";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { iconPop, REDUCED_MOTION } from "@/styles/keyframes";
@@ -23,7 +23,7 @@ import { iconPop, REDUCED_MOTION } from "@/styles/keyframes";
 const COPIED_DURATION_MS = 1800;
 
 export const ReleaseNotesPanel: React.FC<Props> = ({ comparison }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { copy, copied } = useCopyToClipboard({
     resetMs: COPIED_DURATION_MS,
   });

@@ -1,11 +1,11 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import type { Ticket } from "@/domains/tickets/types";
 
 export const useTicketCreatedSnackbar = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { popSnackbar } = useSnackbar();
 

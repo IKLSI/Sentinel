@@ -5,18 +5,18 @@ import CircularProgress from "@mui/material/CircularProgress";
 import TextField from "@mui/material/TextField";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { usePublicScan } from "@/components/routes/External/Scan/hooks";
 import { gradeToneOf } from "@/constants/grades";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { pluralKey } from "@/helpers/plural";
 
 const UNGRADED_TONE = { color: "var(--accent)" };
 
 export const ScanPage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { repositoryUrl, setRepositoryUrl, onSubmit, scanning, result } =
     usePublicScan();
 

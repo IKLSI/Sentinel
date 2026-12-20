@@ -5,6 +5,7 @@ import Button from "@mui/material/Button";
 import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   groupProjectsBySection,
   SECTION_ORDER,
@@ -32,7 +33,6 @@ import {
 } from "@/components/ui/common/ListToolbar";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
-import { useT } from "@/contexts/I18nContext";
 import { useExportProjectsExcelMutation } from "@/domains/projects/downloads";
 import {
   useProjectsQuery,
@@ -48,7 +48,7 @@ import { useSortState } from "@/hooks/useSortState";
 const routeApi = getRouteApi("/_authenticated/projects/");
 
 export const ProjectsPage: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { openImport } = routeApi.useSearch();
   const {
     data: projects = [],

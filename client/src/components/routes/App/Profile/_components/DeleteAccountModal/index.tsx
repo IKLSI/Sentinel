@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   type DeleteAccountFormValues,
   deleteAccountSchema,
@@ -12,14 +13,13 @@ import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { endSession } from "@/configs/session";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useDeleteMyAccountMutation } from "@/domains/users/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const EMPTY_FORM: DeleteAccountFormValues = { password: "" };
 
 export const DeleteAccountModal: React.FC<Props> = ({ open, onClose }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const onDeleteError = useApiErrorSnackbar("profile.gdpr.delete_error");
   const fieldId = useId();
   const { register, handleSubmit, reset, watch } =

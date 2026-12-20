@@ -1,4 +1,4 @@
-import type { Translate } from "@/contexts/types";
+import type { Translate } from "@/types/i18n";
 
 export const importButtonLabel = (t: Translate, selectedCount: number) => {
   if (selectedCount > 0)

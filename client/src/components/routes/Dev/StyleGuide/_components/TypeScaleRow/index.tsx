@@ -1,11 +1,11 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { TypeStep } from "@/components/routes/Dev/StyleGuide/_components/TypographySection/constants";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 
 export const TypeScaleRow: React.FC<{ step: TypeStep }> = ({ step }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

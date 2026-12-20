@@ -5,6 +5,7 @@ import ButtonBase from "@mui/material/ButtonBase";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   DASHBOARD_CODE_CHIP_SX,
   DASHBOARD_ITEM_META_SX,
@@ -23,7 +24,6 @@ import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
-import { useI18n } from "@/contexts/I18nContext";
 import type { UrgentTicket } from "@/domains/dashboard/types";
 import { TicketPriority } from "@/enums";
 import { initialsFromName } from "@/formatters/initials";
@@ -108,7 +108,7 @@ const UNASSIGNED_SX = {
 } as const;
 
 export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [tab, setTab] = useState<TicketTab>(

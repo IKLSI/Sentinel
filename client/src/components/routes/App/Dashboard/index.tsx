@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { lazy, Suspense } from "react";
+import { useTranslation } from "react-i18next";
 import { ChartCardSkeleton } from "@/components/features/Dashboard/ChartCardSkeleton";
 import {
   DASHBOARD_BOTTOM_ROW_SX,
@@ -15,7 +16,6 @@ import { UrgentTicketsCard } from "@/components/features/Dashboard/UrgentTickets
 import { DashboardGreeting } from "@/components/routes/App/Dashboard/_components/DashboardGreeting";
 import { DashboardSkeleton } from "@/components/routes/App/Dashboard/_components/DashboardSkeleton";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
-import { useI18n } from "@/contexts/I18nContext";
 import { useDashboard } from "@/domains/dashboard/queries";
 import { useScoringModelQuery } from "@/domains/publicScan/queries";
 import { useAuth } from "@/hooks/useAuth";
@@ -34,7 +34,7 @@ const VulnerabilityFlowCard = lazy(() =>
 );
 
 export const DashboardPage: React.FC = () => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const { data: stats, error, isLoading, isFetching, refetch } = useDashboard();
   const { data: scoringModel } = useScoringModelQuery();

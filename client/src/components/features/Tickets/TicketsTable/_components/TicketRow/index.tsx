@@ -5,6 +5,7 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { typeIconOf, typeTileSx } from "@/components/features/Tickets/helpers";
 import { TicketPriorityPill } from "@/components/features/Tickets/TicketPriorityPill";
 import { TicketStatusPill } from "@/components/features/Tickets/TicketStatusPill";
@@ -14,7 +15,6 @@ import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
-import { useT } from "@/contexts/I18nContext";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 const ASSIGNEE_SX = {
@@ -75,7 +75,7 @@ const commentCountSx = (hasComments: boolean) =>
 const TicketRowComponent: React.FC<Props> = ({ ticket, onEdit, onDelete }) => {
   const navigate = useNavigate();
   const router = useRouter();
-  const t = useT();
+  const { t } = useTranslation();
   const isAdmin = useIsAdmin();
 
   const editAction = {

@@ -1,8 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import type { ScanProgressBarProps } from "@/components/ui/common/feedback/types";
-import { useT } from "@/contexts/I18nContext";
 import { fadeInUp, progressSweep, REDUCED_MOTION } from "@/styles/keyframes";
 
 const SEGMENT_SX = {
@@ -40,7 +40,7 @@ export const ScanProgressBar: React.FC<ScanProgressBarProps> = ({
   progress,
   width = 120,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const steps = Array.from(
     { length: progress.totalSteps },
     (_, index) => index + 1,

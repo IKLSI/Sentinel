@@ -2,8 +2,8 @@ import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/Dev/StyleGuide/_components/UsageRules/types";
-import { useT } from "@/contexts/I18nContext";
 
 const RULE_STYLES = {
   do: {
@@ -19,7 +19,7 @@ const RULE_STYLES = {
 } as const;
 
 export const UsageRules: React.FC<Props> = ({ title, rules }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

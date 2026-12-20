@@ -5,6 +5,7 @@ import ButtonBase from "@mui/material/ButtonBase";
 import Modal from "@mui/material/Modal";
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import {
   DEMO_CANVAS_HEIGHT,
   DEMO_CANVAS_WIDTH,
@@ -15,10 +16,9 @@ import { useWindowFitScale } from "@/components/features/Landing/Demo/hooks";
 import { DemoCanvas } from "@/components/routes/External/Landing/_components/DemoCanvas";
 import type { Props } from "@/components/routes/External/Landing/_components/DemoFullscreen/types";
 import { DemoScope } from "@/components/routes/External/Landing/_components/DemoScope";
-import { useT } from "@/contexts/I18nContext";
 
 export const DemoFullscreen: React.FC<Props> = ({ router, onClose }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const scale = useWindowFitScale();
   const closeRef = useRef<HTMLButtonElement>(null);
 

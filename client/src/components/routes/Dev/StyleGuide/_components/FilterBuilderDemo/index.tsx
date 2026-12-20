@@ -1,5 +1,6 @@
 import type React from "react";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   buildFilterFields,
   INITIAL_FILTER,
@@ -7,12 +8,11 @@ import {
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { useT } from "@/contexts/I18nContext";
 
 const TICKET_FILTER_PREFIX = "tickets.list.filter_";
 
 export const FilterBuilderDemo: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const [criterion, setCriterion] = useState<FilterCriterion | null>(
     INITIAL_FILTER,
   );

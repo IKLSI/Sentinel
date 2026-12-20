@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { ColorSwatch } from "@/components/routes/Dev/StyleGuide/_components/ColorSwatch";
 import {
   ALL_COLOR_TOKENS,
@@ -11,14 +12,13 @@ import {
 import { GroupHeading } from "@/components/routes/Dev/StyleGuide/_components/GroupHeading";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { useResolvedCssVars } from "@/components/routes/Dev/StyleGuide/hooks";
-import { useT } from "@/contexts/I18nContext";
 
 const GROUP_SX = {
   "& + &": { mt: "24px", pt: "24px", borderTop: "1px solid var(--border)" },
 } as const;
 
 export const ColorsSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const values = useResolvedCssVars(ALL_COLOR_TOKENS);
 
   return (

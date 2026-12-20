@@ -4,13 +4,13 @@ import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/features/Projects/ProjectHeaderCard/_components/HeaderStats/types";
 import { NO_VALUE } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 import { isCovered } from "@/formatters/coverage";
 
 export const HeaderStats: React.FC<Props> = ({ project, eolRuntimes }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const covered = isCovered(project);
 
   const stats = [

@@ -1,8 +1,8 @@
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   PUBLIC_SCAN_DEFAULT_ERROR_KEY,
@@ -12,7 +12,7 @@ import { usePublicScanMutation } from "@/domains/publicScan/mutations";
 import { extractApiErrorCode } from "@/helpers/apiError";
 
 export const usePublicScan = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const navigate = useNavigate();
   const { repo } = useSearch({ from: "/scan" });

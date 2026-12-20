@@ -2,11 +2,11 @@ import SwapHorizOutlined from "@mui/icons-material/SwapHorizOutlined";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { AnalysisInfo } from "@/components/features/Deployments/AnalysisInfo";
 import type { Props } from "@/components/features/Deployments/DeploymentToolbar/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
-import { useT } from "@/contexts/I18nContext";
 
 const FIELD_SX = {
   display: "flex",
@@ -33,7 +33,7 @@ export const DeploymentToolbar: React.FC<Props> = ({
   head,
   onCompare,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const selectedBase = base ?? "";
   const selectedHead = head ?? "";
   const disabled = !refs?.available;

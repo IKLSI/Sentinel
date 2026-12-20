@@ -4,6 +4,7 @@ import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useId, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { AuthFormHeader } from "@/components/features/Auth/AuthFormHeader";
 import { AuthLayout } from "@/components/features/Auth/AuthLayout";
 import { AuthShowcase } from "@/components/features/Auth/AuthShowcase";
@@ -19,7 +20,6 @@ import { useTokenPageLifecycle } from "@/components/features/Auth/useTokenPageLi
 import { LegalLinks } from "@/components/features/Legal/LegalLinks";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { ROUTES } from "@/constants/routes";
-import { useT } from "@/contexts/I18nContext";
 import { useAcceptInvitationMutation } from "@/domains/users/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
@@ -48,7 +48,7 @@ const routeApi = getRouteApi("/accept-invitation");
 export const AcceptInvitationPage: React.FC = () => {
   const { token = "" } = routeApi.useSearch();
   const navigate = routeApi.useNavigate();
-  const t = useT();
+  const { t } = useTranslation();
   const onError = useApiErrorSnackbar(
     "auth.accept_invitation.error_invalid_token",
   );

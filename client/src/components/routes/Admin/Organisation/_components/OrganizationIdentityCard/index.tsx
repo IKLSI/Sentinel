@@ -4,6 +4,7 @@ import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
 import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   type OrganizationFormValues,
   organizationSchema,
@@ -14,7 +15,6 @@ import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { SaveFooter } from "@/components/ui/forms/SaveFooter";
 import { SEVERITY_LABEL_KEYS } from "@/constants/severities";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useUpdateOrganizationSettingsMutation } from "@/domains/settings/mutations";
 import { useOrganizationSettingsQuery } from "@/domains/settings/queries";
@@ -51,7 +51,7 @@ const DEFAULT_ORGANIZATION_FORM: OrganizationFormValues = {
 
 export const OrganizationIdentityCard: React.FC = () => {
   const { popSnackbar } = useSnackbar();
-  const t = useT();
+  const { t } = useTranslation();
   const fieldId = useId();
   const onOrgUpdateError = useApiErrorSnackbar(
     "settings.toast.org_update_error",

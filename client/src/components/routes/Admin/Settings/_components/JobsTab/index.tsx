@@ -2,6 +2,7 @@ import AutoModeOutlined from "@mui/icons-material/AutoModeOutlined";
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { JobCard } from "@/components/routes/Admin/Settings/_components/JobCard";
 import {
   JOB_CARD_SX,
@@ -10,7 +11,6 @@ import {
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { titleWidthAt } from "@/components/ui/common/feedback/skeletonShapes";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useTriggerTechHealthScanMutation } from "@/domains/jobs/mutations";
 import { useRecurringJobsQuery } from "@/domains/jobs/queries";
@@ -22,7 +22,7 @@ const SKELETON_CARDS = [0];
 
 export const JobsTab: React.FC = () => {
   const { popSnackbar } = useSnackbar();
-  const t = useT();
+  const { t } = useTranslation();
   const onTriggerError = useApiErrorSnackbar("settings.jobs.trigger_error");
 
   const jobsQuery = useRecurringJobsQuery();

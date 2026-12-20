@@ -1,10 +1,10 @@
 import type React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { DependenciesTab } from "@/components/features/Projects/DependenciesTab";
 import type { Props } from "@/components/routes/App/ProjectDetail/_components/ProjectDependencies/types";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
-import { useT } from "@/contexts/I18nContext";
 import { useDependenciesWithoutVulnerabilitiesQuery } from "@/domains/projects/queries";
 import { useQueryErrorSnackbar } from "@/hooks/useQueryErrorSnackbar";
 
@@ -12,7 +12,7 @@ export const ProjectDependencies: React.FC<Props> = ({
   projectId,
   vulnerableDependencies,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { data: otherDependencies, isError } =
     useDependenciesWithoutVulnerabilitiesQuery(projectId);
   const dependencies = useMemo(() => {

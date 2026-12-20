@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import { AttachmentButton } from "@/components/routes/App/TicketDetail/_components/AttachmentButton";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/CommentComposer/types";
 import {
@@ -10,7 +11,6 @@ import {
   commentContentSchema,
 } from "@/components/routes/App/TicketDetail/helpers";
 import { CommentEditor } from "@/components/ui/forms/CommentEditor";
-import { useT } from "@/contexts/I18nContext";
 
 const EDITOR_MIN_HEIGHT = 90;
 
@@ -25,7 +25,7 @@ export const CommentComposer: React.FC<Props> = ({
   editingCommentId,
   onCancelEdit,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const isEditing = editingCommentId !== null;
 

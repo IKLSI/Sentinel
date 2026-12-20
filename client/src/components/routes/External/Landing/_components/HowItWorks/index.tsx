@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   LANDING_SECTION_IDS,
   SHOWCASE,
@@ -13,7 +14,6 @@ import { LandingSection } from "@/components/routes/External/Landing/_components
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
 import { StepResult } from "@/components/routes/External/Landing/_components/StepResult";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 
 const TITLE_ID = "landing-how-it-works-title";
 
@@ -26,7 +26,7 @@ const CONNECTED_REPOSITORIES = [
 ] as const;
 
 export const HowItWorks: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const stepVisuals: Record<StepId, React.ReactNode> = {
     connect: (
       <>

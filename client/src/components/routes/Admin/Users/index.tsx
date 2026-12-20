@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import { getRouteApi } from "@tanstack/react-router";
 import type React from "react";
 import { useCallback, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { InviteModal } from "@/components/routes/Admin/Users/_components/InviteModal";
 import { MemberAccessConfirmModal } from "@/components/routes/Admin/Users/_components/MemberAccessConfirmModal";
@@ -29,7 +30,6 @@ import { Pagination } from "@/components/ui/common/table/Pagination";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
-import { useI18n } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
 import { useAuth } from "@/hooks/useAuth";
 import { useQueryErrorSnackbar } from "@/hooks/useQueryErrorSnackbar";
@@ -40,7 +40,7 @@ export const UsersPage: React.FC = () => {
   const navigate = routeApi.useNavigate();
   const searchParams = routeApi.useSearch();
   const { user } = useAuth();
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const [inviteOpen, setInviteOpen] = useState(false);
 
   const criterion = useMemo(

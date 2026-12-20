@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   FIELD_GRID_SX,
   INVALID_URL_ERROR,
@@ -14,11 +15,10 @@ import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
-import { useT } from "@/contexts/I18nContext";
 import { TicketPriority } from "@/enums";
 
 export const FieldsSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const id = useId();
   const [title, setTitle] = useState("");
   const [instanceUrl, setInstanceUrl] = useState(SAMPLE_INVALID_URL);

@@ -1,11 +1,11 @@
 import MailOutlineOutlined from "@mui/icons-material/MailOutlineOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useAppConfigQuery } from "@/domains/settings/queries";
 
 export const LegalContactCard: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const supportEmail = useAppConfigQuery().data?.supportEmail ?? "";
 
   return (

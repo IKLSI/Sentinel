@@ -5,6 +5,7 @@ import InfoOutlined from "@mui/icons-material/InfoOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
 import { Controller, useController, useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   type ProjectSettingsFormValues,
   projectSettingsSchema,
@@ -15,7 +16,6 @@ import { TeamsWebhookSection } from "@/components/routes/App/Projects/_component
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useUpdateProjectSettingsMutation,
@@ -62,7 +62,7 @@ const rescanNoticeSx = {
 const emptyToNull = (value: string) => value.trim() || null;
 
 export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const updateSettingsMutation = useUpdateProjectSettingsMutation();
   const updateWebhookMutation = useUpdateTeamsWebhookMutation();
   const saving =

@@ -5,9 +5,9 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { AttachmentChipProps } from "@/components/ui/common/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { useT } from "@/contexts/I18nContext";
 
 const CHIP_SX = {
   boxSizing: "border-box",
@@ -39,7 +39,7 @@ export const AttachmentChip: React.FC<AttachmentChipProps> = ({
   onClick,
   onRemove,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const content = (
     <>
       {attachment.isImage ? (

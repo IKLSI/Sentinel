@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { RUNTIME_STATUSES } from "@/components/features/Landing/constants";
 import {
   buildTimelineScale,
@@ -8,8 +9,8 @@ import {
   timelineSpan,
 } from "@/components/features/Landing/helpers";
 import type { RuntimeTimelineChartProps } from "@/components/routes/External/Landing/_components/RuntimeTimelineChart/types";
-import { useI18n } from "@/contexts/I18nContext";
 import { formatLongDate } from "@/formatters/date";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const ENDED_PATTERN =
   "repeating-linear-gradient(-45deg, var(--danger-tint) 0 5px, var(--danger-soft) 5px 10px)";
@@ -52,7 +53,8 @@ const TIMELINE_ROW_GRID_SX = {
 export const RuntimeTimelineChart: React.FC<RuntimeTimelineChartProps> = ({
   lifecycles,
 }) => {
-  const { t, culture } = useI18n();
+  const { t } = useTranslation();
+  const { culture } = useLanguage();
   const scale = buildTimelineScale(lifecycles.items, lifecycles.asOf);
   const today = timelinePercent(Date.parse(lifecycles.asOf), scale);
 

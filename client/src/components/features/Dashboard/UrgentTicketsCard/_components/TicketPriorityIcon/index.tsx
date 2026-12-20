@@ -1,10 +1,10 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { dashboardTileSx } from "@/components/features/Dashboard/constants";
 import type { Props } from "@/components/features/Dashboard/UrgentTicketsCard/_components/TicketPriorityIcon/types";
 import { PRIORITY_TONES } from "@/constants/severities";
 import { PRIORITY_LABEL_KEYS } from "@/constants/tickets";
-import { useT } from "@/contexts/I18nContext";
 import { TicketPriority } from "@/enums";
 
 const FILLED_BARS: Record<TicketPriority, number> = {
@@ -21,7 +21,7 @@ const BAR_WIDTH = 3;
 const BAR_GAP = 2;
 
 export const TicketPriorityIcon: React.FC<Props> = ({ priority }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const tone = PRIORITY_TONES[priority];
   const critical = priority === TicketPriority.Critical;
   const filled = FILLED_BARS[priority];

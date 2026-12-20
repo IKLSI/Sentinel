@@ -1,12 +1,12 @@
 import Checkbox from "@mui/material/Checkbox";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 
 import { TicketFormFields } from "@/components/features/Tickets/TicketFormFields";
 import type { Props } from "@/components/routes/App/Tickets/_components/CreateTicketModal/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
-import { useT } from "@/contexts/I18nContext";
 
 export const CreateTicketModal: React.FC<Props> = ({
   open,
@@ -20,7 +20,7 @@ export const CreateTicketModal: React.FC<Props> = ({
   createAnother,
   onCreateAnotherChange,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <AppModal

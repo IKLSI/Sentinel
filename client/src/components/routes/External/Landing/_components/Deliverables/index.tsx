@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { DeliverableAlertPreview } from "@/components/routes/External/Landing/_components/DeliverableAlertPreview";
 import { DeliverableCard } from "@/components/routes/External/Landing/_components/DeliverableCard";
 import { DeliverableReportPreview } from "@/components/routes/External/Landing/_components/DeliverableReportPreview";
@@ -7,12 +8,11 @@ import { DeliverableSbomPreview } from "@/components/routes/External/Landing/_co
 import { DeliverableTicketPreview } from "@/components/routes/External/Landing/_components/DeliverableTicketPreview";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
-import { useI18n } from "@/contexts/I18nContext";
 
 const TITLE_ID = "landing-deliverables-title";
 
 export const Deliverables: React.FC = () => {
-  const { t } = useI18n();
+  const { t } = useTranslation();
 
   return (
     <LandingSection labelledBy={TITLE_ID}>

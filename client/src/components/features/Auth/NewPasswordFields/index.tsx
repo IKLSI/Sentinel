@@ -1,9 +1,9 @@
 import type React from "react";
 import { useId, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/features/Auth/NewPasswordFields/types";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
-import { useT } from "@/contexts/I18nContext";
 
 export const NewPasswordFields: React.FC<Props> = ({
   labelPrefix,
@@ -13,7 +13,7 @@ export const NewPasswordFields: React.FC<Props> = ({
   confirmError,
   required,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const passwordId = useId();
   const confirmId = useId();

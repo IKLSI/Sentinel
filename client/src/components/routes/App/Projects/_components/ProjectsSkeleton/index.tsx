@@ -5,12 +5,12 @@ import TableBody from "@mui/material/TableBody";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { PROJECT_COLUMNS } from "@/components/routes/App/Projects/constants";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
 import { TableSkeletonRows } from "@/components/ui/common/table/TableSkeletonRows";
 import type { SkeletonCell } from "@/components/ui/common/table/types";
-import { useT } from "@/contexts/I18nContext";
 import { PANEL_SX } from "@/helpers/cardSx";
 
 const SKELETON_CELLS: readonly SkeletonCell[] = [
@@ -28,7 +28,7 @@ const SECTIONS = [
 ];
 
 export const ProjectsSkeleton: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <LoadingRegion label={t("projects.loading")}>

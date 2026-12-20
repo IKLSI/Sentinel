@@ -4,8 +4,8 @@ import Button from "@mui/material/Button";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/Projects/_components/TeamsWebhookSection/types";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
   useTestTeamsWebhookMutation,
@@ -38,7 +38,7 @@ export const TeamsWebhookSection: React.FC<Props> = ({
   error,
   disabled,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const updateMutation = useUpdateTeamsWebhookMutation();
   const testMutation = useTestTeamsWebhookMutation();

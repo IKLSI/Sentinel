@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import type { Theme } from "@/enums";
@@ -32,7 +32,7 @@ export const useResolvedCssVars = (names: readonly string[]) => {
 };
 
 export const useCopyToken = () => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const { copy } = useCopyToClipboard();
 

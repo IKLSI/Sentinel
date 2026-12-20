@@ -1,11 +1,11 @@
 import { useCallback } from "react";
-import { useT } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useScanProjectMutation } from "@/domains/projects/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 export const useRescanProject = (projectId: string, projectName: string) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const onScanError = useApiErrorSnackbar("projects.toast.scan_start_error");
   const { mutate: scanProject, isPending } = useScanProjectMutation();

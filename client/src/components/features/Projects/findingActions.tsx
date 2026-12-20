@@ -1,8 +1,8 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import type { FindingActions } from "@/components/features/Projects/types";
 import { useTicketCreatedSnackbar } from "@/components/features/Tickets/useTicketCreatedSnackbar";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useRemoveSuppressionMutation } from "@/domains/projects/mutations";
 import { useCreateTicketFromFindingMutation } from "@/domains/tickets/mutations";
@@ -15,7 +15,7 @@ export const FindingActionsProvider: React.FC<{
   projectId: string;
   children: React.ReactNode;
 }> = ({ projectId, children }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const popTicketCreatedSnackbar = useTicketCreatedSnackbar();
   const createMutation = useCreateTicketFromFindingMutation();

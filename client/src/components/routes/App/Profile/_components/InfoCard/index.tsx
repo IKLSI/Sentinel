@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   type ProfileInfoFormValues,
   profileInfoSchema,
@@ -12,7 +13,6 @@ import { Card } from "@/components/ui/common/Card";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { SaveFooter } from "@/components/ui/forms/SaveFooter";
 import { ROLE_LABEL_KEYS } from "@/constants/roles";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useUpdateMyProfileMutation } from "@/domains/users/mutations";
 import type { UserRole } from "@/enums";
@@ -23,7 +23,7 @@ import { useWarnFirstError } from "@/hooks/useWarnFirstError";
 export const InfoCard: React.FC = () => {
   const { user, setUser } = useAuth();
   const { popSnackbar } = useSnackbar();
-  const t = useT();
+  const { t } = useTranslation();
   const fieldId = useId();
   const onUpdateError = useApiErrorSnackbar("profile.toast.update_error");
   const warnFirstError = useWarnFirstError();

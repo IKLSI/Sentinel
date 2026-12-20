@@ -5,9 +5,9 @@ import {
   SCORE_MIN,
   SCORE_TICK_STEP,
 } from "@/components/features/Dashboard/constants";
-import type { Translate } from "@/contexts/types";
 import type { ActivityItem } from "@/domains/dashboard/types";
 import { formatShortDay, formatTime } from "@/formatters/date";
+import type { Translate } from "@/types/i18n";
 
 export const scoreAxis = (scores: number[]) => {
   if (scores.length === 0)

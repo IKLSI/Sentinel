@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import GlobalStyles from "@mui/material/GlobalStyles";
+import { useTranslation } from "react-i18next";
 import {
   LANDING_THEME,
   LANDING_WRAP_SX,
@@ -15,7 +16,6 @@ import { LandingNav } from "@/components/routes/External/Landing/_components/Lan
 import { RuntimeTimeline } from "@/components/routes/External/Landing/_components/RuntimeTimeline";
 import { ScanForm } from "@/components/routes/External/Landing/_components/ScanForm";
 import { ScoreReport } from "@/components/routes/External/Landing/_components/ScoreReport";
-import { useI18n } from "@/contexts/I18nContext";
 
 const REDUCED_MOTION_STYLES = {
   "@media (prefers-reduced-motion: reduce)": {
@@ -24,7 +24,7 @@ const REDUCED_MOTION_STYLES = {
 } as const;
 
 export const LandingPage = () => {
-  const { ready, t } = useI18n();
+  const { ready, t } = useTranslation();
 
   if (!ready)
     return (

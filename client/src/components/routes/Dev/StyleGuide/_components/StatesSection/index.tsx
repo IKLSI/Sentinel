@@ -1,6 +1,7 @@
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { LoadingDemo } from "@/components/routes/Dev/StyleGuide/_components/LoadingDemo";
 import { RetryDemo } from "@/components/routes/Dev/StyleGuide/_components/RetryDemo";
 import { ScanProgressDemo } from "@/components/routes/Dev/StyleGuide/_components/ScanProgressDemo";
@@ -13,7 +14,6 @@ import {
 } from "@/components/routes/Dev/StyleGuide/_components/StatesSection/constants";
 import { UsageRules } from "@/components/routes/Dev/StyleGuide/_components/UsageRules";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import { useT } from "@/contexts/I18nContext";
 import { PANEL_SX } from "@/helpers/cardSx";
 
 const CAPTION_SX = {
@@ -25,7 +25,7 @@ const CAPTION_SX = {
 } as const;
 
 export const StatesSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <>

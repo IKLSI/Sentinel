@@ -6,6 +6,7 @@ import MoreHorizOutlined from "@mui/icons-material/MoreHorizOutlined";
 import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import {
   BUTTON_ICON_SX,
   USAGE_RULES,
@@ -15,12 +16,11 @@ import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specime
 import { UsageRules } from "@/components/routes/Dev/StyleGuide/_components/UsageRules";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
-import { useT } from "@/contexts/I18nContext";
 
 const noop = () => undefined;
 
 export const ButtonsSection: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <>

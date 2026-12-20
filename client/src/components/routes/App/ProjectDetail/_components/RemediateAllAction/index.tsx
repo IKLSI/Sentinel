@@ -3,9 +3,9 @@ import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
 import { useEffect, useRef } from "react";
+import { useTranslation } from "react-i18next";
 import type { Props } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useStartRemediationMutation } from "@/domains/projects/mutations";
 import type { Remediation } from "@/domains/projects/types";
@@ -21,7 +21,7 @@ const useMergeRequestOpenedSnackbar = (
   status: Remediation["status"] | undefined,
   mergeRequestUrl: string | null,
 ) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const previousStatus = useRef(status);
 
@@ -52,7 +52,7 @@ export const RemediateAllAction: React.FC<Props> = ({
   includesMajorUpgrade,
   remediation,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
   const startMutation = useStartRemediationMutation();
   const onStartError = useApiErrorSnackbar("tech_health.remediation.error");

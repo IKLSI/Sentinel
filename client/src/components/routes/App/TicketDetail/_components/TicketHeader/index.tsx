@@ -4,11 +4,11 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { typeIconOf, typeTileSx } from "@/components/features/Tickets/helpers";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/TicketHeader/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
-import { useT } from "@/contexts/I18nContext";
 
 const ROOT_SX = {
   display: "flex",
@@ -57,7 +57,7 @@ const PROJECT_LINK_SX = {
 } as const;
 
 export const TicketHeader: React.FC<Props> = ({ ticket, onEdit }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box sx={ROOT_SX}>

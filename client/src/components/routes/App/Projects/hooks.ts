@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   groupProjectsBySection,
   SECTION_ORDER,
   type SectionKey,
   UNTRACKED_SECTION,
 } from "@/components/features/Projects/projectSections";
-import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { invalidateKeys } from "@/domains/helpers";
 import { projectKeys } from "@/domains/projects/constants";
@@ -30,7 +30,7 @@ import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
 export function useScanFeedback(projects: ProjectSummary[]) {
   const { popSnackbar } = useSnackbar();
   const popUndoSnackbar = useUndoSnackbar();
-  const t = useT();
+  const { t } = useTranslation();
   const onScanError = useApiErrorSnackbar("projects.toast.scan_start_error");
   const onCancelError = useApiErrorSnackbar("projects.toast.scan_cancel_error");
   const { mutate: scanProject } = useScanProjectMutation();
@@ -149,7 +149,7 @@ const INITIAL_COLLAPSED_SECTIONS: Record<SectionKey, boolean> = {
 };
 
 export function useProjectSearch(projects: ProjectSummary[]) {
-  const t = useT();
+  const { t } = useTranslation();
   const apiError = useApiError();
   const [search, setSearch] = useState("");
   const searchQuery = useDebouncedValue(search.trim(), SEARCH_DEBOUNCE_MS);
@@ -218,7 +218,7 @@ export function useProjectSections(
 }
 
 export function useDeleteProjectDialog() {
-  const t = useT();
+  const { t } = useTranslation();
   return useDeleteDialog<ProjectSummary>(
     useDeleteProjectMutation(),
     "projects.toast.delete_error",

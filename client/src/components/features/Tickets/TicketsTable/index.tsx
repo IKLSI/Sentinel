@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
 import React from "react";
+import { useTranslation } from "react-i18next";
 import { TicketRow } from "@/components/features/Tickets/TicketsTable/_components/TicketRow";
 import type { Props } from "@/components/features/Tickets/TicketsTable/types";
 import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
@@ -19,7 +20,6 @@ import type {
   SkeletonCell,
   SortableHeadColumn,
 } from "@/components/ui/common/table/types";
-import { useT } from "@/contexts/I18nContext";
 import { TicketSortField } from "@/enums";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
 
@@ -64,7 +64,7 @@ const TicketsTableComponent: React.FC<Props> = ({
   hasFiltersApplied,
   loading = false,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
   const { headerRef, bodyRef, overflowing, syncHeader } =
     useHorizontalScrollSync();
 

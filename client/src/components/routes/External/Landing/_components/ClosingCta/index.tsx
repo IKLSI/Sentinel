@@ -1,14 +1,14 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { useTranslation } from "react-i18next";
 import { LANDING_WRAP_SX } from "@/components/features/Landing/constants";
 import { GradePicker } from "@/components/routes/External/Landing/_components/GradePicker";
 import { ScanForm } from "@/components/routes/External/Landing/_components/ScanForm";
-import { useT } from "@/contexts/I18nContext";
 
 const TITLE_ID = "landing-closing-title";
 
 export const ClosingCta: React.FC = () => {
-  const t = useT();
+  const { t } = useTranslation();
 
   return (
     <Box

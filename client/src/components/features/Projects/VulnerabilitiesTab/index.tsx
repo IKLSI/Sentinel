@@ -2,6 +2,7 @@ import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
 import type React from "react";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { EMPTY_STATE_SX } from "@/components/features/Projects/constants";
 import { FindingGrid } from "@/components/features/Projects/FindingGrid";
 import {
@@ -13,7 +14,6 @@ import { VulnRow } from "@/components/features/Projects/VulnerabilitiesTab/_comp
 import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable/types";
-import { useT } from "@/contexts/I18nContext";
 import { useGridControls } from "@/hooks/useGridControls";
 
 const COLUMN_KEYS = {
@@ -57,7 +57,7 @@ export const VulnerabilitiesTab: React.FC<Props> = ({
   scanFailed,
   toolbarAction,
 }) => {
-  const t = useT();
+  const { t } = useTranslation();
 
   const fields = useMemo(
     () => buildVulnerabilityFilterFields(t, vulns),

@@ -3,20 +3,22 @@ import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import { memo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useFindingActions } from "@/components/features/Projects/findingActions";
 import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionCell/types";
 import { SuppressionModal } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionModal";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { NO_VALUE } from "@/constants/display";
-import { useI18n } from "@/contexts/I18nContext";
 import { formatDate } from "@/formatters/date";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
+import { useLanguage } from "@/hooks/useLanguage";
 
 const suppressedIconSx = { fontSize: 15, color: "var(--accent)" } as const;
 
 export const SuppressionCell = memo<Props>(
   ({ findingKey, vulnerabilityLabel, suppression }) => {
-    const { t, culture } = useI18n();
+    const { t } = useTranslation();
+    const { culture } = useLanguage();
     const isAdmin = useIsAdmin();
     const [modalOpen, setModalOpen] = useState(false);
     const { removeSuppression, removingSuppressionId } = useFindingActions();

@@ -1,9 +1,9 @@
 import { useEffect } from "react";
-import { useI18n } from "@/contexts/I18nContext";
+import { useTranslation } from "react-i18next";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 
 export function useQueryErrorSnackbar(failed: boolean, messageKey: string) {
-  const { t } = useI18n();
+  const { t } = useTranslation();
   const { popSnackbar } = useSnackbar();
 
   useEffect(() => {
