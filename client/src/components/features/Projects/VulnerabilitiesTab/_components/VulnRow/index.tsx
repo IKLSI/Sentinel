@@ -1,132 +1,217 @@
-import LocalFireDepartmentOutlined from "@mui/icons-material/LocalFireDepartmentOutlined";
+import BugReportOutlined from "@mui/icons-material/BugReportOutlined";
+import ChevronRightRounded from "@mui/icons-material/ChevronRightRounded";
+import CodeRounded from "@mui/icons-material/CodeRounded";
+import GppMaybeOutlined from "@mui/icons-material/GppMaybeOutlined";
+import Inventory2Outlined from "@mui/icons-material/Inventory2Outlined";
+import LocalFireDepartmentRounded from "@mui/icons-material/LocalFireDepartmentRounded";
+import OpenInNewRounded from "@mui/icons-material/OpenInNewRounded";
 import Box from "@mui/material/Box";
+import IconButton from "@mui/material/IconButton";
+import type React from "react";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
+import { SEV_CONFIG } from "@/components/features/Projects/constants";
 import { FindingTicketCell } from "@/components/features/Projects/FindingTicketCell";
-import type { VulnerabilityRow } from "@/components/features/Projects/filters";
+import { DEPENDENCY_TYPE_PROD } from "@/components/features/Projects/filters";
 import {
   riskConfigOf,
   vulnerabilityReferenceUrl,
 } from "@/components/features/Projects/helpers";
+import { RiskBars } from "@/components/features/Projects/VulnerabilitiesTab/_components/RiskBars";
 import { SuppressionCell } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionCell";
+import { VulnDetail } from "@/components/features/Projects/VulnerabilitiesTab/_components/VulnDetail";
 import {
-  knownExploitedIconSx,
-  RISK_LEVELS,
+  alertFlagIconSx,
+  alertFlagSx,
+  cvssSx,
+  devFlagSx,
+  epssFillStyle,
+  epssSx,
+  epssTrackSx,
+  externalIconSx,
+  INTERACTIVE_SELECTOR,
+  metaIconSx,
+  metaSx,
+  mutedSx,
+  packageNameSx,
+  packageSx,
+  packageVersionSx,
   referenceSx,
-  referencesSx,
-  riskBarStyle,
-  riskBarsSx,
   riskCellSx,
-  riskLabelSx,
-  scoreSx,
+  rowToggleSx,
+  titleSx,
   tooltipLinesSx,
   versionSx,
 } from "@/components/features/Projects/VulnerabilitiesTab/_components/VulnRow/constants";
-import { riskDetails } from "@/components/features/Projects/VulnerabilitiesTab/_components/VulnRow/formatters";
+import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/_components/VulnRow/types";
+import { riskDetails } from "@/components/features/Projects/VulnerabilitiesTab/formatters";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { TD } from "@/components/ui/common/table/TD";
 import { TR } from "@/components/ui/common/table/TR";
 import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
-import { FindingKind } from "@/enums";
+import { FindingKind, VulnerabilitySeverity } from "@/enums";
 import { formatPercent } from "@/formatters/number";
 
-export const VulnRow = memo<{
-  vuln: VulnerabilityRow;
-  index: number;
-}>(({ vuln, index }) => {
-  const { t } = useTranslation();
-  const riskConfig = riskConfigOf(vuln);
+export const VulnRow = memo<Props>(
+  ({ vuln, columnCount, expanded, onToggle }) => {
+    const { t } = useTranslation();
+    const { color, labelKey, weight } = riskConfigOf(vuln);
+    const reference = vuln.cveAlias ?? vuln.cveId;
+    const severity = SEV_CONFIG[vuln.severity];
 
-  return (
-    <TR index={index}>
-      <TD>
-        <AppTooltip
-          title={
-            <Box sx={tooltipLinesSx}>
-              {riskDetails(vuln, t).map((line) => (
-                <span key={String(line)}>{line}</span>
-              ))}
+    const toggle = () => onToggle(vuln.id);
+
+    const handleRowClick = (event: React.MouseEvent<HTMLTableRowElement>) => {
+      const target = event.target as Element;
+      if (!event.currentTarget.contains(target)) return;
+      if (target.closest(INTERACTIVE_SELECTOR)) return;
+      toggle();
+    };
+
+    return (
+      <>
+        <TR selected={expanded} onClick={handleRowClick}>
+          <TD>
+            <AppTooltip
+              title={
+                <Box sx={tooltipLinesSx}>
+                  {riskDetails(vuln, t).map((line) => (
+                    <span key={String(line)}>{line}</span>
+                  ))}
+                </Box>
+              }
+            >
+              <Box component="span" sx={riskCellSx(color)}>
+                <RiskBars weight={weight} color={color} />
+                {t(labelKey)}
+              </Box>
+            </AppTooltip>
+          </TD>
+          <TD>
+            <Box sx={titleSx}>
+              <TruncatedText strong fontSize="13px" text={vuln.description} />
             </Box>
-          }
-        >
-          <Box component="span" sx={riskCellSx}>
-            <Box component="span" aria-hidden sx={riskBarsSx}>
-              {RISK_LEVELS.map((level) => (
-                <span
-                  key={level}
-                  style={riskBarStyle(
-                    level,
-                    level <= riskConfig.weight ? riskConfig.color : null,
+            <Box sx={metaSx}>
+              <Box component="span" sx={packageSx}>
+                <Inventory2Outlined sx={metaIconSx} />
+                <Box component="span" sx={packageNameSx}>
+                  {vuln.dependencyName}
+                </Box>
+                <Box component="span" sx={packageVersionSx}>
+                  {`@${vuln.dependencyVersion}`}
+                </Box>
+              </Box>
+              <Box
+                component="a"
+                href={vulnerabilityReferenceUrl(vuln)}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={referenceSx}
+              >
+                <GppMaybeOutlined sx={metaIconSx} />
+                {reference}
+                <OpenInNewRounded sx={externalIconSx} />
+              </Box>
+              {vuln.isMaliciousPackage && (
+                <AppTooltip title={t("tech_health.risk.malicious_package")}>
+                  <Box component="span" sx={alertFlagSx}>
+                    <BugReportOutlined sx={alertFlagIconSx} />
+                    {t("tech_health.risk.malicious_flag")}
+                  </Box>
+                </AppTooltip>
+              )}
+              {vuln.isKnownExploited && (
+                <AppTooltip title={t("tech_health.risk.known_exploited")}>
+                  <Box component="span" sx={alertFlagSx}>
+                    <LocalFireDepartmentRounded sx={alertFlagIconSx} />
+                    {t("tech_health.risk.exploited_flag")}
+                  </Box>
+                </AppTooltip>
+              )}
+              {vuln.dependencyType !== DEPENDENCY_TYPE_PROD && (
+                <AppTooltip title={t("tech_health.risk.dev_dependency")}>
+                  <Box component="span" sx={devFlagSx}>
+                    <CodeRounded sx={metaIconSx} />
+                    {t("tech_health.dep.type_dev")}
+                  </Box>
+                </AppTooltip>
+              )}
+            </Box>
+          </TD>
+          <TD align="center">
+            {vuln.cvssScore > 0 ? (
+              <AppTooltip title={t(severity.labelKey)}>
+                <Box
+                  component="span"
+                  sx={cvssSx(
+                    severity.color,
+                    vuln.severity === VulnerabilitySeverity.Critical,
                   )}
-                />
-              ))}
-            </Box>
-            <Box component="span" sx={riskLabelSx}>
-              {t(riskConfig.labelKey)}
-            </Box>
-            {vuln.isKnownExploited && (
-              <LocalFireDepartmentOutlined sx={knownExploitedIconSx} />
+                >
+                  {vuln.cvssScore.toFixed(1)}
+                </Box>
+              </AppTooltip>
+            ) : (
+              <Box component="span" sx={mutedSx}>
+                {NO_VALUE}
+              </Box>
             )}
-          </Box>
-        </AppTooltip>
-      </TD>
-      <TD>
-        <TruncatedText mono strong text={vuln.dependencyName} />
-      </TD>
-      <TD>
-        <TruncatedText text={vuln.description} />
-      </TD>
-      <TD align="center">
-        <Box component="span" sx={scoreSx}>
-          {vuln.cvssScore > 0 ? vuln.cvssScore.toFixed(1) : NO_VALUE}
-        </Box>
-      </TD>
-      <TD align="center">
-        <Box component="span" sx={scoreSx}>
-          {vuln.epssScore != null ? formatPercent(vuln.epssScore) : NO_VALUE}
-        </Box>
-      </TD>
-      <TD>
-        <Box sx={referencesSx}>
-          <Box
-            component="a"
-            href={vulnerabilityReferenceUrl(vuln)}
-            target="_blank"
-            rel="noopener noreferrer"
-            sx={referenceSx}
-          >
-            {vuln.cveAlias ?? vuln.cveId}
-          </Box>
-        </Box>
-      </TD>
-      <TD mono>
-        <VersionChange
-          sx={versionSx}
-          current={vuln.dependencyVersion}
-          arrowColor="var(--muted2)"
-          target={vuln.fixedVersion ?? NO_VALUE}
-          targetColor={vuln.fixedVersion ? "var(--green)" : "var(--muted)"}
-          targetBold={!!vuln.fixedVersion}
-        />
-      </TD>
-      <TD align="center">
-        <FindingTicketCell
-          kind={FindingKind.Vulnerability}
-          findingKey={vuln.findingKey}
-          linkedTicket={vuln.linkedTicket}
-          actionable
-        />
-      </TD>
-      <TD align="center">
-        <SuppressionCell
-          findingKey={vuln.findingKey}
-          vulnerabilityLabel={vuln.cveAlias ?? vuln.cveId}
-          suppression={vuln.suppression}
-        />
-      </TD>
-    </TR>
-  );
-});
+          </TD>
+          <TD align="center">
+            {vuln.epssScore != null ? (
+              <Box component="span" sx={epssSx}>
+                <Box component="span" sx={epssTrackSx}>
+                  <span style={epssFillStyle(vuln.epssScore)} />
+                </Box>
+                {formatPercent(vuln.epssScore)}
+              </Box>
+            ) : (
+              <Box component="span" sx={mutedSx}>
+                {NO_VALUE}
+              </Box>
+            )}
+          </TD>
+          <TD>
+            <VersionChange
+              sx={versionSx}
+              current={vuln.dependencyVersion}
+              arrowColor="var(--muted)"
+              target={vuln.fixedVersion ?? NO_VALUE}
+              targetColor={vuln.fixedVersion ? "var(--green)" : "var(--muted)"}
+              targetBold={!!vuln.fixedVersion}
+            />
+          </TD>
+          <TD align="center">
+            <FindingTicketCell
+              kind={FindingKind.Vulnerability}
+              findingKey={vuln.findingKey}
+              linkedTicket={vuln.linkedTicket}
+              actionable
+            />
+          </TD>
+          <TD align="center">
+            <SuppressionCell
+              findingKey={vuln.findingKey}
+              vulnerabilityLabel={reference}
+              suppression={vuln.suppression}
+            />
+          </TD>
+          <TD align="center">
+            <IconButton
+              aria-expanded={expanded}
+              aria-label={t("tech_health.vuln_detail.toggle")}
+              onClick={toggle}
+              sx={rowToggleSx(expanded)}
+            >
+              <ChevronRightRounded />
+            </IconButton>
+          </TD>
+        </TR>
+        {expanded && <VulnDetail vuln={vuln} columnCount={columnCount} />}
+      </>
+    );
+  },
+);
 VulnRow.displayName = "VulnRow";

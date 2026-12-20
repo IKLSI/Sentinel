@@ -10,5 +10,5 @@ export interface Props<T> {
   getRowId: (row: T) => string;
   renderRow: (row: T, index: number) => React.ReactNode;
   countKey: string;
-  action?: React.ReactNode;
+  estimateRowHeight?: number;
 }

@@ -14,3 +14,12 @@ export const noResultsSx = {
   fontSize: "13px",
   borderBottom: "none",
 } as const;
+
+export const bodyRowsSx = {
+  "& tbody > tr:last-of-type > td": {
+    borderBottom: "1px solid var(--border)",
+  },
+  "& tbody[data-index]:nth-last-of-type(2) > tr:last-of-type > td": {
+    borderBottom: "none",
+  },
+} as const;

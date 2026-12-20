@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { EMPTY_STATE_SX } from "@/components/features/Projects/constants";
 import { DependencyRow } from "@/components/features/Projects/DependenciesTab/_components/DependencyRow";
+import { DEP_ROW_HEIGHT } from "@/components/features/Projects/DependenciesTab/constants";
 import {
   buildDependencyColumns,
   comparators,
@@ -51,12 +52,9 @@ export const DependenciesTab: React.FC<Props> = ({ dependencies }) => {
       columns={buildDependencyColumns(t)}
       getRowId={(dependency) => dependency.id}
       countKey="tech_health.count.deps"
-      renderRow={(dependency, index) => (
-        <DependencyRow
-          key={dependency.id}
-          dependency={dependency}
-          index={index}
-        />
+      estimateRowHeight={DEP_ROW_HEIGHT}
+      renderRow={(dependency) => (
+        <DependencyRow key={dependency.id} dependency={dependency} />
       )}
     />
   );

@@ -1,11 +1,7 @@
 import Box from "@mui/material/Box";
 import Tooltip from "@mui/material/Tooltip";
 import type React from "react";
-import {
-  ARROW_SX,
-  LIST_SX,
-  TOOLTIP_SX,
-} from "@/components/ui/common/InfoTooltip/constants";
+import { LIST_SX } from "@/components/ui/common/InfoTooltip/constants";
 import type { InfoTooltipProps } from "@/components/ui/common/types";
 
 export const InfoTooltip: React.FC<InfoTooltipProps> = ({
@@ -17,7 +13,6 @@ export const InfoTooltip: React.FC<InfoTooltipProps> = ({
   <Tooltip
     placement={placement}
     arrow
-    slotProps={{ tooltip: { sx: TOOLTIP_SX }, arrow: { sx: ARROW_SX } }}
     title={
       items ? (
         <>

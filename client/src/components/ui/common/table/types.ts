@@ -72,5 +72,6 @@ export interface TDProps {
 
 export interface TRProps {
   children: React.ReactNode;
-  index?: number;
+  selected?: boolean;
+  onClick?: (event: React.MouseEvent<HTMLTableRowElement>) => void;
 }

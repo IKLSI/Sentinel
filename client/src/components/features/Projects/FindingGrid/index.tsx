@@ -17,7 +17,7 @@ export function FindingGrid<T>({
   getRowId,
   renderRow,
   countKey,
-  action,
+  estimateRowHeight = GRID_ROW_HEIGHT,
 }: Props<T>) {
   const { t } = useTranslation();
   const {
@@ -58,26 +58,13 @@ export function FindingGrid<T>({
           onChange={setCriterion}
           labels={buildGridFilterLabels(t)}
         />
-
-        {action && (
-          <Box
-            sx={{
-              ml: "auto",
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-            }}
-          >
-            {action}
-          </Box>
-        )}
       </Box>
 
       <VirtualTable<T>
         rows={pagedRows}
         getRowId={getRowId}
         columns={columns}
-        estimateRowHeight={GRID_ROW_HEIGHT}
+        estimateRowHeight={estimateRowHeight}
         sort={sort}
         onSortChange={toggleSort}
         noResultsLabel={t("tech_health.no_results")}

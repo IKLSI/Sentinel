@@ -1,15 +1,21 @@
+import AutoFixHighOutlined from "@mui/icons-material/AutoFixHighOutlined";
+import WarningAmberRounded from "@mui/icons-material/WarningAmberRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import {
+  bannerHintSx,
+  bannerIconSx,
+  bannerSx,
+  bannerTextSx,
+  bannerTitleSx,
   IN_PROGRESS_STATUSES,
-  tooltipLinesSx,
+  majorWarningSx,
 } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/constants";
 import { useMergeRequestOpenedSnackbar } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/hooks";
 import type { Props } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/types";
-import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useStartRemediationMutation } from "@/domains/projects/mutations";
 import { pluralKey } from "@/helpers/plural";
@@ -41,6 +47,8 @@ export const RemediateAllAction: React.FC<Props> = ({
   const canStart =
     remediationAvailable && remediableVulnerabilities > 0 && !inProgress;
 
+  if (!inProgress && !canStart) return null;
+
   const handleStart = () =>
     startMutation.mutate(
       { id: projectId },
@@ -61,8 +69,33 @@ export const RemediateAllAction: React.FC<Props> = ({
   };
 
   return (
-    <>
-      {inProgress && (
+    <Box sx={bannerSx}>
+      <Box sx={bannerIconSx}>
+        <AutoFixHighOutlined sx={{ fontSize: 18 }} />
+      </Box>
+      <Box sx={bannerTextSx}>
+        <Box component="span" sx={bannerTitleSx}>
+          {t(
+            pluralKey(
+              "tech_health.remediation.banner_title",
+              remediableVulnerabilities,
+            ),
+            { count: remediableVulnerabilities },
+          )}
+        </Box>
+        <Box component="span" sx={bannerHintSx}>
+          {t("tech_health.remediation.fix_all_hint", {
+            count: remediableVulnerabilities,
+          })}
+          {includesMajorUpgrade && (
+            <Box component="span" sx={majorWarningSx}>
+              <WarningAmberRounded sx={{ fontSize: 14 }} />
+              {t("tech_health.remediation.major_warning")}
+            </Box>
+          )}
+        </Box>
+      </Box>
+      {inProgress ? (
         <Button
           variant="contained"
           size="small"
@@ -73,33 +106,17 @@ export const RemediateAllAction: React.FC<Props> = ({
         >
           {t("tech_health.remediation.in_progress")}
         </Button>
-      )}
-
-      {canStart && (
-        <AppTooltip
-          title={
-            <Box sx={tooltipLinesSx}>
-              <span>
-                {t("tech_health.remediation.fix_all_hint", {
-                  count: remediableVulnerabilities,
-                })}
-              </span>
-              {includesMajorUpgrade && (
-                <span>{t("tech_health.remediation.major_warning")}</span>
-              )}
-            </Box>
-          }
+      ) : (
+        <Button
+          variant="contained"
+          color="primary"
+          size="small"
+          startIcon={<AutoFixHighOutlined />}
+          onClick={handleStart}
         >
-          <Button
-            variant="contained"
-            color="primary"
-            size="small"
-            onClick={handleStart}
-          >
-            {startLabel()}
-          </Button>
-        </AppTooltip>
+          {startLabel()}
+        </Button>
       )}
-    </>
+    </Box>
   );
 };

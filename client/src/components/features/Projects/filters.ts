@@ -1,24 +1,14 @@
 import {
   DEP_STATUS,
   RISK_CONFIG,
-  RUNTIME_STATUS,
   SEV_CONFIG,
 } from "@/components/features/Projects/constants";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import { labelledOptions } from "@/components/ui/forms/FilterBuilder/options";
 import type { FilterBuilderLabels } from "@/components/ui/forms/FilterBuilder/types";
 import { ecosystemLabel } from "@/constants/ecosystems";
-import type {
-  Dependency,
-  Runtime,
-  Vulnerability,
-} from "@/domains/projects/types";
-import {
-  DependencyStatus,
-  RiskPriority,
-  RuntimeEolStatus,
-  VulnerabilitySeverity,
-} from "@/enums";
+import type { Dependency, Vulnerability } from "@/domains/projects/types";
+import { DependencyStatus, RiskPriority, VulnerabilitySeverity } from "@/enums";
 import type { GridFilterField } from "@/hooks/useGridControls";
 import type { Translate } from "@/types/i18n";
 
@@ -62,7 +52,7 @@ export const toVulnerabilityRows = (
     ),
   );
 
-const GRID_FILTER_FIELDS = {
+export const GRID_FILTER_FIELDS = {
   risk: "risk",
   knownExploited: "knownExploited",
   severity: "severity",
@@ -73,7 +63,6 @@ const GRID_FILTER_FIELDS = {
   type: "type",
   relation: "relation",
   vulnerable: "vulnerable",
-  support: "support",
 } as const;
 
 const BOOLEAN_FILTER_VALUES = { yes: "yes", no: "no" } as const;
@@ -198,21 +187,6 @@ export const buildDependencyFilterFields = (
     label: t("tech_health.filter.vulnerable"),
     options: yesNoOptions(t),
     valueOf: (dependency) => toYesNo(dependency.vulnerabilities.length > 0),
-  },
-];
-
-export const buildRuntimeFilterFields = (
-  t: Translate,
-): GridFilterField<Runtime>[] => [
-  {
-    key: GRID_FILTER_FIELDS.support,
-    label: t("tech_health.filter.support"),
-    options: labelledOptions(
-      t,
-      Object.values(RuntimeEolStatus),
-      RUNTIME_STATUS,
-    ),
-    valueOf: (runtime) => runtime.eolStatus,
   },
 ];
 

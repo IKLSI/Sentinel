@@ -32,7 +32,7 @@ export const DEP_STATUS: Record<
   },
   MajorUpdate: {
     labelKey: "tech_health.dep_status.major_update",
-    variant: "blue",
+    variant: "yellow",
     weight: 3,
   },
   MinorUpdate: {

@@ -40,23 +40,20 @@ export const overlayComponents = {
     },
     styleOverrides: {
       tooltip: {
-        fontSize: "13px",
+        fontSize: "12px",
         fontWeight: 400,
-        lineHeight: 1.4,
+        lineHeight: 1.45,
         fontFamily: "var(--font-ui)",
-        borderRadius: "8px",
-        padding: "8px 12px",
+        borderRadius: "4px",
+        padding: "6px 10px",
         maxWidth: 280,
-        background: "var(--s1)",
-        color: "var(--text-secondary)",
-        boxShadow:
-          "0 0 0 1px color-mix(in srgb, var(--text) 6%, transparent), 0 8px 24px -6px rgba(0, 0, 0, 0.22), 0 2px 6px rgba(0, 0, 0, 0.08)",
+        background: "var(--tooltip-bg)",
+        color: "var(--tooltip-text)",
+        boxShadow: "none",
       },
       arrow: {
-        color: "var(--s1)",
-        "&::before": {
-          boxShadow: "0 3px 8px -2px rgba(0, 0, 0, 0.18)",
-        },
+        color: "var(--tooltip-bg)",
+        "&::before": { boxShadow: "none" },
       },
     },
   },

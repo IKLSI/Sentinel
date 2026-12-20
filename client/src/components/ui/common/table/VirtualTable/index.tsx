@@ -4,16 +4,16 @@ import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import { Fragment } from "react";
+import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import { OVERFLOWING_ATTRIBUTE } from "@/components/ui/common/table/stickyActionsColumn";
 import { VirtualRowSpacer } from "@/components/ui/common/table/VirtualTable/_components/VirtualRowSpacer";
 import {
+  bodyRowsSx,
   DEFAULT_MIN_WIDTH,
   noResultsSx,
   tableSx,
 } from "@/components/ui/common/table/VirtualTable/constants";
-import { VirtualRowMeasureContext } from "@/components/ui/common/table/VirtualTable/context";
 import type { VirtualTableProps } from "@/components/ui/common/table/VirtualTable/types";
 import { SortDirection as HeadSortDirection } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
@@ -82,7 +82,7 @@ export function VirtualTable<T>({
       >
         <Table sx={{ ...tableSx, minWidth }}>
           {columnGroup}
-          <TableHead>
+          <TableHead sx={COLUMN_HEAD_SX}>
             <SortableHeadRow
               columns={columns.map(({ key, label, align, sortable }) => ({
                 key,
@@ -110,41 +110,48 @@ export function VirtualTable<T>({
         <Table
           sx={{
             ...tableSx,
+            ...bodyRowsSx,
             minWidth,
             height: showNoResults ? "100%" : undefined,
           }}
         >
           {columnGroup}
-          <TableBody>
-            {showNoResults ? (
+          {showNoResults ? (
+            <TableBody>
               <TableRow>
                 <TableCell colSpan={columnCount} sx={noResultsSx}>
                   {noResultsLabel}
                 </TableCell>
               </TableRow>
-            ) : (
-              <VirtualRowMeasureContext.Provider
-                value={virtualizer.measureElement}
-              >
+            </TableBody>
+          ) : (
+            <>
+              <TableBody>
                 <VirtualRowSpacer
                   height={paddingTop}
                   columnCount={columnCount}
                 />
-                {items.map((item) => {
-                  const row = rows[item.index];
-                  return (
-                    <Fragment key={getRowId(row, item.index)}>
-                      {renderRow(row, item.index)}
-                    </Fragment>
-                  );
-                })}
+              </TableBody>
+              {items.map((item) => {
+                const row = rows[item.index];
+                return (
+                  <TableBody
+                    key={getRowId(row, item.index)}
+                    data-index={item.index}
+                    ref={virtualizer.measureElement}
+                  >
+                    {renderRow(row, item.index)}
+                  </TableBody>
+                );
+              })}
+              <TableBody>
                 <VirtualRowSpacer
                   height={paddingBottom}
                   columnCount={columnCount}
                 />
-              </VirtualRowMeasureContext.Provider>
-            )}
-          </TableBody>
+              </TableBody>
+            </>
+          )}
         </Table>
       </Box>
 

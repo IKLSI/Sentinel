@@ -4,5 +4,5 @@ import type { VulnerabilityRow } from "@/components/features/Projects/filters";
 export interface Props {
   vulns: VulnerabilityRow[];
   scanFailed?: boolean;
-  toolbarAction?: React.ReactNode;
+  remediation?: React.ReactNode;
 }

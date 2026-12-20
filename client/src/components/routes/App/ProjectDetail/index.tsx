@@ -138,7 +138,7 @@ export const ProjectDetailPage: React.FC = () => {
             <VulnerabilitiesTab
               vulns={allVulns}
               scanFailed={Boolean(project.lastScanError)}
-              toolbarAction={
+              remediation={
                 <RemediateAllAction
                   projectId={project.id}
                   remediationAvailable={project.remediationAvailable}

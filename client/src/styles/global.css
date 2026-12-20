@@ -12,6 +12,22 @@
   --brand-gitlab-2: #e24329;
   --brand-gitlab-3: #fca326;
 
+  --on-solid: #ffffff;
+  --tooltip-bg: rgba(97, 97, 97, 0.92);
+  --tooltip-text: #ffffff;
+  --eco-npm: #cb3837;
+  --eco-pypi: #3776ab;
+  --eco-composer: #885630;
+  --eco-gem: #cc342d;
+  --eco-maven: #c71a36;
+  --eco-nuget: #004880;
+  --eco-go: #00add8;
+  --eco-cargo: #b7410e;
+  --eco-hex: #6e4a7e;
+  --eco-pub: #0175c2;
+  --eco-swift: #f05138;
+  --eco-cocoapods: #ee3322;
+
   --cta: #7c6fcd;
 
   --avatar-peer-1: #fda4af;
