@@ -4,7 +4,7 @@
 
 SaaS multi-tenant de tech health : branche des dépôts GitHub/GitLab, parse leurs manifestes de dépendances, croise avec OSV (vulnérabilités), les registries publics (versions) et endoflife.date (runtimes EOL), calcule un score de santé par projet. Autour : tickets, conformité, SBOM, audit. SaaS ouvert : inscription publique, landing, scan public anonyme. Aucune facturation, aucun plan ni quota.
 
-`Organization` → `Project` → `Dependency`/`Runtime`/`Vulnerability`, plus `Ticket`. Rôles : `Admin`, `Developer`. Features `Application/` nommées comme l'UI : `Projects/` (CRUD, détail, import, badge, export Excel), `Scanning/` (scan, parseurs, déclenchement, annulation, progression), `Deployments/` (déploiements : comparaison de deux refs du dépôt — configuration, migrations, runtimes, dépendances, notes de version ; côté SPA, onglet « Déploiements » du détail projet (`features/deployments/`, `?tab=deployments&base=&head=`) : en-tête unique (sélecteurs, badge « i » listant les analyses, verdict et chiffres clés), puis une colonne principale (points à vérifier, dépendances) et une colonne de notes de version, le tout dans le scroll de page ; aucun score de risque), `Suppressions/`, `Remediation/`, `Compliance/`, `Sbom/`, `PublicScan/`, `ScoringModel/`, `RuntimeLifecycles/` ; règles de score dans `Domain/TechHealth/`.
+`Organization` → `Project` → `Dependency`/`Runtime`/`Vulnerability`, plus `Ticket`. Rôles : `Admin`, `Developer`. Features `Application/` nommées comme l'UI : `Projects/` (CRUD, détail, import, badge, export Excel), `Scanning/` (scan, parseurs, déclenchement, annulation, progression), `Deployments/` (déploiements : comparaison de deux refs du dépôt — configuration, migrations, runtimes, dépendances, notes de version ; côté SPA, onglet « Déploiements » du détail projet (`components/features/Deployments/`, `?tab=deployments&base=&head=`) : en-tête unique (sélecteurs, badge « i » listant les analyses, verdict et chiffres clés), puis une colonne principale (points à vérifier, dépendances) et une colonne de notes de version, le tout dans le scroll de page ; aucun score de risque), `Suppressions/`, `Remediation/`, `Compliance/`, `Sbom/`, `PublicScan/`, `ScoringModel/`, `RuntimeLifecycles/` ; règles de score dans `Domain/TechHealth/`.
 
 ## Stack
 
@@ -43,7 +43,7 @@ Détails backend : `server/CLAUDE.md`. Détails frontend : skill `add-frontend-f
 
 - **Messages et codes d'erreur d'API en anglais** — override assumé de la règle française du CLAUDE.md global ; traduction utilisateur via les fichiers de locales
 - `pnpm` uniquement côté frontend
-- Avant tout travail UI : consulter `/style-guide` (dev only, `features/styleGuide/pages/StyleGuidePage`) pour les tokens et patterns réels
+- Avant tout travail UI : consulter `/style-guide` (dev only, `components/routes/Dev/StyleGuide`) pour les tokens et patterns réels
 
 ## Pièges connus
 
