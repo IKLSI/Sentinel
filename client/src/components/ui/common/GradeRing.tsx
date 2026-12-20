@@ -1,24 +1,12 @@
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
-import type { SxProps, Theme } from "@mui/material/styles";
-import type React from "react";
 
-interface Props {
-  size: number;
-  value: number | null;
-  color: string;
-  thickness?: number;
-  trackColor?: string;
-  showTrack?: boolean;
-  roundedCap?: boolean;
-  decorative?: boolean;
-  labelSx?: SxProps<Theme>;
-  children: React.ReactNode;
-}
+import type React from "react";
+import type { GradeRingProps } from "@/components/ui/common/types";
 
 const DEFAULT_THICKNESS = 2.5;
 
-export const GradeRing: React.FC<Props> = ({
+export const GradeRing: React.FC<GradeRingProps> = ({
   size,
   value,
   color,

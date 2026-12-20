@@ -4,35 +4,24 @@ import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
 import React from "react";
 import { TicketRow } from "@/components/features/Tickets/TicketsTable/_components/TicketRow";
+import type { Props } from "@/components/features/Tickets/TicketsTable/types";
 import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
-import {
-  ACTIONS_COLUMN_KEY,
-  type SortableHeadColumn,
-  SortableHeadRow,
-} from "@/components/ui/common/table/SortableHeadRow";
+import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
-import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
+import type {
+  SkeletonCell,
+  SortableHeadColumn,
+} from "@/components/ui/common/table/types";
 import { useT } from "@/contexts/I18nContext";
-import type { Ticket } from "@/domains/tickets/types";
 import { TicketSortField } from "@/enums";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
-import type { SortState } from "@/hooks/useSortState";
-
-interface Props {
-  tickets: Ticket[];
-  sort: SortState<TicketSortField>;
-  onToggleSort: (col: TicketSortField) => void;
-  onEdit: (ticket: Ticket) => void;
-  onDelete: (id: string, reference: string) => void;
-  hasFiltersApplied: boolean;
-  loading?: boolean;
-}
 
 const TICKETS_COLUMN_WIDTHS = [
   "auto",

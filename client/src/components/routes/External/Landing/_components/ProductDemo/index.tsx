@@ -15,11 +15,8 @@ import { DemoCanvas } from "@/components/routes/External/Landing/_components/Dem
 import { DemoFullscreen } from "@/components/routes/External/Landing/_components/DemoFullscreen";
 import { DemoFullscreenButton } from "@/components/routes/External/Landing/_components/DemoFullscreenButton";
 import { DemoScope } from "@/components/routes/External/Landing/_components/DemoScope";
+import type { Props } from "@/components/routes/External/Landing/_components/ProductDemo/types";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  openFullscreenOnMount?: boolean;
-}
 
 export const ProductDemo: React.FC<Props> = ({
   openFullscreenOnMount = false,

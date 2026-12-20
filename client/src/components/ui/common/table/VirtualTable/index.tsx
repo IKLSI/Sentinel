@@ -4,50 +4,20 @@ import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-import type React from "react";
+
 import { Fragment } from "react";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
 import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
-import {
-  type CellAlign,
-  type SortDirection,
-  VirtualRowMeasureContext,
-} from "@/components/ui/common/table/VirtualTable/TableCells";
+import { VirtualRowMeasureContext } from "@/components/ui/common/table/VirtualTable/TableCells";
+import type { VirtualTableProps } from "@/components/ui/common/table/VirtualTable/types";
 import { VirtualRowSpacer } from "@/components/ui/common/table/VirtualTable/VirtualRowSpacer";
 import { SortDirection as HeadSortDirection } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
 import { useVirtualRows } from "@/hooks/useVirtualRows";
-
-export interface VirtualTableColumn {
-  key: string;
-  label: string;
-  width: string;
-  align?: CellAlign;
-  sortable?: boolean;
-}
-
-export interface VirtualTableSort {
-  key: string;
-  direction: SortDirection;
-}
-
-interface VirtualTableProps<T> {
-  rows: T[];
-  getRowId: (row: T, index: number) => string | number;
-  columns: VirtualTableColumn[];
-  estimateRowHeight: number;
-  renderRow: (row: T, index: number) => React.ReactNode;
-  overscan?: number;
-  sort?: VirtualTableSort;
-  onSortChange?: (key: string) => void;
-  noResultsLabel?: string;
-  footer?: React.ReactNode;
-  minWidth?: string;
-}
 
 const DEFAULT_MIN_WIDTH = "960px";
 

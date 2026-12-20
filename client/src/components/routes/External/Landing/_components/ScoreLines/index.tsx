@@ -5,8 +5,8 @@ import {
   formatPoints,
 } from "@/components/features/Landing/helpers";
 import { ScoreLineItem } from "@/components/routes/External/Landing/_components/ScoreLineItem";
+import type { ScoreLinesProps } from "@/components/routes/External/Landing/_components/ScoreLines/types";
 import { useI18n } from "@/contexts/I18nContext";
-import type { ScoringExample } from "@/domains/publicScan/types";
 
 const SMALL_LABEL_SX = {
   display: "inline",
@@ -14,12 +14,6 @@ const SMALL_LABEL_SX = {
   fontSize: "12px",
   color: "var(--ink-3)",
 } as const;
-
-interface ScoreLinesProps {
-  example: ScoringExample;
-  maxScore: number;
-  decayConstant: number;
-}
 
 export const ScoreLines: React.FC<ScoreLinesProps> = ({
   example,

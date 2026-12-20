@@ -7,6 +7,8 @@ import {
   STEP_SOURCES,
 } from "@/components/features/Landing/constants";
 import { REPOSITORY_HOST_LOGOS } from "@/components/features/Landing/ecosystemLogos";
+import { STEP_IDS } from "@/components/routes/External/Landing/_components/HowItWorks/constants";
+import type { StepId } from "@/components/routes/External/Landing/_components/HowItWorks/types";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
 import { StepResult } from "@/components/routes/External/Landing/_components/StepResult";
@@ -14,10 +16,6 @@ import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
 
 const TITLE_ID = "landing-how-it-works-title";
-
-const STEP_IDS = ["connect", "cross", "result"] as const;
-
-type StepId = (typeof STEP_IDS)[number];
 
 const CONNECTED_REPOSITORIES = [
   { logo: REPOSITORY_HOST_LOGOS.github, name: SHOWCASE.onlineStoreRepository },

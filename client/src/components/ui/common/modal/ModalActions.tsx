@@ -1,20 +1,8 @@
-import Button, { type ButtonProps } from "@mui/material/Button";
+import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
+import type { ModalActionsProps } from "@/components/ui/common/modal/types";
 import { useT } from "@/contexts/I18nContext";
-
-interface ModalActionsProps {
-  onCancel: () => void;
-  cancelLabel?: string;
-  cancelDisabled?: boolean;
-  confirmLabel: string;
-  pendingLabel?: string;
-  pending: boolean;
-  disabled?: boolean;
-  formId?: string;
-  onConfirm?: () => void;
-  color?: ButtonProps["color"];
-}
 
 export const ModalActions: React.FC<ModalActionsProps> = ({
   onCancel,

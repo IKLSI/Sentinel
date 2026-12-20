@@ -1,15 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-import type { ReactNode } from "react";
+import type { OptionListProps } from "@/components/ui/forms/FilterBuilder/types";
 
-interface Props {
-  emptyLabel: string;
-  isEmpty: boolean;
-  multiSelectable?: boolean;
-  children: ReactNode;
-}
-
-export const OptionList: React.FC<Props> = ({
+export const OptionList: React.FC<OptionListProps> = ({
   emptyLabel,
   isEmpty,
   multiSelectable,

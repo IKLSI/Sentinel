@@ -6,14 +6,11 @@ import {
   DONUT_SIZE,
   DONUT_THICKNESS,
 } from "@/components/features/Dashboard/constants";
+import type {
+  DependencyStatusKey,
+  Props,
+} from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut/types";
 import { useI18n } from "@/contexts/I18nContext";
-import type { ParkOverview } from "@/domains/dashboard/types";
-
-type DependencyStatusKey = keyof typeof DEPENDENCY_STATUS_COLORS;
-
-interface Props {
-  dependencies: ParkOverview["dependencies"];
-}
 
 const FULL_TURN_DEGREES = 360;
 const RADIUS = (DONUT_SIZE - DONUT_THICKNESS) / 2;

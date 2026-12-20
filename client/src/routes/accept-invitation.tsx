@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AcceptInvitationPage } from "@/components/routes/External/AcceptInvitation";
-
-type AcceptInvitationSearch = { token?: string };
+import type { AcceptInvitationSearch } from "@/components/routes/External/AcceptInvitation/types";
 
 export const Route = createFileRoute("/accept-invitation")({
   validateSearch: (

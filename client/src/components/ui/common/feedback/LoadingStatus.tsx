@@ -1,13 +1,10 @@
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
+import type { LoadingStatusProps } from "@/components/ui/common/feedback/types";
 import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
 
-interface Props {
-  label: string;
-}
-
-export const LoadingStatus: React.FC<Props> = ({ label }) => (
+export const LoadingStatus: React.FC<LoadingStatusProps> = ({ label }) => (
   <Box
     sx={{
       position: "absolute",

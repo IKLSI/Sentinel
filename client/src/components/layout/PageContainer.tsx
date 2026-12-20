@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
+import type { PageContainerProps } from "@/components/layout/types";
 import { EASE_OUT_EXPO, pageItemIn, REDUCED_MOTION } from "@/styles/keyframes";
 
 const STAGGER_STEP = 0.07;
@@ -30,11 +31,7 @@ const DEFAULT_SX = {
   },
 } as const;
 
-interface Props {
-  children: React.ReactNode;
-  sx?: SxProps<Theme>;
-}
-
-export const PageContainer: React.FC<Props> = ({ children, sx }) => (
-  <Box sx={{ ...DEFAULT_SX, ...sx }}>{children}</Box>
-);
+export const PageContainer: React.FC<PageContainerProps> = ({
+  children,
+  sx,
+}) => <Box sx={{ ...DEFAULT_SX, ...sx }}>{children}</Box>;

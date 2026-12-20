@@ -10,6 +10,7 @@ import {
   releaseCheckSteps,
   releaseDataGaps,
 } from "@/components/features/Deployments/helpers";
+import type { Props } from "@/components/features/Deployments/ReleaseChecksPanel/types";
 import { SectionCard } from "@/components/features/Deployments/SectionCard";
 import type {
   ReleaseCheckBlock,
@@ -18,12 +19,7 @@ import type {
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { useT } from "@/contexts/I18nContext";
-import type { ReleaseComparison } from "@/domains/deployments/types";
 import { ReleaseItemSeverity } from "@/enums";
-
-interface Props {
-  comparison: ReleaseComparison;
-}
 
 const CheckBlock: React.FC<{ block: ReleaseCheckBlock }> = ({ block }) => (
   <Box

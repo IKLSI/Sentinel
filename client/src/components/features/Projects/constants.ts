@@ -1,4 +1,4 @@
-import type { StatusVariant } from "@/components/ui/common/StatusChip";
+import type { StatusVariant } from "@/components/ui/common/types";
 import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
 import {
   type DependencyStatus,

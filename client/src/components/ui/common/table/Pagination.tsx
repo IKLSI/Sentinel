@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
+import type { PaginationProps } from "@/components/ui/common/table/types";
 import { useT } from "@/contexts/I18nContext";
 import {
   getPageNumbers,
@@ -14,16 +15,6 @@ import {
 } from "@/helpers/pagination";
 import { PAGE_SIZE_OPTIONS } from "@/hooks/usePagination";
 
-interface Props {
-  page: number;
-  totalPages: number;
-  total: number;
-  onChange: (p: number) => void;
-  countLabel: string;
-  pageSize?: number;
-  onPageSizeChange?: (size: number) => void;
-}
-
 const captionSx = {
   fontSize: "11px",
   color: "var(--muted)",
@@ -32,7 +23,7 @@ const captionSx = {
   whiteSpace: "nowrap",
 } as const;
 
-export const Pagination: React.FC<Props> = ({
+export const Pagination: React.FC<PaginationProps> = ({
   page,
   totalPages,
   total,

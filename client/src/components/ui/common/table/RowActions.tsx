@@ -1,14 +1,7 @@
 import { Box } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-
-interface RowAction {
-  icon: React.ReactNode;
-  label: string;
-  onClick: (e: React.MouseEvent) => void;
-  color?: "accent" | "red" | "green" | "yellow" | "orange";
-  disabled?: boolean;
-}
+import type { RowAction } from "@/components/ui/common/table/types";
 
 export const RowActions: React.FC<{
   actions: (RowAction | null | false | undefined)[];

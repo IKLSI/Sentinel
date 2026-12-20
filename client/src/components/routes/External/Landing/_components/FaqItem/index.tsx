@@ -2,11 +2,7 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { LANDING_EASING } from "@/components/features/Landing/constants";
 import { useDetailsAnimation } from "@/components/routes/External/Landing/_components/FaqItem/hooks";
-
-interface FaqItemProps {
-  question: string;
-  answer: string;
-}
+import type { FaqItemProps } from "@/components/routes/External/Landing/_components/FaqItem/types";
 
 export const FaqItem: React.FC<FaqItemProps> = ({ question, answer }) => {
   const { detailsRef, summaryRef, onToggle } = useDetailsAnimation();

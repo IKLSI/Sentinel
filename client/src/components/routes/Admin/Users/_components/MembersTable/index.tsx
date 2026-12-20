@@ -3,20 +3,19 @@ import Table from "@mui/material/Table";
 import TableHead from "@mui/material/TableHead";
 import type React from "react";
 import { MemberRow } from "@/components/routes/Admin/Users/_components/MemberRow";
-import type { useMemberAccessChanges } from "@/components/routes/Admin/Users/hooks";
+import type { Props } from "@/components/routes/Admin/Users/_components/MembersTable/types";
+
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
-import {
-  ACTIONS_COLUMN_KEY,
-  type SortableHeadColumn,
-  SortableHeadRow,
-} from "@/components/ui/common/table/SortableHeadRow";
-import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
+import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
+import type {
+  SkeletonCell,
+  SortableHeadColumn,
+} from "@/components/ui/common/table/types";
 import { useT } from "@/contexts/I18nContext";
-import type { User } from "@/domains/users/types";
 import { UserSortField } from "@/enums";
-import type { SortState } from "@/hooks/useSortState";
 
 const SKELETON_CELLS: readonly SkeletonCell[] = [
   "avatar",
@@ -25,15 +24,6 @@ const SKELETON_CELLS: readonly SkeletonCell[] = [
   "text",
   "empty",
 ];
-
-interface Props {
-  members: User[];
-  loading: boolean;
-  sort: SortState<UserSortField>;
-  onSort: (field: UserSortField) => void;
-  currentUserId: string | undefined;
-  accessChanges: ReturnType<typeof useMemberAccessChanges>;
-}
 
 export const MembersTable: React.FC<Props> = ({
   members,

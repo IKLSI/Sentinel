@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/routes/App/Dashboard/_components/DashboardGreeting/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
 import { formatShortDay, formatTime } from "@/formatters/date";
@@ -73,11 +74,6 @@ const TIME_SX = {
   color: "var(--muted2)",
   fontWeight: 500,
 } as const;
-
-interface Props {
-  firstName: string;
-  lastScanAt: string | null;
-}
 
 export const DashboardGreeting: React.FC<Props> = ({
   firstName,

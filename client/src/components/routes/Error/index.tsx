@@ -4,6 +4,7 @@ import Divider from "@mui/material/Divider";
 import Link from "@mui/material/Link";
 import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
+import type { ErrorPageProps } from "@/components/routes/Error/types";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { useAppConfigQuery } from "@/domains/settings/queries";
@@ -19,11 +20,6 @@ import {
   ERROR_SUPPORT_SX,
   ERROR_TITLE_SX,
 } from "./styles";
-
-interface ErrorPageProps {
-  status?: number;
-  onRetry?: () => void;
-}
 
 export const ErrorPage: React.FC<ErrorPageProps> = ({
   status = 500,

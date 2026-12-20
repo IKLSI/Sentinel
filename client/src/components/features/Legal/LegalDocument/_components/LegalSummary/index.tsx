@@ -2,18 +2,12 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
 import { LEGAL_HEADER_HEIGHT } from "@/components/features/Legal/constants";
+import type { Props } from "@/components/features/Legal/LegalDocument/_components/LegalSummary/types";
 import {
   numbered,
   scrollToSection,
 } from "@/components/features/Legal/LegalDocument/helpers";
-import type { LegalSection } from "@/components/features/Legal/types";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  prefix: string;
-  sections: LegalSection[];
-  activeId: string;
-}
 
 export const LegalSummary: React.FC<Props> = ({
   prefix,

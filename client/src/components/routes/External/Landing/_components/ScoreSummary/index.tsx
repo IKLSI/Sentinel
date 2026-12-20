@@ -2,13 +2,8 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { LANDING_EASING } from "@/components/features/Landing/constants";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
+import type { ScoreSummaryProps } from "@/components/routes/External/Landing/_components/ScoreSummary/types";
 import { useT } from "@/contexts/I18nContext";
-import type { ScoringExample, ScoringModel } from "@/domains/publicScan/types";
-
-interface ScoreSummaryProps {
-  example: ScoringExample;
-  grades: ScoringModel["grades"];
-}
 
 const ceilingKeyOf = (reason: string | null) =>
   reason ? `landing.score.ceiling.${reason}` : "landing.score.ceiling.none";

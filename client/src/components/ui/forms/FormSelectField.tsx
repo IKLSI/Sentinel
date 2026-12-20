@@ -1,20 +1,10 @@
 import NativeSelect from "@mui/material/NativeSelect";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import type { SxProps, Theme } from "@mui/material/styles";
-import type React from "react";
-import type { UseFormRegisterReturn } from "react-hook-form";
-import { FormField } from "@/components/ui/forms/FormField";
 
-interface FormSelectFieldProps {
-  id: string;
-  label?: string;
-  registration?: UseFormRegisterReturn;
-  value?: string;
-  onValueChange?: (value: string) => void;
-  disabled?: boolean;
-  sx?: SxProps<Theme>;
-  children: React.ReactNode;
-}
+import type React from "react";
+
+import { FormField } from "@/components/ui/forms/FormField";
+import type { FormSelectFieldProps } from "@/components/ui/forms/types";
 
 export const FormSelectField: React.FC<FormSelectFieldProps> = ({
   id,

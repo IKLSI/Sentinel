@@ -3,17 +3,8 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import TableCell from "@mui/material/TableCell";
 import type React from "react";
-import type { CellAlign } from "@/components/ui/common/table/VirtualTable/TableCells";
-
-interface SortableThProps {
-  children?: React.ReactNode;
-  align?: CellAlign;
-  sortable?: boolean;
-  active?: boolean;
-  ascending?: boolean;
-  onSort?: () => void;
-  width?: string;
-}
+import type { SortableThProps } from "@/components/ui/common/table/types";
+import type { CellAlign } from "@/components/ui/common/table/VirtualTable/types";
 
 const JUSTIFY_BY_ALIGN: Record<CellAlign, string> = {
   left: "flex-start",

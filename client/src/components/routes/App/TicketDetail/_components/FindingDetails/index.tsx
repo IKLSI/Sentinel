@@ -3,13 +3,13 @@ import Box from "@mui/material/Box";
 import Link from "@mui/material/Link";
 import type React from "react";
 import { DEPENDENCY_TYPE_PROD } from "@/components/features/Projects/filters";
+import type { Props } from "@/components/routes/App/TicketDetail/_components/FindingDetails/types";
 import { TonePill } from "@/components/ui/common/TonePill";
 import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
 import { ecosystemLabel } from "@/constants/ecosystems";
 import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
 import { useT } from "@/contexts/I18nContext";
-import type { TicketFinding } from "@/domains/tickets/types";
 import { formatPercent } from "@/formatters/number";
 
 const GRID_SX = {
@@ -49,10 +49,6 @@ const VERSION_SX = {
   fontFamily: "var(--font-mono)",
   fontSize: "12px",
 } as const;
-
-interface Props {
-  finding: TicketFinding;
-}
 
 export const FindingDetails: React.FC<Props> = ({ finding }) => {
   const t = useT();

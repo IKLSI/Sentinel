@@ -14,7 +14,8 @@ import { ProjectHeaderCard } from "@/components/features/Projects/ProjectHeaderC
 import { RuntimesTab } from "@/components/features/Projects/RuntimesTab";
 import { VulnerabilitiesTab } from "@/components/features/Projects/VulnerabilitiesTab";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
+import { TabBar } from "@/components/ui/common/TabBar";
+import type { TabBarItem } from "@/components/ui/common/types";
 import { useT } from "@/contexts/I18nContext";
 
 const TAB_INDEX = { vulnerabilities: 0, dependencies: 1, runtimes: 2 } as const;

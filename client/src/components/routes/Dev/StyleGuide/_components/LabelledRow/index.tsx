@@ -1,10 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface Props {
-  label: string;
-  children: React.ReactNode;
-}
+import type { Props } from "@/components/routes/Dev/StyleGuide/_components/LabelledRow/types";
 
 export const LabelledRow: React.FC<Props> = ({ label, children }) => (
   <Box

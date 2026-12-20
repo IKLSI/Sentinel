@@ -1,19 +1,9 @@
 import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
-import type { SxProps, Theme } from "@mui/material/styles";
-import type React from "react";
 
-interface Props {
-  selected: boolean;
-  onClick: () => void;
-  preview: React.ReactNode;
-  previewSx: SxProps<Theme>;
-  footerBackground: string;
-  icon: React.ReactNode;
-  label: string;
-  labelColor: string;
-}
+import type React from "react";
+import type { Props } from "@/components/routes/App/Profile/_components/PreviewOptionCard/types";
 
 export const PreviewOptionCard: React.FC<Props> = ({
   selected,

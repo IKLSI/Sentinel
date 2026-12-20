@@ -17,7 +17,8 @@ import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
 import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
-import { type Translate, useT } from "@/contexts/I18nContext";
+import { useT } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import { FindingKind } from "@/enums";
 import { formatPercent } from "@/formatters/number";
 

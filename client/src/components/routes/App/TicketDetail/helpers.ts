@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { HISTORY_TONES } from "@/components/routes/App/TicketDetail/constants";
-import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
+import type { CommentAttachment } from "@/components/ui/common/types";
 import { NO_VALUE } from "@/constants/display";
 import {
   PRIORITY_LABEL_KEYS,
   STATUS_LABEL_KEYS,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import type { TicketHistory } from "@/domains/tickets/types";
 import { type Language, TicketHistoryKind } from "@/enums";
 import { formatRelativeToNow, formatShortDay } from "@/formatters/date";

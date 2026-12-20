@@ -20,7 +20,8 @@ import { RemediateAllAction } from "@/components/routes/App/ProjectDetail/_compo
 import { useRescanProject } from "@/components/routes/App/ProjectDetail/hooks";
 import { ProjectTab } from "@/components/routes/App/ProjectDetail/searchParams";
 import { QueryErrorState } from "@/components/ui/common/feedback/QueryErrorState";
-import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
+import { TabBar } from "@/components/ui/common/TabBar";
+import type { TabBarItem } from "@/components/ui/common/types";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { useProjectOverviewQuery } from "@/domains/projects/queries";

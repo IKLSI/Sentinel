@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
+import type { Props } from "@/components/routes/Admin/Settings/_components/ApiKeyCreateDialog/types";
 import {
   type CreateApiKeyFormValues,
   createApiKeySchema,
@@ -10,15 +11,8 @@ import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
 import { useCreateApiKeyMutation } from "@/domains/apiKeys/mutations";
-import type { CreatedApiKey } from "@/domains/apiKeys/types";
 import { isoDateInDays } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-  onCreated: (created: CreatedApiKey) => void;
-}
 
 const API_KEY_MAX_LIFETIME_DAYS = 365;
 const API_KEY_DEFAULT_LIFETIME_DAYS = 90;

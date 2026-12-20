@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { PendingMemberChange } from "@/components/routes/Admin/Users/_components/MemberAccessConfirmModal";
+import type { PendingMemberChange } from "@/components/routes/Admin/Users/_components/MemberAccessConfirmModal/types";
 import { queryFromCriterion } from "@/components/routes/Admin/Users/filterParams";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { useUpdateUserMutation } from "@/domains/users/mutations";

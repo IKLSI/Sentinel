@@ -6,17 +6,9 @@ import {
   formatPoints,
   scoreLineColorOf,
 } from "@/components/features/Landing/helpers";
+import type { ScoreLineItemProps } from "@/components/routes/External/Landing/_components/ScoreLineItem/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
-import type { ScoringExampleLine } from "@/domains/publicScan/types";
-
-interface ScoreLineItemProps {
-  line: ScoringExampleLine;
-  label: string;
-  detail: string;
-  maxPoints: number;
-  isFirst: boolean;
-}
 
 export const ScoreLineItem: React.FC<ScoreLineItemProps> = ({
   line,

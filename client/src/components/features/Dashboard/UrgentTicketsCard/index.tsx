@@ -14,6 +14,10 @@ import {
 } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
 import { TicketPriorityIcon } from "@/components/features/Dashboard/UrgentTicketsCard/_components/TicketPriorityIcon";
+import type {
+  Props,
+  TicketTab,
+} from "@/components/features/Dashboard/UrgentTicketsCard/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
@@ -24,12 +28,6 @@ import type { UrgentTicket } from "@/domains/dashboard/types";
 import { TicketPriority } from "@/enums";
 import { initialsFromName } from "@/formatters/initials";
 import { useAuth } from "@/hooks/useAuth";
-
-interface Props {
-  tickets: UrgentTicket[];
-}
-
-type TicketTab = "urgent" | "unassigned" | "mine";
 
 const TABS: TicketTab[] = ["urgent", "unassigned", "mine"];
 

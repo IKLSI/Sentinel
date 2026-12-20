@@ -1,28 +1,14 @@
 import Box from "@mui/material/Box";
-import type React from "react";
+
 import { GRID_ROW_HEIGHT } from "@/components/features/Projects/constants";
+import type { Props } from "@/components/features/Projects/FindingGrid/types";
 import { buildGridFilterLabels } from "@/components/features/Projects/filters";
 import { Pagination } from "@/components/ui/common/table/Pagination";
-import {
-  VirtualTable,
-  type VirtualTableColumn,
-} from "@/components/ui/common/table/VirtualTable";
+import { VirtualTable } from "@/components/ui/common/table/VirtualTable";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
-import type { FilterFieldDefinition } from "@/components/ui/forms/FilterBuilder/types";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
 import { useT } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
-import type { useGridControls } from "@/hooks/useGridControls";
-
-interface Props<T> {
-  controls: ReturnType<typeof useGridControls<T>>;
-  fields: FilterFieldDefinition[];
-  columns: VirtualTableColumn[];
-  getRowId: (row: T) => string;
-  renderRow: (row: T, index: number) => React.ReactNode;
-  countKey: string;
-  action?: React.ReactNode;
-}
 
 export function FindingGrid<T>({
   controls,

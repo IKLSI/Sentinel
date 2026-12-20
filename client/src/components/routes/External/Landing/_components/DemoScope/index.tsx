@@ -7,6 +7,7 @@ import {
   DEMO_LIGHT_VARIABLES,
   demoTheme,
 } from "@/components/features/Landing/Demo/theme";
+import type { Props } from "@/components/routes/External/Landing/_components/DemoScope/types";
 import { AuthContext } from "@/contexts/AuthContext";
 
 const ANONYMOUS_VISITOR: React.ContextType<typeof AuthContext> = {
@@ -26,10 +27,6 @@ const createOfflineQueryClient = () =>
       mutations: { retry: false },
     },
   });
-
-interface Props {
-  children: React.ReactNode;
-}
 
 export const DemoScope: React.FC<Props> = ({ children }) => {
   const [queryClient] = useState(createOfflineQueryClient);

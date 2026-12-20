@@ -1,20 +1,16 @@
 import Box from "@mui/material/Box";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
+import type { Props } from "@/components/layout/Sidebar/_components/SectionLink/types";
 import {
   ITEM_SX,
   NAV_BADGE_SX,
   navItemStateSx,
 } from "@/components/layout/Sidebar/constants";
 import { useNavBadgeCount } from "@/components/layout/Sidebar/hooks";
-import type { NavSection } from "@/components/layout/Sidebar/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
 import { pluralKey } from "@/helpers/plural";
-
-interface Props {
-  section: NavSection;
-}
 
 export const SectionLink: React.FC<Props> = ({ section }) => {
   const t = useT();

@@ -1,17 +1,8 @@
 import TableBody from "@mui/material/TableBody";
 import type React from "react";
-import {
-  type SkeletonCell,
-  TableSkeletonRows,
-} from "@/components/ui/common/table/TableSkeletonRows";
+import { TableSkeletonRows } from "@/components/ui/common/table/TableSkeletonRows";
+import type { LoadingTableBodyProps } from "@/components/ui/common/table/types";
 import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
-
-interface LoadingTableBodyProps {
-  loading: boolean;
-  skeletonCells: readonly SkeletonCell[];
-  skeletonRows?: number;
-  children: React.ReactNode;
-}
 
 export const LoadingTableBody: React.FC<LoadingTableBodyProps> = ({
   loading,

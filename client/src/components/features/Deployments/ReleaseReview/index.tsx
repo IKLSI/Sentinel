@@ -4,11 +4,7 @@ import { REVIEW_GRID_COLUMNS } from "@/components/features/Deployments/constants
 import { DependenciesPanel } from "@/components/features/Deployments/DependenciesPanel";
 import { ReleaseChecksPanel } from "@/components/features/Deployments/ReleaseChecksPanel";
 import { ReleaseNotesPanel } from "@/components/features/Deployments/ReleaseNotesPanel";
-import type { ReleaseComparison } from "@/domains/deployments/types";
-
-interface Props {
-  comparison: ReleaseComparison;
-}
+import type { Props } from "@/components/features/Deployments/ReleaseReview/types";
 
 export const ReleaseReview: React.FC<Props> = ({ comparison }) => (
   <Box

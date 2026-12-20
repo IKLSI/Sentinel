@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { AuthLayoutProps } from "@/components/features/Auth/AuthLayout/types";
 import { riseInSx } from "@/components/features/Auth/styles";
 
 const glowSx = (color: string, size: number) => ({
@@ -61,13 +62,6 @@ const PANEL_SX = {
   background: "var(--auth-surface)",
   fontFamily: '"Plus Jakarta Sans Variable", var(--font-ui), sans-serif',
 } as const;
-
-interface AuthLayoutProps {
-  children: React.ReactNode;
-  aside?: React.ReactNode;
-  footer?: React.ReactNode;
-  formMaxWidth?: number;
-}
 
 export const AuthLayout: React.FC<AuthLayoutProps> = ({
   children,

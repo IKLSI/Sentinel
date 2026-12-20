@@ -1,13 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/features/Deployments/SectionCard/types";
 import { CARD_SX } from "@/helpers/cardSx";
-
-interface Props {
-  title: string;
-  count?: number;
-  action?: React.ReactNode;
-  children: React.ReactNode;
-}
 
 export const SectionCard: React.FC<Props> = ({
   title,

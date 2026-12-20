@@ -1,11 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { ResponsiveContainer } from "recharts";
+import type { Props } from "@/components/features/Dashboard/ChartFrame/types";
 import { RESPONSIVE_CHART_MIN_HEIGHT } from "@/components/features/Dashboard/constants";
-
-interface Props {
-  children: React.ReactElement;
-}
 
 export const ChartFrame: React.FC<Props> = ({ children }) => (
   <Box

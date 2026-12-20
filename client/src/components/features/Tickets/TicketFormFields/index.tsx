@@ -1,9 +1,9 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useId } from "react";
-import type { FieldError, UseFormRegister } from "react-hook-form";
-import type { TicketFormFieldsValues } from "@/components/features/Tickets/schemas";
+
 import { TicketAssignmentFields } from "@/components/features/Tickets/TicketAssignmentFields";
+import type { Props } from "@/components/features/Tickets/TicketFormFields/types";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import {
@@ -15,19 +15,6 @@ import {
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
-import type { ProjectOption } from "@/domains/projects/types";
-import type { UserOption } from "@/domains/users/types";
-
-interface Props {
-  register: UseFormRegister<TicketFormFieldsValues>;
-  titleError: FieldError | undefined;
-  projects: ProjectOption[];
-  users: UserOption[];
-  noProjectLabel: string;
-  withStatus?: boolean;
-  titlePlaceholder?: string;
-  descriptionPlaceholder?: string;
-}
 
 export const TicketFormFields: React.FC<Props> = ({
   register,

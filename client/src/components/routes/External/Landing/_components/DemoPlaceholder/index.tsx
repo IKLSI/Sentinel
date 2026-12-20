@@ -9,16 +9,12 @@ import {
   DEMO_POSTER_SRC,
   DEMO_POSTER_SRCSET,
   DEMO_SECTION_SX,
-  type DemoMode,
 } from "@/components/features/Landing/Demo/constants";
 import { DemoFullscreenButton } from "@/components/routes/External/Landing/_components/DemoFullscreenButton";
+import type { Props } from "@/components/routes/External/Landing/_components/DemoPlaceholder/types";
 import { useT } from "@/contexts/I18nContext";
 
 const ACTIVATION_KEYS = ["Enter", " "];
-
-interface Props {
-  onActivate?: (mode: DemoMode) => void;
-}
 
 export const DemoPlaceholder: React.FC<Props> = ({ onActivate }) => {
   const t = useT();

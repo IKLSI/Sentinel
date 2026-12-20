@@ -1,10 +1,9 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface AuthModalSuccessProps {
-  title: string;
-  subtitle: string;
-}
+import type {
+  AuthModalSuccessProps,
+  AuthPageSuccessProps,
+} from "@/components/features/Auth/AuthSuccessPanel/types";
 
 export const AuthModalSuccess: React.FC<AuthModalSuccessProps> = ({
   title,
@@ -59,13 +58,6 @@ export const AuthModalSuccess: React.FC<AuthModalSuccessProps> = ({
     </Box>
   </Box>
 );
-
-interface AuthPageSuccessProps {
-  title: string;
-  subtitle: React.ReactNode;
-  failed?: boolean;
-  children?: React.ReactNode;
-}
 
 export const AuthPageSuccess: React.FC<AuthPageSuccessProps> = ({
   title,

@@ -2,8 +2,8 @@ import ConfirmationNumberOutlined from "@mui/icons-material/ConfirmationNumberOu
 import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
 import ShowChartOutlined from "@mui/icons-material/ShowChartOutlined";
 import TaskAltOutlined from "@mui/icons-material/TaskAltOutlined";
-import type { UsageRule } from "@/components/routes/Dev/StyleGuide/_components/UsageRules";
-import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
+import type { UsageRule } from "@/components/routes/Dev/StyleGuide/_components/UsageRules/types";
+import type { SkeletonCell } from "@/components/ui/common/table/types";
 import type { ScanProgress } from "@/domains/projects/types";
 
 export const TWO_COLUMNS_SX = {

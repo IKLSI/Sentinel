@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { ListToolbarProps } from "@/components/ui/common/types";
 
 const LIST_TOOLBAR_CONTROL_HEIGHT = "34px";
 
@@ -27,11 +28,6 @@ const LIST_TOOLBAR_SX = {
   border: "1px solid var(--border)",
   borderRadius: "14px",
 } as const;
-
-interface ListToolbarProps {
-  children: React.ReactNode;
-  actions?: React.ReactNode;
-}
 
 export const ListToolbar: React.FC<ListToolbarProps> = ({
   children,

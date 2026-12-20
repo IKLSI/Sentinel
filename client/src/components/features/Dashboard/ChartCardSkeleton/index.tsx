@@ -1,14 +1,10 @@
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
+import type { Props } from "@/components/features/Dashboard/ChartCardSkeleton/types";
 import { RESPONSIVE_CHART_MIN_HEIGHT } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
 import { skeletonPulse } from "@/styles/keyframes";
-
-interface Props {
-  title: string;
-  variant: "trend" | "flow";
-}
 
 const GRID_LINES = ["top", "upper", "lower", "bottom"];
 

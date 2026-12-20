@@ -1,14 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { AuthShowcaseProps } from "@/components/features/Auth/AuthShowcase/types";
 import { riseInSx } from "@/components/features/Auth/styles";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
-
-interface AuthShowcaseItem {
-  title: string;
-  description: string;
-  icon: React.ReactNode;
-  iconStyle: React.CSSProperties;
-}
 
 const FIRST_ITEM_DELAY = 0.52;
 const ITEM_DELAY_STEP = 0.1;
@@ -89,16 +83,6 @@ const LOGO_SX = {
   backdropFilter: "blur(8px)",
   ...riseInSx(0.3, 0.6),
 } as const;
-
-interface AuthShowcaseProps {
-  headline: string;
-  headlineLead?: string;
-  headlineAccent: string;
-  subtitle: string;
-  items: AuthShowcaseItem[];
-  decor?: React.ReactNode;
-  showLogo?: boolean;
-}
 
 export const AuthShowcase: React.FC<AuthShowcaseProps> = ({
   headline,

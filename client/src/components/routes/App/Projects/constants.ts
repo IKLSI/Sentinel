@@ -1,4 +1,4 @@
-import type { CellAlign } from "@/components/ui/common/table/VirtualTable/TableCells";
+import type { CellAlign } from "@/components/ui/common/table/VirtualTable/types";
 
 interface ProjectColumn {
   id: string;

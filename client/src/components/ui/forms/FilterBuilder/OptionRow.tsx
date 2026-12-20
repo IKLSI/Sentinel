@@ -1,20 +1,10 @@
 import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
-import type { ReactNode } from "react";
+import type { OptionRowProps } from "@/components/ui/forms/FilterBuilder/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
-interface Props {
-  label: string;
-  active?: boolean;
-  selected?: boolean;
-  checkbox?: boolean;
-  trailing?: ReactNode;
-  onClick: () => void;
-  onMouseEnter?: () => void;
-}
-
-export const OptionRow: React.FC<Props> = ({
+export const OptionRow: React.FC<OptionRowProps> = ({
   label,
   active,
   selected,

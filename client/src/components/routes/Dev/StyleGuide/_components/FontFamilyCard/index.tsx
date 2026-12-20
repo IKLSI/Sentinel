@@ -1,12 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { CopyToken } from "@/components/routes/Dev/StyleGuide/_components/CopyToken";
-
-interface Props {
-  token: string;
-  name: string;
-  usage: string;
-}
+import type { Props } from "@/components/routes/Dev/StyleGuide/_components/FontFamilyCard/types";
 
 export const FontFamilyCard: React.FC<Props> = ({ token, name, usage }) => (
   <Box

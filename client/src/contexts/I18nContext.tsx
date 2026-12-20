@@ -11,23 +11,14 @@ import { ROUTES_API } from "@/configs/api-routes.gen";
 import apiClient from "@/configs/apiClient";
 import { loadBundledTranslations } from "@/configs/bundledTranslations";
 import { STORAGE_KEYS } from "@/constants/storage";
+import type {
+  CachedTranslations,
+  I18nContextValue,
+  Translations,
+} from "@/contexts/types";
 import { Language } from "@/enums";
 import { readStorage, readStoredValue, writeStorage } from "@/helpers/storage";
 import { buildUrl } from "@/helpers/url";
-
-type Translations = Record<string, string>;
-
-export type Translate = (
-  key: string,
-  vars?: Record<string, string | number>,
-) => string;
-
-interface I18nContextValue {
-  t: Translate;
-  ready: boolean;
-  culture: Language;
-  setLanguage: (lang: Language) => void;
-}
 
 const I18nContext = createContext<I18nContextValue>({
   t: (key) => key,
@@ -42,8 +33,6 @@ const loadedTranslations = new Map<Language, Translations>();
 
 const translationsStorageKey = (language: Language) =>
   `${STORAGE_KEYS.TRANSLATIONS}:${language}`;
-
-type CachedTranslations = { raw: string; translations: Translations };
 
 const cachedTranslations = new Map<Language, CachedTranslations | null>();
 

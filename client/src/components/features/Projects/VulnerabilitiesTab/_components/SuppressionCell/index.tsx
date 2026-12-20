@@ -4,21 +4,15 @@ import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import { memo, useState } from "react";
 import { useFindingActions } from "@/components/features/Projects/findingActions";
+import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionCell/types";
 import { SuppressionModal } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionModal";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { NO_VALUE } from "@/constants/display";
 import { useI18n } from "@/contexts/I18nContext";
-import type { VulnerabilitySuppression } from "@/domains/projects/types";
 import { formatDate } from "@/formatters/date";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 const suppressedIconSx = { fontSize: 15, color: "var(--accent)" } as const;
-
-interface Props {
-  findingKey: string;
-  vulnerabilityLabel: string;
-  suppression?: VulnerabilitySuppression | null;
-}
 
 export const SuppressionCell = memo<Props>(
   ({ findingKey, vulnerabilityLabel, suppression }) => {

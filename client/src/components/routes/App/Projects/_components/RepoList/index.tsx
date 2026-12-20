@@ -3,27 +3,16 @@ import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useRef } from "react";
+import type { Props } from "@/components/routes/App/Projects/_components/RepoList/types";
 import { RepoRow } from "@/components/routes/App/Projects/_components/RepoRow";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
-import type { AvailableRepo } from "@/domains/projects/types";
 import { useVirtualRows } from "@/hooks/useVirtualRows";
 
 const REPO_ROW_ESTIMATED_HEIGHT_PX = 56;
-
-interface Props {
-  loading: boolean;
-  error: boolean;
-  hasRepos: boolean;
-  visible: AvailableRepo[];
-  selected: Set<string>;
-  onToggle: (url: string) => void;
-  emptyTitle: string;
-  emptySubtitle: string | undefined;
-}
 
 export const RepoList: React.FC<Props> = ({
   loading,

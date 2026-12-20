@@ -1,12 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-import type { ThemeVariantName } from "@/components/routes/Dev/StyleGuide/_components/TypographySection/constants";
+import type { Props } from "@/components/routes/Dev/StyleGuide/_components/VariantRow/types";
 import { typographyVariants } from "@/configs/themes/typography";
-
-interface Props {
-  name: ThemeVariantName;
-  example: string;
-}
 
 export const VariantRow: React.FC<Props> = ({ name, example }) => {
   const variant: React.CSSProperties = typographyVariants[name];

@@ -8,13 +8,13 @@ import React from "react";
 import { typeIconOf, typeTileSx } from "@/components/features/Tickets/helpers";
 import { TicketPriorityPill } from "@/components/features/Tickets/TicketPriorityPill";
 import { TicketStatusPill } from "@/components/features/Tickets/TicketStatusPill";
+import type { Props } from "@/components/features/Tickets/TicketsTable/_components/TicketRow/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
-import type { Ticket } from "@/domains/tickets/types";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 
 const ASSIGNEE_SX = {
@@ -71,12 +71,6 @@ const commentCountSx = (hasComments: boolean) =>
     color: hasComments ? "var(--text-secondary)" : "var(--muted)",
     opacity: hasComments ? 1 : 0.7,
   }) as const;
-
-interface Props {
-  ticket: Ticket;
-  onEdit: (ticket: Ticket) => void;
-  onDelete: (id: string, reference: string) => void;
-}
 
 const TicketRowComponent: React.FC<Props> = ({ ticket, onEdit, onDelete }) => {
   const navigate = useNavigate();

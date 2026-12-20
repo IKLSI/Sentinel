@@ -1,22 +1,10 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/routes/Admin/Users/_components/MemberAccessConfirmModal/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { ROLE_LABEL_KEYS } from "@/constants/roles";
 import { useT } from "@/contexts/I18nContext";
-import type { User } from "@/domains/users/types";
-import type { UserRole } from "@/enums";
-
-export type PendingMemberChange =
-  | { kind: "suspend"; member: User }
-  | { kind: "role"; member: User; role: UserRole };
-
-interface Props {
-  change: PendingMemberChange | null;
-  saving: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-}
 
 export const MemberAccessConfirmModal: React.FC<Props> = ({
   change,

@@ -1,5 +1,5 @@
 import type { FieldError } from "react-hook-form";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 
 export function resolveFieldError(
   error: FieldError | undefined,

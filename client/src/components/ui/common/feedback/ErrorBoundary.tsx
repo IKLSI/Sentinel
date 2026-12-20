@@ -1,9 +1,6 @@
 import React from "react";
 import { ErrorPage } from "@/components/routes/Error";
-
-interface State {
-  hasError: boolean;
-}
+import type { State } from "@/components/ui/common/feedback/types";
 
 export class ErrorBoundary extends React.Component<
   { children: React.ReactNode },

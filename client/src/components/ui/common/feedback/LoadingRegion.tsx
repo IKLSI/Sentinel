@@ -1,16 +1,15 @@
 import Box from "@mui/material/Box";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
+import type { LoadingRegionProps } from "@/components/ui/common/feedback/types";
 import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
 
-interface Props {
-  label: string;
-  children: React.ReactNode;
-  sx?: SxProps<Theme>;
-}
-
-export const LoadingRegion: React.FC<Props> = ({ label, children, sx }) => (
+export const LoadingRegion: React.FC<LoadingRegionProps> = ({
+  label,
+  children,
+  sx,
+}) => (
   <Box
     aria-busy="true"
     sx={{

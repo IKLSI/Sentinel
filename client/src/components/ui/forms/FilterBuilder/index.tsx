@@ -5,22 +5,11 @@ import { useCallback, useEffect, useState } from "react";
 import { FieldStep } from "@/components/ui/forms/FilterBuilder/FieldStep";
 import { FilterControl } from "@/components/ui/forms/FilterBuilder/FilterControl";
 import type {
-  FilterBuilderLabels,
-  FilterCriterion,
-  FilterFieldDefinition,
+  FilterBuilderProps,
+  PopoverState,
 } from "@/components/ui/forms/FilterBuilder/types";
 import { ValueStep } from "@/components/ui/forms/FilterBuilder/ValueStep";
 import { fadeInUp } from "@/styles/keyframes";
-
-interface Props {
-  fields: FilterFieldDefinition[];
-  value: FilterCriterion | null;
-  onChange: (criterion: FilterCriterion | null) => void;
-  labels: FilterBuilderLabels;
-}
-
-type PopoverState =
-  { step: "closed" } | { step: "field" } | { step: "value"; field: string };
 
 const CLOSED: PopoverState = { step: "closed" };
 
@@ -38,7 +27,7 @@ const popoverSx = {
   animation: `${fadeInUp} 0.12s ease forwards`,
 };
 
-export const FilterBuilder: React.FC<Props> = ({
+export const FilterBuilder: React.FC<FilterBuilderProps> = ({
   fields,
   value,
   onChange,

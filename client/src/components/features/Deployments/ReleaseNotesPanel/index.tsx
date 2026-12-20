@@ -11,20 +11,16 @@ import {
   releaseNotesHtml,
   releaseNotesText,
 } from "@/components/features/Deployments/helpers";
+import type { Props } from "@/components/features/Deployments/ReleaseNotesPanel/types";
 import { SectionCard } from "@/components/features/Deployments/SectionCard";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
-import type { ReleaseComparison } from "@/domains/deployments/types";
 import { tint } from "@/helpers/tint";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
 import { iconPop, REDUCED_MOTION } from "@/styles/keyframes";
 
 const COPIED_DURATION_MS = 1800;
-
-interface Props {
-  comparison: ReleaseComparison;
-}
 
 export const ReleaseNotesPanel: React.FC<Props> = ({ comparison }) => {
   const t = useT();

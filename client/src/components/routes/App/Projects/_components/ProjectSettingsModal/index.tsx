@@ -9,6 +9,7 @@ import {
   type ProjectSettingsFormValues,
   projectSettingsSchema,
 } from "@/components/features/Projects/schemas";
+import type { Props } from "@/components/routes/App/Projects/_components/ProjectSettingsModal/types";
 import { ScopeAutocomplete } from "@/components/routes/App/Projects/_components/ScopeAutocomplete";
 import { TeamsWebhookSection } from "@/components/routes/App/Projects/_components/TeamsWebhookSection";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
@@ -21,7 +22,6 @@ import {
   useUpdateTeamsWebhookMutation,
 } from "@/domains/projects/mutations";
 import { useProjectRepositoryOptionsQuery } from "@/domains/projects/queries";
-import type { ProjectSummary } from "@/domains/projects/types";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
 
@@ -60,11 +60,6 @@ const rescanNoticeSx = {
 } as const;
 
 const emptyToNull = (value: string) => value.trim() || null;
-
-interface Props {
-  project: ProjectSummary;
-  onClose: () => void;
-}
 
 export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
   const t = useT();

@@ -1,14 +1,8 @@
 import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import Box from "@mui/material/Box";
 import { memo } from "react";
+import type { Props } from "@/components/routes/App/Projects/_components/RepoRow/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import type { AvailableRepo } from "@/domains/projects/types";
-
-interface Props {
-  repo: AvailableRepo;
-  isSelected: boolean;
-  onToggle: (url: string) => void;
-}
 
 export const RepoRow = memo(({ repo, isSelected, onToggle }: Props) => (
   <Box

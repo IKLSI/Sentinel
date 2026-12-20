@@ -1,23 +1,9 @@
 import type React from "react";
-import type { FieldErrors, UseFormRegister } from "react-hook-form";
-import type { EditTicketFormValues } from "@/components/features/Tickets/schemas";
+import type { Props } from "@/components/features/Tickets/EditTicketModal/types";
 import { TicketFormFields } from "@/components/features/Tickets/TicketFormFields";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { useT } from "@/contexts/I18nContext";
-import type { ProjectOption } from "@/domains/projects/types";
-import type { UserOption } from "@/domains/users/types";
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-  register: UseFormRegister<EditTicketFormValues>;
-  errors: FieldErrors<EditTicketFormValues>;
-  projects: ProjectOption[];
-  users: UserOption[];
-  saving: boolean;
-  onSubmit: () => void;
-}
 
 export const EditTicketModal: React.FC<Props> = ({
   open,

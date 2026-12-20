@@ -7,11 +7,10 @@ import { AuthLayout } from "@/components/features/Auth/AuthLayout";
 import { AuthSubmitButton } from "@/components/features/Auth/AuthSubmitButton";
 import { AuthPageSuccess } from "@/components/features/Auth/AuthSuccessPanel";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
+import type { Status } from "@/components/routes/External/VerifyEmail/types";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
 import { useVerifyEmailMutation } from "@/domains/auth/mutations";
-
-type Status = "loading" | "success" | "error";
 
 const routeApi = getRouteApi("/verify-email");
 

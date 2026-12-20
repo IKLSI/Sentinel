@@ -6,22 +6,7 @@ import CircularProgress from "@mui/material/CircularProgress";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import type React from "react";
-
-interface Props {
-  id: string;
-  label: string;
-  icon: React.ReactNode;
-  options: string[];
-  value: string;
-  onChange: (value: string) => void;
-  disabled: boolean;
-  loading: boolean;
-  maxLength: number;
-  placeholder: string;
-  hint?: React.ReactNode;
-  noOptionsText?: string;
-  optionLabel?: (option: string) => string;
-}
+import type { Props } from "@/components/routes/App/Projects/_components/ScopeAutocomplete/types";
 
 const fieldLabelSx = {
   display: "block",

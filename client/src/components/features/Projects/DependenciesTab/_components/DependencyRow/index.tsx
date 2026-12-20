@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import { memo } from "react";
+import type { Props } from "@/components/features/Projects/DependenciesTab/_components/DependencyRow/types";
 import { statusOf } from "@/components/features/Projects/DependenciesTab/helpers";
 import { FindingTicketCell } from "@/components/features/Projects/FindingTicketCell";
 import { DEPENDENCY_TYPE_PROD } from "@/components/features/Projects/filters";
@@ -11,7 +12,6 @@ import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
 import { ecosystemLabel } from "@/constants/ecosystems";
 import { useT } from "@/contexts/I18nContext";
-import type { Dependency } from "@/domains/projects/types";
 import { FindingKind } from "@/enums";
 
 const ecosystemSx = {
@@ -47,11 +47,6 @@ const manifestPathSx = {
 } as const;
 
 const mutedSx = { color: "var(--muted)" } as const;
-
-interface Props {
-  dependency: Dependency;
-  index: number;
-}
 
 export const DependencyRow = memo<Props>(({ dependency, index }) => {
   const t = useT();

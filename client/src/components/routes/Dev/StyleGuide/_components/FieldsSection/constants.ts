@@ -8,7 +8,7 @@ import {
   STATUS_LABEL_KEYS,
   TYPE_LABEL_KEYS,
 } from "@/constants/tickets";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import { TicketPriority } from "@/enums";
 
 export const FIELD_GRID_SX = {

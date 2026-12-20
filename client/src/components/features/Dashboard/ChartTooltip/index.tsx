@@ -1,17 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface Props {
-  active?: boolean;
-  label?: string | number;
-  payload?: ReadonlyArray<{
-    value?: number | string | null;
-    dataKey?: string | number;
-    color?: string;
-  }>;
-  labels: Record<string, string>;
-  hideZeroValues?: boolean;
-}
+import type { Props } from "@/components/features/Dashboard/ChartTooltip/types";
 
 export const ChartTooltip: React.FC<Props> = ({
   active,

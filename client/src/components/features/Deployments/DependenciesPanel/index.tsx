@@ -14,6 +14,7 @@ import {
   DEPENDENCY_PREVIEW_SIZE,
   DependencyChangeKind,
 } from "@/components/features/Deployments/constants";
+import type { Props } from "@/components/features/Deployments/DependenciesPanel/types";
 import {
   dependencyGroups,
   dependencyListRows,
@@ -25,12 +26,7 @@ import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { NO_VALUE } from "@/constants/display";
 import { ecosystemLabel } from "@/constants/ecosystems";
 import { useT } from "@/contexts/I18nContext";
-import type { ReleaseComparison } from "@/domains/deployments/types";
 import { pluralKey } from "@/helpers/plural";
-
-interface Props {
-  comparison: ReleaseComparison;
-}
 
 const VERSION_SX = {
   fontFamily: "var(--font-mono)",

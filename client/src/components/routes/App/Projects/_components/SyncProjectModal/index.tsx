@@ -12,6 +12,7 @@ import {
   useImportRepos,
   useRepoSelection,
 } from "@/components/routes/App/Projects/_components/SyncProjectModal/hooks";
+import type { Props } from "@/components/routes/App/Projects/_components/SyncProjectModal/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
 import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
@@ -26,10 +27,6 @@ const sectionLabelSx = {
 } as const;
 
 const PAPER_SX = { maxHeight: "600px" } as const;
-
-interface Props {
-  onClose: () => void;
-}
 
 export const SyncProjectModal: React.FC<Props> = ({ onClose }) => {
   const t = useT();

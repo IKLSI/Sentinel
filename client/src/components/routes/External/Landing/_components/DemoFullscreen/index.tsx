@@ -11,15 +11,11 @@ import {
   DEMO_FULLSCREEN_GUTTER,
 } from "@/components/features/Landing/Demo/constants";
 import { useWindowFitScale } from "@/components/features/Landing/Demo/hooks";
-import type { DemoRouter } from "@/components/features/Landing/Demo/router";
+
 import { DemoCanvas } from "@/components/routes/External/Landing/_components/DemoCanvas";
+import type { Props } from "@/components/routes/External/Landing/_components/DemoFullscreen/types";
 import { DemoScope } from "@/components/routes/External/Landing/_components/DemoScope";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  router: DemoRouter;
-  onClose: () => void;
-}
 
 export const DemoFullscreen: React.FC<Props> = ({ router, onClose }) => {
   const t = useT();

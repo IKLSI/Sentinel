@@ -15,6 +15,7 @@ import {
   startSession,
 } from "@/configs/session";
 import { useI18n } from "@/contexts/I18nContext";
+import type { AuthContextValue } from "@/contexts/types";
 import {
   useLoginMutation,
   useLogoutMutation,
@@ -26,16 +27,6 @@ import { Language } from "@/enums";
 const HTTP_UNAUTHORIZED = 401;
 
 const SUPPORTED_LANGUAGES: string[] = Object.values(Language);
-
-interface AuthContextValue {
-  user: AuthUser | null;
-  isAuthenticated: boolean;
-  loading: boolean;
-  login: (email: string, password: string) => Promise<AuthUser>;
-  logout: () => Promise<void>;
-  setUser: (user: AuthUser) => void;
-  refreshUser: () => void;
-}
 
 export const AuthContext = createContext<AuthContextValue>({
   user: null,

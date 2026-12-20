@@ -1,26 +1,11 @@
 import TableRow from "@mui/material/TableRow";
+import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
-import type { CellAlign } from "@/components/ui/common/table/VirtualTable/TableCells";
+import type {
+  ActionsColumnKey,
+  SortableHeadRowProps,
+} from "@/components/ui/common/table/types";
 import { SortDirection } from "@/enums";
-import type { SortState } from "@/hooks/useSortState";
-
-export const ACTIONS_COLUMN_KEY = "actions";
-
-type ActionsColumnKey = typeof ACTIONS_COLUMN_KEY;
-
-export interface SortableHeadColumn<Key extends string> {
-  key: Key;
-  label: string;
-  width?: string;
-  align?: CellAlign;
-  sortable?: boolean;
-}
-
-interface SortableHeadRowProps<SortKey extends string> {
-  columns: readonly SortableHeadColumn<SortKey | ActionsColumnKey>[];
-  sort: SortState<SortKey> | undefined;
-  onSort: (key: SortKey) => void;
-}
 
 const isSortKey = <SortKey extends string>(
   key: SortKey | ActionsColumnKey,

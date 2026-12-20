@@ -3,6 +3,7 @@ import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
 import { useEffect, useRef } from "react";
+import type { Props } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
@@ -43,14 +44,6 @@ const tooltipLinesSx = {
   flexDirection: "column",
   gap: "3px",
 } as const;
-
-interface Props {
-  projectId: string;
-  remediationAvailable: boolean;
-  remediableVulnerabilities: number;
-  includesMajorUpgrade: boolean;
-  remediation: Remediation | null;
-}
 
 export const RemediateAllAction: React.FC<Props> = ({
   projectId,

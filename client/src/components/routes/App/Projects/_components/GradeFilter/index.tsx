@@ -3,18 +3,11 @@ import {
   GRADE_VISUAL,
   type SectionKey,
 } from "@/components/features/Projects/projectSections";
+import type { Props } from "@/components/routes/App/Projects/_components/GradeFilter/types";
 import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
 import { useT } from "@/contexts/I18nContext";
 
 const ALL_GRADES = "all";
-
-interface Props {
-  grades: SectionKey[];
-  counts: Record<SectionKey, number>;
-  total: number;
-  value: SectionKey | null;
-  onChange: (grade: SectionKey | null) => void;
-}
 
 export const GradeFilter: React.FC<Props> = ({
   grades,

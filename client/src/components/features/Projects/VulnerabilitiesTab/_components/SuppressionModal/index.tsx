@@ -9,19 +9,13 @@ import {
   type SuppressionFormValues,
   suppressionSchema,
 } from "@/components/features/Projects/schemas";
+import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { useT } from "@/contexts/I18nContext";
 import { useSuppressVulnerabilityMutation } from "@/domains/projects/mutations";
 import { SuppressionReason } from "@/enums";
 import { isoDateInDays } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface Props {
-  open: boolean;
-  findingKey: string;
-  vulnerabilityLabel: string;
-  onClose: () => void;
-}
 
 const DEFAULT_VALUES: SuppressionFormValues = {
   reason: SuppressionReason.NotAffected,

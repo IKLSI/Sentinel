@@ -1,14 +1,11 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { dashboardTileSx } from "@/components/features/Dashboard/constants";
+import type { Props } from "@/components/features/Dashboard/UrgentTicketsCard/_components/TicketPriorityIcon/types";
 import { PRIORITY_TONES } from "@/constants/severities";
 import { PRIORITY_LABEL_KEYS } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
 import { TicketPriority } from "@/enums";
-
-interface Props {
-  priority: TicketPriority;
-}
 
 const FILLED_BARS: Record<TicketPriority, number> = {
   [TicketPriority.Critical]: 3,

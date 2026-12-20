@@ -2,17 +2,8 @@ import CheckOutlined from "@mui/icons-material/CheckOutlined";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/routes/Dev/StyleGuide/_components/UsageRules/types";
 import { useT } from "@/contexts/I18nContext";
-
-export interface UsageRule {
-  kind: "do" | "dont";
-  textKey: string;
-}
-
-interface Props {
-  title: string;
-  rules: readonly UsageRule[];
-}
 
 const RULE_STYLES = {
   do: {

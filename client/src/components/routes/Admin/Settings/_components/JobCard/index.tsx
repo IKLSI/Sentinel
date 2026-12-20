@@ -6,13 +6,14 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
+import type { Props } from "@/components/routes/Admin/Settings/_components/JobCard/types";
 import {
   JOB_CARD_SX,
   JOB_LAST_RUN_SX,
 } from "@/components/routes/Admin/Settings/constants";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { type Translate, useI18n } from "@/contexts/I18nContext";
-import type { RecurringJobStatus } from "@/domains/jobs/types";
+import { useI18n } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import { JobState } from "@/enums";
 import { formatDateTime } from "@/formatters/date";
 
@@ -46,14 +47,6 @@ const LAST_RUN_VALUE_SX = {
   fontVariantNumeric: "tabular-nums",
   "& svg": { fontSize: 16, flexShrink: 0 },
 } as const;
-
-interface Props {
-  job: RecurringJobStatus;
-  name: string;
-  description?: string;
-  onTrigger: () => void;
-  triggering?: boolean;
-}
 
 const STATE_VISUALS: Partial<
   Record<JobState, { icon: React.ReactElement; color: string }>

@@ -1,10 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface Props {
-  label: string;
-  mt?: string | number;
-}
+import type { Props } from "@/components/layout/Sidebar/_components/SectionHeader/types";
 
 export const SectionHeader: React.FC<Props> = ({ label, mt }) => (
   <Box

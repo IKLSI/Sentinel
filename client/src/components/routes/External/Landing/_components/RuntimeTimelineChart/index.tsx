@@ -7,8 +7,8 @@ import {
   timelinePercent,
   timelineSpan,
 } from "@/components/features/Landing/helpers";
+import type { RuntimeTimelineChartProps } from "@/components/routes/External/Landing/_components/RuntimeTimelineChart/types";
 import { useI18n } from "@/contexts/I18nContext";
-import type { RuntimeLifecycles } from "@/domains/publicScan/types";
 import { formatLongDate } from "@/formatters/date";
 
 const ENDED_PATTERN =
@@ -48,10 +48,6 @@ const TIMELINE_ROW_GRID_SX = {
     gap: "10px",
   },
 } as const;
-
-interface RuntimeTimelineChartProps {
-  lifecycles: RuntimeLifecycles;
-}
 
 export const RuntimeTimelineChart: React.FC<RuntimeTimelineChartProps> = ({
   lifecycles,

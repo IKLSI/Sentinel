@@ -1,12 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { CardHeaderProps } from "@/components/ui/common/types";
 
-interface Props {
-  label: string;
-  action?: React.ReactNode;
-}
-
-export const CardHeader: React.FC<Props> = ({ label, action }) => (
+export const CardHeader: React.FC<CardHeaderProps> = ({ label, action }) => (
   <Box
     sx={{
       px: "16px",

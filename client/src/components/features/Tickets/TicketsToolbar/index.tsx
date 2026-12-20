@@ -4,23 +4,11 @@ import {
   buildTicketFilterFields,
   buildTicketFilterLabels,
 } from "@/components/features/Tickets/TicketsToolbar/filters";
+import type { Props } from "@/components/features/Tickets/TicketsToolbar/types";
 import { ListToolbar } from "@/components/ui/common/ListToolbar";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
-import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { useT } from "@/contexts/I18nContext";
-import type { ProjectOption } from "@/domains/projects/types";
-import type { UserOption } from "@/domains/users/types";
-
-interface Props {
-  search: string;
-  onSearchChange: (v: string) => void;
-  criterion: FilterCriterion | null;
-  onCriterionChange: (criterion: FilterCriterion | null) => void;
-  users: UserOption[];
-  projects: ProjectOption[];
-  actions?: React.ReactNode;
-}
 
 export const TicketsToolbar: React.FC<Props> = ({
   search,

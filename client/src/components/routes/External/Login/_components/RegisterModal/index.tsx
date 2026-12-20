@@ -9,6 +9,7 @@ import {
   type RegisterFormValues,
   registerSchema,
 } from "@/components/features/Auth/schemas";
+import type { RegisterModalProps } from "@/components/routes/External/Login/_components/RegisterModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
@@ -20,10 +21,6 @@ import {
   useResendVerificationMutation,
 } from "@/domains/auth/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface RegisterModalProps {
-  onClose: () => void;
-}
 
 const EMPTY_FORM: RegisterFormValues = {
   organizationName: "",

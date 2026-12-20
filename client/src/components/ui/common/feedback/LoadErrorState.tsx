@@ -3,14 +3,13 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import type { LoadErrorStateProps } from "@/components/ui/common/feedback/types";
 import { useT } from "@/contexts/I18nContext";
 
-interface Props {
-  onRetry: () => void;
-  retrying: boolean;
-}
-
-export const LoadErrorState: React.FC<Props> = ({ onRetry, retrying }) => {
+export const LoadErrorState: React.FC<LoadErrorStateProps> = ({
+  onRetry,
+  retrying,
+}) => {
   const t = useT();
 
   return (

@@ -1,34 +1,12 @@
-import type { InputBaseComponentProps } from "@mui/material/InputBase";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
-import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
+
 import { FormField } from "@/components/ui/forms/FormField";
+import type { FormTextFieldProps } from "@/components/ui/forms/types";
 import { resolveFieldError } from "@/helpers/validation/resolveFieldError";
 
 const translateKey = (key: string) => key;
-
-interface FormTextFieldProps {
-  id: string;
-  label?: string;
-  registration?: UseFormRegisterReturn;
-  value?: string;
-  onValueChange?: (value: string) => void;
-  error?: FieldError;
-  t?: (key: string) => string;
-  type?: string;
-  placeholder?: string;
-  autoComplete?: string;
-  autoFocus?: boolean;
-  required?: boolean;
-  readOnly?: boolean;
-  invalid?: boolean;
-  multiline?: boolean;
-  rows?: number;
-  endAdornment?: React.ReactNode;
-  inputProps?: InputBaseComponentProps;
-  sx?: SxProps<Theme>;
-}
 
 export const FormTextField: React.FC<FormTextFieldProps> = ({
   id,

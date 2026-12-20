@@ -3,19 +3,14 @@ import CircularProgress from "@mui/material/CircularProgress";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import { useRef } from "react";
+import type { Props } from "@/components/routes/App/TicketDetail/_components/AttachmentButton/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { API_BASE_URL } from "@/configs/env";
 import { useT } from "@/contexts/I18nContext";
 import { useUploadAttachmentMutation } from "@/domains/tickets/mutations";
 import { buildUrl } from "@/helpers/url";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface Props {
-  ticketId: string;
-  onUploaded: (attachment: CommentAttachment) => void;
-}
 
 const ATTACHMENT_FORM_FIELD = "file";
 const IMAGE_MIME_PREFIX = "image/";

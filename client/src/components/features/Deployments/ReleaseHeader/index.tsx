@@ -1,19 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { DeploymentToolbar } from "@/components/features/Deployments/DeploymentToolbar";
+import type { Props } from "@/components/features/Deployments/ReleaseHeader/types";
 import { ReleaseSummary } from "@/components/features/Deployments/ReleaseSummary";
-import type {
-  ReleaseComparison,
-  ReleaseRefs,
-} from "@/domains/deployments/types";
-
-interface Props {
-  refs: ReleaseRefs | undefined;
-  base: string | undefined;
-  head: string | undefined;
-  comparison: ReleaseComparison | undefined;
-  onCompare: (base: string, head: string) => void;
-}
 
 export const ReleaseHeader: React.FC<Props> = ({
   refs,

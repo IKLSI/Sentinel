@@ -5,29 +5,21 @@ import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
+import type { Props } from "@/components/routes/Admin/Settings/_components/ApiKeyTable/types";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
+import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import { RowActions } from "@/components/ui/common/table/RowActions";
-import {
-  ACTIONS_COLUMN_KEY,
-  type SortableHeadColumn,
-  SortableHeadRow,
-} from "@/components/ui/common/table/SortableHeadRow";
-import type { SkeletonCell } from "@/components/ui/common/table/TableSkeletonRows";
+import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
+import type {
+  SkeletonCell,
+  SortableHeadColumn,
+} from "@/components/ui/common/table/types";
 import { useI18n } from "@/contexts/I18nContext";
 import type { ApiKey } from "@/domains/apiKeys/types";
 import { ApiKeySortField } from "@/enums";
 import { formatDate as fmtDate } from "@/formatters/date";
-import type { SortState } from "@/hooks/useSortState";
-
-interface Props {
-  keys: ApiKey[];
-  sort: SortState<ApiKeySortField>;
-  onSort: (col: ApiKeySortField) => void;
-  onRevoke: (apiKey: ApiKey) => void;
-  loading?: boolean;
-}
 
 const SKELETON_CELLS: readonly SkeletonCell[] = [
   "text",

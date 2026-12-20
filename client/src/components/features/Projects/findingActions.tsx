@@ -1,5 +1,6 @@
 import type React from "react";
 import { createContext, useCallback, useContext, useMemo } from "react";
+import type { FindingActions } from "@/components/features/Projects/types";
 import { useTicketCreatedSnackbar } from "@/components/features/Tickets/useTicketCreatedSnackbar";
 import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
@@ -7,14 +8,6 @@ import { useRemoveSuppressionMutation } from "@/domains/projects/mutations";
 import { useCreateTicketFromFindingMutation } from "@/domains/tickets/mutations";
 import type { FindingKind } from "@/enums";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface FindingActions {
-  projectId: string;
-  createTicket: (kind: FindingKind, findingKey: string) => void;
-  creatingFindingKey: string | null;
-  removeSuppression: (suppressionId: string) => void;
-  removingSuppressionId: string | null;
-}
 
 export const FindingActionsContext = createContext<FindingActions | null>(null);
 

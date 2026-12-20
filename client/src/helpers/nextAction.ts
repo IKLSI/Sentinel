@@ -1,4 +1,4 @@
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import type { NextAction } from "@/domains/dashboard/types";
 
 export const nextActionLabel = (t: Translate, action: NextAction) => {

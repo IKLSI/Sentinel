@@ -3,6 +3,14 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { useEffect, useId, useState } from "react";
 import { useForm } from "react-hook-form";
+import { IntegrationRow } from "@/components/routes/Admin/Organisation/_components/IntegrationRow";
+import type { IntegrationName } from "@/components/routes/Admin/Organisation/_components/IntegrationsCard/types";
+import {
+  type GithubIntegrationFormValues,
+  type GitlabIntegrationFormValues,
+  githubIntegrationSchema,
+  gitlabIntegrationSchema,
+} from "@/components/routes/Admin/Organisation/schemas";
 import { Card } from "@/components/ui/common/Card";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
@@ -18,16 +26,6 @@ import {
   useDisconnectGithubMutation,
   useDisconnectGitlabMutation,
 } from "@/domains/settings/mutations";
-
-type IntegrationName = "GitHub" | "GitLab";
-
-import { IntegrationRow } from "@/components/routes/Admin/Organisation/_components/IntegrationRow";
-import {
-  type GithubIntegrationFormValues,
-  type GitlabIntegrationFormValues,
-  githubIntegrationSchema,
-  gitlabIntegrationSchema,
-} from "@/components/routes/Admin/Organisation/schemas";
 import { useIntegrationSettingsQuery } from "@/domains/settings/queries";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useWarnFirstError } from "@/hooks/useWarnFirstError";

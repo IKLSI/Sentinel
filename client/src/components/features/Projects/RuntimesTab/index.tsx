@@ -11,14 +11,11 @@ import {
   DEFAULT_SORT,
   searchableValues,
 } from "@/components/features/Projects/RuntimesTab/helpers";
+import type { Props } from "@/components/features/Projects/RuntimesTab/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useI18n } from "@/contexts/I18nContext";
 import type { Runtime } from "@/domains/projects/types";
 import { useGridControls } from "@/hooks/useGridControls";
-
-interface Props {
-  runtimes: Runtime[];
-}
 
 export const RuntimesTab: React.FC<Props> = ({ runtimes }) => {
   const { t, culture } = useI18n();

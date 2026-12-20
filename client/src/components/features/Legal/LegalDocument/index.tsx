@@ -12,17 +12,11 @@ import { LegalContactCard } from "@/components/features/Legal/LegalDocument/_com
 import { LegalHeader } from "@/components/features/Legal/LegalDocument/_components/LegalHeader";
 import { LegalSectionCard } from "@/components/features/Legal/LegalDocument/_components/LegalSectionCard";
 import { LegalSummary } from "@/components/features/Legal/LegalDocument/_components/LegalSummary";
-import type { LegalSection } from "@/components/features/Legal/types";
+import type { Props } from "@/components/features/Legal/LegalDocument/types";
 import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-
-interface Props {
-  documentId: string;
-  prefix: string;
-  sections: LegalSection[];
-}
 
 export const LegalDocument: React.FC<Props> = ({
   documentId,

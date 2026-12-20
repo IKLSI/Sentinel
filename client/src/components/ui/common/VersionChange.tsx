@@ -1,18 +1,9 @@
 import Box from "@mui/material/Box";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
+import type { VersionChangeProps } from "@/components/ui/common/types";
 
-interface Props {
-  current: React.ReactNode;
-  target?: React.ReactNode;
-  targetColor: string;
-  targetBold?: boolean;
-  currentColor?: string;
-  arrowColor?: string;
-  sx?: SxProps<Theme>;
-}
-
-export const VersionChange: React.FC<Props> = ({
+export const VersionChange: React.FC<VersionChangeProps> = ({
   current,
   target,
   targetColor,

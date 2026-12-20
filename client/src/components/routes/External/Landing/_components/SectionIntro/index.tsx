@@ -1,12 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface SectionIntroProps {
-  titleId: string;
-  title: React.ReactNode;
-  description?: React.ReactNode;
-  spacing?: string;
-}
+import type { SectionIntroProps } from "@/components/routes/External/Landing/_components/SectionIntro/types";
 
 export const SectionIntro: React.FC<SectionIntroProps> = ({
   titleId,

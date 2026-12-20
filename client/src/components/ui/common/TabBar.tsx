@@ -1,14 +1,8 @@
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import type { TabBarItem, TabBarProps } from "@/components/ui/common/types";
 import { tint } from "@/helpers/tint";
-
-export interface TabBarItem {
-  icon: React.ReactNode;
-  label: string;
-  count?: number;
-  countTone?: "neutral" | "danger";
-}
 
 const countSx = (active: boolean, tone: TabBarItem["countTone"]) => {
   const color =
@@ -31,13 +25,7 @@ const countSx = (active: boolean, tone: TabBarItem["countTone"]) => {
   } as const;
 };
 
-interface Props {
-  tabs: TabBarItem[];
-  active: number;
-  onChange: (i: number) => void;
-}
-
-export const TabBar: React.FC<Props> = ({ tabs, active, onChange }) => (
+export const TabBar: React.FC<TabBarProps> = ({ tabs, active, onChange }) => (
   <Box
     sx={{
       display: "flex",

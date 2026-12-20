@@ -3,7 +3,7 @@ import {
   commentContentSchema,
   parseCommentContent,
 } from "@/components/routes/App/TicketDetail/helpers";
-import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
+import type { CommentAttachment } from "@/components/ui/common/types";
 import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {

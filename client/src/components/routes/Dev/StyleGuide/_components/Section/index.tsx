@@ -1,12 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface Props {
-  id: string;
-  title: string;
-  description: string;
-  children: React.ReactNode;
-}
+import type { Props } from "@/components/routes/Dev/StyleGuide/_components/Section/types";
 
 export const Section: React.FC<Props> = ({
   id,

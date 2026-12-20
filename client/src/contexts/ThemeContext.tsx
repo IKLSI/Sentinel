@@ -10,15 +10,11 @@ import {
 } from "react";
 import { darkTheme, lightTheme } from "@/configs/themes";
 import { STORAGE_KEYS } from "@/constants/storage";
+import type { ThemeContextValue } from "@/contexts/types";
 import { useUpdatePreferencesMutation } from "@/domains/users/mutations";
 import { Theme } from "@/enums";
 import { readStoredValue, writeStorage } from "@/helpers/storage";
 import { useAuth } from "@/hooks/useAuth";
-
-interface ThemeContextValue {
-  theme: Theme;
-  toggleTheme: () => void;
-}
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: Theme.Light,

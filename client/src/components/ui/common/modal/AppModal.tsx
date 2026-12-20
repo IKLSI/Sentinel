@@ -2,12 +2,13 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
 import {
   MODAL_ACTIONS_SX,
   MODAL_TITLE_SX,
 } from "@/components/ui/common/modal/modalSx";
+import type { AppModalProps } from "@/components/ui/common/modal/types";
 
 const PADDED_CONTENT_SX = { pt: "20px !important" } as const;
 
@@ -16,18 +17,6 @@ const FLUSH_CONTENT_SX = {
   display: "flex",
   flexDirection: "column",
 } as const;
-
-interface AppModalProps {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  children: React.ReactNode;
-  actions?: React.ReactNode;
-  maxWidth?: "xs" | "sm" | "md" | "lg";
-  pending?: boolean;
-  flushContent?: boolean;
-  paperSx?: SxProps<Theme>;
-}
 
 export const AppModal: React.FC<AppModalProps> = ({
   open,

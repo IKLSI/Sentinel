@@ -7,15 +7,12 @@ import {
   type ForgotPasswordFormValues,
   forgotPasswordSchema,
 } from "@/components/features/Auth/schemas";
+import type { ForgotPasswordModalProps } from "@/components/routes/External/Login/_components/ForgotPasswordModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useT } from "@/contexts/I18nContext";
 import { useForgotPasswordMutation } from "@/domains/auth/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface ForgotPasswordModalProps {
-  onClose: () => void;
-}
 
 export const ForgotPasswordModal: React.FC<ForgotPasswordModalProps> = ({
   onClose,

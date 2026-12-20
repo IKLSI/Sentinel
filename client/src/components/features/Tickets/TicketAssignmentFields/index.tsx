@@ -1,19 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-import type { UseFormRegisterReturn } from "react-hook-form";
+import type { Props } from "@/components/features/Tickets/TicketAssignmentFields/types";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { useT } from "@/contexts/I18nContext";
-import type { ProjectOption } from "@/domains/projects/types";
-import type { UserOption } from "@/domains/users/types";
-
-interface Props {
-  fieldId: string;
-  projectRegistration: UseFormRegisterReturn;
-  assigneeRegistration: UseFormRegisterReturn;
-  projects: ProjectOption[];
-  users: UserOption[];
-  noProjectLabel: string;
-}
 
 export const TicketAssignmentFields: React.FC<Props> = ({
   fieldId,

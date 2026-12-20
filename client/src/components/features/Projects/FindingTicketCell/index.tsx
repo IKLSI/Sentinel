@@ -5,14 +5,14 @@ import CircularProgress from "@mui/material/CircularProgress";
 import IconButton from "@mui/material/IconButton";
 import { useNavigate } from "@tanstack/react-router";
 import { memo } from "react";
+import type { Props } from "@/components/features/Projects/FindingTicketCell/types";
 import { useFindingActions } from "@/components/features/Projects/findingActions";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { NO_VALUE } from "@/constants/display";
 import { statusLabel } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
-import type { FindingTicket } from "@/domains/projects/types";
-import { type FindingKind, TicketStatus } from "@/enums";
+import { TicketStatus } from "@/enums";
 
 const createButtonSx = {
   p: 0,
@@ -42,13 +42,6 @@ const variantOf = (status: string) => {
   if (status === TicketStatus.Closed) return "gray";
   return "blue";
 };
-
-interface Props {
-  kind: FindingKind;
-  findingKey: string;
-  linkedTicket?: FindingTicket | null;
-  actionable: boolean;
-}
 
 export const FindingTicketCell = memo<Props>(
   ({ kind, findingKey, linkedTicket, actionable }) => {

@@ -1,18 +1,11 @@
 import FileDownloadOutlined from "@mui/icons-material/FileDownloadOutlined";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
+import type { ExportButtonProps } from "@/components/ui/common/types";
 
-interface Props {
-  onClick: () => void;
-  exporting: boolean;
-  label: string;
-  showIcon?: boolean;
-  sx?: SxProps<Theme>;
-}
-
-export const ExportButton: React.FC<Props> = ({
+export const ExportButton: React.FC<ExportButtonProps> = ({
   onClick,
   exporting,
   label,

@@ -1,4 +1,4 @@
-import type { UsageRule } from "@/components/routes/Dev/StyleGuide/_components/UsageRules";
+import type { UsageRule } from "@/components/routes/Dev/StyleGuide/_components/UsageRules/types";
 
 export const BUTTON_ICON_SX = { fontSize: 16 } as const;
 

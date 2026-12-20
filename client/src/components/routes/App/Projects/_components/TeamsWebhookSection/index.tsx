@@ -4,6 +4,7 @@ import Button from "@mui/material/Button";
 import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import type React from "react";
+import type { Props } from "@/components/routes/App/Projects/_components/TeamsWebhookSection/types";
 import { useT } from "@/contexts/I18nContext";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
@@ -11,15 +12,6 @@ import {
   useUpdateTeamsWebhookMutation,
 } from "@/domains/projects/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface Props {
-  projectId: string;
-  configured: boolean;
-  value: string;
-  onChange: (value: string) => void;
-  error?: string;
-  disabled: boolean;
-}
 
 const fieldHintSx = {
   mt: "6px",

@@ -3,29 +3,9 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import React from "react";
+import type { Props } from "@/components/routes/Admin/Organisation/_components/IntegrationRow/types";
 import { FormField } from "@/components/ui/forms/FormField";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  iconBackground: string;
-  iconBorder?: string;
-  icon: React.ReactNode;
-  name: string;
-  isConnected: boolean;
-  connectedLabel: string;
-  helpInstructions: string;
-  helpScopes: string[];
-  placeholder: string;
-  tokenLabel?: string;
-  token: string;
-  onTokenChange: (value: string) => void;
-  onConnect: () => void;
-  connecting: boolean;
-  tokenHint?: string | null;
-  onDisconnect: () => void;
-  disconnecting: boolean;
-  children?: React.ReactNode;
-}
 
 export const IntegrationRow: React.FC<Props> = ({
   iconBackground,

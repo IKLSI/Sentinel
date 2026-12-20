@@ -1,12 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { LanguageFlagProps } from "@/components/routes/App/Profile/_components/LanguageFlag/types";
 import { Language } from "@/enums";
-
-interface LanguageFlagProps {
-  language: Language;
-  width?: number;
-  height?: number;
-}
 
 const DEFAULT_WIDTH = 30;
 const DEFAULT_HEIGHT = 20;

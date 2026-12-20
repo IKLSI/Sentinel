@@ -1,13 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/features/Dashboard/DashboardCard/types";
 import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
-
-interface Props {
-  title: string;
-  action?: React.ReactNode;
-  scrollable?: boolean;
-  children: React.ReactNode;
-}
 
 export const DashboardCard: React.FC<Props> = ({
   title,

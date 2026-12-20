@@ -7,32 +7,18 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import React from "react";
+import type { Props } from "@/components/routes/App/Projects/_components/ProjectRow/types";
 import { ScanProgressBar } from "@/components/ui/common/feedback/ScanProgressBar";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
 import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { gradeToneOf } from "@/constants/grades";
 import { useT } from "@/contexts/I18nContext";
-import type {
-  ProjectSearchMatch,
-  ProjectSummary,
-  ScanProgress,
-} from "@/domains/projects/types";
+import type { ProjectSearchMatch } from "@/domains/projects/types";
 import { DependencyStatus } from "@/enums";
 import { nextActionLabel } from "@/helpers/nextAction";
 import { pluralKey } from "@/helpers/plural";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
-
-interface Props {
-  project: ProjectSummary;
-  onEdit: (project: ProjectSummary) => void;
-  onDelete: (project: ProjectSummary) => void;
-  onScan: (id: string) => void;
-  onCancelScan: (id: string) => void;
-  isScanning: boolean;
-  dependencyMatch?: ProjectSearchMatch;
-  scanProgress?: ScanProgress;
-}
 
 const renderMetricCell = (
   value: React.ReactNode,

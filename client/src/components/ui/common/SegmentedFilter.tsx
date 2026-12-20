@@ -1,22 +1,8 @@
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import type { SegmentedFilterProps } from "@/components/ui/common/types";
 import { tint } from "@/helpers/tint";
-
-interface SegmentedFilterOption<TKey extends string> {
-  key: TKey;
-  label: string;
-  count: number;
-  tone?: string;
-}
-
-interface Props<TKey extends string> {
-  label: string;
-  options: SegmentedFilterOption<TKey>[];
-  value: TKey;
-  onChange: (key: TKey) => void;
-  size?: "medium" | "small";
-}
 
 const ROOT_SX = {
   display: "flex",
@@ -109,7 +95,7 @@ export const SegmentedFilter = <TKey extends string>({
   value,
   onChange,
   size = "medium",
-}: Props<TKey>): React.ReactElement => (
+}: SegmentedFilterProps<TKey>): React.ReactElement => (
   <Box role="group" aria-label={label} sx={ROOT_SX}>
     {options.map((option) => (
       <ButtonBase

@@ -2,16 +2,9 @@ import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import InputAdornment from "@mui/material/InputAdornment";
 import InputBase from "@mui/material/InputBase";
 import type React from "react";
+import type { PopoverSearchProps } from "@/components/ui/forms/FilterBuilder/types";
 
-interface Props {
-  placeholder: string;
-  value: string;
-  onChange: (value: string) => void;
-  onKeyDown?: (event: React.KeyboardEvent) => void;
-  divider?: boolean;
-}
-
-export const PopoverSearch: React.FC<Props> = ({
+export const PopoverSearch: React.FC<PopoverSearchProps> = ({
   placeholder,
   value,
   onChange,

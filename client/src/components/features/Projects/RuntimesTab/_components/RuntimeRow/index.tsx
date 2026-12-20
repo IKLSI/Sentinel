@@ -6,12 +6,12 @@ import {
 } from "@/components/features/Projects/constants";
 import { FindingTicketCell } from "@/components/features/Projects/FindingTicketCell";
 import { getDaysLabel } from "@/components/features/Projects/helpers";
+import type { Props } from "@/components/features/Projects/RuntimesTab/_components/RuntimeRow/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
 import { useT } from "@/contexts/I18nContext";
-import type { Runtime } from "@/domains/projects/types";
 import { FindingKind } from "@/enums";
 import { formatDate } from "@/formatters/date";
 
@@ -51,12 +51,6 @@ const daysLabelSx = {
   fontSize: "11px",
   whiteSpace: "nowrap",
 } as const;
-
-interface Props {
-  runtime: Runtime;
-  index: number;
-  locale: string;
-}
 
 export const RuntimeRow = memo<Props>(({ runtime, index, locale }) => {
   const t = useT();

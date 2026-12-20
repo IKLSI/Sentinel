@@ -8,10 +8,8 @@ import type React from "react";
 import { PROJECT_COLUMNS } from "@/components/routes/App/Projects/constants";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
-import {
-  type SkeletonCell,
-  TableSkeletonRows,
-} from "@/components/ui/common/table/TableSkeletonRows";
+import { TableSkeletonRows } from "@/components/ui/common/table/TableSkeletonRows";
+import type { SkeletonCell } from "@/components/ui/common/table/types";
 import { useT } from "@/contexts/I18nContext";
 import { PANEL_SX } from "@/helpers/cardSx";
 

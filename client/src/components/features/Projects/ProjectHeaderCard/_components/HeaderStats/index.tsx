@@ -4,15 +4,10 @@ import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import StorageOutlined from "@mui/icons-material/StorageOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/features/Projects/ProjectHeaderCard/_components/HeaderStats/types";
 import { NO_VALUE } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
-import type { ProjectHeader } from "@/domains/projects/types";
 import { isCovered } from "@/formatters/coverage";
-
-interface Props {
-  project: ProjectHeader;
-  eolRuntimes: number;
-}
 
 export const HeaderStats: React.FC<Props> = ({ project, eolRuntimes }) => {
   const t = useT();

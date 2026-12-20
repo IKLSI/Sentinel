@@ -1,22 +1,13 @@
 import type { SvgIconComponent } from "@mui/icons-material";
 import Box from "@mui/material/Box";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
+import type {
+  EmptyStateProps,
+  EmptyStateTone,
+} from "@/components/ui/common/feedback/types";
 import { tint } from "@/helpers/tint";
 import { EASE_OUT_EXPO, fadeInUp, REDUCED_MOTION } from "@/styles/keyframes";
-
-type EmptyStateSize = "compact" | "regular";
-type EmptyStateTone = "neutral" | "success" | "danger";
-
-interface Props {
-  icon: SvgIconComponent;
-  tone?: EmptyStateTone;
-  title: string;
-  subtitle?: string;
-  size?: EmptyStateSize;
-  action?: React.ReactNode;
-  sx?: SxProps<Theme>;
-}
 
 const SIZES = {
   compact: {
@@ -120,7 +111,7 @@ const Illustration: React.FC<{
   );
 };
 
-export const EmptyState: React.FC<Props> = ({
+export const EmptyState: React.FC<EmptyStateProps> = ({
   icon,
   tone = "neutral",
   title,

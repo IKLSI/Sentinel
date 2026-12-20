@@ -3,16 +3,8 @@ import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
 import { useRef } from "react";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
+import type { Props } from "@/components/routes/External/Landing/_components/ScoreExampleTabs/types";
 import { useT } from "@/contexts/I18nContext";
-import type { ScoringExample } from "@/domains/publicScan/types";
-
-interface Props {
-  examples: ScoringExample[];
-  selected: number;
-  selectedExample: ScoringExample;
-  onSelect: (index: number) => void;
-  panelId: string;
-}
 
 const KEY_OFFSETS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 

@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
-import Tooltip, { type TooltipProps } from "@mui/material/Tooltip";
+import Tooltip from "@mui/material/Tooltip";
 import type React from "react";
+import type { InfoTooltipProps } from "@/components/ui/common/types";
 
 const TOOLTIP_BACKGROUND = "rgba(97, 97, 97, 0.92)";
 
@@ -28,14 +29,7 @@ const LIST_SX = {
   flexDirection: "column",
 } as const;
 
-interface Props {
-  title: React.ReactNode;
-  items?: string[];
-  placement?: TooltipProps["placement"];
-  children: TooltipProps["children"];
-}
-
-export const InfoTooltip: React.FC<Props> = ({
+export const InfoTooltip: React.FC<InfoTooltipProps> = ({
   title,
   items,
   placement = "bottom",

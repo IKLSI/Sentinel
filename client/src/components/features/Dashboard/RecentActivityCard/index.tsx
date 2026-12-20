@@ -21,6 +21,7 @@ import {
   activityTarget,
   activityTimeLabel,
 } from "@/components/features/Dashboard/helpers";
+import type { Props } from "@/components/features/Dashboard/RecentActivityCard/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
@@ -28,10 +29,6 @@ import { useI18n } from "@/contexts/I18nContext";
 import type { ActivityItem } from "@/domains/dashboard/types";
 import { formatDateTime } from "@/formatters/date";
 import { tint } from "@/helpers/tint";
-
-interface Props {
-  activity: ActivityItem[];
-}
 
 const TONE_COLORS: Record<string, string> = {
   red: "var(--red)",

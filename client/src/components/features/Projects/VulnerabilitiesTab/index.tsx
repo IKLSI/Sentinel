@@ -10,8 +10,9 @@ import {
 } from "@/components/features/Projects/filters";
 import { riskConfigOf } from "@/components/features/Projects/helpers";
 import { VulnRow } from "@/components/features/Projects/VulnerabilitiesTab/_components/VulnRow";
+import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable";
+import type { VirtualTableColumn } from "@/components/ui/common/table/VirtualTable/types";
 import { useT } from "@/contexts/I18nContext";
 import { useGridControls } from "@/hooks/useGridControls";
 
@@ -50,12 +51,6 @@ const searchableValues = (vuln: VulnerabilityRow) => [
   vuln.cveId,
   vuln.cveAlias,
 ];
-
-interface Props {
-  vulns: VulnerabilityRow[];
-  scanFailed?: boolean;
-  toolbarAction?: React.ReactNode;
-}
 
 export const VulnerabilitiesTab: React.FC<Props> = ({
   vulns,

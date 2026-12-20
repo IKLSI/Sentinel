@@ -3,11 +3,14 @@ import Button from "@mui/material/Button";
 import type React from "react";
 import { TicketPriorityPill } from "@/components/features/Tickets/TicketPriorityPill";
 import { TicketStatusPill } from "@/components/features/Tickets/TicketStatusPill";
+import type {
+  PropertyRow,
+  Props,
+} from "@/components/routes/App/TicketDetail/_components/PropertiesCard/types";
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { useT } from "@/contexts/I18nContext";
 import { useUpdateTicketMutation } from "@/domains/tickets/mutations";
-import type { Ticket } from "@/domains/tickets/types";
 import { FindingKind } from "@/enums";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useAuth } from "@/hooks/useAuth";
@@ -17,16 +20,6 @@ const findingKindLabelKeys: Record<string, string> = {
   [FindingKind.OutdatedDependency]: "tickets.finding_kind.outdated_dependency",
   [FindingKind.EolRuntime]: "tickets.finding_kind.eol_runtime",
 };
-
-interface Props {
-  ticket: Ticket;
-}
-
-interface PropertyRow {
-  key: string;
-  label: string;
-  value: React.ReactNode;
-}
 
 const valueSx = {
   color: DETAIL_PALETTE.fieldValue,

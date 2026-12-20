@@ -1,10 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface FooterColumnProps {
-  title: string;
-  children: React.ReactNode;
-}
+import type { FooterColumnProps } from "@/components/routes/External/Landing/_components/FooterColumn/types";
 
 export const FooterColumn: React.FC<FooterColumnProps> = ({
   title,

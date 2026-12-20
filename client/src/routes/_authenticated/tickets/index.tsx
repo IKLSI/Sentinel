@@ -3,15 +3,11 @@ import {
   criterionFromSearch,
   initialTicketsListParams,
   sanitizeTicketFiltersSearch,
-  type TicketFiltersSearch,
 } from "@/components/features/Tickets/filterParams";
 import { TicketsPage } from "@/components/routes/App/Tickets";
+import type { TicketsSearch } from "@/components/routes/App/Tickets/types";
 import { ticketsQueryOptions } from "@/domains/tickets/queries";
 import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
-
-type TicketsSearch = TicketFiltersSearch & {
-  openCreate?: boolean;
-};
 
 export const Route = createFileRoute("/_authenticated/tickets/")({
   validateSearch: (search: Record<string, unknown>): TicketsSearch => ({

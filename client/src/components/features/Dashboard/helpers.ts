@@ -5,7 +5,7 @@ import {
   SCORE_MIN,
   SCORE_TICK_STEP,
 } from "@/components/features/Dashboard/constants";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import type { ActivityItem } from "@/domains/dashboard/types";
 import { formatShortDay, formatTime } from "@/formatters/date";
 

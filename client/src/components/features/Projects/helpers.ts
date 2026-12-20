@@ -1,5 +1,5 @@
 import { RISK_CONFIG } from "@/components/features/Projects/constants";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import type { Runtime } from "@/domains/projects/types";
 import type { RiskPriority } from "@/enums";
 

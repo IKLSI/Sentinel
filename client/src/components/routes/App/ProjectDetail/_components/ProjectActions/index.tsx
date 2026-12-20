@@ -12,6 +12,7 @@ import MenuItem from "@mui/material/MenuItem";
 import type React from "react";
 import { useState } from "react";
 import { BadgeSnippet } from "@/components/routes/App/ProjectDetail/_components/BadgeSnippet";
+import type { Props } from "@/components/routes/App/ProjectDetail/_components/ProjectActions/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ROUTES } from "@/constants/routes";
 import { useT } from "@/contexts/I18nContext";
@@ -60,10 +61,6 @@ const SBOM_OPTIONS: { format: SbomFormat; labelKey: string }[] = [
   { format: SBOM_FORMAT.Spdx, labelKey: "tech_health.export.sbom_spdx" },
   { format: SBOM_FORMAT.Vex, labelKey: "tech_health.export.sbom_vex" },
 ];
-
-interface Props {
-  projectId: string;
-}
 
 export const ProjectActions: React.FC<Props> = ({ projectId }) => {
   const t = useT();

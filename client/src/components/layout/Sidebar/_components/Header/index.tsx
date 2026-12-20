@@ -5,14 +5,9 @@ import SvgIcon from "@mui/material/SvgIcon";
 import type React from "react";
 import { SentinelLogo } from "@/components/layout/SentinelLogo";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
+import type { Props } from "@/components/layout/Sidebar/_components/Header/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  collapsed: boolean;
-  isMobile: boolean;
-  onToggleCollapse: () => void;
-}
 
 export const Header: React.FC<Props> = ({
   collapsed,

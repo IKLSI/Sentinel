@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { VerifyEmailPage } from "@/components/routes/External/VerifyEmail";
-
-type VerifyEmailSearch = { token?: string };
+import type { VerifyEmailSearch } from "@/components/routes/External/VerifyEmail/types";
 
 export const Route = createFileRoute("/verify-email")({
   validateSearch: (search: Record<string, unknown>): VerifyEmailSearch => ({

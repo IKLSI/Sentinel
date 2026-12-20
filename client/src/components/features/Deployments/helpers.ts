@@ -14,7 +14,7 @@ import type {
   ReleaseVerdict,
   VersionRow,
 } from "@/components/features/Deployments/types";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import type {
   ConfigurationChange,
   DependencyChange,

@@ -5,23 +5,10 @@ import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
+import type { QueryErrorStateProps } from "@/components/ui/common/feedback/types";
 import { isNotFoundError } from "@/helpers/apiError";
 
-interface NotFoundContent {
-  title: string;
-  subtitle: string;
-  backTo: string;
-  backLabel: string;
-}
-
-interface Props {
-  error: unknown;
-  onRetry: () => void;
-  retrying: boolean;
-  notFound: NotFoundContent;
-}
-
-export const QueryErrorState: React.FC<Props> = ({
+export const QueryErrorState: React.FC<QueryErrorStateProps> = ({
   error,
   onRetry,
   retrying,

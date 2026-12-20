@@ -17,14 +17,10 @@ import {
 } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
 import { scoreAxis } from "@/components/features/Dashboard/helpers";
+import type { Props } from "@/components/features/Dashboard/ScoreTrendCard/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useI18n } from "@/contexts/I18nContext";
-import type { ScorePoint } from "@/domains/dashboard/types";
 import { formatShortDay } from "@/formatters/date";
-
-interface Props {
-  history: ScorePoint[];
-}
 
 const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
 const Y_AXIS_WIDTH = 30;

@@ -1,11 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { AuthFormHeaderProps } from "@/components/features/Auth/AuthFormHeader/types";
 import { riseInSx } from "@/components/features/Auth/styles";
-
-interface AuthFormHeaderProps {
-  title: string;
-  subtitle: string;
-}
 
 export const AuthFormHeader: React.FC<AuthFormHeaderProps> = ({
   title,

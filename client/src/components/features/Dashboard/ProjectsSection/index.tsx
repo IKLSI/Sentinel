@@ -14,16 +14,12 @@ import {
   SCORE_MIN,
 } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
+import type { Props } from "@/components/features/Dashboard/ProjectsSection/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { NO_VALUE, TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { gradeToneOf } from "@/constants/grades";
 import { useI18n } from "@/contexts/I18nContext";
 import type { ProjectHealth } from "@/domains/dashboard/types";
-
-interface Props {
-  projects: ProjectHealth[];
-  gradeThresholds: number[];
-}
 
 const RISE_TONE = "var(--green)";
 

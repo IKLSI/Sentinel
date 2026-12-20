@@ -8,6 +8,7 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
 import { HeaderStats } from "@/components/features/Projects/ProjectHeaderCard/_components/HeaderStats";
+import type { Props } from "@/components/features/Projects/ProjectHeaderCard/types";
 import {
   GRADE_VISUAL,
   getGrade,
@@ -18,19 +19,10 @@ import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
 import { LABEL_KEYS } from "@/components/ui/forms/ScanFrequencyPicker";
 import { useI18n } from "@/contexts/I18nContext";
 import { SCAN_FAILED_ERROR_CODE } from "@/domains/projects/constants";
-import type { ProjectHeader } from "@/domains/projects/types";
 import { ScanFrequency } from "@/enums";
 import { GRADE_NOT_AVAILABLE, isCovered } from "@/formatters/coverage";
 import { formatShortDay, formatTime } from "@/formatters/date";
 import { PANEL_SX } from "@/helpers/cardSx";
-
-interface Props {
-  project: ProjectHeader;
-  eolRuntimes: number;
-  action?: React.ReactNode;
-  onRescan?: () => void;
-  rescanning?: boolean;
-}
 
 const SCAN_DAY_SX = { color: "var(--text)", fontWeight: 600 } as const;
 

@@ -1,5 +1,5 @@
 import type { FilterFieldDefinition } from "@/components/ui/forms/FilterBuilder/types";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 
 type OptionLabel = string | { labelKey: string };
 

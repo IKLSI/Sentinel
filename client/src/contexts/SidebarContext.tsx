@@ -8,16 +8,8 @@ import {
   useState,
 } from "react";
 import { STORAGE_KEYS } from "@/constants/storage";
+import type { SidebarContextValue } from "@/contexts/types";
 import { readStorage, writeStorage } from "@/helpers/storage";
-
-interface SidebarContextValue {
-  isOpen: boolean;
-  isMobile: boolean;
-  isCollapsed: boolean;
-  toggle: () => void;
-  close: () => void;
-  toggleCollapse: () => void;
-}
 
 const SidebarContext = createContext<SidebarContextValue>({
   isOpen: true,

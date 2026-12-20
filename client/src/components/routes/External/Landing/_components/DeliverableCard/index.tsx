@@ -1,11 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface DeliverableCardProps {
-  title: string;
-  description: string;
-  children: React.ReactNode;
-}
+import type { DeliverableCardProps } from "@/components/routes/External/Landing/_components/DeliverableCard/types";
 
 export const DeliverableCard: React.FC<DeliverableCardProps> = ({
   title,

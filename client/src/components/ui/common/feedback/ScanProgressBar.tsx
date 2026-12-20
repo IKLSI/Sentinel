@@ -1,14 +1,9 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import type { ScanProgressBarProps } from "@/components/ui/common/feedback/types";
 import { useT } from "@/contexts/I18nContext";
-import type { ScanProgress } from "@/domains/projects/types";
 import { fadeInUp, progressSweep, REDUCED_MOTION } from "@/styles/keyframes";
-
-interface Props {
-  progress: ScanProgress;
-  width?: string | number;
-}
 
 const SEGMENT_SX = {
   position: "relative",
@@ -41,7 +36,10 @@ const segmentSx = (step: number, currentStep: number) => {
   return { ...SEGMENT_SX, background: "var(--border)" };
 };
 
-export const ScanProgressBar: React.FC<Props> = ({ progress, width = 120 }) => {
+export const ScanProgressBar: React.FC<ScanProgressBarProps> = ({
+  progress,
+  width = 120,
+}) => {
   const t = useT();
   const steps = Array.from(
     { length: progress.totalSteps },

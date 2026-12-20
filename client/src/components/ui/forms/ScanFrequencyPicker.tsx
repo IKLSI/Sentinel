@@ -1,6 +1,7 @@
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import type { ScanFrequencyPickerProps } from "@/components/ui/forms/types";
 import { useT } from "@/contexts/I18nContext";
 import { ScanFrequency } from "@/enums";
 
@@ -10,12 +11,6 @@ export const LABEL_KEYS: Record<ScanFrequency, string> = {
   [ScanFrequency.Monthly]: "tech_health.scan_frequency.monthly",
   [ScanFrequency.Manual]: "tech_health.scan_frequency.manual",
 };
-
-interface ScanFrequencyPickerProps {
-  value: ScanFrequency;
-  onChange: (frequency: ScanFrequency) => void;
-  disabled?: boolean;
-}
 
 export const ScanFrequencyPicker: React.FC<ScanFrequencyPickerProps> = ({
   value,

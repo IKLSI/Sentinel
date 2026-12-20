@@ -3,17 +3,10 @@ import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import { AnalysisInfo } from "@/components/features/Deployments/AnalysisInfo";
+import type { Props } from "@/components/features/Deployments/DeploymentToolbar/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { useT } from "@/contexts/I18nContext";
-import type { ReleaseRefs } from "@/domains/deployments/types";
-
-interface Props {
-  refs: ReleaseRefs | undefined;
-  base: string | undefined;
-  head: string | undefined;
-  onCompare: (base: string, head: string) => void;
-}
 
 const FIELD_SX = {
   display: "flex",

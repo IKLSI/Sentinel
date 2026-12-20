@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { ListPanelProps } from "@/components/ui/common/types";
 import { PANEL_SX } from "@/helpers/cardSx";
 
 const LIST_PANEL_SX = {
@@ -11,12 +12,6 @@ const LIST_PANEL_SX = {
 } as const;
 
 const REFETCH_OPACITY = 0.6;
-
-interface ListPanelProps {
-  children: React.ReactNode;
-  emptyState?: React.ReactNode;
-  dimmed?: boolean;
-}
 
 export const ListPanel: React.FC<ListPanelProps> = ({
   children,

@@ -7,13 +7,12 @@ import {
   subtitleWidthAt,
   titleWidthAt,
 } from "@/components/ui/common/feedback/skeletonShapes";
+import type { ListSkeletonProps } from "@/components/ui/common/feedback/types";
 
-interface Props {
-  rows?: number;
-  rowHeight?: number;
-}
-
-export const ListSkeleton: React.FC<Props> = ({ rows = 6, rowHeight = 56 }) => (
+export const ListSkeleton: React.FC<ListSkeletonProps> = ({
+  rows = 6,
+  rowHeight = 56,
+}) => (
   <Box sx={{ display: "flex", flexDirection: "column" }}>
     {skeletonRowIds(rows).map(({ id, position }) => (
       <Box

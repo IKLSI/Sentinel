@@ -1,13 +1,7 @@
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
-
-interface AuthSubmitButtonProps {
-  children: React.ReactNode;
-  loading?: boolean;
-  spaced?: boolean;
-  onClick?: () => void;
-}
+import type { AuthSubmitButtonProps } from "@/components/features/Auth/AuthSubmitButton/types";
 
 export const AuthSubmitButton: React.FC<AuthSubmitButtonProps> = ({
   children,

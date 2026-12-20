@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { TonePillProps } from "@/components/ui/common/types";
 import { tint } from "@/helpers/tint";
 
 const DOT_SX = {
@@ -10,13 +11,11 @@ const DOT_SX = {
   flexShrink: 0,
 } as const;
 
-interface Props {
-  tone: string;
-  dot?: boolean;
-  children: React.ReactNode;
-}
-
-export const TonePill: React.FC<Props> = ({ tone, dot = false, children }) => (
+export const TonePill: React.FC<TonePillProps> = ({
+  tone,
+  dot = false,
+  children,
+}) => (
   <Box
     component="span"
     sx={{

@@ -2,11 +2,8 @@ import OpenInFullOutlined from "@mui/icons-material/OpenInFullOutlined";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import type { Props } from "@/components/routes/External/Landing/_components/DemoFullscreenButton/types";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  onClick: () => void;
-}
 
 export const DemoFullscreenButton: React.FC<Props> = ({ onClick }) => {
   const t = useT();

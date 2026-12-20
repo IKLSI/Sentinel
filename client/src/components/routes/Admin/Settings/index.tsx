@@ -6,7 +6,8 @@ import { useState } from "react";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { ApiKeysTab } from "@/components/routes/Admin/Settings/_components/ApiKeysTab";
 import { JobsTab } from "@/components/routes/Admin/Settings/_components/JobsTab";
-import { TabBar, type TabBarItem } from "@/components/ui/common/TabBar";
+import { TabBar } from "@/components/ui/common/TabBar";
+import type { TabBarItem } from "@/components/ui/common/types";
 import { useT } from "@/contexts/I18nContext";
 import { SettingsTab } from "@/enums";
 

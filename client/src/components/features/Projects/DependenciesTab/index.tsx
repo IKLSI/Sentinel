@@ -9,16 +9,13 @@ import {
   DEFAULT_SORT,
   searchableValues,
 } from "@/components/features/Projects/DependenciesTab/helpers";
+import type { Props } from "@/components/features/Projects/DependenciesTab/types";
 import { FindingGrid } from "@/components/features/Projects/FindingGrid";
 import { buildDependencyFilterFields } from "@/components/features/Projects/filters";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import type { Dependency } from "@/domains/projects/types";
 import { useGridControls } from "@/hooks/useGridControls";
-
-interface Props {
-  dependencies: Dependency[];
-}
 
 export const DependenciesTab: React.FC<Props> = ({ dependencies }) => {
   const t = useT();

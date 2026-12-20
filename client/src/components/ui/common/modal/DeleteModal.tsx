@@ -2,19 +2,8 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import type { DeleteModalProps } from "@/components/ui/common/modal/types";
 import { useT } from "@/contexts/I18nContext";
-
-interface DeleteModalProps {
-  open: boolean;
-  onClose: () => void;
-  onConfirm: () => void;
-  loading?: boolean;
-  title: string;
-  children: React.ReactNode;
-  confirmLabel?: string;
-  confirmingLabel?: string;
-  irreversible?: boolean;
-}
 
 export const DeleteModal: React.FC<DeleteModalProps> = ({
   open,

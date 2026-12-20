@@ -4,25 +4,13 @@ import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
 import { useEffect, useRef } from "react";
 import { AttachmentButton } from "@/components/routes/App/TicketDetail/_components/AttachmentButton";
+import type { Props } from "@/components/routes/App/TicketDetail/_components/CommentComposer/types";
 import {
   buildCommentContent,
   commentContentSchema,
 } from "@/components/routes/App/TicketDetail/helpers";
-import type { CommentAttachment } from "@/components/ui/common/AttachmentChip";
 import { CommentEditor } from "@/components/ui/forms/CommentEditor";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  ticketId: string;
-  value: string;
-  onValueChange: (v: string) => void;
-  attachments: CommentAttachment[];
-  onAttachmentsChange: (attachments: CommentAttachment[]) => void;
-  submitting: boolean;
-  onSubmit: (content: string) => void;
-  editingCommentId: string | null;
-  onCancelEdit: () => void;
-}
 
 const EDITOR_MIN_HEIGHT = 90;
 

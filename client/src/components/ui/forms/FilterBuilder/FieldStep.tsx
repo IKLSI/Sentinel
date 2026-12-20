@@ -5,19 +5,9 @@ import { useMemo, useState } from "react";
 import { OptionList } from "@/components/ui/forms/FilterBuilder/OptionList";
 import { OptionRow } from "@/components/ui/forms/FilterBuilder/OptionRow";
 import { PopoverSearch } from "@/components/ui/forms/FilterBuilder/PopoverSearch";
-import type {
-  FilterBuilderLabels,
-  FilterFieldDefinition,
-} from "@/components/ui/forms/FilterBuilder/types";
+import type { FieldStepProps } from "@/components/ui/forms/FilterBuilder/types";
 
-interface Props {
-  fields: FilterFieldDefinition[];
-  selectedField: string | undefined;
-  labels: FilterBuilderLabels;
-  onSelect: (fieldKey: string) => void;
-}
-
-export const FieldStep: React.FC<Props> = ({
+export const FieldStep: React.FC<FieldStepProps> = ({
   fields,
   selectedField,
   labels,

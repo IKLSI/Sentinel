@@ -4,7 +4,7 @@ import {
   SCORE_LINE_COLORS,
   SCORE_LINE_KINDS,
 } from "@/components/features/Landing/constants";
-import type { Translate } from "@/contexts/I18nContext";
+import type { Translate } from "@/contexts/types";
 import type {
   RuntimeLifecycleItem,
   ScoringExampleLine,

@@ -6,16 +6,9 @@ import Tooltip from "@mui/material/Tooltip";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { LEGAL_SCROLL_OFFSET } from "@/components/features/Legal/constants";
+import type { Props } from "@/components/features/Legal/LegalDocument/_components/LegalSectionCard/types";
 import { numbered } from "@/components/features/Legal/LegalDocument/helpers";
-import type { LegalSection } from "@/components/features/Legal/types";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  prefix: string;
-  section: LegalSection;
-  index: number;
-  onCopyAnchor: (id: string) => void;
-}
 
 export const LegalSectionCard: React.FC<Props> = ({
   prefix,

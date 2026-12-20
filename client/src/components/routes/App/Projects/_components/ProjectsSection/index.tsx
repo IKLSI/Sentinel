@@ -9,11 +9,11 @@ import { useMemo } from "react";
 import {
   averageScore,
   GRADE_VISUAL,
-  type SectionKey,
   sortProjects,
   UNTRACKED_SECTION,
 } from "@/components/features/Projects/projectSections";
 import { ProjectRow } from "@/components/routes/App/Projects/_components/ProjectRow";
+import type { Props } from "@/components/routes/App/Projects/_components/ProjectsSection/types";
 import { PROJECT_COLUMNS } from "@/components/routes/App/Projects/constants";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
@@ -22,15 +22,9 @@ import {
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
 import { useT } from "@/contexts/I18nContext";
-import type {
-  ProjectSearchMatch,
-  ProjectSummary,
-  ScanProgress,
-} from "@/domains/projects/types";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { tint } from "@/helpers/tint";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
-import type { SortState } from "@/hooks/useSortState";
 
 const gradeTileSx = (tone: string) =>
   ({
@@ -74,22 +68,6 @@ const AVERAGE_VALUE_SX = {
   fontWeight: 700,
   fontVariantNumeric: "tabular-nums",
 } as const;
-
-interface Props {
-  grade: SectionKey;
-  items: ProjectSummary[];
-  collapsed: boolean;
-  onToggleCollapsed: () => void;
-  scanningIds: ReadonlySet<string>;
-  matchesById?: Map<string, ProjectSearchMatch>;
-  progressById: Map<string, ScanProgress>;
-  onEdit: (project: ProjectSummary) => void;
-  onDelete: (project: ProjectSummary) => void;
-  onScan: (id: string) => void;
-  onCancelScan: (id: string) => void;
-  sort: SortState<string>;
-  onToggleSort: (col: string) => void;
-}
 
 export const ProjectsSection: React.FC<Props> = ({
   grade,

@@ -1,20 +1,11 @@
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import InputAdornment from "@mui/material/InputAdornment";
 import OutlinedInput from "@mui/material/OutlinedInput";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
+import type { SearchInputProps } from "@/components/ui/forms/types";
 
-interface Props {
-  value: string;
-  onChange: (v: string) => void;
-  placeholder?: string;
-  width?: string | number;
-  sx?: SxProps<Theme>;
-  onEscape?: () => void;
-  autoFocus?: boolean;
-}
-
-export const SearchInput: React.FC<Props> = ({
+export const SearchInput: React.FC<SearchInputProps> = ({
   value,
   onChange,
   placeholder,

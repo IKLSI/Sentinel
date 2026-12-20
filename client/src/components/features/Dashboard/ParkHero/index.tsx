@@ -13,15 +13,11 @@ import {
 } from "@/components/features/Dashboard/helpers";
 import { DependencyDonut } from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut";
 import { RiskTile } from "@/components/features/Dashboard/ParkHero/_components/RiskTile";
+import type { Props } from "@/components/features/Dashboard/ParkHero/types";
 import { NO_VALUE } from "@/constants/display";
 import { SEVERITY_TONES } from "@/constants/severities";
 import { useI18n } from "@/contexts/I18nContext";
-import type { ParkOverview } from "@/domains/dashboard/types";
 import { pluralKey } from "@/helpers/plural";
-
-interface Props {
-  overview: ParkOverview;
-}
 
 const GAUGE_CENTER = GAUGE_SIZE / 2;
 const GAUGE_RADIUS = (GAUGE_SIZE - GAUGE_THICKNESS) / 2;

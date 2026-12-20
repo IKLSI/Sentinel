@@ -5,14 +5,10 @@ import {
   releaseCheckSteps,
   releaseVerdict,
 } from "@/components/features/Deployments/helpers";
+import type { Props } from "@/components/features/Deployments/ReleaseSummary/types";
 import { useT } from "@/contexts/I18nContext";
-import type { ReleaseComparison } from "@/domains/deployments/types";
 import { pluralKey } from "@/helpers/plural";
 import { tint } from "@/helpers/tint";
-
-interface Props {
-  comparison: ReleaseComparison;
-}
 
 export const ReleaseSummary: React.FC<Props> = ({ comparison }) => {
   const t = useT();

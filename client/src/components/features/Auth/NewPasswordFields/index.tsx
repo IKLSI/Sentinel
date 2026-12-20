@@ -1,18 +1,9 @@
 import type React from "react";
 import { useId, useState } from "react";
-import type { FieldError, UseFormRegisterReturn } from "react-hook-form";
+import type { Props } from "@/components/features/Auth/NewPasswordFields/types";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
 import { useT } from "@/contexts/I18nContext";
-
-interface Props {
-  labelPrefix: string;
-  passwordRegistration: UseFormRegisterReturn;
-  confirmRegistration: UseFormRegisterReturn;
-  passwordError?: FieldError;
-  confirmError?: FieldError;
-  required?: boolean;
-}
 
 export const NewPasswordFields: React.FC<Props> = ({
   labelPrefix,

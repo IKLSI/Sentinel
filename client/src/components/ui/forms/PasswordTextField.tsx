@@ -5,16 +5,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import type React from "react";
 import { useState } from "react";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
-
-type PasswordTextFieldProps = Omit<
-  React.ComponentProps<typeof FormTextField>,
-  "type" | "endAdornment"
-> & {
-  showPassword?: boolean;
-  onToggleShow?: () => void;
-  showLabel: string;
-  hideLabel: string;
-};
+import type { PasswordTextFieldProps } from "@/components/ui/forms/types";
 
 export const PasswordTextField: React.FC<PasswordTextFieldProps> = ({
   showPassword: controlledShowPassword,

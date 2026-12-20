@@ -4,13 +4,7 @@ import {
   LANDING_NAV_OFFSET,
   LANDING_WRAP_SX,
 } from "@/components/features/Landing/constants";
-
-interface LandingSectionProps {
-  id?: string;
-  labelledBy: string;
-  tinted?: boolean;
-  children: React.ReactNode;
-}
+import type { LandingSectionProps } from "@/components/routes/External/Landing/_components/LandingSection/types";
 
 export const LandingSection: React.FC<LandingSectionProps> = ({
   id,

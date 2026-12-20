@@ -6,21 +6,11 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import type {
-  FilterBuilderLabels,
+  FilterControlProps,
   FilterCriterion,
   FilterFieldDefinition,
 } from "@/components/ui/forms/FilterBuilder/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-
-interface Props {
-  field: FilterFieldDefinition | null;
-  criterion: FilterCriterion | null;
-  labels: FilterBuilderLabels;
-  onEditField: () => void;
-  onEditValues: () => void;
-  onClear: () => void;
-  open: boolean;
-}
 
 const INLINE_VALUES_MAX = 2;
 
@@ -91,7 +81,7 @@ const summaryOf = (
     : selectedLabels.join(", ");
 };
 
-export const FilterControl: React.FC<Props> = ({
+export const FilterControl: React.FC<FilterControlProps> = ({
   field,
   criterion,
   labels,

@@ -3,14 +3,8 @@ import type { SxProps, Theme } from "@mui/material/styles";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { LEGAL_DOCUMENTS } from "@/components/features/Legal/constants";
+import type { Props } from "@/components/features/Legal/LegalLinks/types";
 import { useT } from "@/contexts/I18nContext";
-
-type Tone = "auth" | "app";
-
-interface Props {
-  tone: Tone;
-  sx?: SxProps<Theme>;
-}
 
 const TONES = {
   auth: {

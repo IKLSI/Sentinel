@@ -1,5 +1,5 @@
 import { useCallback, useDeferredValue, useMemo, useState } from "react";
-import type { VirtualTableSort } from "@/components/ui/common/table/VirtualTable";
+import type { VirtualTableSort } from "@/components/ui/common/table/VirtualTable/types";
 import type {
   FilterCriterion,
   FilterFieldDefinition,

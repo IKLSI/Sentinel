@@ -1,12 +1,7 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/routes/App/TicketDetail/_components/SectionDivider/types";
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
-
-interface Props {
-  icon: React.ReactNode;
-  label: string;
-  spaced?: boolean;
-}
 
 const LABEL_SX = {
   display: "inline-flex",

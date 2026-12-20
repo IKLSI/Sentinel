@@ -1,4 +1,4 @@
-import type { SortDirection } from "@/components/ui/common/table/VirtualTable/TableCells";
+import type { SortDirection } from "@/components/ui/common/table/VirtualTable/types";
 
 export interface SampleProject {
   id: string;

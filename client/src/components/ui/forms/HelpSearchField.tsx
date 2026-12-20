@@ -5,6 +5,7 @@ import InputAdornment from "@mui/material/InputAdornment";
 import OutlinedInput from "@mui/material/OutlinedInput";
 import type React from "react";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
+import type { HelpSearchFieldProps } from "@/components/ui/forms/types";
 
 const INPUT_SX = {
   height: "34px",
@@ -64,17 +65,7 @@ const INFO_SX = {
   "& svg": { display: "block", transform: "translateY(1px)" },
 } as const;
 
-interface Props {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder: string;
-  helpLabel: string;
-  helpTitle: string;
-  helpItems: string[];
-  width?: string;
-}
-
-export const HelpSearchField: React.FC<Props> = ({
+export const HelpSearchField: React.FC<HelpSearchFieldProps> = ({
   value,
   onChange,
   placeholder,

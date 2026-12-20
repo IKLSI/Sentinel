@@ -2,9 +2,7 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
 import { createContext, useContext } from "react";
-
-export type CellAlign = "left" | "center" | "right";
-export type SortDirection = "asc" | "desc";
+import type { CellAlign } from "@/components/ui/common/table/VirtualTable/types";
 
 export const VirtualRowMeasureContext = createContext<
   ((element: Element | null) => void) | null

@@ -1,12 +1,6 @@
 import Box from "@mui/material/Box";
 import type React from "react";
-
-interface Props {
-  value: number;
-  label: string;
-  hint: string;
-  color: string;
-}
+import type { Props } from "@/components/features/Dashboard/ParkHero/_components/RiskTile/types";
 
 export const RiskTile: React.FC<Props> = ({ value, label, hint, color }) => (
   <Box

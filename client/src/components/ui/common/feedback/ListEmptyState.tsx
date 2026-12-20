@@ -1,18 +1,10 @@
-import type { SvgIconComponent } from "@mui/icons-material";
 import SearchOutlined from "@mui/icons-material/SearchOutlined";
 import type React from "react";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
+import type { ListEmptyStateProps } from "@/components/ui/common/feedback/types";
 import { useT } from "@/contexts/I18nContext";
 
-interface Props {
-  filtered: boolean;
-  emptyIcon: SvgIconComponent;
-  emptyTitle: string;
-  emptySubtitle: string;
-  filteredSubtitle: string;
-}
-
-export const ListEmptyState: React.FC<Props> = ({
+export const ListEmptyState: React.FC<ListEmptyStateProps> = ({
   filtered,
   emptyIcon,
   emptyTitle,

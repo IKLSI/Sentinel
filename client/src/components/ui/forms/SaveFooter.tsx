@@ -1,17 +1,9 @@
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
+import type { SaveFooterProps } from "@/components/ui/forms/types";
 
-interface Props {
-  onSave: () => void;
-  saving: boolean;
-  disabled: boolean;
-  label: string;
-  savingLabel: string;
-  py?: string;
-}
-
-export const SaveFooter: React.FC<Props> = ({
+export const SaveFooter: React.FC<SaveFooterProps> = ({
   onSave,
   saving,
   disabled,

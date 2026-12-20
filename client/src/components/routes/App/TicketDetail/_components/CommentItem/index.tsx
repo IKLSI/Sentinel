@@ -2,30 +2,17 @@ import DeleteOutlineOutlined from "@mui/icons-material/DeleteOutlineOutlined";
 import EditOutlined from "@mui/icons-material/EditOutlined";
 import Box from "@mui/material/Box";
 import React from "react";
+import type { Props } from "@/components/routes/App/TicketDetail/_components/CommentItem/types";
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
 import { parseCommentContent } from "@/components/routes/App/TicketDetail/helpers";
-import {
-  AttachmentChip,
-  type CommentAttachment,
-} from "@/components/ui/common/AttachmentChip";
+import { AttachmentChip } from "@/components/ui/common/AttachmentChip";
 import { RowActions } from "@/components/ui/common/table/RowActions";
+import type { CommentAttachment } from "@/components/ui/common/types";
 import { useI18n, useT } from "@/contexts/I18nContext";
 import { useDownloadAttachmentMutation } from "@/domains/tickets/downloads";
-import type { Ticket } from "@/domains/tickets/types";
 import { formatShortDateTime } from "@/formatters/date";
 import { initialsFromName } from "@/formatters/initials";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-type Comment = Ticket["comments"][number];
-
-interface Props {
-  comment: Comment;
-  isLast: boolean;
-  isOwn: boolean;
-  isEditing: boolean;
-  onEdit: (id: string, content: string) => void;
-  onDelete: (id: string) => void;
-}
 
 export const CommentItem: React.FC<Props> = React.memo(function CommentItem({
   comment: c,

@@ -5,20 +5,9 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
+import type { AttachmentChipProps } from "@/components/ui/common/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useT } from "@/contexts/I18nContext";
-
-export interface CommentAttachment {
-  fileName: string;
-  url: string;
-  isImage: boolean;
-}
-
-interface Props {
-  attachment: CommentAttachment;
-  onClick?: () => void;
-  onRemove?: () => void;
-}
 
 const CHIP_SX = {
   boxSizing: "border-box",
@@ -45,7 +34,7 @@ const CLICKABLE_CHIP_SX = {
   "&:hover": { background: "var(--s2)" },
 } as const;
 
-export const AttachmentChip: React.FC<Props> = ({
+export const AttachmentChip: React.FC<AttachmentChipProps> = ({
   attachment,
   onClick,
   onRemove,

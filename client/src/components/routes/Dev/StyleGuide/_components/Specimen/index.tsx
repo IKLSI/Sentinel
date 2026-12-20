@@ -1,15 +1,8 @@
 import Box from "@mui/material/Box";
-import type { SxProps, Theme } from "@mui/material/styles";
-import type React from "react";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
-interface Props {
-  title: string;
-  source?: string;
-  note?: string;
-  canvasSx?: SxProps<Theme>;
-  children: React.ReactNode;
-}
+import type React from "react";
+import type { Props } from "@/components/routes/Dev/StyleGuide/_components/Specimen/types";
+import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 const CANVAS_DOT = "color-mix(in srgb, var(--text) 9%, transparent)";
 

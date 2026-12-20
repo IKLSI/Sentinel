@@ -6,6 +6,7 @@ import {
   type InviteUserFormValues,
   inviteUserSchema,
 } from "@/components/features/Users/schemas";
+import type { Props } from "@/components/routes/Admin/Users/_components/InviteModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
@@ -15,11 +16,6 @@ import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useInviteUserMutation } from "@/domains/users/mutations";
 import { UserRole } from "@/enums";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-}
 
 export const InviteModal: React.FC<Props> = ({ open, onClose }) => {
   const { popSnackbar } = useSnackbar();

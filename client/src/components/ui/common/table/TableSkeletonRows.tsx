@@ -9,15 +9,10 @@ import {
   subtitleWidthAt,
   titleWidthAt,
 } from "@/components/ui/common/feedback/skeletonShapes";
-
-export type SkeletonCell =
-  "title" | "avatar" | "chip" | "text" | "count" | "empty";
-
-interface Props {
-  cells: readonly SkeletonCell[];
-  rows?: number;
-  size?: "small" | "medium";
-}
+import type {
+  SkeletonCell,
+  TableSkeletonRowsProps,
+} from "@/components/ui/common/table/types";
 
 const TitleLines: React.FC<{ position: number }> = ({ position }) => (
   <Box
@@ -84,7 +79,7 @@ const CellShape: React.FC<{ cell: SkeletonCell; position: number }> = ({
   }
 };
 
-export const TableSkeletonRows: React.FC<Props> = ({
+export const TableSkeletonRows: React.FC<TableSkeletonRowsProps> = ({
   cells,
   rows = 6,
   size = "medium",

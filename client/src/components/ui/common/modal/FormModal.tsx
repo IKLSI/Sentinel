@@ -1,34 +1,12 @@
 import Box from "@mui/material/Box";
-import Button, { type ButtonProps } from "@mui/material/Button";
-import type { SxProps, Theme } from "@mui/material/styles";
+import Button from "@mui/material/Button";
+
 import type React from "react";
 import { useId } from "react";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
+import type { FormModalProps } from "@/components/ui/common/modal/types";
 import { useT } from "@/contexts/I18nContext";
-
-interface FormModalSuccess {
-  content: React.ReactNode;
-  secondaryActions?: React.ReactNode;
-}
-
-interface FormModalProps {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  maxWidth?: React.ComponentProps<typeof AppModal>["maxWidth"];
-  onSubmit: React.FormEventHandler<HTMLFormElement>;
-  submitLabel: string;
-  pendingLabel?: string;
-  pending: boolean;
-  disabled?: boolean;
-  cancelLabel?: string;
-  onCancel?: () => void;
-  color?: ButtonProps["color"];
-  sx?: SxProps<Theme>;
-  success?: FormModalSuccess;
-  children: React.ReactNode;
-}
 
 export const FormModal: React.FC<FormModalProps> = ({
   open,

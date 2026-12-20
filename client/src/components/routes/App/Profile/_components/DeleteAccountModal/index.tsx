@@ -7,6 +7,7 @@ import {
   type DeleteAccountFormValues,
   deleteAccountSchema,
 } from "@/components/features/Users/schemas";
+import type { Props } from "@/components/routes/App/Profile/_components/DeleteAccountModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { endSession } from "@/configs/session";
@@ -16,11 +17,6 @@ import { useDeleteMyAccountMutation } from "@/domains/users/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 
 const EMPTY_FORM: DeleteAccountFormValues = { password: "" };
-
-interface Props {
-  open: boolean;
-  onClose: () => void;
-}
 
 export const DeleteAccountModal: React.FC<Props> = ({ open, onClose }) => {
   const t = useT();

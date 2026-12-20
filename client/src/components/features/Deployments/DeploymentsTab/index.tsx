@@ -5,16 +5,13 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import type React from "react";
 import { DeploymentSkeleton } from "@/components/features/Deployments/DeploymentSkeleton";
+import type { Props } from "@/components/features/Deployments/DeploymentsTab/types";
 import { useDeploymentSelection } from "@/components/features/Deployments/hooks";
 import { ReleaseHeader } from "@/components/features/Deployments/ReleaseHeader";
 import { ReleaseReview } from "@/components/features/Deployments/ReleaseReview";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useT } from "@/contexts/I18nContext";
 import { useApiError } from "@/hooks/useApiError";
-
-interface Props {
-  projectId: string;
-}
 
 const CENTERED_SX = {
   flex: 1,

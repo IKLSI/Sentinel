@@ -2,27 +2,12 @@ import Box from "@mui/material/Box";
 import InputBase from "@mui/material/InputBase";
 import type React from "react";
 import { useRef } from "react";
-import {
-  AttachmentChip,
-  type CommentAttachment,
-} from "@/components/ui/common/AttachmentChip";
-
-interface Props {
-  value: string;
-  onValueChange: (value: string) => void;
-  onSubmit?: () => void;
-  placeholder?: string;
-  minHeight?: number;
-  borderColor?: string;
-  attachments?: CommentAttachment[];
-  onRemoveAttachment?: (index: number) => void;
-  inputRef?: React.RefObject<HTMLTextAreaElement | null>;
-  actions?: React.ReactNode;
-}
+import { AttachmentChip } from "@/components/ui/common/AttachmentChip";
+import type { CommentEditorProps } from "@/components/ui/forms/types";
 
 const DEFAULT_MIN_HEIGHT = 90;
 
-export const CommentEditor: React.FC<Props> = ({
+export const CommentEditor: React.FC<CommentEditorProps> = ({
   value,
   onValueChange,
   onSubmit,

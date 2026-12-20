@@ -3,19 +3,9 @@ import { useMemo, useState } from "react";
 import { OptionList } from "@/components/ui/forms/FilterBuilder/OptionList";
 import { OptionRow } from "@/components/ui/forms/FilterBuilder/OptionRow";
 import { PopoverSearch } from "@/components/ui/forms/FilterBuilder/PopoverSearch";
-import type {
-  FilterBuilderLabels,
-  FilterFieldDefinition,
-} from "@/components/ui/forms/FilterBuilder/types";
+import type { ValueStepProps } from "@/components/ui/forms/FilterBuilder/types";
 
-interface Props {
-  field: FilterFieldDefinition;
-  values: string[];
-  labels: FilterBuilderLabels;
-  onToggle: (value: string) => void;
-}
-
-export const ValueStep: React.FC<Props> = ({
+export const ValueStep: React.FC<ValueStepProps> = ({
   field,
   values,
   labels,

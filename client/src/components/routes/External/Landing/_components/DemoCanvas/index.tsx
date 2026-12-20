@@ -5,12 +5,7 @@ import {
   DEMO_CANVAS_HEIGHT,
   DEMO_CANVAS_WIDTH,
 } from "@/components/features/Landing/Demo/constants";
-import type { DemoRouter } from "@/components/features/Landing/Demo/router";
-
-interface Props {
-  router: DemoRouter;
-  scale: number;
-}
+import type { Props } from "@/components/routes/External/Landing/_components/DemoCanvas/types";
 
 export const DemoCanvas: React.FC<Props> = ({ router, scale }) => (
   <Box

@@ -1,17 +1,11 @@
 import Box from "@mui/material/Box";
 import type React from "react";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import type { TruncatedTextProps } from "@/components/ui/common/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { useIsTextTruncated } from "@/hooks/useIsTextTruncated";
 
-interface Props {
-  text: string;
-  mono?: boolean;
-  strong?: boolean;
-  fontSize?: string;
-}
-
-export const TruncatedText: React.FC<Props> = ({
+export const TruncatedText: React.FC<TruncatedTextProps> = ({
   text,
   mono,
   strong,

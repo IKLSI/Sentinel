@@ -11,9 +11,9 @@ import Slide from "@mui/material/Slide";
 import Snackbar from "@mui/material/Snackbar";
 import type { TransitionProps } from "@mui/material/transitions";
 import type React from "react";
+import type { SnackbarViewportProps } from "@/components/layout/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useT } from "@/contexts/I18nContext";
-import type { SnackbarState } from "@/contexts/types";
 import { SnackbarActionKind, SnackbarSeverity } from "@/enums";
 import { REDUCED_MOTION, snackbarCountdown } from "@/styles/keyframes";
 
@@ -54,12 +54,6 @@ const SlideFromRight = (
 
 const isUrgent = (severity: SnackbarSeverity) =>
   severity === SnackbarSeverity.Error || severity === SnackbarSeverity.Warning;
-
-interface SnackbarViewportProps {
-  snackbar: SnackbarState;
-  closeSnackbar: () => void;
-  runAction: () => void;
-}
 
 export const SnackbarViewport: React.FC<SnackbarViewportProps> = ({
   snackbar,

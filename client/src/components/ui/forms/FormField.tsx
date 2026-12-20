@@ -1,8 +1,9 @@
 import FormControl from "@mui/material/FormControl";
 import FormHelperText from "@mui/material/FormHelperText";
 import FormLabel from "@mui/material/FormLabel";
-import type { SxProps, Theme } from "@mui/material/styles";
+
 import type React from "react";
+import type { FormFieldProps } from "@/components/ui/forms/types";
 
 const LABEL_SX = {
   mb: "5px",
@@ -13,16 +14,6 @@ const LABEL_SX = {
   "&.Mui-focused, &.Mui-error": { color: "var(--muted2)" },
   "& .MuiFormLabel-asterisk": { color: "var(--red)" },
 } as const;
-
-interface FormFieldProps {
-  id: string;
-  label?: string;
-  required?: boolean;
-  invalid?: boolean;
-  helperText?: string;
-  sx?: SxProps<Theme>;
-  children: React.ReactNode;
-}
 
 export const FormField: React.FC<FormFieldProps> = ({
   id,

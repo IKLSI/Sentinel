@@ -1,16 +1,12 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/routes/App/TicketDetail/_components/HistoryCard/types";
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
 import {
   formatHistoryDate,
   historyPresentation,
 } from "@/components/routes/App/TicketDetail/helpers";
 import { useI18n } from "@/contexts/I18nContext";
-import type { Ticket } from "@/domains/tickets/types";
-
-interface Props {
-  ticket: Ticket;
-}
 
 export const HistoryCard: React.FC<Props> = ({ ticket }) => {
   const { t, culture } = useI18n();
