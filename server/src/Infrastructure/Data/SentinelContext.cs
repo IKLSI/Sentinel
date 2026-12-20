@@ -5,7 +5,7 @@ using Sentinel.Domain.Entities;
 
 namespace Sentinel.Infrastructure.Data;
 
-public partial class SentinelContext : DbContext, IDataProtectionKeyContext
+public class SentinelContext : DbContext, IDataProtectionKeyContext
 {
     private readonly ITenantContext? _tenant;
     private readonly ISystemScope? _systemScope;
@@ -46,26 +46,7 @@ public partial class SentinelContext : DbContext, IDataProtectionKeyContext
 
         modelBuilder.HasPostgresExtension("pg_trgm");
 
-        ConfigureOrganization(modelBuilder);
-        ConfigureUser(modelBuilder);
-        ConfigureUserSession(modelBuilder);
-        ConfigureUserInvitation(modelBuilder);
-        ConfigurePasswordResetToken(modelBuilder);
-        ConfigureEmailVerificationToken(modelBuilder);
-        ConfigureTicket(modelBuilder);
-        ConfigureTicketComment(modelBuilder);
-        ConfigureTicketHistory(modelBuilder);
-        ConfigureProject(modelBuilder);
-        ConfigureDependency(modelBuilder);
-        ConfigureVulnerability(modelBuilder);
-        ConfigureRuntime(modelBuilder);
-        ConfigureProjectHealthSnapshot(modelBuilder);
-        ConfigureVulnerabilityResolution(modelBuilder);
-        ConfigureVulnerabilitySuppression(modelBuilder);
-        ConfigureVulnerabilityRemediation(modelBuilder);
-        ConfigureAuditLog(modelBuilder);
-        ConfigureTicketAttachment(modelBuilder);
-        ConfigureApiKey(modelBuilder);
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(SentinelContext).Assembly);
 
         ApplyTenantQueryFilters(modelBuilder);
     }
