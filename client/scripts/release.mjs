@@ -15,14 +15,18 @@ function fail(message) {
 }
 
 if (git("status", "--porcelain")) {
-  fail("Arbre de travail non propre. Committe ou stash tes modifications avant de publier une version.");
+  fail(
+    "Arbre de travail non propre. Committe ou stash tes modifications avant de publier une version.",
+  );
 }
 
 const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
 const parts = packageJson.version.split(".").map(Number);
 
 if (parts.length !== 3 || parts.some(Number.isNaN)) {
-  fail(`Version actuelle illisible dans client/package.json : "${packageJson.version}".`);
+  fail(
+    `Version actuelle illisible dans client/package.json : "${packageJson.version}".`,
+  );
 }
 
 const [major, minor, patch] = parts;
