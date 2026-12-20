@@ -4,6 +4,14 @@ import { ProductDemo } from "@/components/routes/External/Landing/_components/Pr
 import apiClient from "@/configs/apiClient";
 import { render, screen, waitFor, within } from "@/tests/test-utils";
 
+vi.mock("@/components/features/Dashboard/ScoreTrendCard", () => ({
+  ScoreTrendCard: () => null,
+}));
+
+vi.mock("@/components/features/Dashboard/VulnerabilityFlowCard", () => ({
+  VulnerabilityFlowCard: () => null,
+}));
+
 const findProjectRow = async (name: string) => {
   const title = await screen.findByText("dashboard.projects.title");
   const section = title.closest("section");
