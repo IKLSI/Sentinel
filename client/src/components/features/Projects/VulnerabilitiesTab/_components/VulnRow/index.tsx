@@ -15,7 +15,8 @@ import {
 import { SuppressionCell } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionCell";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
-import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
+import { TD } from "@/components/ui/common/table/TD";
+import { TR } from "@/components/ui/common/table/TR";
 import { VersionChange } from "@/components/ui/common/VersionChange";
 import { NO_VALUE } from "@/constants/display";
 import { FindingKind } from "@/enums";

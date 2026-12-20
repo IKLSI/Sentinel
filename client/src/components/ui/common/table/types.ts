@@ -62,3 +62,15 @@ export interface TableSkeletonRowsProps {
   rows?: number;
   size?: "small" | "medium";
 }
+
+export interface TDProps {
+  children: React.ReactNode;
+  mono?: boolean;
+  muted?: boolean;
+  align?: CellAlign;
+}
+
+export interface TRProps {
+  children: React.ReactNode;
+  index?: number;
+}

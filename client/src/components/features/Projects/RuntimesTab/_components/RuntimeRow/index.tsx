@@ -11,7 +11,8 @@ import type { Props } from "@/components/features/Projects/RuntimesTab/_componen
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
-import { TD, TR } from "@/components/ui/common/table/VirtualTable/TableCells";
+import { TD } from "@/components/ui/common/table/TD";
+import { TR } from "@/components/ui/common/table/TR";
 import { FindingKind } from "@/enums";
 import { formatDate } from "@/formatters/date";
 

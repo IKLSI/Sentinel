@@ -1,8 +1,8 @@
 import type React from "react";
 import { useMemo, useState } from "react";
-import { OptionList } from "@/components/ui/forms/FilterBuilder/OptionList";
-import { OptionRow } from "@/components/ui/forms/FilterBuilder/OptionRow";
-import { PopoverSearch } from "@/components/ui/forms/FilterBuilder/PopoverSearch";
+import { OptionList } from "@/components/ui/forms/FilterBuilder/_components/OptionList";
+import { OptionRow } from "@/components/ui/forms/FilterBuilder/_components/OptionRow";
+import { PopoverSearch } from "@/components/ui/forms/FilterBuilder/_components/PopoverSearch";
 import type { ValueStepProps } from "@/components/ui/forms/FilterBuilder/types";
 
 export const ValueStep: React.FC<ValueStepProps> = ({

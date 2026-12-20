@@ -2,13 +2,13 @@ import Box from "@mui/material/Box";
 import ClickAwayListener from "@mui/material/ClickAwayListener";
 import type React from "react";
 import { useCallback, useEffect, useState } from "react";
-import { FieldStep } from "@/components/ui/forms/FilterBuilder/FieldStep";
-import { FilterControl } from "@/components/ui/forms/FilterBuilder/FilterControl";
+import { FieldStep } from "@/components/ui/forms/FilterBuilder/_components/FieldStep";
+import { FilterControl } from "@/components/ui/forms/FilterBuilder/_components/FilterControl";
+import { ValueStep } from "@/components/ui/forms/FilterBuilder/_components/ValueStep";
 import type {
   FilterBuilderProps,
   PopoverState,
 } from "@/components/ui/forms/FilterBuilder/types";
-import { ValueStep } from "@/components/ui/forms/FilterBuilder/ValueStep";
 import { fadeInUp } from "@/styles/keyframes";
 
 const CLOSED: PopoverState = { step: "closed" };

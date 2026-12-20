@@ -11,9 +11,9 @@ import {
   OVERFLOWING_ATTRIBUTE,
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
-import { VirtualRowMeasureContext } from "@/components/ui/common/table/VirtualTable/TableCells";
+import { VirtualRowSpacer } from "@/components/ui/common/table/VirtualTable/_components/VirtualRowSpacer";
+import { VirtualRowMeasureContext } from "@/components/ui/common/table/VirtualTable/context";
 import type { VirtualTableProps } from "@/components/ui/common/table/VirtualTable/types";
-import { VirtualRowSpacer } from "@/components/ui/common/table/VirtualTable/VirtualRowSpacer";
 import { SortDirection as HeadSortDirection } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
