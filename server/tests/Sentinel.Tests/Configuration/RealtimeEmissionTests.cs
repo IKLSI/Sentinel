@@ -1,7 +1,8 @@
 using System.Diagnostics.CodeAnalysis;
 using FluentAssertions;
-using Sentinel.Application.Abstractions;
+using Sentinel.Application.Common;
 using Sentinel.Domain.Abstractions;
+using Sentinel.SharedKernel.Abstractions;
 using Sentinel.Tests.Helpers;
 
 namespace Sentinel.Tests.Configuration;
@@ -84,7 +85,7 @@ public class RealtimeEmissionTests
         .Where(type => !ExemptedFromBroadcast.Contains(type.Name))
         .ToList();
 
-    private static IReadOnlyList<Type> MutationServices() => typeof(IService).Assembly
+    private static IReadOnlyList<Type> MutationServices() => typeof(Result).Assembly
         .GetTypes()
         .Where(type => type is { IsClass: true, IsAbstract: false } && typeof(IService).IsAssignableFrom(type))
         .Where(IsMutationUseCase)

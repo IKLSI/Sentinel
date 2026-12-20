@@ -8,8 +8,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.FileProviders;
 using Microsoft.Extensions.Hosting;
 using Sentinel.API.Extensions;
-using Sentinel.Application.Abstractions;
+using Sentinel.Application.Common;
 using Sentinel.Infrastructure.Repositories;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Tests.Configuration;
 
@@ -58,7 +59,7 @@ public class DependencyInjectionTests
 
         List<Type> applicationTypes = services
             .Select(descriptor => descriptor.ServiceType)
-            .Where(type => !type.IsGenericTypeDefinition && type.Assembly == typeof(IService).Assembly)
+            .Where(type => !type.IsGenericTypeDefinition && type.Assembly == typeof(Result).Assembly)
             .Distinct()
             .OrderBy(type => type.FullName)
             .ToList();
@@ -82,7 +83,7 @@ public class DependencyInjectionTests
             + "through a background job or a scoped runner");
     }
 
-    private static IReadOnlyList<Type> UseCaseTypes() => typeof(IService).Assembly
+    private static IReadOnlyList<Type> UseCaseTypes() => typeof(Result).Assembly
         .GetTypes()
         .Where(type => type is { IsClass: true, IsAbstract: false }
             && (typeof(IService).IsAssignableFrom(type) || typeof(IValidator).IsAssignableFrom(type)))

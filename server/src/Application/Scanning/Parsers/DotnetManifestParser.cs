@@ -2,7 +2,8 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
 using Sentinel.Domain.Entities;
-using Sentinel.Domain.Parsing;
+using Sentinel.SharedKernel.Extensions;
+using Sentinel.SharedKernel.Helpers;
 using static Sentinel.Application.Scanning.Parsers.ManifestEntries;
 
 namespace Sentinel.Application.Scanning.Parsers;

@@ -1,8 +1,8 @@
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Dashboard.GetStats;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Repositories;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Projects.GetAll;
 

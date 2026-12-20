@@ -1,5 +1,4 @@
 using System.Text.Json.Nodes;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Projects;
 using Sentinel.Application.Security;
@@ -10,6 +9,8 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
+using Sentinel.SharedKernel.Abstractions;
+using Sentinel.SharedKernel.Helpers;
 
 namespace Sentinel.Application.Remediation.GetConfig;
 

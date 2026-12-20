@@ -1,7 +1,7 @@
 using System.Xml;
 using System.Xml.Linq;
 
-namespace Sentinel.Domain.Parsing;
+namespace Sentinel.SharedKernel.Helpers;
 
 public static class UntrustedXml
 {

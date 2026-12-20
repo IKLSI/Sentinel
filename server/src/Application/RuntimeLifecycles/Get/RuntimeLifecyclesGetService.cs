@@ -1,10 +1,10 @@
 using Microsoft.Extensions.Caching.Memory;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.TechHealth;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.RuntimeLifecycles.Get;
 

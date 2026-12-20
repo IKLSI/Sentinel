@@ -1,5 +1,5 @@
 using System.Security.Cryptography;
-using Sentinel.Application.Security;
+using Sentinel.SharedKernel.Helpers;
 
 namespace Sentinel.Application.ApiKeys;
 

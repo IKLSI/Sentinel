@@ -7,7 +7,7 @@ using Microsoft.Extensions.Options;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Git;
-using Sentinel.Domain.Parsing;
+using Sentinel.SharedKernel.Extensions;
 using static Sentinel.Infrastructure.Http.RepositoryHosting.RepositoryHostHttp;
 
 namespace Sentinel.Infrastructure.Http.RepositoryHosting;

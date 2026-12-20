@@ -1,7 +1,7 @@
 using Microsoft.Extensions.Options;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Options;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Config.Get;
 

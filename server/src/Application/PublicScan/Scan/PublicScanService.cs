@@ -1,11 +1,11 @@
 using Microsoft.Extensions.Caching.Memory;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Scanning;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.TechHealth;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.PublicScan.Scan;
 

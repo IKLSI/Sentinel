@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Caching.Memory;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Deployments.Compare;
 

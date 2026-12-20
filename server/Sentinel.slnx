@@ -6,6 +6,7 @@
   </Folder>
 
   <Folder Name="/src/">
+    <Project Path="src/SharedKernel/Sentinel.SharedKernel.csproj" />
     <Project Path="src/Domain/Sentinel.Domain.csproj" />
     <Project Path="src/Infrastructure/Sentinel.Infrastructure.csproj" />
     <Project Path="src/Application/Sentinel.Application.csproj" />

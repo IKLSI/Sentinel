@@ -1,9 +1,9 @@
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Repositories;
 using Sentinel.Application.Common.Contracts;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Tickets.Grid;
 

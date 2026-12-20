@@ -1,6 +1,6 @@
 using System.Xml;
 using FluentAssertions;
-using Sentinel.Domain.Parsing;
+using Sentinel.SharedKernel.Helpers;
 
 namespace Sentinel.Tests.Services;
 

@@ -1,7 +1,7 @@
 using System.Text.RegularExpressions;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Constants;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Locales.Get;
 

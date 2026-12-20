@@ -1,7 +1,7 @@
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Sentinel.Application.Security;
+namespace Sentinel.SharedKernel.Helpers;
 
 public static class SecureToken
 {

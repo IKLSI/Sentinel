@@ -1,12 +1,12 @@
 using System.Net;
 using Sentinel.API.HealthChecks;
 using Sentinel.API.Services;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.ApiKeys;
 using Sentinel.Application.Audit;
 using Sentinel.Application.Auth.AccountState;
 using Sentinel.Application.Auth.Login;
 using Sentinel.Application.Auth;
+using Sentinel.Application.Common;
 using Sentinel.Application.Compliance;
 using Sentinel.Application.Dashboard;
 using Sentinel.Application.Dashboard.GetStats;
@@ -31,6 +31,7 @@ using Sentinel.Infrastructure.Http;
 using Sentinel.Infrastructure.Jobs;
 using Sentinel.Infrastructure.Localization;
 using Sentinel.Infrastructure.Storage;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.API.Extensions;
 
@@ -142,7 +143,7 @@ public static partial class ServiceCollectionExtensions
 
     public static IServiceCollection AddUseCases(this IServiceCollection services)
     {
-        IEnumerable<Type> useCaseTypes = typeof(IService).Assembly
+        IEnumerable<Type> useCaseTypes = typeof(Result).Assembly
             .GetTypes()
             .Where(type => type is { IsClass: true, IsAbstract: false }
                 && (typeof(IService).IsAssignableFrom(type) || typeof(IValidator).IsAssignableFrom(type)));

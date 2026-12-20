@@ -1,14 +1,14 @@
 using Microsoft.Extensions.Logging;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Audit;
-using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Application.Common.Contracts;
+using Sentinel.SharedKernel.Abstractions;
+using Sentinel.SharedKernel.Helpers;
 
 namespace Sentinel.Application.Auth.VerifyEmail;
 

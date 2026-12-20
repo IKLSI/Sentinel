@@ -1,4 +1,4 @@
-namespace Sentinel.Application.Common;
+namespace Sentinel.SharedKernel.Constants;
 
 public static class ContentTypes
 {

@@ -1,12 +1,12 @@
 using QuestPDF.Fluent;
 using Sentinel.Application.Exports;
-using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
+using Sentinel.SharedKernel.Helpers;
 
 namespace Sentinel.Application.Compliance;
 

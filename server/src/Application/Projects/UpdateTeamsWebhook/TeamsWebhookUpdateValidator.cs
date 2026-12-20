@@ -1,7 +1,7 @@
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Notifications;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Projects.UpdateTeamsWebhook;
 

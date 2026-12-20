@@ -1,8 +1,8 @@
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Versioning;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Deployments.GetRefs;
 

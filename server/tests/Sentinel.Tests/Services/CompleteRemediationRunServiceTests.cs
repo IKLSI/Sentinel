@@ -12,6 +12,7 @@ using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Infrastructure.Repositories;
+using Sentinel.SharedKernel.Helpers;
 using Sentinel.Tests.Helpers;
 
 namespace Sentinel.Tests.Services;

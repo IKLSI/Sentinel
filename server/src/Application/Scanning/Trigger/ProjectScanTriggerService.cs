@@ -1,4 +1,3 @@
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Audit;
 using Sentinel.Application.Common;
 using Sentinel.Application.TechHealth.Scan;
@@ -6,6 +5,7 @@ using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Scanning.Trigger;
 

@@ -1,9 +1,9 @@
 using System.Text.RegularExpressions;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.TechHealth;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Projects.Update;
 

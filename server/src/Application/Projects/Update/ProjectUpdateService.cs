@@ -1,4 +1,3 @@
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Audit;
 using Sentinel.Application.Common;
 using Sentinel.Domain.Abstractions;
@@ -8,6 +7,7 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Realtime;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Projects.Update;
 

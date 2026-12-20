@@ -1,4 +1,3 @@
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Scanning;
 using Sentinel.Application.Security;
@@ -9,6 +8,7 @@ using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Projects.RepositoryOptions;
 

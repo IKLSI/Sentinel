@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Options;
-using Sentinel.Application.Abstractions;
 using Sentinel.Application.Common;
 using Sentinel.Application.Options;
 using Sentinel.Application.Scanning;
@@ -9,6 +8,7 @@ using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
+using Sentinel.SharedKernel.Abstractions;
 
 namespace Sentinel.Application.Projects.TestTeamsWebhook;
 

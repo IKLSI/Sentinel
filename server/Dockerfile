@@ -5,6 +5,7 @@ COPY Directory.Build.props Directory.Packages.props ./
 COPY src/API/Sentinel.API.csproj src/API/
 COPY src/Application/Sentinel.Application.csproj src/Application/
 COPY src/Domain/Sentinel.Domain.csproj src/Domain/
+COPY src/SharedKernel/Sentinel.SharedKernel.csproj src/SharedKernel/
 COPY src/Infrastructure/Sentinel.Infrastructure.csproj src/Infrastructure/
 RUN dotnet restore src/API/Sentinel.API.csproj
 
