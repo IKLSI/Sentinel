@@ -53,3 +53,7 @@ export const SWATCH_GRID_SX = {
   },
   gap: "12px 16px",
 } as const;
+
+export const GROUP_SX = {
+  "& + &": { mt: "24px", pt: "24px", borderTop: "1px solid var(--border)" },
+} as const;

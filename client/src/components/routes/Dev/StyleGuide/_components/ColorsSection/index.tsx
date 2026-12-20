@@ -5,6 +5,7 @@ import { ColorSwatch } from "@/components/routes/Dev/StyleGuide/_components/Colo
 import {
   ALL_COLOR_TOKENS,
   COLOR_GROUPS,
+  GROUP_SX,
   STATUS_TONES,
   SWATCH_GRID_SX,
   statusTokensOf,
@@ -12,10 +13,6 @@ import {
 import { GroupHeading } from "@/components/routes/Dev/StyleGuide/_components/GroupHeading";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { useResolvedCssVars } from "@/components/routes/Dev/StyleGuide/hooks";
-
-const GROUP_SX = {
-  "& + &": { mt: "24px", pt: "24px", borderTop: "1px solid var(--border)" },
-} as const;
 
 export const ColorsSection: React.FC = () => {
   const { t } = useTranslation();

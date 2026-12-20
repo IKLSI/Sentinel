@@ -7,6 +7,7 @@ import type React from "react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { DEMO_PATHS } from "@/components/features/Landing/Demo/constants";
+import { TAB_INDEX } from "@/components/features/Landing/Demo/DemoProject/constants";
 import { findDemoProject } from "@/components/features/Landing/Demo/fixtures/projects";
 import { DependenciesTab } from "@/components/features/Projects/DependenciesTab";
 import { toVulnerabilityRows } from "@/components/features/Projects/filters";
@@ -17,8 +18,6 @@ import { VulnerabilitiesTab } from "@/components/features/Projects/Vulnerabiliti
 import { PageContainer } from "@/components/layout/PageContainer";
 import { TabBar } from "@/components/ui/common/TabBar";
 import type { TabBarItem } from "@/components/ui/common/types";
-
-const TAB_INDEX = { vulnerabilities: 0, dependencies: 1, runtimes: 2 } as const;
 
 export const DemoProject: React.FC = () => {
   const { t } = useTranslation();

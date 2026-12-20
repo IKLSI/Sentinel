@@ -7,59 +7,21 @@ import { AuthFormHeader } from "@/components/features/Auth/AuthFormHeader";
 import { AuthLayout } from "@/components/features/Auth/AuthLayout";
 import { AuthShowcase } from "@/components/features/Auth/AuthShowcase";
 import { AuthSubmitButton } from "@/components/features/Auth/AuthSubmitButton";
-import { AUTH_FORM_SX, riseInSx } from "@/components/features/Auth/styles";
+import { AUTH_FORM_SX } from "@/components/features/Auth/styles";
 import { LegalLinks } from "@/components/features/Legal/LegalLinks";
 import { ForgotPasswordModal } from "@/components/routes/External/Login/_components/ForgotPasswordModal";
 import { RegisterModal } from "@/components/routes/External/Login/_components/RegisterModal";
+import {
+  ICON_PROPS,
+  LEGAL_LINKS_SX,
+  LINK_SX,
+  LINKS_SX,
+  REGISTER_LINK_SX,
+} from "@/components/routes/External/Login/constants";
 import { useLoginForm } from "@/components/routes/External/Login/hooks";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { PasswordTextField } from "@/components/ui/forms/PasswordTextField";
 import { tint } from "@/helpers/tint";
-
-const ICON_PROPS = {
-  viewBox: "0 0 24 24",
-  fill: "none",
-  strokeWidth: "1.8",
-  strokeLinecap: "round",
-  strokeLinejoin: "round",
-  width: "20",
-  height: "20",
-  stroke: "currentColor",
-} as const;
-
-const LINKS_SX = {
-  mt: "20px",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  gap: "10px",
-  ...riseInSx(0.74, 0.4),
-} as const;
-
-const LINK_SX = {
-  fontSize: "13px",
-  color: "var(--auth-gray-500)",
-  textDecoration: "none",
-  "&:hover": { color: "var(--auth-gray-900)" },
-} as const;
-
-const REGISTER_LINK_SX = {
-  ...LINK_SX,
-  fontWeight: 600,
-  color: "var(--auth-register)",
-  "&:hover": { color: "var(--auth-register-hover)" },
-} as const;
-
-const LEGAL_LINKS_SX = {
-  mt: "36px",
-  "@media (min-width: 901px)": {
-    position: "absolute",
-    left: 0,
-    right: 0,
-    bottom: "24px",
-    mt: 0,
-  },
-} as const;
 
 export const LoginPage: React.FC = () => {
   const { t } = useTranslation();

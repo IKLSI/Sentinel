@@ -3,24 +3,13 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import TableCell from "@mui/material/TableCell";
 import type React from "react";
+import {
+  ARROW_CLASS,
+  IDLE_ARROW_OPACITY,
+  JUSTIFY_BY_ALIGN,
+  SORTABLE_LABEL_SX,
+} from "@/components/ui/common/table/SortableTh/constants";
 import type { SortableThProps } from "@/components/ui/common/table/types";
-import type { CellAlign } from "@/components/ui/common/table/VirtualTable/types";
-
-const JUSTIFY_BY_ALIGN: Record<CellAlign, string> = {
-  left: "flex-start",
-  center: "center",
-  right: "flex-end",
-};
-
-const IDLE_ARROW_OPACITY = 0.45;
-
-const SORTABLE_LABEL_SX = {
-  textAlign: "inherit",
-  transition: "color 0.12s",
-  "&:hover": { color: "var(--text-secondary)" },
-  "&:focus-visible": { color: "var(--accent)" },
-} as const;
-const ARROW_CLASS = "SortableTh-arrow";
 
 export const SortableTh: React.FC<SortableThProps> = ({
   children,

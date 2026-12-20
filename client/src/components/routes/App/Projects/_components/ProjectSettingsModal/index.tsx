@@ -10,6 +10,16 @@ import {
   type ProjectSettingsFormValues,
   projectSettingsSchema,
 } from "@/components/features/Projects/schemas";
+import {
+  BRANCH_MAX_LENGTH,
+  iconSx,
+  NO_OPTIONS,
+  ROOT_PATH_MAX_LENGTH,
+  rescanNoticeSx,
+  sectionSx,
+  sectionTitleSx,
+} from "@/components/routes/App/Projects/_components/ProjectSettingsModal/constants";
+import { emptyToNull } from "@/components/routes/App/Projects/_components/ProjectSettingsModal/helpers";
 import type { Props } from "@/components/routes/App/Projects/_components/ProjectSettingsModal/types";
 import { ScopeAutocomplete } from "@/components/routes/App/Projects/_components/ScopeAutocomplete";
 import { TeamsWebhookSection } from "@/components/routes/App/Projects/_components/TeamsWebhookSection";
@@ -24,42 +34,6 @@ import {
 import { useProjectRepositoryOptionsQuery } from "@/domains/projects/queries";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
-
-const BRANCH_MAX_LENGTH = 255;
-
-const ROOT_PATH_MAX_LENGTH = 500;
-
-const NO_OPTIONS: string[] = [];
-
-const iconSx = { fontSize: 16, color: "var(--muted)" } as const;
-
-const sectionSx = {
-  display: "flex",
-  flexDirection: "column",
-  gap: "12px",
-} as const;
-
-const sectionTitleSx = {
-  display: "block",
-  typography: "label",
-  color: "var(--text)",
-} as const;
-
-const rescanNoticeSx = {
-  display: "flex",
-  alignItems: "flex-start",
-  gap: "8px",
-  px: "10px",
-  py: "8px",
-  fontSize: "12px",
-  lineHeight: 1.5,
-  color: "var(--text)",
-  background: "var(--yellow-subtle)",
-  borderRadius: "var(--r-sm)",
-  "& svg": { color: "var(--yellow)" },
-} as const;
-
-const emptyToNull = (value: string) => value.trim() || null;
 
 export const ProjectSettingsModal: React.FC<Props> = ({ project, onClose }) => {
   const { t } = useTranslation();

@@ -5,6 +5,10 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { JobCard } from "@/components/routes/Admin/Settings/_components/JobCard";
 import {
+  SKELETON_CARDS,
+  TECH_HEALTH_SCAN_JOB_ID,
+} from "@/components/routes/Admin/Settings/_components/JobsTab/constants";
+import {
   JOB_CARD_SX,
   JOBS_GRID_SX,
 } from "@/components/routes/Admin/Settings/constants";
@@ -16,9 +20,6 @@ import { useTriggerTechHealthScanMutation } from "@/domains/jobs/mutations";
 import { useRecurringJobsQuery } from "@/domains/jobs/queries";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const TECH_HEALTH_SCAN_JOB_ID = "tech-health-scan";
-const SKELETON_CARDS = [0];
 
 export const JobsTab: React.FC = () => {
   const { popSnackbar } = useSnackbar();

@@ -5,6 +5,11 @@ import TableHead from "@mui/material/TableHead";
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { TicketRow } from "@/components/features/Tickets/TicketsTable/_components/TicketRow";
+import {
+  COL_GROUP,
+  SKELETON_CELLS,
+  TICKETS_TABLE_SX,
+} from "@/components/features/Tickets/TicketsTable/constants";
 import type { Props } from "@/components/features/Tickets/TicketsTable/types";
 import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
@@ -12,48 +17,10 @@ import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
-import {
-  OVERFLOWING_ATTRIBUTE,
-  STICKY_ACTIONS_COLUMN_SX,
-} from "@/components/ui/common/table/stickyActionsColumn";
-import type {
-  SkeletonCell,
-  SortableHeadColumn,
-} from "@/components/ui/common/table/types";
+import { OVERFLOWING_ATTRIBUTE } from "@/components/ui/common/table/stickyActionsColumn";
+import type { SortableHeadColumn } from "@/components/ui/common/table/types";
 import { TicketSortField } from "@/enums";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
-
-const TICKETS_COLUMN_WIDTHS = [
-  "auto",
-  "110px",
-  "130px",
-  "170px",
-  "100px",
-  "120px",
-] as const;
-
-const TICKETS_TABLE_SX = {
-  minWidth: "820px",
-  tableLayout: "fixed",
-  ...STICKY_ACTIONS_COLUMN_SX,
-} as const;
-
-const COL_GROUP = (
-  <Box component="colgroup">
-    {TICKETS_COLUMN_WIDTHS.map((w) => (
-      <Box key={w} component="col" sx={{ width: w }} />
-    ))}
-  </Box>
-);
-
-const SKELETON_CELLS: readonly SkeletonCell[] = [
-  "title",
-  "chip",
-  "chip",
-  "avatar",
-  "count",
-  "empty",
-];
 
 const TicketsTableComponent: React.FC<Props> = ({
   tickets,

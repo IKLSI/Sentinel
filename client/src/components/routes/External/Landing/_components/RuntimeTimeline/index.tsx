@@ -5,13 +5,12 @@ import { useTranslation } from "react-i18next";
 import { LANDING_SECTION_IDS } from "@/components/features/Landing/constants";
 import { joinNames } from "@/components/features/Landing/helpers";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
+import { TITLE_ID } from "@/components/routes/External/Landing/_components/RuntimeTimeline/constants";
 import { RuntimeTimelineChart } from "@/components/routes/External/Landing/_components/RuntimeTimelineChart";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
 import { useRuntimeLifecyclesQuery } from "@/domains/publicScan/queries";
 import type { RuntimeLifecycles } from "@/domains/publicScan/types";
 import { pluralKey } from "@/helpers/plural";
-
-const TITLE_ID = "landing-timeline-title";
 
 export const RuntimeTimeline: React.FC = () => {
   const { t } = useTranslation();

@@ -8,6 +8,7 @@ import {
   type DeleteAccountFormValues,
   deleteAccountSchema,
 } from "@/components/features/Users/schemas";
+import { EMPTY_FORM } from "@/components/routes/App/Profile/_components/DeleteAccountModal/constants";
 import type { Props } from "@/components/routes/App/Profile/_components/DeleteAccountModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
@@ -15,8 +16,6 @@ import { endSession } from "@/configs/session";
 import { ROUTES } from "@/constants/routes";
 import { useDeleteMyAccountMutation } from "@/domains/users/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const EMPTY_FORM: DeleteAccountFormValues = { password: "" };
 
 export const DeleteAccountModal: React.FC<Props> = ({ open, onClose }) => {
   const { t } = useTranslation();

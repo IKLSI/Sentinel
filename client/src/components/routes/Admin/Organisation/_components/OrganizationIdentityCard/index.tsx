@@ -6,6 +6,14 @@ import { useEffect, useId } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import {
+  ALERTS_DISABLED_VALUE,
+  DEFAULT_ORGANIZATION_FORM,
+  ORGANIZATION_FIELD_SKELETONS,
+  ORGANIZATION_FIELDS_SX,
+  ORGANIZATION_FOOTER_SX,
+  SEVERITY_VALUES,
+} from "@/components/routes/Admin/Organisation/_components/OrganizationIdentityCard/constants";
+import {
   type OrganizationFormValues,
   organizationSchema,
 } from "@/components/routes/Admin/Organisation/schemas";
@@ -18,36 +26,8 @@ import { SEVERITY_LABEL_KEYS } from "@/constants/severities";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useUpdateOrganizationSettingsMutation } from "@/domains/settings/mutations";
 import { useOrganizationSettingsQuery } from "@/domains/settings/queries";
-import { VulnerabilitySeverity } from "@/enums";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useWarnFirstError } from "@/hooks/useWarnFirstError";
-
-const SEVERITY_VALUES = Object.values(VulnerabilitySeverity);
-
-const ALERTS_DISABLED_VALUE = "None";
-
-const ORGANIZATION_FIELD_SKELETONS = ["name", "severity"];
-
-const ORGANIZATION_FIELDS_SX = {
-  display: "grid",
-  gridTemplateColumns: "1fr 1fr",
-  gap: "8px",
-  px: "16px",
-  py: "12px",
-} as const;
-
-const ORGANIZATION_FOOTER_SX = {
-  px: "16px",
-  py: "10px",
-  display: "flex",
-  justifyContent: "flex-end",
-} as const;
-
-const DEFAULT_ORGANIZATION_FORM: OrganizationFormValues = {
-  name: "",
-  securityAlertsEnabled: true,
-  alertMinSeverity: VulnerabilitySeverity.High,
-};
 
 export const OrganizationIdentityCard: React.FC = () => {
   const { popSnackbar } = useSnackbar();

@@ -1,23 +1,22 @@
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useNavigate } from "@tanstack/react-router";
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import { EMPTY_CREATE_TICKET_FORM } from "@/components/features/Tickets/constants";
 import {
   queryFromCriterion,
   TICKETS_DEFAULT_SORT,
 } from "@/components/features/Tickets/filterParams";
-import {
-  EMPTY_CREATE_TICKET_FORM,
-  toTicketRestore,
-} from "@/components/features/Tickets/helpers";
+import { toTicketRestore } from "@/components/features/Tickets/helpers";
 import {
   type CreateTicketFormValues,
   createTicketSchema,
   type EditTicketFormValues,
   editTicketSchema,
 } from "@/components/features/Tickets/schemas";
-import { useTicketCreatedSnackbar } from "@/components/features/Tickets/useTicketCreatedSnackbar";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { invalidateKeys } from "@/domains/helpers";
 import { ticketKeys } from "@/domains/tickets/constants";
 import { useExportTicketsExcelMutation } from "@/domains/tickets/downloads";
@@ -236,4 +235,24 @@ export const useEditTicketDialog = () => {
     submit,
     saving: updateTicketMutation.isPending,
   };
+};
+
+export const useTicketCreatedSnackbar = () => {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const { popSnackbar } = useSnackbar();
+
+  return useCallback(
+    (ticket: Pick<Ticket, "id" | "reference">) =>
+      popSnackbar(
+        t("tickets.list.create_success", { reference: ticket.reference }),
+        "success",
+        {
+          label: t("common.view"),
+          onClick: () =>
+            navigate({ to: "/tickets/$id", params: { id: ticket.id } }),
+        },
+      ),
+    [navigate, popSnackbar, t],
+  );
 };

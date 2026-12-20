@@ -4,25 +4,15 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import {
   DATA_SOURCES,
-  LANDING_SECTION_IDS,
   LANDING_WRAP_SX,
 } from "@/components/features/Landing/constants";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import { FooterColumn } from "@/components/routes/External/Landing/_components/FooterColumn";
+import {
+  linkSx,
+  PRODUCT_ANCHORS,
+} from "@/components/routes/External/Landing/_components/LandingFooter/constants";
 import { ROUTES } from "@/constants/routes";
-
-const linkSx = {
-  width: "fit-content",
-  color: "var(--ink-2)",
-  transition: "color .15s",
-  "&:hover": { color: "var(--ink)" },
-} as const;
-
-const PRODUCT_ANCHORS = [
-  { id: LANDING_SECTION_IDS.score, labelKey: "landing.footer.score" },
-  { id: LANDING_SECTION_IDS.timeline, labelKey: "landing.footer.timeline" },
-  { id: LANDING_SECTION_IDS.faq, labelKey: "landing.footer.faq" },
-] as const;
 
 export const LandingFooter: React.FC = () => {
   const { t } = useTranslation();

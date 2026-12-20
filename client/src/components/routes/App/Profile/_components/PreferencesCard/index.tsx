@@ -1,70 +1,22 @@
-import DarkModeOutlined from "@mui/icons-material/DarkModeOutlined";
-import LightModeOutlined from "@mui/icons-material/LightModeOutlined";
 import TranslateOutlined from "@mui/icons-material/TranslateOutlined";
 import Box from "@mui/material/Box";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { LanguageFlag } from "@/components/routes/App/Profile/_components/LanguageFlag";
+import {
+  LANGUAGE_OPTIONS,
+  OPTIONS_ROW_SX,
+  PICKER_LABEL_SX,
+  THEME_PREVIEW,
+} from "@/components/routes/App/Profile/_components/PreferencesCard/constants";
 import { PreviewOptionCard } from "@/components/routes/App/Profile/_components/PreviewOptionCard";
 import { PROFILE_CARD_SX } from "@/components/routes/App/Profile/constants";
 import { Card } from "@/components/ui/common/Card";
 import { useTheme } from "@/contexts/ThemeContext";
 import { useUpdatePreferencesMutation } from "@/domains/users/mutations";
-import { Language, Theme } from "@/enums";
+import { type Language, Theme } from "@/enums";
 import { useAuth } from "@/hooks/useAuth";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const LANGUAGE_OPTIONS = [
-  {
-    code: Language.Fr,
-    labelKey: "profile.language.fr",
-    bg: "linear-gradient(150deg,var(--flag-1) 55%,var(--flag-2) 100%)",
-  },
-  {
-    code: Language.En,
-    labelKey: "profile.language.en",
-    bg: "linear-gradient(150deg,var(--flag-1) 45%,var(--flag-3) 100%)",
-  },
-] as const;
-
-const THEME_PREVIEW = {
-  [Theme.Light]: {
-    background: "linear-gradient(150deg,#fff 55%,var(--preview-lt-bg) 100%)",
-    bars: [
-      { width: "60%", color: "var(--preview-lt-bar1)" },
-      { width: "80%", color: "var(--preview-lt-bar2)" },
-      { width: "40%", color: "var(--preview-lt-accent)" },
-    ],
-    footerBackground: "var(--preview-lt-bg)",
-    Icon: LightModeOutlined,
-    iconColor: "var(--preview-lt-text-soft)",
-    labelColor: "var(--preview-lt-text-strong)",
-    labelKey: "profile.theme.light",
-  },
-  [Theme.Dark]: {
-    background:
-      "linear-gradient(150deg,var(--preview-dk-surface) 55%,var(--preview-dk-surface2) 100%)",
-    bars: [
-      { width: "60%", color: "var(--preview-dk-bar1)" },
-      { width: "80%", color: "var(--preview-dk-bar2)" },
-      { width: "40%", color: "var(--preview-dk-accent)" },
-    ],
-    footerBackground: "var(--preview-dk-bg)",
-    Icon: DarkModeOutlined,
-    iconColor: "var(--preview-dk-text-soft)",
-    labelColor: "var(--preview-dk-text-strong)",
-    labelKey: "profile.theme.dark",
-  },
-} as const;
-
-const PICKER_LABEL_SX = {
-  fontSize: "12px",
-  fontWeight: 600,
-  color: "var(--text)",
-  mb: "8px",
-} as const;
-
-const OPTIONS_ROW_SX = { display: "flex", gap: "8px" } as const;
 
 export const PreferencesCard: React.FC = () => {
   const { user, setUser } = useAuth();

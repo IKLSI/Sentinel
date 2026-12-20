@@ -2,9 +2,8 @@ import ChevronRightRounded from "@mui/icons-material/ChevronRightRounded";
 import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
+import { LABEL_CLASS } from "@/components/features/Dashboard/CardLink/constants";
 import type { Props } from "@/components/features/Dashboard/CardLink/types";
-
-const LABEL_CLASS = "card-link-label";
 
 export const CardLink: React.FC<Props> = ({ label, onClick }) => (
   <ButtonBase

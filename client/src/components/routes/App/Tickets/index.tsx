@@ -25,7 +25,7 @@ import { ListPanel } from "@/components/ui/common/ListPanel";
 import {
   LIST_TOOLBAR_BUTTON_SX,
   LIST_TOOLBAR_SECONDARY_BUTTON_SX,
-} from "@/components/ui/common/ListToolbar";
+} from "@/components/ui/common/ListToolbar/constants";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";

@@ -1,15 +1,8 @@
 import TableRow from "@mui/material/TableRow";
-import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
+import { isSortKey } from "@/components/ui/common/table/SortableHeadRow/helpers";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
-import type {
-  ActionsColumnKey,
-  SortableHeadRowProps,
-} from "@/components/ui/common/table/types";
+import type { SortableHeadRowProps } from "@/components/ui/common/table/types";
 import { SortDirection } from "@/enums";
-
-const isSortKey = <SortKey extends string>(
-  key: SortKey | ActionsColumnKey,
-): key is SortKey => key !== ACTIONS_COLUMN_KEY;
 
 export const SortableHeadRow = <SortKey extends string>({
   columns,

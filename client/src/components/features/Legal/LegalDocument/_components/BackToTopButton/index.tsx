@@ -3,9 +3,8 @@ import IconButton from "@mui/material/IconButton";
 import Tooltip from "@mui/material/Tooltip";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { SCROLLED_THRESHOLD } from "@/components/features/Legal/LegalDocument/_components/BackToTopButton/constants";
 import { useReadingProgress } from "@/hooks/useReadingProgress";
-
-const SCROLLED_THRESHOLD = 320;
 
 export const BackToTopButton: React.FC = () => {
   const { t } = useTranslation();

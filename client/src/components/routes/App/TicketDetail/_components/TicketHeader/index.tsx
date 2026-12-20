@@ -5,56 +5,18 @@ import Button from "@mui/material/Button";
 import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { typeIconOf, typeTileSx } from "@/components/features/Tickets/helpers";
+import { typeTileSx } from "@/components/features/Tickets/constants";
+import { typeIconOf } from "@/components/features/Tickets/helpers";
+import {
+  META_SX,
+  PROJECT_LINK_SX,
+  REFERENCE_SX,
+  ROOT_SX,
+  TITLE_SX,
+} from "@/components/routes/App/TicketDetail/_components/TicketHeader/constants";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/TicketHeader/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
-
-const ROOT_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "16px",
-} as const;
-
-const TITLE_SX = {
-  m: 0,
-  fontFamily: "var(--font-display)",
-  fontSize: { xs: "18px", md: "22px" },
-  fontWeight: 650,
-  lineHeight: 1.2,
-  letterSpacing: "-0.02em",
-  color: "var(--text)",
-} as const;
-
-const META_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "9px",
-  mt: "6px",
-  fontSize: "12px",
-  color: "var(--muted2)",
-  minWidth: 0,
-} as const;
-
-const REFERENCE_SX = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "11.5px",
-  fontWeight: 600,
-  color: "var(--text-secondary)",
-} as const;
-
-const PROJECT_LINK_SX = {
-  "& .ticket-project-link": {
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "5px",
-    color: "inherit",
-    textDecoration: "none",
-    "& svg": { fontSize: 14, color: "var(--muted)" },
-    "&:hover": { color: "var(--accent)" },
-    "&:hover svg": { color: "var(--accent)" },
-  },
-} as const;
 
 export const TicketHeader: React.FC<Props> = ({ ticket, onEdit }) => {
   const { t } = useTranslation();

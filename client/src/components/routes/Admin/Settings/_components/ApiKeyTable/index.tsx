@@ -6,6 +6,7 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { SKELETON_CELLS } from "@/components/routes/Admin/Settings/_components/ApiKeyTable/constants";
 import type { Props } from "@/components/routes/Admin/Settings/_components/ApiKeyTable/types";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
@@ -13,24 +14,11 @@ import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
-import type {
-  SkeletonCell,
-  SortableHeadColumn,
-} from "@/components/ui/common/table/types";
+import type { SortableHeadColumn } from "@/components/ui/common/table/types";
 import type { ApiKey } from "@/domains/apiKeys/types";
 import { ApiKeySortField } from "@/enums";
 import { formatDate as fmtDate } from "@/formatters/date";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const SKELETON_CELLS: readonly SkeletonCell[] = [
-  "text",
-  "chip",
-  "text",
-  "text",
-  "text",
-  "text",
-  "empty",
-];
 
 export const ApiKeyTable: React.FC<Props> = ({
   keys,

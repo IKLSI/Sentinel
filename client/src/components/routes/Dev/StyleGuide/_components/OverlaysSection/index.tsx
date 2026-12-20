@@ -7,13 +7,12 @@ import { ModalTriggers } from "@/components/routes/Dev/StyleGuide/_components/Mo
 import {
   TOOLTIP_PLACEMENTS,
   TRUNCATED_SAMPLE,
+  TRUNCATION_WIDTH,
 } from "@/components/routes/Dev/StyleGuide/_components/OverlaysSection/constants";
 import { SnackbarTriggers } from "@/components/routes/Dev/StyleGuide/_components/SnackbarTriggers";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
-
-const TRUNCATION_WIDTH = 200;
 
 export const OverlaysSection: React.FC = () => {
   const { t } = useTranslation();

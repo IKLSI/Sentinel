@@ -1,10 +1,8 @@
 import Box from "@mui/material/Box";
-
 import type React from "react";
+import { CANVAS_DOT } from "@/components/routes/Dev/StyleGuide/_components/Specimen/constants";
 import type { Props } from "@/components/routes/Dev/StyleGuide/_components/Specimen/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-
-const CANVAS_DOT = "color-mix(in srgb, var(--text) 9%, transparent)";
 
 export const Specimen: React.FC<Props> = ({
   title,

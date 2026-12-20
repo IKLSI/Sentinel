@@ -11,13 +11,12 @@ import {
   BUTTON_ICON_SX,
   USAGE_RULES,
 } from "@/components/routes/Dev/StyleGuide/_components/ButtonsSection/constants";
+import { noop } from "@/components/routes/Dev/StyleGuide/_components/ButtonsSection/helpers";
 import { LabelledRow } from "@/components/routes/Dev/StyleGuide/_components/LabelledRow";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { UsageRules } from "@/components/routes/Dev/StyleGuide/_components/UsageRules";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { ModalActions } from "@/components/ui/common/modal/ModalActions";
-
-const noop = () => undefined;
 
 export const ButtonsSection: React.FC = () => {
   const { t } = useTranslation();

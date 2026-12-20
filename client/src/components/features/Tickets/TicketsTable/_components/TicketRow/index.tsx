@@ -6,9 +6,19 @@ import TableRow from "@mui/material/TableRow";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { typeIconOf, typeTileSx } from "@/components/features/Tickets/helpers";
+import { typeTileSx } from "@/components/features/Tickets/constants";
+import { typeIconOf } from "@/components/features/Tickets/helpers";
 import { TicketPriorityPill } from "@/components/features/Tickets/TicketPriorityPill";
 import { TicketStatusPill } from "@/components/features/Tickets/TicketStatusPill";
+import {
+  ASSIGNEE_SX,
+  commentCountSx,
+  META_SX,
+  REFERENCE_SX,
+  ROW_SX,
+  TITLE_CELL_SX,
+  TITLE_LINK_SX,
+} from "@/components/features/Tickets/TicketsTable/_components/TicketRow/constants";
 import type { Props } from "@/components/features/Tickets/TicketsTable/_components/TicketRow/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
@@ -16,61 +26,6 @@ import { RowActions } from "@/components/ui/common/table/RowActions";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
-
-const ASSIGNEE_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "8px",
-  minWidth: 0,
-} as const;
-
-const ROW_SX = {
-  cursor: "pointer",
-  "& > td": { py: "8px" },
-} as const;
-
-const TITLE_CELL_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "12px",
-  minWidth: 0,
-} as const;
-
-const TITLE_LINK_SX = {
-  display: "block",
-  minWidth: 0,
-  textDecoration: "none",
-  color: "var(--text)",
-  "&:hover": { color: "var(--accent)", textDecoration: "none" },
-} as const;
-
-const META_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "6px",
-  mt: "2px",
-  fontSize: "11.5px",
-  color: "var(--muted)",
-  whiteSpace: "nowrap",
-} as const;
-
-const REFERENCE_SX = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "11px",
-  color: "var(--muted2)",
-} as const;
-
-const commentCountSx = (hasComments: boolean) =>
-  ({
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "5px",
-    fontSize: "12.5px",
-    fontWeight: 600,
-    fontVariantNumeric: "tabular-nums",
-    color: hasComments ? "var(--text-secondary)" : "var(--muted)",
-    opacity: hasComments ? 1 : 0.7,
-  }) as const;
 
 const TicketRowComponent: React.FC<Props> = ({ ticket, onEdit, onDelete }) => {
   const navigate = useNavigate();

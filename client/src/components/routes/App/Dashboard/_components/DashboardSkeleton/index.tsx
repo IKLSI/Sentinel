@@ -8,18 +8,10 @@ import {
   DASHBOARD_LAYOUT_SX,
   DASHBOARD_TOP_ROW_SX,
 } from "@/components/features/Dashboard/constants";
-import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
-import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
+import { TILES } from "@/components/routes/App/Dashboard/_components/DashboardSkeleton/constants";
+import { ListCardSkeleton } from "@/components/routes/App/Dashboard/_components/ListCardSkeleton";
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
 import { DELAYED_REVEAL_SX } from "@/styles/keyframes";
-
-const TILES = ["critical", "high", "eol", "major"];
-
-const ListCardSkeleton: React.FC<{ title: string }> = ({ title }) => (
-  <DashboardCard title={title} scrollable={false}>
-    <ListSkeleton rows={4} rowHeight={48} />
-  </DashboardCard>
-);
 
 export const DashboardSkeleton: React.FC = () => {
   const { t } = useTranslation();

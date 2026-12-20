@@ -3,9 +3,8 @@ import InputBase from "@mui/material/InputBase";
 import type React from "react";
 import { useRef } from "react";
 import { AttachmentChip } from "@/components/ui/common/AttachmentChip";
+import { DEFAULT_MIN_HEIGHT } from "@/components/ui/forms/CommentEditor/constants";
 import type { CommentEditorProps } from "@/components/ui/forms/types";
-
-const DEFAULT_MIN_HEIGHT = 90;
 
 export const CommentEditor: React.FC<CommentEditorProps> = ({
   value,

@@ -1,79 +1,25 @@
-import CheckCircleOutlineRounded from "@mui/icons-material/CheckCircleOutlineRounded";
-import ErrorOutlineRounded from "@mui/icons-material/ErrorOutlineRounded";
 import PlayArrowOutlined from "@mui/icons-material/PlayArrowOutlined";
-import ScheduleRounded from "@mui/icons-material/ScheduleRounded";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  DESCRIPTION_SX,
+  LAST_RUN_LABEL_SX,
+  LAST_RUN_VALUE_SX,
+  TITLE_SX,
+} from "@/components/routes/Admin/Settings/_components/JobCard/constants";
+import { jobStatusLabel } from "@/components/routes/Admin/Settings/_components/JobCard/formatters";
+import { stateVisual } from "@/components/routes/Admin/Settings/_components/JobCard/helpers";
 import type { Props } from "@/components/routes/Admin/Settings/_components/JobCard/types";
 import {
   JOB_CARD_SX,
   JOB_LAST_RUN_SX,
 } from "@/components/routes/Admin/Settings/constants";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { JobState } from "@/enums";
 import { formatDateTime } from "@/formatters/date";
 import { useLanguage } from "@/hooks/useLanguage";
-import type { Translate } from "@/types/i18n";
-
-const TITLE_SX = {
-  typography: "displayTitle",
-  lineHeight: 1.25,
-  color: "var(--text)",
-} as const;
-
-const DESCRIPTION_SX = {
-  mt: "4px",
-  fontSize: "12.5px",
-  lineHeight: 1.5,
-  color: "var(--muted2)",
-} as const;
-
-const LAST_RUN_LABEL_SX = {
-  typography: "overline",
-  color: "var(--muted2)",
-  whiteSpace: "nowrap",
-} as const;
-
-const LAST_RUN_VALUE_SX = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "7px",
-  minWidth: 0,
-  fontSize: "13px",
-  fontWeight: 600,
-  color: "var(--text)",
-  fontVariantNumeric: "tabular-nums",
-  "& svg": { fontSize: 16, flexShrink: 0 },
-} as const;
-
-const STATE_VISUALS: Partial<
-  Record<JobState, { icon: React.ReactElement; color: string }>
-> = {
-  [JobState.Succeeded]: {
-    icon: <CheckCircleOutlineRounded />,
-    color: "var(--green)",
-  },
-  [JobState.Failed]: { icon: <ErrorOutlineRounded />, color: "var(--red)" },
-  [JobState.Processing]: { icon: <ScheduleRounded />, color: "var(--accent)" },
-  [JobState.Enqueued]: { icon: <ScheduleRounded />, color: "var(--yellow)" },
-};
-
-const capitalize = (value: string) =>
-  value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
-
-const stateVisual = (state: string | null | undefined) =>
-  state ? STATE_VISUALS[capitalize(state) as JobState] : undefined;
-
-const jobStatusLabel = (t: Translate, state: string | null | undefined) => {
-  const labelKey = state
-    ? `settings.jobs.status.${state.toLowerCase()}`
-    : "settings.jobs.status.never_run";
-  const translated = t(labelKey);
-  return translated === labelKey ? (state ?? "") : translated;
-};
 
 export const JobCard: React.FC<Props> = ({
   job,

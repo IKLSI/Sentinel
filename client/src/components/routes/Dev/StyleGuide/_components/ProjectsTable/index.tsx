@@ -10,6 +10,8 @@ import TableRow from "@mui/material/TableRow";
 import type React from "react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { metricSx } from "@/components/routes/Dev/StyleGuide/_components/ProjectsTable/constants";
+import { ignore } from "@/components/routes/Dev/StyleGuide/_components/ProjectsTable/helpers";
 import {
   ACTIONS_COLUMN_WIDTH,
   PROJECT_COLUMNS,
@@ -30,16 +32,6 @@ import { SortableTh } from "@/components/ui/common/table/SortableTh";
 import { ROW_ACTIONS_CELL_SX } from "@/components/ui/common/table/stickyActionsColumn";
 import { gradeToneOf } from "@/constants/grades";
 import { PANEL_SX } from "@/helpers/cardSx";
-
-const ignore = () => undefined;
-
-const metricSx = (emphasized: boolean, color: string | undefined) => ({
-  color: emphasized ? color : "var(--muted2)",
-  fontWeight: emphasized ? 700 : 500,
-  fontSize: "13px",
-  lineHeight: 1.25,
-  fontFamily: "var(--font-mono)",
-});
 
 export const ProjectsTable: React.FC = () => {
   const { t } = useTranslation();

@@ -6,7 +6,15 @@ import IconButton from "@mui/material/IconButton";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { PROFILE_CARD_SX } from "@/components/routes/App/Profile/constants";
+import {
+  ICON_SX,
+  REVOKE_OTHERS_SX,
+  REVOKE_SX,
+  ROW_SX,
+  SESSIONS_CARD_SX,
+  SESSIONS_LIST_SX,
+  SKELETON_ROWS,
+} from "@/components/routes/App/Profile/_components/SessionsCard/constants";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { Card } from "@/components/ui/common/Card";
 import { useSnackbar } from "@/contexts/SnackbarContext";
@@ -18,55 +26,6 @@ import { useMySessionsQuery } from "@/domains/users/queries";
 import { formatShortDateTime } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const ROW_SX = {
-  px: "16px",
-  py: "11px",
-  display: "flex",
-  alignItems: "center",
-  gap: "12px",
-  borderBottom: "1px solid var(--border)",
-} as const;
-
-const ICON_SX = {
-  width: 32,
-  height: 32,
-  borderRadius: "var(--r)",
-  display: "grid",
-  placeItems: "center",
-  background: "var(--s2)",
-  color: "var(--muted2)",
-  flexShrink: 0,
-} as const;
-
-const SKELETON_ROWS = ["first", "second"];
-
-const REVOKE_OTHERS_SX = {
-  px: "10px",
-  color: "var(--text-secondary)",
-  "&:hover": { color: "var(--red)", background: "transparent" },
-} as const;
-
-const REVOKE_SX = {
-  color: "var(--muted)",
-  "&:hover": {
-    color: "var(--red)",
-    background: "color-mix(in srgb, var(--red) 8%, transparent)",
-  },
-} as const;
-
-const SESSIONS_CARD_SX = {
-  ...PROFILE_CARD_SX,
-  flex: "0 1 auto",
-  minHeight: "150px",
-} as const;
-
-const SESSIONS_LIST_SX = {
-  flex: 1,
-  minHeight: 0,
-  overflowY: "auto",
-  "& > :last-of-type": { borderBottom: "none" },
-} as const;
 
 export const SessionsCard: React.FC = () => {
   const { t } = useTranslation();

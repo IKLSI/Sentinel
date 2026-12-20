@@ -1,30 +1,17 @@
 import Box from "@mui/material/Box";
 import Skeleton from "@mui/material/Skeleton";
 import type React from "react";
+import {
+  AXIS_LABELS,
+  FLOW_BARS,
+  GRID_LINES,
+  HEADER_PLACEHOLDERS,
+  shimmerSx,
+  TREND_PATH,
+} from "@/components/features/Dashboard/ChartCardSkeleton/constants";
 import type { Props } from "@/components/features/Dashboard/ChartCardSkeleton/types";
 import { RESPONSIVE_CHART_MIN_HEIGHT } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
-import { skeletonPulse } from "@/styles/keyframes";
-
-const GRID_LINES = ["top", "upper", "lower", "bottom"];
-
-const TREND_PATH =
-  "M0,70 C40,64 70,52 110,56 C150,60 180,30 230,34 C270,37 300,18 340,14";
-
-const FLOW_BARS = [
-  28, 44, 18, 60, 36, 22, 52, 30, 68, 40, 24, 56, 34, 46, 20,
-].map((height, position) => ({ id: `bar-${position}`, height }));
-
-const AXIS_LABELS = ["first", "second", "third", "last"];
-
-const HEADER_PLACEHOLDERS = {
-  trend: [],
-  flow: ["detected", "resolved"],
-} as const;
-
-const shimmerSx = {
-  animation: `${skeletonPulse} 1.6s ease-in-out infinite`,
-} as const;
 
 export const ChartCardSkeleton: React.FC<Props> = ({ title, variant }) => (
   <DashboardCard

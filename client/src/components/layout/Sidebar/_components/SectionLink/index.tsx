@@ -8,7 +8,7 @@ import {
   NAV_BADGE_SX,
   navItemStateSx,
 } from "@/components/layout/Sidebar/constants";
-import { useNavBadgeCount } from "@/components/layout/Sidebar/hooks";
+import { useNavBadgeCount } from "@/components/layout/Sidebar/service";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { pluralKey } from "@/helpers/plural";
 

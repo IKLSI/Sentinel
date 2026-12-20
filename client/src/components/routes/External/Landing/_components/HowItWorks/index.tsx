@@ -7,23 +7,16 @@ import {
   STEP_CHIP_SX,
   STEP_SOURCES,
 } from "@/components/features/Landing/constants";
-import { REPOSITORY_HOST_LOGOS } from "@/components/features/Landing/ecosystemLogos";
-import { STEP_IDS } from "@/components/routes/External/Landing/_components/HowItWorks/constants";
+import {
+  CONNECTED_REPOSITORIES,
+  STEP_IDS,
+  TITLE_ID,
+} from "@/components/routes/External/Landing/_components/HowItWorks/constants";
 import type { StepId } from "@/components/routes/External/Landing/_components/HowItWorks/types";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
 import { StepResult } from "@/components/routes/External/Landing/_components/StepResult";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-
-const TITLE_ID = "landing-how-it-works-title";
-
-const CONNECTED_REPOSITORIES = [
-  { logo: REPOSITORY_HOST_LOGOS.github, name: SHOWCASE.onlineStoreRepository },
-  {
-    logo: REPOSITORY_HOST_LOGOS.gitlab,
-    name: SHOWCASE.customerPortalRepository,
-  },
-] as const;
 
 export const HowItWorks: React.FC = () => {
   const { t } = useTranslation();

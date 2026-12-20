@@ -4,9 +4,8 @@ import type React from "react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
+import { KEY_OFFSETS } from "@/components/routes/External/Landing/_components/ScoreExampleTabs/constants";
 import type { Props } from "@/components/routes/External/Landing/_components/ScoreExampleTabs/types";
-
-const KEY_OFFSETS: Record<string, number> = { ArrowRight: 1, ArrowLeft: -1 };
 
 export const ScoreExampleTabs: React.FC<Props> = ({
   examples,

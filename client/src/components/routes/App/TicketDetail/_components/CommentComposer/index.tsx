@@ -5,14 +5,13 @@ import type React from "react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { AttachmentButton } from "@/components/routes/App/TicketDetail/_components/AttachmentButton";
+import { EDITOR_MIN_HEIGHT } from "@/components/routes/App/TicketDetail/_components/CommentComposer/constants";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/CommentComposer/types";
 import {
   buildCommentContent,
   commentContentSchema,
 } from "@/components/routes/App/TicketDetail/helpers";
 import { CommentEditor } from "@/components/ui/forms/CommentEditor";
-
-const EDITOR_MIN_HEIGHT = 90;
 
 export const CommentComposer: React.FC<Props> = ({
   ticketId,

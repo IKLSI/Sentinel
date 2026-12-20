@@ -16,18 +16,12 @@ import {
   NAV_SECTIONS,
   navItemStateSx,
 } from "@/components/layout/Sidebar/constants";
-import type { NavItem } from "@/components/layout/Sidebar/types";
+import { isItemActive } from "@/components/layout/Sidebar/helpers";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { ROUTES } from "@/constants/routes";
 import { useSidebar } from "@/contexts/SidebarContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
-
-function isItemActive(item: NavItem, pathname: string): boolean {
-  if (item.activeFor?.test(pathname)) return true;
-  if (item.end) return pathname === item.to;
-  return pathname === item.to || pathname.startsWith(`${item.to}/`);
-}
 
 export const Sidebar: React.FC = () => {
   const pathname = useLocation({ select: (location) => location.pathname });

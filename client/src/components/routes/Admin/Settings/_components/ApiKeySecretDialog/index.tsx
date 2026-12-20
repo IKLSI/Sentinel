@@ -6,11 +6,10 @@ import Button from "@mui/material/Button";
 import type React from "react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { CLOSE_AFTER_COPY_MS } from "@/components/routes/Admin/Settings/_components/ApiKeySecretDialog/constants";
 import type { Props } from "@/components/routes/Admin/Settings/_components/ApiKeySecretDialog/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { useCopyToClipboard } from "@/hooks/useCopyToClipboard";
-
-const CLOSE_AFTER_COPY_MS = 1200;
 
 export const ApiKeySecretDialog: React.FC<Props> = ({ secretKey, onClose }) => {
   const { t } = useTranslation();

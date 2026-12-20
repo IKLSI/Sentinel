@@ -1,0 +1,1 @@
+export const SCROLLED_THRESHOLD = 320;

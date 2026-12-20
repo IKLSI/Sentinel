@@ -18,21 +18,16 @@ import {
 } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
 import { scoreAxis } from "@/components/features/Dashboard/helpers";
+import {
+  CHART_MARGIN,
+  MINIMUM_POINTS,
+  SINGLE_POINT_DOT,
+  Y_AXIS_WIDTH,
+} from "@/components/features/Dashboard/ScoreTrendCard/constants";
 import type { Props } from "@/components/features/Dashboard/ScoreTrendCard/types";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { formatShortDay } from "@/formatters/date";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const CHART_MARGIN = { top: 8, right: 8, bottom: 0, left: 0 };
-const Y_AXIS_WIDTH = 30;
-
-const MINIMUM_POINTS = 1;
-const SINGLE_POINT_DOT = {
-  r: 5,
-  fill: "var(--accent)",
-  stroke: "var(--s1)",
-  strokeWidth: 2,
-};
 
 export const ScoreTrendCard: React.FC<Props> = ({ history }) => {
   const { t } = useTranslation();

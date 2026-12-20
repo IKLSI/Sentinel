@@ -4,6 +4,11 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { TicketPriorityPill } from "@/components/features/Tickets/TicketPriorityPill";
 import { TicketStatusPill } from "@/components/features/Tickets/TicketStatusPill";
+import {
+  emptyValueSx,
+  findingKindLabelKeys,
+  valueSx,
+} from "@/components/routes/App/TicketDetail/_components/PropertiesCard/constants";
 import type {
   PropertyRow,
   Props,
@@ -11,23 +16,8 @@ import type {
 import { DETAIL_PALETTE } from "@/components/routes/App/TicketDetail/constants";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { useUpdateTicketMutation } from "@/domains/tickets/mutations";
-import { FindingKind } from "@/enums";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useAuth } from "@/hooks/useAuth";
-
-const findingKindLabelKeys: Record<string, string> = {
-  [FindingKind.Vulnerability]: "tickets.finding_kind.vulnerability",
-  [FindingKind.OutdatedDependency]: "tickets.finding_kind.outdated_dependency",
-  [FindingKind.EolRuntime]: "tickets.finding_kind.eol_runtime",
-};
-
-const valueSx = {
-  color: DETAIL_PALETTE.fieldValue,
-  fontWeight: 400,
-  fontSize: "12px",
-};
-
-const emptyValueSx = { ...valueSx, color: DETAIL_PALETTE.muted };
 
 export const PropertiesCard: React.FC<Props> = ({ ticket }) => {
   const { t } = useTranslation();

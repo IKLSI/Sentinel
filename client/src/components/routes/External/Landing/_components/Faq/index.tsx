@@ -5,11 +5,10 @@ import {
   FAQ_ITEM_IDS,
   LANDING_SECTION_IDS,
 } from "@/components/features/Landing/constants";
+import { TITLE_ID } from "@/components/routes/External/Landing/_components/Faq/constants";
 import { FaqItem } from "@/components/routes/External/Landing/_components/FaqItem";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
-
-const TITLE_ID = "landing-faq-title";
 
 export const Faq: React.FC = () => {
   const { t } = useTranslation();

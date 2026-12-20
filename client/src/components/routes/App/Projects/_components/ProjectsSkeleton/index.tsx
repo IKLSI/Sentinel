@@ -6,26 +6,15 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  SECTIONS,
+  SKELETON_CELLS,
+} from "@/components/routes/App/Projects/_components/ProjectsSkeleton/constants";
 import { PROJECT_COLUMNS } from "@/components/routes/App/Projects/constants";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { SortableTh } from "@/components/ui/common/table/SortableTh";
 import { TableSkeletonRows } from "@/components/ui/common/table/TableSkeletonRows";
-import type { SkeletonCell } from "@/components/ui/common/table/types";
 import { PANEL_SX } from "@/helpers/cardSx";
-
-const SKELETON_CELLS: readonly SkeletonCell[] = [
-  "title",
-  "count",
-  "count",
-  "count",
-  "count",
-  "empty",
-];
-
-const SECTIONS = [
-  { id: "first", rows: 3 },
-  { id: "second", rows: 2 },
-];
 
 export const ProjectsSkeleton: React.FC = () => {
   const { t } = useTranslation();

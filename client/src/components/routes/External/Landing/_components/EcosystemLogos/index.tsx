@@ -7,8 +7,7 @@ import {
   LANDING_WRAP_SX,
 } from "@/components/features/Landing/constants";
 import { ECOSYSTEM_LOGO_URLS } from "@/components/features/Landing/ecosystemLogos";
-
-const LOGO_NAMES = [...ECOSYSTEMS, CI_INTEGRATION];
+import { LOGO_NAMES } from "@/components/routes/External/Landing/_components/EcosystemLogos/constants";
 
 export const EcosystemLogos: React.FC = () => {
   const { t } = useTranslation();

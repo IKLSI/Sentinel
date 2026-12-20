@@ -5,42 +5,9 @@ import { useNavigate } from "@tanstack/react-router";
 import type React from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { TONES } from "@/components/routes/External/Landing/_components/ScanForm/constants";
 import type { ScanFormProps } from "@/components/routes/External/Landing/_components/ScanForm/types";
 import { ROUTES } from "@/constants/routes";
-
-const TONES = {
-  light: {
-    mx: "auto",
-    maxWidth: 540,
-    border: "var(--line)",
-    background: "var(--page)",
-    shadow: "0 8px 30px -12px color-mix(in srgb, var(--ink) 14%, transparent)",
-    focusBorder: "var(--indigo-300)",
-    focusShadow:
-      "0 0 0 4px var(--indigo-soft), 0 8px 30px -12px color-mix(in srgb, var(--ink) 14%, transparent)",
-    text: "var(--ink)",
-    placeholder: "var(--ink-3)",
-    buttonColor: "var(--on-dark)",
-    buttonBackground: "var(--ink)",
-    buttonHover: "var(--ink-hover)",
-    buttonOutline: "var(--indigo)",
-  },
-  dark: {
-    mx: 0,
-    maxWidth: 520,
-    border: "color-mix(in srgb, var(--on-dark) 16%, transparent)",
-    background: "color-mix(in srgb, var(--on-dark) 8%, transparent)",
-    shadow: "none",
-    focusBorder: "color-mix(in srgb, var(--on-dark) 40%, transparent)",
-    focusShadow: "0 0 0 4px color-mix(in srgb, var(--on-dark) 8%, transparent)",
-    text: "var(--on-dark)",
-    placeholder: "var(--night-muted)",
-    buttonColor: "var(--night)",
-    buttonBackground: "var(--page)",
-    buttonHover: "var(--indigo-100)",
-    buttonOutline: "var(--on-dark)",
-  },
-} as const;
 
 export const ScanForm: React.FC<ScanFormProps> = ({ tone }) => {
   const { t } = useTranslation();

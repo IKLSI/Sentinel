@@ -5,81 +5,14 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
-import type {
-  FilterControlProps,
-  FilterCriterion,
-  FilterFieldDefinition,
-} from "@/components/ui/forms/FilterBuilder/types";
+import {
+  chevronSx,
+  segmentSx,
+  shellSx,
+} from "@/components/ui/forms/FilterBuilder/_components/FilterControl/constants";
+import { summaryOf } from "@/components/ui/forms/FilterBuilder/_components/FilterControl/formatters";
+import type { FilterControlProps } from "@/components/ui/forms/FilterBuilder/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-
-const INLINE_VALUES_MAX = 2;
-
-const segmentSx = {
-  font: "inherit",
-  textAlign: "inherit",
-  display: "flex",
-  alignItems: "center",
-  gap: "6px",
-  alignSelf: "stretch",
-  px: "11px",
-  fontSize: "13px",
-  lineHeight: "16px",
-  transition: "background 0.15s, color 0.15s",
-  "&:focus-visible": {
-    background: "color-mix(in srgb, var(--accent) 8%, transparent)",
-  },
-};
-
-const shellSx = (open: boolean, active: boolean) => ({
-  display: "inline-flex",
-  alignItems: "center",
-  maxWidth: "100%",
-  height: "34px",
-  flexShrink: 0,
-  borderRadius: "10px",
-  overflow: "hidden",
-  background: active
-    ? "color-mix(in srgb, var(--accent) 7%, var(--s1))"
-    : "var(--s1)",
-  border: "1px solid",
-  borderColor:
-    open || active
-      ? "color-mix(in srgb, var(--accent) 45%, var(--border))"
-      : "var(--border)",
-  boxShadow: open
-    ? "0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent)"
-    : "0 1px 2px color-mix(in srgb, var(--text) 5%, transparent)",
-  transition: "border-color 0.15s, box-shadow 0.15s, background 0.15s",
-  "&:hover": {
-    borderColor:
-      open || active
-        ? "color-mix(in srgb, var(--accent) 45%, var(--border))"
-        : "var(--border2)",
-  },
-});
-
-const chevronSx = (open: boolean) => ({
-  fontSize: 16,
-  flexShrink: 0,
-  opacity: 0.7,
-  transform: open ? "rotate(180deg)" : "none",
-  transition: "transform 0.15s",
-});
-
-const summaryOf = (
-  field: FilterFieldDefinition,
-  criterion: FilterCriterion,
-) => {
-  const selectedLabels = criterion.values.map(
-    (value) =>
-      field.options.find((option) => option.value === value)?.label ?? value,
-  );
-  const overflow = selectedLabels.length - INLINE_VALUES_MAX;
-
-  return overflow > 0
-    ? `${selectedLabels.slice(0, INLINE_VALUES_MAX).join(", ")} +${overflow}`
-    : selectedLabels.join(", ");
-};
 
 export const FilterControl: React.FC<FilterControlProps> = ({
   field,

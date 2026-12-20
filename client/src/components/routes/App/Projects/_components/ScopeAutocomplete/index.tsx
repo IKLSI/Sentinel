@@ -1,58 +1,17 @@
-import Autocomplete, {
-  type AutocompleteRenderInputParams,
-} from "@mui/material/Autocomplete";
+import Autocomplete from "@mui/material/Autocomplete";
 import Box from "@mui/material/Box";
-import CircularProgress from "@mui/material/CircularProgress";
-import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import type React from "react";
+import {
+  fieldHintSx,
+  fieldLabelSx,
+  optionSx,
+} from "@/components/routes/App/Projects/_components/ScopeAutocomplete/constants";
+import {
+  identity,
+  scopeInputSlotProps,
+} from "@/components/routes/App/Projects/_components/ScopeAutocomplete/helpers";
 import type { Props } from "@/components/routes/App/Projects/_components/ScopeAutocomplete/types";
-
-const fieldLabelSx = {
-  display: "block",
-  mb: "6px",
-  fontSize: "12px",
-  fontWeight: 600,
-  color: "var(--text)",
-} as const;
-
-const fieldHintSx = {
-  mt: "6px",
-  fontSize: "11px",
-  color: "var(--muted)",
-  lineHeight: 1.5,
-} as const;
-
-const optionSx = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "12px",
-} as const;
-
-const identity = (option: string) => option;
-
-const scopeInputSlotProps = (
-  params: AutocompleteRenderInputParams,
-  icon: React.ReactNode,
-  loading: boolean,
-  maxLength: number,
-) => ({
-  ...params.slotProps,
-  input: {
-    ...params.slotProps.input,
-    startAdornment: <InputAdornment position="start">{icon}</InputAdornment>,
-    endAdornment: (
-      <>
-        {loading && <CircularProgress color="inherit" size={14} />}
-        {params.slotProps.input.endAdornment}
-      </>
-    ),
-  },
-  htmlInput: {
-    ...params.slotProps.htmlInput,
-    maxLength,
-    style: { fontFamily: "var(--font-mono)", fontSize: "12px" },
-  },
-});
 
 export const ScopeAutocomplete: React.FC<Props> = ({
   id,

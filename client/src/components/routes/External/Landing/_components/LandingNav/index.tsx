@@ -5,42 +5,17 @@ import { useTranslation } from "react-i18next";
 import { NAV_LINKS } from "@/components/features/Landing/constants";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
 import {
+  FOCUS_RING,
+  LINKS_BREAKPOINT,
+  pillSx,
+  WIDE_BREAKPOINT,
+} from "@/components/routes/External/Landing/_components/LandingNav/constants";
+import {
   useActiveSection,
   useScrolled,
 } from "@/components/routes/External/Landing/_components/LandingNav/hooks";
 import { LanguageToggle } from "@/components/routes/External/Landing/_components/LanguageToggle";
 import { ROUTES } from "@/constants/routes";
-
-const LINKS_BREAKPOINT = "@media (min-width:1060px)";
-
-const WIDE_BREAKPOINT = "@media (min-width:1280px)";
-
-const FOCUS_RING = {
-  outline: "2px solid var(--ink)",
-  outlineOffset: "2px",
-};
-
-const PILL_BACKGROUND =
-  "linear-gradient(180deg, color-mix(in srgb, var(--on-dark) 92%, transparent), color-mix(in srgb, var(--on-dark) 74%, transparent))";
-
-const pillShadow = (scrolled: boolean) =>
-  scrolled
-    ? "inset 0 1px 0 color-mix(in srgb, var(--on-dark) 90%, transparent), 0 0 0 1px color-mix(in srgb, var(--ink) 7%, transparent), 0 18px 40px -18px color-mix(in srgb, var(--night) 32%, transparent)"
-    : "inset 0 1px 0 color-mix(in srgb, var(--on-dark) 90%, transparent), 0 0 0 1px color-mix(in srgb, var(--ink) 6%, transparent), 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent), 0 12px 32px -16px color-mix(in srgb, var(--night) 22%, transparent)";
-
-const pillSx = (scrolled: boolean) =>
-  ({
-    pointerEvents: "auto",
-    height: 56,
-    boxSizing: "border-box",
-    borderRadius: "22px",
-    background: PILL_BACKGROUND,
-    backdropFilter: "saturate(1.8) blur(16px)",
-    WebkitBackdropFilter: "saturate(1.8) blur(16px)",
-    boxShadow: pillShadow(scrolled),
-    transition: "box-shadow .3s",
-    "@media (prefers-reduced-motion: reduce)": { transition: "none" },
-  }) as const;
 
 export const LandingNav: React.FC = () => {
   const { t } = useTranslation();

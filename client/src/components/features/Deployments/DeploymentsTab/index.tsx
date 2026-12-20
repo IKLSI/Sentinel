@@ -6,19 +6,13 @@ import Button from "@mui/material/Button";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { DeploymentSkeleton } from "@/components/features/Deployments/DeploymentSkeleton";
+import { CENTERED_SX } from "@/components/features/Deployments/DeploymentsTab/constants";
 import type { Props } from "@/components/features/Deployments/DeploymentsTab/types";
 import { useDeploymentSelection } from "@/components/features/Deployments/hooks";
 import { ReleaseHeader } from "@/components/features/Deployments/ReleaseHeader";
 import { ReleaseReview } from "@/components/features/Deployments/ReleaseReview";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { useApiError } from "@/hooks/useApiError";
-
-const CENTERED_SX = {
-  flex: 1,
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-} as const;
 
 export const DeploymentsTab: React.FC<Props> = ({ projectId }) => {
   const { t } = useTranslation();

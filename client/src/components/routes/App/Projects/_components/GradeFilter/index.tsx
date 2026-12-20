@@ -4,10 +4,9 @@ import {
   GRADE_VISUAL,
   type SectionKey,
 } from "@/components/features/Projects/projectSections";
+import { ALL_GRADES } from "@/components/routes/App/Projects/_components/GradeFilter/constants";
 import type { Props } from "@/components/routes/App/Projects/_components/GradeFilter/types";
 import { SegmentedFilter } from "@/components/ui/common/SegmentedFilter";
-
-const ALL_GRADES = "all";
 
 export const GradeFilter: React.FC<Props> = ({
   grades,

@@ -58,3 +58,9 @@ export const THEME_VARIANTS = [
   variant("monoLabel", "mono_label"),
   variant("monoCaption", "mono_caption"),
 ];
+
+export const LIST_CANVAS_SX = {
+  p: { xs: "4px 16px", md: "4px 20px" },
+  backgroundColor: "var(--s1)",
+  backgroundImage: "none",
+} as const;

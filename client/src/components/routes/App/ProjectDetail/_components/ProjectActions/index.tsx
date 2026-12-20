@@ -13,10 +13,16 @@ import type React from "react";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { BadgeSnippet } from "@/components/routes/App/ProjectDetail/_components/BadgeSnippet";
+import {
+  groupHeaderSx,
+  menuIconSx,
+  menuPaperSx,
+  SBOM_OPTIONS,
+} from "@/components/routes/App/ProjectDetail/_components/ProjectActions/constants";
 import type { Props } from "@/components/routes/App/ProjectDetail/_components/ProjectActions/types";
 import { AppModal } from "@/components/ui/common/modal/AppModal";
 import { ROUTES } from "@/constants/routes";
-import { SBOM_FORMAT, type SbomFormat } from "@/domains/projects/constants";
+import type { SbomFormat } from "@/domains/projects/constants";
 import {
   useDownloadComplianceReportMutation,
   useDownloadSbomMutation,
@@ -25,42 +31,6 @@ import { useEnableProjectBadgeMutation } from "@/domains/projects/mutations";
 import { buildProjectBadgePath } from "@/domains/publicScan/helpers";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
-
-const groupHeaderSx = {
-  typography: "monoCaption",
-  color: "var(--muted)",
-  lineHeight: "28px",
-  background: "transparent",
-} as const;
-
-const menuIconSx = { fontSize: 17 };
-
-const menuPaperSx = {
-  minWidth: 244,
-  mt: "10px",
-  overflow: "visible",
-  "&::before": {
-    content: '""',
-    position: "absolute",
-    top: 0,
-    right: 16,
-    width: 10,
-    height: 10,
-    bgcolor: "background.paper",
-    transform: "translateY(-50%) rotate(45deg)",
-    borderTop: "1px solid var(--border)",
-    borderLeft: "1px solid var(--border)",
-  },
-} as const;
-
-const SBOM_OPTIONS: { format: SbomFormat; labelKey: string }[] = [
-  {
-    format: SBOM_FORMAT.CycloneDx,
-    labelKey: "tech_health.export.sbom_cyclonedx",
-  },
-  { format: SBOM_FORMAT.Spdx, labelKey: "tech_health.export.sbom_spdx" },
-  { format: SBOM_FORMAT.Vex, labelKey: "tech_health.export.sbom_vex" },
-];
 
 export const ProjectActions: React.FC<Props> = ({ projectId }) => {
   const { t } = useTranslation();

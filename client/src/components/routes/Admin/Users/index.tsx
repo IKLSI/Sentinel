@@ -22,10 +22,8 @@ import {
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
 import { ListPanel } from "@/components/ui/common/ListPanel";
-import {
-  LIST_TOOLBAR_BUTTON_SX,
-  ListToolbar,
-} from "@/components/ui/common/ListToolbar";
+import { ListToolbar } from "@/components/ui/common/ListToolbar";
+import { LIST_TOOLBAR_BUTTON_SX } from "@/components/ui/common/ListToolbar/constants";
 import { Pagination } from "@/components/ui/common/table/Pagination";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";

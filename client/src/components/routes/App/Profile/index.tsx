@@ -10,43 +10,17 @@ import { DeleteAccountModal } from "@/components/routes/App/Profile/_components/
 import { InfoCard } from "@/components/routes/App/Profile/_components/InfoCard";
 import { PreferencesCard } from "@/components/routes/App/Profile/_components/PreferencesCard";
 import { SessionsCard } from "@/components/routes/App/Profile/_components/SessionsCard";
-import { PROFILE_CARD_SX } from "@/components/routes/App/Profile/constants";
+import {
+  GDPR_ACTION_SX,
+  LEGAL_LINKS_SX,
+  PROFILE_CARD_SX,
+  SCROLL_AREA_SX,
+  VERSION_BADGE_SX,
+} from "@/components/routes/App/Profile/constants";
 import { Card } from "@/components/ui/common/Card";
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { useExportMyDataMutation } from "@/domains/users/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const SCROLL_AREA_SX = {
-  flex: 1,
-  minHeight: 0,
-  overflowY: "auto",
-  overflowX: "hidden",
-  display: "flex",
-  flexDirection: "column",
-  gap: "12px",
-  pr: "4px",
-} as const;
-
-const LEGAL_LINKS_SX = {
-  position: "absolute",
-  left: 0,
-  right: 0,
-  bottom: "2px",
-} as const;
-
-const GDPR_ACTION_SX = { minWidth: "160px" } as const;
-
-const VERSION_BADGE_SX = {
-  position: "fixed",
-  bottom: "10px",
-  right: "14px",
-  fontSize: "10px",
-  color: "var(--muted)",
-  fontFamily: "var(--font-mono)",
-  letterSpacing: "0.04em",
-  userSelect: "none",
-  pointerEvents: "none",
-} as const;
 
 export const ProfilePage: React.FC = () => {
   const { t } = useTranslation();

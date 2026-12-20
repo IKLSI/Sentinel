@@ -1,11 +1,10 @@
 import { Box } from "@mui/material";
 import IconButton from "@mui/material/IconButton";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
+import type { Props } from "@/components/ui/common/table/RowActions/types";
 import type { RowAction } from "@/components/ui/common/table/types";
 
-export const RowActions: React.FC<{
-  actions: (RowAction | null | false | undefined)[];
-}> = ({ actions }) => {
+export const RowActions: React.FC<Props> = ({ actions }) => {
   const visible = actions.filter(Boolean) as RowAction[];
   if (visible.length === 0) return null;
 

@@ -8,47 +8,15 @@ import {
   timelinePercent,
   timelineSpan,
 } from "@/components/features/Landing/helpers";
+import {
+  SPAN_BACKGROUNDS,
+  STATUS_COLORS,
+  TIMELINE_LEGEND,
+  TIMELINE_ROW_GRID_SX,
+} from "@/components/routes/External/Landing/_components/RuntimeTimelineChart/constants";
 import type { RuntimeTimelineChartProps } from "@/components/routes/External/Landing/_components/RuntimeTimelineChart/types";
 import { formatLongDate } from "@/formatters/date";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const ENDED_PATTERN =
-  "repeating-linear-gradient(-45deg, var(--danger-tint) 0 5px, var(--danger-soft) 5px 10px)";
-
-const SPAN_BACKGROUNDS: Record<string, string> = {
-  [RUNTIME_STATUSES.supported]: "var(--indigo-200)",
-  [RUNTIME_STATUSES.approaching]: "var(--warning-tint)",
-  [RUNTIME_STATUSES.ended]: ENDED_PATTERN,
-  [RUNTIME_STATUSES.unknown]: "var(--line)",
-};
-
-const STATUS_COLORS: Record<string, string> = {
-  [RUNTIME_STATUSES.supported]: "var(--ink-2)",
-  [RUNTIME_STATUSES.approaching]: "var(--warning)",
-  [RUNTIME_STATUSES.ended]: "var(--danger)",
-  [RUNTIME_STATUSES.unknown]: "var(--ink-3)",
-};
-
-const TIMELINE_LEGEND = [
-  { key: "supported", background: "var(--indigo-200)" },
-  { key: "approaching", background: "var(--warning-tint)" },
-  {
-    key: "ended",
-    background:
-      "repeating-linear-gradient(-45deg, var(--danger-tint) 0 3px, var(--danger-soft) 3px 6px)",
-  },
-] as const;
-
-const TIMELINE_ROW_GRID_SX = {
-  display: "grid",
-  gridTemplateColumns: "132px minmax(0,1fr) 200px",
-  gap: "20px",
-  alignItems: "center",
-  "@media (max-width:760px)": {
-    gridTemplateColumns: "84px minmax(0,1fr)",
-    gap: "10px",
-  },
-} as const;
 
 export const RuntimeTimelineChart: React.FC<RuntimeTimelineChartProps> = ({
   lifecycles,

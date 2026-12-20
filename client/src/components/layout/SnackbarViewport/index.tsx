@@ -1,59 +1,22 @@
-import CheckCircleOutlined from "@mui/icons-material/CheckCircleOutlined";
 import CloseOutlined from "@mui/icons-material/CloseOutlined";
-import ErrorOutlineOutlined from "@mui/icons-material/ErrorOutlineOutlined";
-import InfoOutlined from "@mui/icons-material/InfoOutlined";
-import UndoOutlined from "@mui/icons-material/UndoOutlined";
-import VisibilityOutlined from "@mui/icons-material/VisibilityOutlined";
-import WarningAmberOutlined from "@mui/icons-material/WarningAmberOutlined";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
-import Slide from "@mui/material/Slide";
 import Snackbar from "@mui/material/Snackbar";
-import type { TransitionProps } from "@mui/material/transitions";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { SlideFromRight } from "@/components/layout/SnackbarViewport/_components/SlideFromRight";
+import {
+  ACTION_ICONS,
+  COUNTDOWN_CLASS,
+  SNACKBAR_DURATION_MS,
+  SNACKBAR_TONES,
+  SNACKBAR_WITH_ACTION_DURATION_MS,
+} from "@/components/layout/SnackbarViewport/constants";
+import { isUrgent } from "@/components/layout/SnackbarViewport/helpers";
 import type { SnackbarViewportProps } from "@/components/layout/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-import { SnackbarActionKind, SnackbarSeverity } from "@/enums";
+import { SnackbarActionKind } from "@/enums";
 import { REDUCED_MOTION, snackbarCountdown } from "@/styles/keyframes";
-
-const SNACKBAR_DURATION_MS = 4000;
-const SNACKBAR_WITH_ACTION_DURATION_MS = 7000;
-const COUNTDOWN_CLASS = "snackbar-countdown";
-
-const SNACKBAR_TONES: Record<
-  SnackbarSeverity,
-  { color: string; Icon: typeof InfoOutlined }
-> = {
-  [SnackbarSeverity.Success]: {
-    color: "var(--green)",
-    Icon: CheckCircleOutlined,
-  },
-  [SnackbarSeverity.Error]: {
-    color: "var(--red)",
-    Icon: ErrorOutlineOutlined,
-  },
-  [SnackbarSeverity.Warning]: {
-    color: "var(--yellow)",
-    Icon: WarningAmberOutlined,
-  },
-  [SnackbarSeverity.Info]: {
-    color: "var(--accent)",
-    Icon: InfoOutlined,
-  },
-};
-
-const ACTION_ICONS: Record<SnackbarActionKind, typeof InfoOutlined> = {
-  [SnackbarActionKind.View]: VisibilityOutlined,
-  [SnackbarActionKind.Undo]: UndoOutlined,
-};
-
-const SlideFromRight = (
-  props: TransitionProps & { children: React.ReactElement },
-) => <Slide {...props} direction="left" />;
-
-const isUrgent = (severity: SnackbarSeverity) =>
-  severity === SnackbarSeverity.Error || severity === SnackbarSeverity.Warning;
 
 export const SnackbarViewport: React.FC<SnackbarViewportProps> = ({
   snackbar,

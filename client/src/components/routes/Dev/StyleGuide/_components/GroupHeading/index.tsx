@@ -1,10 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import type { Props } from "@/components/routes/Dev/StyleGuide/_components/GroupHeading/types";
 
-export const GroupHeading: React.FC<{ title: string; hint: string }> = ({
-  title,
-  hint,
-}) => (
+export const GroupHeading: React.FC<Props> = ({ title, hint }) => (
   <Box
     sx={{
       mb: "16px",

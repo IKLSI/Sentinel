@@ -7,26 +7,21 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AuthFormHeader } from "@/components/features/Auth/AuthFormHeader";
 import { AuthLayout } from "@/components/features/Auth/AuthLayout";
+import { AuthPageSuccess } from "@/components/features/Auth/AuthPageSuccess";
 import { AuthShowcase } from "@/components/features/Auth/AuthShowcase";
 import { AuthSubmitButton } from "@/components/features/Auth/AuthSubmitButton";
-import { AuthPageSuccess } from "@/components/features/Auth/AuthSuccessPanel";
+import { useTokenPageLifecycle } from "@/components/features/Auth/hooks";
 import { NewPasswordFields } from "@/components/features/Auth/NewPasswordFields";
 import {
   type ResetPasswordFormValues,
   resetPasswordSchema,
 } from "@/components/features/Auth/schemas";
 import { AUTH_FORM_SX } from "@/components/features/Auth/styles";
-import { useTokenPageLifecycle } from "@/components/features/Auth/useTokenPageLifecycle";
+import { RINGS } from "@/components/routes/External/ResetPassword/constants";
 import { ROUTES } from "@/constants/routes";
 import { useResetPasswordMutation } from "@/domains/auth/mutations";
 import { tint } from "@/helpers/tint";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const RINGS = [
-  { r: 80, opacity: 0.3, width: 1.2 },
-  { r: 125, opacity: 0.18, width: 1 },
-  { r: 175, opacity: 0.11, width: 1 },
-];
 
 const routeApi = getRouteApi("/reset-password");
 

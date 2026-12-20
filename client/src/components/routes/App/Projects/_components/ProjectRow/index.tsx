@@ -8,6 +8,10 @@ import TableRow from "@mui/material/TableRow";
 import { Link, useNavigate, useRouter } from "@tanstack/react-router";
 import React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  renderMetricCell,
+  stopAndRun,
+} from "@/components/routes/App/Projects/_components/ProjectRow/helpers";
 import type { Props } from "@/components/routes/App/Projects/_components/ProjectRow/types";
 import { ScanProgressBar } from "@/components/ui/common/feedback/ScanProgressBar";
 import { RowActions } from "@/components/ui/common/table/RowActions";
@@ -19,31 +23,6 @@ import { DependencyStatus } from "@/enums";
 import { nextActionLabel } from "@/helpers/nextAction";
 import { pluralKey } from "@/helpers/plural";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
-
-const renderMetricCell = (
-  value: React.ReactNode,
-  emphasized: boolean,
-  accent: string | undefined,
-) => (
-  <TableCell size="small" align="center">
-    <Box
-      sx={{
-        color: emphasized ? accent : "var(--muted)",
-        fontWeight: emphasized ? 700 : 500,
-        fontSize: "13.5px",
-        lineHeight: 1.25,
-        fontVariantNumeric: "tabular-nums",
-      }}
-    >
-      {value}
-    </Box>
-  </TableCell>
-);
-
-const stopAndRun = (action: () => void) => (event: React.MouseEvent) => {
-  event.stopPropagation();
-  action();
-};
 
 export const ProjectRow: React.FC<Props> = React.memo(
   ({

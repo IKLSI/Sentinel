@@ -5,11 +5,15 @@ import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { AuthModalSuccess } from "@/components/features/Auth/AuthSuccessPanel";
+import { AuthModalSuccess } from "@/components/features/Auth/AuthModalSuccess";
 import {
   type RegisterFormValues,
   registerSchema,
 } from "@/components/features/Auth/schemas";
+import {
+  EMPTY_FORM,
+  LEGAL_LINK_PROPS,
+} from "@/components/routes/External/Login/_components/RegisterModal/constants";
 import type { RegisterModalProps } from "@/components/routes/External/Login/_components/RegisterModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
@@ -21,25 +25,6 @@ import {
   useResendVerificationMutation,
 } from "@/domains/auth/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const EMPTY_FORM: RegisterFormValues = {
-  organizationName: "",
-  firstName: "",
-  lastName: "",
-  email: "",
-  password: "",
-};
-
-const LEGAL_LINK_PROPS = {
-  target: "_blank",
-  rel: "noopener noreferrer",
-  sx: {
-    color: "var(--accent)",
-    fontWeight: 600,
-    textDecoration: "none",
-    "&:hover": { textDecoration: "underline" },
-  },
-} as const;
 
 export const RegisterModal: React.FC<RegisterModalProps> = ({ onClose }) => {
   const { popSnackbar } = useSnackbar();

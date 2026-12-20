@@ -1,6 +1,8 @@
 import type React from "react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { FIRST_PAGE } from "@/components/features/Landing/Demo/DemoTickets/constants";
+import { noop } from "@/components/features/Landing/Demo/DemoTickets/helpers";
 import { DEMO_PROJECT_OPTIONS } from "@/components/features/Landing/Demo/fixtures/projects";
 import {
   DEMO_TICKETS,
@@ -18,10 +20,6 @@ import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types"
 import { SortDirection, TicketSortField } from "@/enums";
 import { pluralKey } from "@/helpers/plural";
 import { useSortState } from "@/hooks/useSortState";
-
-const FIRST_PAGE = 1;
-
-const noop = () => {};
 
 export const DemoTickets: React.FC = () => {
   const { t } = useTranslation();

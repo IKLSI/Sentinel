@@ -5,6 +5,7 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import { captionSx } from "@/components/ui/common/table/Pagination/constants";
 import type { PaginationProps } from "@/components/ui/common/table/types";
 import {
   getPageNumbers,
@@ -14,14 +15,6 @@ import {
   pageSizeOptionSx,
 } from "@/helpers/pagination";
 import { PAGE_SIZE_OPTIONS } from "@/hooks/usePagination";
-
-const captionSx = {
-  fontSize: "11px",
-  color: "var(--muted)",
-  fontVariantNumeric: "tabular-nums",
-  letterSpacing: "0.04em",
-  whiteSpace: "nowrap",
-} as const;
 
 export const Pagination: React.FC<PaginationProps> = ({
   page,

@@ -14,14 +14,15 @@ import {
 } from "@/components/features/Dashboard/helpers";
 import { DependencyDonut } from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut";
 import { RiskTile } from "@/components/features/Dashboard/ParkHero/_components/RiskTile";
+import {
+  GAUGE_CENTER,
+  GAUGE_MARKER_RADIUS,
+  GAUGE_RADIUS,
+} from "@/components/features/Dashboard/ParkHero/constants";
 import type { Props } from "@/components/features/Dashboard/ParkHero/types";
 import { NO_VALUE } from "@/constants/display";
 import { SEVERITY_TONES } from "@/constants/severities";
 import { pluralKey } from "@/helpers/plural";
-
-const GAUGE_CENTER = GAUGE_SIZE / 2;
-const GAUGE_RADIUS = (GAUGE_SIZE - GAUGE_THICKNESS) / 2;
-const GAUGE_MARKER_RADIUS = GAUGE_THICKNESS / 2 + 3;
 
 export const ParkHero: React.FC<Props> = ({ overview }) => {
   const { t } = useTranslation();

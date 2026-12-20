@@ -4,28 +4,14 @@ import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { AnalysisInfo } from "@/components/features/Deployments/AnalysisInfo";
+import {
+  CAPTION_SX,
+  FIELD_SX,
+  SELECT_SX,
+} from "@/components/features/Deployments/DeploymentToolbar/constants";
 import type { Props } from "@/components/features/Deployments/DeploymentToolbar/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { FormSelectField } from "@/components/ui/forms/FormSelectField";
-
-const FIELD_SX = {
-  display: "flex",
-  flexDirection: "column",
-  gap: "6px",
-  minWidth: 0,
-} as const;
-
-const CAPTION_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "6px",
-  fontSize: "12px",
-  fontWeight: 500,
-  color: "var(--muted)",
-  whiteSpace: "nowrap",
-} as const;
-
-const SELECT_SX = { width: { xs: "100%", sm: "180px" } } as const;
 
 export const DeploymentToolbar: React.FC<Props> = ({
   refs,

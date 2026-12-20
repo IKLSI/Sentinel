@@ -6,42 +6,17 @@ import IconButton from "@mui/material/IconButton";
 import { useNavigate } from "@tanstack/react-router";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  createButtonSx,
+  referenceSx,
+} from "@/components/features/Projects/FindingTicketCell/constants";
+import { variantOf } from "@/components/features/Projects/FindingTicketCell/helpers";
 import type { Props } from "@/components/features/Projects/FindingTicketCell/types";
 import { useFindingActions } from "@/components/features/Projects/findingActions";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { StatusChip } from "@/components/ui/common/StatusChip";
 import { NO_VALUE } from "@/constants/display";
 import { statusLabel } from "@/constants/tickets";
-import { TicketStatus } from "@/enums";
-
-const createButtonSx = {
-  p: 0,
-  cursor: "pointer",
-  width: 26,
-  height: 26,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  borderRadius: "var(--r-sm)",
-  color: "var(--muted)",
-  transition: "color 0.12s",
-  "&:hover": { color: "var(--accent)" },
-  "&:disabled": { cursor: "default", opacity: 0.5 },
-} as const;
-
-const referenceSx = {
-  font: "inherit",
-  textAlign: "inherit",
-  cursor: "pointer",
-  display: "inline-flex",
-  fontFamily: "var(--font-mono)",
-} as const;
-
-const variantOf = (status: string) => {
-  if (status === TicketStatus.Resolved) return "green";
-  if (status === TicketStatus.Closed) return "gray";
-  return "blue";
-};
 
 export const FindingTicketCell = memo<Props>(
   ({ kind, findingKey, linkedTicket, actionable }) => {

@@ -26,11 +26,11 @@ import {
 import { ExportButton } from "@/components/ui/common/ExportButton";
 import { ListEmptyState } from "@/components/ui/common/feedback/ListEmptyState";
 import { LoadErrorState } from "@/components/ui/common/feedback/LoadErrorState";
+import { ListToolbar } from "@/components/ui/common/ListToolbar";
 import {
   LIST_TOOLBAR_BUTTON_SX,
   LIST_TOOLBAR_SECONDARY_BUTTON_SX,
-  ListToolbar,
-} from "@/components/ui/common/ListToolbar";
+} from "@/components/ui/common/ListToolbar/constants";
 import { DeleteModal } from "@/components/ui/common/modal/DeleteModal";
 import { HelpSearchField } from "@/components/ui/forms/HelpSearchField";
 import { useExportProjectsExcelMutation } from "@/domains/projects/downloads";

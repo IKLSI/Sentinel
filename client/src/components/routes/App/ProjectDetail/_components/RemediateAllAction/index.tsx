@@ -2,48 +2,18 @@ import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
 import type React from "react";
-import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  IN_PROGRESS_STATUSES,
+  tooltipLinesSx,
+} from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/constants";
+import { useMergeRequestOpenedSnackbar } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/hooks";
 import type { Props } from "@/components/routes/App/ProjectDetail/_components/RemediateAllAction/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useStartRemediationMutation } from "@/domains/projects/mutations";
-import type { Remediation } from "@/domains/projects/types";
 import { pluralKey } from "@/helpers/plural";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const IN_PROGRESS_STATUSES = new Set<Remediation["status"]>([
-  "Queued",
-  "Running",
-]);
-
-const useMergeRequestOpenedSnackbar = (
-  status: Remediation["status"] | undefined,
-  mergeRequestUrl: string | null,
-) => {
-  const { t } = useTranslation();
-  const { popSnackbar } = useSnackbar();
-  const previousStatus = useRef(status);
-
-  useEffect(() => {
-    const wasInProgress =
-      previousStatus.current != null &&
-      IN_PROGRESS_STATUSES.has(previousStatus.current);
-    previousStatus.current = status;
-    if (!wasInProgress || !mergeRequestUrl) return;
-    popSnackbar(t("tech_health.remediation.opened"), "success", {
-      label: t("common.view"),
-      onClick: () =>
-        window.open(mergeRequestUrl, "_blank", "noopener,noreferrer"),
-    });
-  }, [status, mergeRequestUrl, popSnackbar, t]);
-};
-
-const tooltipLinesSx = {
-  display: "flex",
-  flexDirection: "column",
-  gap: "3px",
-} as const;
 
 export const RemediateAllAction: React.FC<Props> = ({
   projectId,

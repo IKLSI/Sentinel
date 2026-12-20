@@ -2,21 +2,16 @@ import Dialog from "@mui/material/Dialog";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-
 import type React from "react";
+import {
+  FLUSH_CONTENT_SX,
+  PADDED_CONTENT_SX,
+} from "@/components/ui/common/modal/AppModal/constants";
 import {
   MODAL_ACTIONS_SX,
   MODAL_TITLE_SX,
 } from "@/components/ui/common/modal/modalSx";
 import type { AppModalProps } from "@/components/ui/common/modal/types";
-
-const PADDED_CONTENT_SX = { pt: "20px !important" } as const;
-
-const FLUSH_CONTENT_SX = {
-  p: 0,
-  display: "flex",
-  flexDirection: "column",
-} as const;
 
 export const AppModal: React.FC<AppModalProps> = ({
   open,

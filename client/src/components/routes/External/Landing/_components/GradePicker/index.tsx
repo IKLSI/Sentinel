@@ -8,16 +8,7 @@ import {
   LANDING_GRADES,
 } from "@/components/features/Landing/constants";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
-
-const GRADE_OFFSETS = {
-  active: { lowered: 12, raised: -6 },
-  idle: { lowered: 18, raised: 0 },
-} as const;
-
-const gradeOffset = (active: boolean, lowered: boolean) => {
-  const offsets = active ? GRADE_OFFSETS.active : GRADE_OFFSETS.idle;
-  return lowered ? offsets.lowered : offsets.raised;
-};
+import { gradeOffset } from "@/components/routes/External/Landing/_components/GradePicker/helpers";
 
 export const GradePicker: React.FC = () => {
   const { t } = useTranslation();

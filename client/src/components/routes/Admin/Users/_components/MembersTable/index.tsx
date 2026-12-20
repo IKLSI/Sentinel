@@ -4,6 +4,7 @@ import TableHead from "@mui/material/TableHead";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { MemberRow } from "@/components/routes/Admin/Users/_components/MemberRow";
+import { SKELETON_CELLS } from "@/components/routes/Admin/Users/_components/MembersTable/constants";
 import type { Props } from "@/components/routes/Admin/Users/_components/MembersTable/types";
 
 import { LoadingStatus } from "@/components/ui/common/feedback/LoadingStatus";
@@ -11,19 +12,8 @@ import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
 import { ACTIONS_COLUMN_KEY } from "@/components/ui/common/table/constants";
 import { LoadingTableBody } from "@/components/ui/common/table/LoadingTableBody";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
-import type {
-  SkeletonCell,
-  SortableHeadColumn,
-} from "@/components/ui/common/table/types";
+import type { SortableHeadColumn } from "@/components/ui/common/table/types";
 import { UserSortField } from "@/enums";
-
-const SKELETON_CELLS: readonly SkeletonCell[] = [
-  "avatar",
-  "chip",
-  "chip",
-  "text",
-  "empty",
-];
 
 export const MembersTable: React.FC<Props> = ({
   members,

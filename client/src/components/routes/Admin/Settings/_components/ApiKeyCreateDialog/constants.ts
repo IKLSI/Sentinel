@@ -1,0 +1,3 @@
+export const API_KEY_MAX_LIFETIME_DAYS = 365;
+
+export const API_KEY_DEFAULT_LIFETIME_DAYS = 90;

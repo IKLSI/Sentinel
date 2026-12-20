@@ -1,25 +1,10 @@
 import Box from "@mui/material/Box";
 import { useLocation } from "@tanstack/react-router";
 import type React from "react";
-import {
-  contentEnter,
-  EASE_OUT_EXPO,
-  REDUCED_MOTION,
-} from "@/styles/keyframes";
+import { TRANSITION_SX } from "@/components/layout/PageTransition/constants";
+import type { Props } from "@/components/layout/PageTransition/types";
 
-const TRANSITION_SX = {
-  "& > *:nth-of-type(n + 2)": {
-    animation: `${contentEnter} 0.5s ${EASE_OUT_EXPO} 0.04s both`,
-    willChange: "opacity, transform",
-  },
-  [REDUCED_MOTION]: {
-    "& > *": { animation: "none" },
-  },
-} as const;
-
-export const PageTransition: React.FC<{ children: React.ReactNode }> = ({
-  children,
-}) => {
+export const PageTransition: React.FC<Props> = ({ children }) => {
   const pathname = useLocation({ select: (location) => location.pathname });
   return (
     <Box key={pathname} sx={TRANSITION_SX}>

@@ -3,10 +3,8 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import { LANDING_EASING } from "@/components/features/Landing/constants";
 import { landingGradeColorOf } from "@/components/features/Landing/helpers";
+import { ceilingKeyOf } from "@/components/routes/External/Landing/_components/ScoreSummary/helpers";
 import type { ScoreSummaryProps } from "@/components/routes/External/Landing/_components/ScoreSummary/types";
-
-const ceilingKeyOf = (reason: string | null) =>
-  reason ? `landing.score.ceiling.${reason}` : "landing.score.ceiling.none";
 
 export const ScoreSummary: React.FC<ScoreSummaryProps> = ({
   example,

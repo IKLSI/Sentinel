@@ -4,6 +4,7 @@ import Box from "@mui/material/Box";
 import type React from "react";
 import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { REPO_ROW_ESTIMATED_HEIGHT_PX } from "@/components/routes/App/Projects/_components/RepoList/constants";
 import type { Props } from "@/components/routes/App/Projects/_components/RepoList/types";
 import { RepoRow } from "@/components/routes/App/Projects/_components/RepoRow";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
@@ -11,8 +12,6 @@ import { ListSkeleton } from "@/components/ui/common/feedback/ListSkeleton";
 import { LoadingRegion } from "@/components/ui/common/feedback/LoadingRegion";
 import { SUBTLE_SCROLLBAR_SX } from "@/constants/display";
 import { useVirtualRows } from "@/hooks/useVirtualRows";
-
-const REPO_ROW_ESTIMATED_HEIGHT_PX = 56;
 
 export const RepoList: React.FC<Props> = ({
   loading,

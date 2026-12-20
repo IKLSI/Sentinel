@@ -1,15 +1,8 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import { DOT_SX } from "@/components/ui/common/TonePill/constants";
 import type { TonePillProps } from "@/components/ui/common/types";
 import { tint } from "@/helpers/tint";
-
-const DOT_SX = {
-  width: 6,
-  height: 6,
-  borderRadius: "50%",
-  background: "currentColor",
-  flexShrink: 0,
-} as const;
 
 export const TonePill: React.FC<TonePillProps> = ({
   tone,

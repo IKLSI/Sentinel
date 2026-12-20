@@ -6,15 +6,9 @@ import {
   formatPoints,
 } from "@/components/features/Landing/helpers";
 import { ScoreLineItem } from "@/components/routes/External/Landing/_components/ScoreLineItem";
+import { SMALL_LABEL_SX } from "@/components/routes/External/Landing/_components/ScoreLines/constants";
 import type { ScoreLinesProps } from "@/components/routes/External/Landing/_components/ScoreLines/types";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const SMALL_LABEL_SX = {
-  display: "inline",
-  mr: "8px",
-  fontSize: "12px",
-  color: "var(--ink-3)",
-} as const;
 
 export const ScoreLines: React.FC<ScoreLinesProps> = ({
   example,

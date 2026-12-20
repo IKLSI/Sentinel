@@ -4,30 +4,11 @@ import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { LEGAL_DOCUMENTS } from "@/components/features/Legal/constants";
+import {
+  BASE_SX,
+  TONES,
+} from "@/components/features/Legal/LegalLinks/constants";
 import type { Props } from "@/components/features/Legal/LegalLinks/types";
-
-const TONES = {
-  auth: {
-    color: "var(--auth-gray-500)",
-    hover: "var(--auth-gray-900)",
-    dot: "var(--auth-gray-300)",
-    fontSize: "12px",
-  },
-  app: {
-    color: "var(--muted)",
-    hover: "var(--text)",
-    dot: "var(--border2)",
-    fontSize: "10px",
-  },
-} as const;
-
-const BASE_SX = {
-  display: "flex",
-  flexWrap: "wrap",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: "8px",
-} as const;
 
 export const LegalLinks: React.FC<Props> = ({ tone, sx }) => {
   const { t } = useTranslation();

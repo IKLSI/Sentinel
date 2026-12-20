@@ -5,11 +5,10 @@ import {
   buildFilterFields,
   INITIAL_FILTER,
 } from "@/components/routes/Dev/StyleGuide/_components/FieldsSection/constants";
+import { TICKET_FILTER_PREFIX } from "@/components/routes/Dev/StyleGuide/_components/FilterBuilderDemo/constants";
 import { FilterBuilder } from "@/components/ui/forms/FilterBuilder";
 import { buildFilterLabels } from "@/components/ui/forms/FilterBuilder/labels";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-
-const TICKET_FILTER_PREFIX = "tickets.list.filter_";
 
 export const FilterBuilderDemo: React.FC = () => {
   const { t } = useTranslation();

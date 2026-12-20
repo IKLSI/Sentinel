@@ -7,27 +7,20 @@ import {
   DEMO_SIDEBAR_TOP,
   DEMO_SIDEBAR_WIDTH,
 } from "@/components/features/Landing/Demo/constants";
+import {
+  ADMIN_GROUP,
+  PROFILE_INITIALS,
+} from "@/components/features/Landing/Demo/DemoShell/constants";
+import {
+  noop,
+  sectionsOf,
+} from "@/components/features/Landing/Demo/DemoShell/helpers";
 import { DEMO_USER_NAMES } from "@/components/features/Landing/Demo/fixtures/ids";
 import { Header } from "@/components/layout/Sidebar/_components/Header";
 import { SectionHeader } from "@/components/layout/Sidebar/_components/SectionHeader";
 import { SectionLink } from "@/components/layout/Sidebar/_components/SectionLink";
-import {
-  ITEM_SX,
-  NAV_GROUPS,
-  NAV_SECTIONS,
-} from "@/components/layout/Sidebar/constants";
+import { ITEM_SX, NAV_GROUPS } from "@/components/layout/Sidebar/constants";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-import { initialsFromName } from "@/formatters/initials";
-
-const ADMIN_GROUP = "admin";
-const NAV_GROUP = "nav";
-
-const PROFILE_INITIALS = initialsFromName(DEMO_USER_NAMES.camille);
-
-const sectionsOf = (groupKey: string) =>
-  NAV_SECTIONS.filter((section) => (section.group ?? NAV_GROUP) === groupKey);
-
-const noop = () => {};
 
 export const DemoShell: React.FC = () => {
   const { t } = useTranslation();

@@ -2,24 +2,9 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
 import { useTranslation } from "react-i18next";
-import { Language } from "@/enums";
+import { OPTIONS } from "@/components/routes/External/Landing/_components/LanguageToggle/constants";
+import { other } from "@/components/routes/External/Landing/_components/LanguageToggle/helpers";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const OPTIONS = [
-  {
-    code: Language.Fr,
-    shortCode: "FR",
-    nameKey: "landing.footer.language_fr",
-  },
-  {
-    code: Language.En,
-    shortCode: "EN",
-    nameKey: "landing.footer.language_en",
-  },
-] as const;
-
-const other = (code: Language) =>
-  OPTIONS.find((option) => option.code !== code)?.code ?? code;
 
 export const LanguageToggle: React.FC = () => {
   const { t } = useTranslation();

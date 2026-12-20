@@ -6,16 +6,11 @@ import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specime
 import { TypeScaleRow } from "@/components/routes/Dev/StyleGuide/_components/TypeScaleRow";
 import {
   FONT_FAMILIES,
+  LIST_CANVAS_SX,
   THEME_VARIANTS,
   TYPE_SCALE,
 } from "@/components/routes/Dev/StyleGuide/_components/TypographySection/constants";
 import { VariantRow } from "@/components/routes/Dev/StyleGuide/_components/VariantRow";
-
-const LIST_CANVAS_SX = {
-  p: { xs: "4px 16px", md: "4px 20px" },
-  backgroundColor: "var(--s1)",
-  backgroundImage: "none",
-} as const;
 
 export const TypographySection: React.FC = () => {
   const { t } = useTranslation();

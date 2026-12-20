@@ -7,6 +7,7 @@ import { RetryDemo } from "@/components/routes/Dev/StyleGuide/_components/RetryD
 import { ScanProgressDemo } from "@/components/routes/Dev/StyleGuide/_components/ScanProgressDemo";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import {
+  CAPTION_SX,
   EMPTY_TICKETS,
   TONE_SAMPLES,
   TWO_COLUMNS_SX,
@@ -15,14 +16,6 @@ import {
 import { UsageRules } from "@/components/routes/Dev/StyleGuide/_components/UsageRules";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
 import { PANEL_SX } from "@/helpers/cardSx";
-
-const CAPTION_SX = {
-  px: "12px",
-  py: "8px",
-  borderBottom: "1px solid var(--border)",
-  fontSize: "12px",
-  color: "var(--muted2)",
-} as const;
 
 export const StatesSection: React.FC = () => {
   const { t } = useTranslation();

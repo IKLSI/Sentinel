@@ -23,3 +23,5 @@ export const TOKEN_LABEL_SX = {
   fontFamily: "var(--font-mono)",
   fontSize: "12px",
 } as const;
+
+export const SOURCE = "configs/themes/cssVars.ts";

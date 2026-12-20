@@ -1,0 +1,1 @@
+export const REPO_ROW_ESTIMATED_HEIGHT_PX = 56;

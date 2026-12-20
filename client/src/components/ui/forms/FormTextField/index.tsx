@@ -1,12 +1,9 @@
 import OutlinedInput from "@mui/material/OutlinedInput";
-
 import type React from "react";
-
 import { FormField } from "@/components/ui/forms/FormField";
+import { translateKey } from "@/components/ui/forms/FormTextField/helpers";
 import type { FormTextFieldProps } from "@/components/ui/forms/types";
 import { resolveFieldError } from "@/helpers/validation/resolveFieldError";
-
-const translateKey = (key: string) => key;
 
 export const FormTextField: React.FC<FormTextFieldProps> = ({
   id,

@@ -1,17 +1,10 @@
 import Box from "@mui/material/Box";
 import type React from "react";
+import {
+  LIST_PANEL_SX,
+  REFETCH_OPACITY,
+} from "@/components/ui/common/ListPanel/constants";
 import type { ListPanelProps } from "@/components/ui/common/types";
-import { PANEL_SX } from "@/helpers/cardSx";
-
-const LIST_PANEL_SX = {
-  ...PANEL_SX,
-  flex: 1,
-  overflow: "hidden",
-  display: "flex",
-  flexDirection: "column",
-} as const;
-
-const REFETCH_OPACITY = 0.6;
 
 export const ListPanel: React.FC<ListPanelProps> = ({
   children,

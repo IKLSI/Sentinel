@@ -7,41 +7,26 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { AuthFormHeader } from "@/components/features/Auth/AuthFormHeader";
 import { AuthLayout } from "@/components/features/Auth/AuthLayout";
+import { AuthPageSuccess } from "@/components/features/Auth/AuthPageSuccess";
 import { AuthShowcase } from "@/components/features/Auth/AuthShowcase";
 import { AuthSubmitButton } from "@/components/features/Auth/AuthSubmitButton";
-import { AuthPageSuccess } from "@/components/features/Auth/AuthSuccessPanel";
+import { useTokenPageLifecycle } from "@/components/features/Auth/hooks";
 import { NewPasswordFields } from "@/components/features/Auth/NewPasswordFields";
 import {
   type AcceptInvitationFormValues,
   acceptInvitationSchema,
 } from "@/components/features/Auth/schemas";
 import { AUTH_FORM_SX } from "@/components/features/Auth/styles";
-import { useTokenPageLifecycle } from "@/components/features/Auth/useTokenPageLifecycle";
 import { LegalLinks } from "@/components/features/Legal/LegalLinks";
+import {
+  NAME_ROW_SX,
+  STEP_ICON_STYLE,
+  STEP_KEYS,
+} from "@/components/routes/External/AcceptInvitation/constants";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { ROUTES } from "@/constants/routes";
 import { useAcceptInvitationMutation } from "@/domains/users/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const NAME_ROW_SX = {
-  display: "grid",
-  gridTemplateColumns: "1fr 1fr",
-  gap: "12px",
-} as const;
-
-const STEP_KEYS = ["step1", "step2", "step3"] as const;
-
-const STEP_ICON_STYLE: React.CSSProperties = {
-  width: 28,
-  height: 28,
-  borderRadius: "50%",
-  background: "color-mix(in srgb, var(--auth-indigo-300) 15%, transparent)",
-  border:
-    "1px solid color-mix(in srgb, var(--auth-indigo-300) 30%, transparent)",
-  color: "color-mix(in srgb, var(--auth-indigo-300) 90%, transparent)",
-  fontSize: 11,
-  fontWeight: 700,
-};
 
 const routeApi = getRouteApi("/accept-invitation");
 

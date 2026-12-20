@@ -10,17 +10,13 @@ import {
   type SuppressionFormValues,
   suppressionSchema,
 } from "@/components/features/Projects/schemas";
+import { DEFAULT_VALUES } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionModal/constants";
 import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/_components/SuppressionModal/types";
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { useSuppressVulnerabilityMutation } from "@/domains/projects/mutations";
 import { SuppressionReason } from "@/enums";
 import { isoDateInDays } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const DEFAULT_VALUES: SuppressionFormValues = {
-  reason: SuppressionReason.NotAffected,
-  expiresAt: "",
-};
 
 export const SuppressionModal: React.FC<Props> = ({
   open,

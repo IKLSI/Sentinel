@@ -1,10 +1,8 @@
 import Box from "@mui/material/Box";
 import CircularProgress from "@mui/material/CircularProgress";
-
 import type React from "react";
+import { DEFAULT_THICKNESS } from "@/components/ui/common/GradeRing/constants";
 import type { GradeRingProps } from "@/components/ui/common/types";
-
-const DEFAULT_THICKNESS = 2.5;
 
 export const GradeRing: React.FC<GradeRingProps> = ({
   size,

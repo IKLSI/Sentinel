@@ -4,6 +4,13 @@ import Link from "@mui/material/Link";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { DEPENDENCY_TYPE_PROD } from "@/components/features/Projects/filters";
+import {
+  CELL_SX,
+  GRID_SX,
+  LABEL_SX,
+  VALUE_SX,
+  VERSION_SX,
+} from "@/components/routes/App/TicketDetail/_components/FindingDetails/constants";
 import type { Props } from "@/components/routes/App/TicketDetail/_components/FindingDetails/types";
 import { TonePill } from "@/components/ui/common/TonePill";
 import { VersionChange } from "@/components/ui/common/VersionChange";
@@ -11,44 +18,6 @@ import { NO_VALUE } from "@/constants/display";
 import { ecosystemLabel } from "@/constants/ecosystems";
 import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
 import { formatPercent } from "@/formatters/number";
-
-const GRID_SX = {
-  display: "grid",
-  gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
-  gap: "1px",
-  background: "var(--border)",
-  border: "1px solid var(--border)",
-  borderRadius: "12px",
-  overflow: "hidden",
-} as const;
-
-const CELL_SX = {
-  background: "var(--s1)",
-  p: "12px 16px",
-  minWidth: 0,
-} as const;
-
-const LABEL_SX = {
-  typography: "overline",
-  color: "var(--muted2)",
-  mb: "6px",
-} as const;
-
-const VALUE_SX = {
-  fontSize: "13px",
-  fontWeight: 600,
-  color: "var(--text)",
-  display: "flex",
-  alignItems: "center",
-  gap: "6px",
-  flexWrap: "wrap",
-  minWidth: 0,
-} as const;
-
-const VERSION_SX = {
-  fontFamily: "var(--font-mono)",
-  fontSize: "12px",
-} as const;
 
 export const FindingDetails: React.FC<Props> = ({ finding }) => {
   const { t } = useTranslation();

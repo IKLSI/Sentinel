@@ -12,9 +12,8 @@ import {
   DEMO_SECTION_SX,
 } from "@/components/features/Landing/Demo/constants";
 import { DemoFullscreenButton } from "@/components/routes/External/Landing/_components/DemoFullscreenButton";
+import { ACTIVATION_KEYS } from "@/components/routes/External/Landing/_components/DemoPlaceholder/constants";
 import type { Props } from "@/components/routes/External/Landing/_components/DemoPlaceholder/types";
-
-const ACTIVATION_KEYS = ["Enter", " "];
 
 export const DemoPlaceholder: React.FC<Props> = ({ onActivate }) => {
   const { t } = useTranslation();

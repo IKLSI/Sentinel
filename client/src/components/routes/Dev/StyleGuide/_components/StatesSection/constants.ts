@@ -83,3 +83,11 @@ export const TABLE_HEAD_KEYS = [
 ] as const;
 
 export const RETRY_DELAY_MS = 1200;
+
+export const CAPTION_SX = {
+  px: "12px",
+  py: "8px",
+  borderBottom: "1px solid var(--border)",
+  fontSize: "12px",
+  color: "var(--muted2)",
+} as const;

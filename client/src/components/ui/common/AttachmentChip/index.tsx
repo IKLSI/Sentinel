@@ -6,33 +6,12 @@ import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  CHIP_SX,
+  CLICKABLE_CHIP_SX,
+} from "@/components/ui/common/AttachmentChip/constants";
 import type { AttachmentChipProps } from "@/components/ui/common/types";
 import { TEXT_ELLIPSIS_SX } from "@/constants/display";
-
-const CHIP_SX = {
-  boxSizing: "border-box",
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "5px",
-  px: "8px",
-  height: "26px",
-  borderRadius: "var(--r)",
-  border: "1px solid var(--border)",
-  background: "var(--s3)",
-  fontSize: "11px",
-  fontWeight: 500,
-  color: "var(--text-secondary)",
-  maxWidth: "220px",
-} as const;
-
-const CLICKABLE_CHIP_SX = {
-  ...CHIP_SX,
-  font: "inherit",
-  fontSize: "11px",
-  fontWeight: 500,
-  transition: "background 0.12s, color 0.12s",
-  "&:hover": { background: "var(--s2)" },
-} as const;
 
 export const AttachmentChip: React.FC<AttachmentChipProps> = ({
   attachment,

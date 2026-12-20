@@ -4,35 +4,21 @@ import TableBody from "@mui/material/TableBody";
 import TableCell from "@mui/material/TableCell";
 import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
-
 import { Fragment } from "react";
 import { SortableHeadRow } from "@/components/ui/common/table/SortableHeadRow";
-import {
-  OVERFLOWING_ATTRIBUTE,
-  STICKY_ACTIONS_COLUMN_SX,
-} from "@/components/ui/common/table/stickyActionsColumn";
+import { OVERFLOWING_ATTRIBUTE } from "@/components/ui/common/table/stickyActionsColumn";
 import { VirtualRowSpacer } from "@/components/ui/common/table/VirtualTable/_components/VirtualRowSpacer";
+import {
+  DEFAULT_MIN_WIDTH,
+  noResultsSx,
+  tableSx,
+} from "@/components/ui/common/table/VirtualTable/constants";
 import { VirtualRowMeasureContext } from "@/components/ui/common/table/VirtualTable/context";
 import type { VirtualTableProps } from "@/components/ui/common/table/VirtualTable/types";
 import { SortDirection as HeadSortDirection } from "@/enums";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
 import { useVirtualRows } from "@/hooks/useVirtualRows";
-
-const DEFAULT_MIN_WIDTH = "960px";
-
-const tableSx = {
-  tableLayout: "fixed",
-  ...STICKY_ACTIONS_COLUMN_SX,
-} as const;
-
-const noResultsSx = {
-  padding: "48px 16px",
-  textAlign: "center",
-  color: "var(--muted)",
-  fontSize: "13px",
-  borderBottom: "none",
-} as const;
 
 export function VirtualTable<T>({
   rows,

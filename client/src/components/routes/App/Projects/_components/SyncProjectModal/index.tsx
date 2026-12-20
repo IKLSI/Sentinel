@@ -5,6 +5,10 @@ import { useDeferredValue, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { RepoList } from "@/components/routes/App/Projects/_components/RepoList";
 import {
+  PAPER_SX,
+  sectionLabelSx,
+} from "@/components/routes/App/Projects/_components/SyncProjectModal/constants";
+import {
   emptyRepoListSubtitle,
   emptyRepoListTitle,
   importButtonLabel,
@@ -20,13 +24,6 @@ import { ScanFrequencyPicker } from "@/components/ui/forms/ScanFrequencyPicker";
 import { SearchInput } from "@/components/ui/forms/SearchInput";
 import { useAvailableReposQuery } from "@/domains/projects/queries";
 import { ScanFrequency } from "@/enums";
-
-const sectionLabelSx = {
-  typography: "label",
-  color: "var(--text)",
-} as const;
-
-const PAPER_SX = { maxHeight: "600px" } as const;
 
 export const SyncProjectModal: React.FC<Props> = ({ onClose }) => {
   const { t } = useTranslation();

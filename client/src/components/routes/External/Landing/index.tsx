@@ -16,12 +16,7 @@ import { LandingNav } from "@/components/routes/External/Landing/_components/Lan
 import { RuntimeTimeline } from "@/components/routes/External/Landing/_components/RuntimeTimeline";
 import { ScanForm } from "@/components/routes/External/Landing/_components/ScanForm";
 import { ScoreReport } from "@/components/routes/External/Landing/_components/ScoreReport";
-
-const REDUCED_MOTION_STYLES = {
-  "@media (prefers-reduced-motion: reduce)": {
-    html: { scrollBehavior: "auto" },
-  },
-} as const;
+import { REDUCED_MOTION_STYLES } from "@/components/routes/External/Landing/constants";
 
 export const LandingPage = () => {
   const { ready, t } = useTranslation();

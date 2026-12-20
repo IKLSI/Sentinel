@@ -9,6 +9,13 @@ import Button from "@mui/material/Button";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { HeaderStats } from "@/components/features/Projects/ProjectHeaderCard/_components/HeaderStats";
+import {
+  FAILURE_CAUSE_TRIGGER_SX,
+  META_ICON_SX,
+  META_TEXT_SX,
+  SCAN_DAY_SX,
+  SCAN_ERROR_SX,
+} from "@/components/features/Projects/ProjectHeaderCard/constants";
 import type { Props } from "@/components/features/Projects/ProjectHeaderCard/types";
 import {
   GRADE_VISUAL,
@@ -17,45 +24,13 @@ import {
 } from "@/components/features/Projects/projectSections";
 import { GradeRing } from "@/components/ui/common/GradeRing";
 import { InfoTooltip } from "@/components/ui/common/InfoTooltip";
-import { LABEL_KEYS } from "@/components/ui/forms/ScanFrequencyPicker";
+import { LABEL_KEYS } from "@/components/ui/forms/ScanFrequencyPicker/constants";
 import { SCAN_FAILED_ERROR_CODE } from "@/domains/projects/constants";
 import { ScanFrequency } from "@/enums";
 import { GRADE_NOT_AVAILABLE, isCovered } from "@/formatters/coverage";
 import { formatShortDay, formatTime } from "@/formatters/date";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const SCAN_DAY_SX = { color: "var(--text)", fontWeight: 600 } as const;
-
-const SCAN_ERROR_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "8px",
-  px: "24px",
-  py: "8px",
-  fontSize: "12.5px",
-  borderTop: "1px solid color-mix(in srgb, var(--red) 16%, var(--border))",
-  background: "color-mix(in srgb, var(--red) 5%, var(--s1))",
-} as const;
-
-const FAILURE_CAUSE_TRIGGER_SX = {
-  display: "inline-flex",
-  color: "var(--red)",
-  opacity: 0.7,
-  cursor: "help",
-  transition: "opacity 0.12s",
-  "&:hover, &:focus-visible": { opacity: 1 },
-} as const;
-
-const META_ICON_SX = { fontSize: 14, color: "var(--muted)" } as const;
-
-const META_TEXT_SX = {
-  display: "inline-flex",
-  alignItems: "center",
-  gap: "5px",
-  fontSize: "12px",
-  color: "var(--muted2)",
-} as const;
 
 export const ProjectHeaderCard: React.FC<Props> = ({
   project,

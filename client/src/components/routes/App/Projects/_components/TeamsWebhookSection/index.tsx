@@ -5,6 +5,11 @@ import InputAdornment from "@mui/material/InputAdornment";
 import TextField from "@mui/material/TextField";
 import type React from "react";
 import { useTranslation } from "react-i18next";
+import {
+  fieldHintSx,
+  fieldLabelSx,
+  WEBHOOK_MAX_LENGTH,
+} from "@/components/routes/App/Projects/_components/TeamsWebhookSection/constants";
 import type { Props } from "@/components/routes/App/Projects/_components/TeamsWebhookSection/types";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import {
@@ -12,23 +17,6 @@ import {
   useUpdateTeamsWebhookMutation,
 } from "@/domains/projects/mutations";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const fieldHintSx = {
-  mt: "6px",
-  fontSize: "11px",
-  color: "var(--muted)",
-  lineHeight: 1.5,
-} as const;
-
-const WEBHOOK_MAX_LENGTH = 2048;
-
-const fieldLabelSx = {
-  display: "block",
-  mb: "6px",
-  fontSize: "12px",
-  fontWeight: 600,
-  color: "var(--text)",
-} as const;
 
 export const TeamsWebhookSection: React.FC<Props> = ({
   projectId,

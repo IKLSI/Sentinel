@@ -6,14 +6,13 @@ import {
   RADIUS_TOKENS,
   radiusUsageKeyOf,
   SHADOW_TOKENS,
+  SOURCE,
   shadowRoleKeyOf,
   TOKEN_LABEL_SX,
 } from "@/components/routes/Dev/StyleGuide/_components/RadiusElevationSection/constants";
 import { Specimen } from "@/components/routes/Dev/StyleGuide/_components/Specimen";
 import { useResolvedCssVars } from "@/components/routes/Dev/StyleGuide/hooks";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
-
-const SOURCE = "configs/themes/cssVars.ts";
 
 export const RadiusElevationSection: React.FC = () => {
   const { t } = useTranslation();

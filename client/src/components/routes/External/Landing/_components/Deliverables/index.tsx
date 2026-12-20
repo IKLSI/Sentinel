@@ -5,11 +5,10 @@ import { DeliverableAlertPreview } from "@/components/routes/External/Landing/_c
 import { DeliverableCard } from "@/components/routes/External/Landing/_components/DeliverableCard";
 import { DeliverableReportPreview } from "@/components/routes/External/Landing/_components/DeliverableReportPreview";
 import { DeliverableSbomPreview } from "@/components/routes/External/Landing/_components/DeliverableSbomPreview";
+import { TITLE_ID } from "@/components/routes/External/Landing/_components/Deliverables/constants";
 import { DeliverableTicketPreview } from "@/components/routes/External/Landing/_components/DeliverableTicketPreview";
 import { LandingSection } from "@/components/routes/External/Landing/_components/LandingSection";
 import { SectionIntro } from "@/components/routes/External/Landing/_components/SectionIntro";
-
-const TITLE_ID = "landing-deliverables-title";
 
 export const Deliverables: React.FC = () => {
   const { t } = useTranslation();

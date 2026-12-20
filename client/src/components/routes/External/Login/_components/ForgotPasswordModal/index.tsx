@@ -3,7 +3,7 @@ import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
-import { AuthModalSuccess } from "@/components/features/Auth/AuthSuccessPanel";
+import { AuthModalSuccess } from "@/components/features/Auth/AuthModalSuccess";
 import {
   type ForgotPasswordFormValues,
   forgotPasswordSchema,

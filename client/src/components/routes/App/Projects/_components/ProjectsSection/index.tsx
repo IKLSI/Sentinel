@@ -14,6 +14,12 @@ import {
   UNTRACKED_SECTION,
 } from "@/components/features/Projects/projectSections";
 import { ProjectRow } from "@/components/routes/App/Projects/_components/ProjectRow";
+import {
+  AVERAGE_SX,
+  AVERAGE_TRACK_SX,
+  AVERAGE_VALUE_SX,
+  gradeTileSx,
+} from "@/components/routes/App/Projects/_components/ProjectsSection/constants";
 import type { Props } from "@/components/routes/App/Projects/_components/ProjectsSection/types";
 import { PROJECT_COLUMNS } from "@/components/routes/App/Projects/constants";
 import { COLUMN_HEAD_SX } from "@/components/ui/common/table/columnHeadSx";
@@ -23,51 +29,7 @@ import {
   STICKY_ACTIONS_COLUMN_SX,
 } from "@/components/ui/common/table/stickyActionsColumn";
 import { PANEL_SX } from "@/helpers/cardSx";
-import { tint } from "@/helpers/tint";
 import { useHorizontalScrollSync } from "@/hooks/useHorizontalScrollSync";
-
-const gradeTileSx = (tone: string) =>
-  ({
-    width: 38,
-    height: 38,
-    flexShrink: 0,
-    display: "grid",
-    placeItems: "center",
-    borderRadius: "11px",
-    color: tone,
-    background: `color-mix(in srgb, ${tone} 12%, var(--s1))`,
-    boxShadow: `inset 0 0 0 1px ${tint(tone, 22)}`,
-    fontFamily: "var(--font-display)",
-    fontSize: "18px",
-    fontWeight: 700,
-    lineHeight: 1,
-  }) as const;
-
-const AVERAGE_SX = {
-  display: "flex",
-  alignItems: "center",
-  gap: "10px",
-  fontSize: "12px",
-  color: "var(--muted2)",
-  whiteSpace: "nowrap",
-} as const;
-
-const AVERAGE_TRACK_SX = {
-  width: 90,
-  height: 6,
-  borderRadius: "999px",
-  background: "var(--s3)",
-  overflow: "hidden",
-} as const;
-
-const AVERAGE_VALUE_SX = {
-  minWidth: "22px",
-  textAlign: "right",
-  fontFamily: "var(--font-display)",
-  fontSize: "14px",
-  fontWeight: 700,
-  fontVariantNumeric: "tabular-nums",
-} as const;
 
 export const ProjectsSection: React.FC<Props> = ({
   grade,

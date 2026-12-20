@@ -7,13 +7,12 @@ import { Link } from "@tanstack/react-router";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { SentinelWordmark } from "@/components/layout/SentinelWordmark";
+import { UNGRADED_TONE } from "@/components/routes/External/Scan/constants";
 import { usePublicScan } from "@/components/routes/External/Scan/hooks";
 import { gradeToneOf } from "@/constants/grades";
 import { ROUTES } from "@/constants/routes";
 import { PANEL_SX } from "@/helpers/cardSx";
 import { pluralKey } from "@/helpers/plural";
-
-const UNGRADED_TONE = { color: "var(--accent)" };
 
 export const ScanPage: React.FC = () => {
   const { t } = useTranslation();

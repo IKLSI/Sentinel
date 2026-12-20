@@ -1,19 +1,7 @@
 import Chip from "@mui/material/Chip";
 import type React from "react";
-import type {
-  StatusChipProps,
-  StatusVariant,
-} from "@/components/ui/common/types";
-
-const COLORS: Record<StatusVariant, string> = {
-  red: "var(--red)",
-  orange: "var(--orange)",
-  yellow: "var(--yellow)",
-  green: "var(--green)",
-  blue: "var(--accent)",
-  gray: "var(--muted2)",
-  slate: "var(--slate)",
-};
+import { COLORS } from "@/components/ui/common/StatusChip/constants";
+import type { StatusChipProps } from "@/components/ui/common/types";
 
 export const StatusChip: React.FC<StatusChipProps> = ({
   variant = "gray",

@@ -22,3 +22,5 @@ export const PREVIEW_TAG_SX = {
   background: "var(--tint)",
   color: "var(--ink-2)",
 } as const;
+
+export const TITLE_ID = "landing-deliverables-title";

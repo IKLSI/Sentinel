@@ -7,23 +7,14 @@ import {
   DONUT_SIZE,
   DONUT_THICKNESS,
 } from "@/components/features/Dashboard/constants";
-import type {
-  DependencyStatusKey,
-  Props,
-} from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut/types";
-
-const FULL_TURN_DEGREES = 360;
-const RADIUS = (DONUT_SIZE - DONUT_THICKNESS) / 2;
-const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-const CENTER = DONUT_SIZE / 2;
-
-const STATUS_ORDER: DependencyStatusKey[] = [
-  "upToDate",
-  "minorUpdate",
-  "majorUpdate",
-  "endOfLife",
-  "vulnerable",
-];
+import {
+  CENTER,
+  CIRCUMFERENCE,
+  FULL_TURN_DEGREES,
+  RADIUS,
+  STATUS_ORDER,
+} from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut/constants";
+import type { Props } from "@/components/features/Dashboard/ParkHero/_components/DependencyDonut/types";
 
 export const DependencyDonut: React.FC<Props> = ({ dependencies }) => {
   const { t } = useTranslation();

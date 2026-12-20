@@ -3,6 +3,11 @@ import type React from "react";
 import { useId } from "react";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
+import {
+  defaultExpirationDate,
+  maxExpirationDate,
+  minExpirationDate,
+} from "@/components/routes/Admin/Settings/_components/ApiKeyCreateDialog/helpers";
 import type { Props } from "@/components/routes/Admin/Settings/_components/ApiKeyCreateDialog/types";
 import {
   type CreateApiKeyFormValues,
@@ -11,19 +16,7 @@ import {
 import { FormModal } from "@/components/ui/common/modal/FormModal";
 import { FormTextField } from "@/components/ui/forms/FormTextField";
 import { useCreateApiKeyMutation } from "@/domains/apiKeys/mutations";
-import { isoDateInDays } from "@/formatters/date";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
-
-const API_KEY_MAX_LIFETIME_DAYS = 365;
-const API_KEY_DEFAULT_LIFETIME_DAYS = 90;
-
-const minExpirationDate = (): string => isoDateInDays(1);
-
-const maxExpirationDate = (): string =>
-  isoDateInDays(API_KEY_MAX_LIFETIME_DAYS - 1);
-
-const defaultExpirationDate = (): string =>
-  isoDateInDays(API_KEY_DEFAULT_LIFETIME_DAYS);
 
 export const ApiKeyCreateDialog: React.FC<Props> = ({
   open,

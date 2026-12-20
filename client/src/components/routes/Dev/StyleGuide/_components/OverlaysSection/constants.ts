@@ -35,3 +35,5 @@ export const SNACKBAR_SAMPLES = [
     messageKey: "projects.toast.scan_start_error",
   },
 ] as const;
+
+export const TRUNCATION_WIDTH = 200;
