@@ -31,7 +31,7 @@ public class UserDeleteAccountService(
             return Result.Unauthorized();
 
         User? user = await userRepository.GetOrDefaultInOrganizationAsync(currentUserId, organizationId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (user == null)
             return Result.NotFound(ErrorCodes.UserNotFound);
@@ -44,7 +44,7 @@ public class UserDeleteAccountService(
         await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
             User? tracked = await userRepository.GetOrDefaultInOrganizationAsync(currentUserId, organizationId,
-                QueryTracking.Tracked, token);
+                new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, token);
 
             if (tracked == null) return;
 

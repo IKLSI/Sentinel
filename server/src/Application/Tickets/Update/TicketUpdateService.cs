@@ -33,7 +33,7 @@ public class TicketUpdateService(
             return Result<TicketDto>.Unauthorized();
 
         Ticket? ticket = await ticketRepository.GetOrDefaultAsync(ticketId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (ticket == null)
             return Result<TicketDto>.NotFound(ErrorCodes.TicketNotFound);

@@ -1,5 +1,4 @@
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
@@ -22,7 +21,7 @@ public class ProjectDetailContextLoader(
             await suppressionRepository.ListActiveByProjectAsync(project.Id, DateTime.UtcNow, cancellationToken);
 
         VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultByProjectAsync(project.Id,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         return new ProjectDetailContext(findingTickets, suppressions, remediation,
             await IsRemediationAvailableAsync(project, cancellationToken));
@@ -33,7 +32,7 @@ public class ProjectDetailContextLoader(
         if (!remediationRunner.IsConfigured) return false;
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(project.OrganizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         return organization != null
             && RemediationRules.SupportsHost(project, organization)

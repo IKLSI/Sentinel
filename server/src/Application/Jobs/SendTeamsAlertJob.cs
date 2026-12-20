@@ -2,7 +2,6 @@ using Microsoft.Extensions.Logging;
 using Sentinel.Application.Scanning;
 using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 
@@ -30,7 +29,8 @@ public class SendTeamsAlertJob(
 
         using (systemScope.Enter())
         {
-            Project? project = await projectRepository.GetOrDefaultAsync(projectId, QueryTracking.NoTracking,
+            Project? project = await projectRepository.GetOrDefaultAsync(projectId,
+                new() { AsNoTracking = true, AsSplitQuery = false, Includes = null },
                 cancellationToken);
             protectedUrl = project?.TeamsWebhookUrl;
         }

@@ -6,44 +6,48 @@ namespace Sentinel.Domain.Repositories;
 
 public interface IUserRepository : ICrudEntityWithIdRepository<User>
 {
-    Task<User?> GetOrDefaultByEmailAsync(string email, QueryTracking tracking, CancellationToken cancellationToken);
-
-    Task<User?> GetOrDefaultActiveByEmailAsync(string email, QueryTracking tracking,
+    Task<User?> GetOrDefaultByEmailAsync(string email, SingleEntityQueryOptions<User> options,
         CancellationToken cancellationToken);
 
-    Task<User?> GetOrDefaultActiveAsync(Guid userId, QueryTracking tracking, CancellationToken cancellationToken);
+    Task<User?> GetOrDefaultActiveByEmailAsync(string email, SingleEntityQueryOptions<User> options,
+        CancellationToken cancellationToken);
+
+    Task<User?> GetOrDefaultActiveAsync(Guid userId, SingleEntityQueryOptions<User> options,
+        CancellationToken cancellationToken);
 
     Task<User?> GetOrDefaultActiveWithOrganizationAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<User?> GetOrDefaultWithOrganizationAsync(Guid userId, CancellationToken cancellationToken);
 
-    Task<User?> GetOrDefaultInOrganizationAsync(Guid userId, Guid organizationId, QueryTracking tracking,
+    Task<User?> GetOrDefaultInOrganizationAsync(Guid userId, Guid organizationId,
+        SingleEntityQueryOptions<User> options,
         CancellationToken cancellationToken);
 
 
 
-    Task<IReadOnlyList<User>> ListActiveByEmailAsync(string email, QueryTracking tracking,
+    Task<IReadOnlyList<User>> ListActiveByEmailAsync(string email, QueryableQueryOptions options,
         CancellationToken cancellationToken);
 
     Task<PagedList<UserGridRow>> SearchInOrganizationAsync(Guid organizationId, UserFilter filter,
         UserSortField sortBy, SortDirection sortDirection, int page, int pageSize,
         CancellationToken cancellationToken);
 
-    Task<string?> GetLanguageOrDefaultAsync(Guid userId, CancellationToken cancellationToken);
+    Task<string?> GetOrDefaultLanguageAsync(Guid userId, CancellationToken cancellationToken);
 
-    Task<string?> GetFullNameOrDefaultAsync(Guid userId, CancellationToken cancellationToken);
+    Task<string?> GetOrDefaultFullNameAsync(Guid userId, CancellationToken cancellationToken);
 
-    Task<IReadOnlyDictionary<Guid, string>> GetFullNamesAsync(IReadOnlyCollection<Guid> userIds,
+    Task<IReadOnlyDictionary<Guid, string>> ListFullNamesAsync(IReadOnlyCollection<Guid> userIds,
         CancellationToken cancellationToken);
 
-    Task<string?> GetLanguageByEmailOrDefaultAsync(string email, CancellationToken cancellationToken);
+    Task<string?> GetOrDefaultLanguageByEmailAsync(string email, CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<EmailRecipient>> ListAdminRecipientsAsync(Guid organizationId, CancellationToken cancellationToken);
+    Task<IReadOnlyList<EmailRecipient>> ListAdminRecipientsAsync(Guid organizationId,
+        CancellationToken cancellationToken);
 
     Task<IReadOnlyList<UserOptionRow>> ListOptionsByNameAsync(Guid organizationId,
         CancellationToken cancellationToken);
 
-    Task<UserAccountStateRow?> GetAccountStateOrDefaultAsync(Guid userId, CancellationToken cancellationToken);
+    Task<UserAccountStateRow?> GetOrDefaultAccountStateAsync(Guid userId, CancellationToken cancellationToken);
 
     Task<bool> ExistsInOrganizationAsync(Guid userId, Guid organizationId, CancellationToken cancellationToken);
 

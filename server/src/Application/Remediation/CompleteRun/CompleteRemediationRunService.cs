@@ -1,7 +1,6 @@
 using Sentinel.Application.Common;
 using Sentinel.Application.Jobs;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
@@ -24,7 +23,7 @@ public class CompleteRemediationRunService(
         using (systemScope.Enter())
         {
             VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultAsync(remediationId,
-                QueryTracking.NoTracking, cancellationToken);
+                new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
             if (remediation == null || !AcceptsTicket(remediation, completionTicket))
                 return Result.Unauthorized(ErrorCodes.RemediationTicketInvalid);

@@ -23,7 +23,7 @@ public class IntegrationDisconnectService(
             return Result.Unauthorized();
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (organization == null)
             return Result.NotFound();

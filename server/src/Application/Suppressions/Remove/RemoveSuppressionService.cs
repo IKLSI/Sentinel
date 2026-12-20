@@ -31,7 +31,8 @@ public class RemoveSuppressionService(
             return Result.NotFound(ErrorCodes.ProjectNotFound);
 
         VulnerabilitySuppression? suppression = await suppressionRepository.GetOrDefaultInProjectAsync(
-            suppressionId, projectId, QueryTracking.Tracked, cancellationToken);
+            suppressionId, projectId,
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (suppression == null)
             return Result.NotFound(ErrorCodes.SuppressionNotFound);

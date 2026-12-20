@@ -61,7 +61,7 @@ public class ProjectScanService(
         using IDisposable elevation = systemScope.Enter();
 
         Project? project = await projectRepository.GetOrDefaultAsync(projectId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (project == null) return;
 
@@ -93,12 +93,13 @@ public class ProjectScanService(
         DateTime? alertBaseline = project.LastReliableScanAt;
 
         Dictionary<string, DateTime> previousDetections =
-            await vulnerabilityRepository.GetFirstDetectionsByProjectAsync(projectId, cancellationToken);
+            await vulnerabilityRepository.ListFirstDetectionsByProjectAsync(projectId, cancellationToken);
 
         InventoryAcquisition acquisition = await inventoryAcquirer.AcquireAsync(project, cancellationToken, progress);
 
         Project? reloadedProject = await projectRepository
-            .GetOrDefaultWithHealthDetailsAsync(projectId, QueryTracking.Tracked, cancellationToken);
+            .GetOrDefaultWithHealthDetailsAsync(projectId,
+                new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (reloadedProject == null) return;
 

@@ -13,7 +13,7 @@ public class TicketRepository(SentinelContext context)
     private static readonly TicketStatus[] OpenStatuses = TicketStatusRules.Open.ToArray();
 
     public Task<TicketDetailRow?> GetOrDefaultDetailAsync(Guid ticketId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AsSplitQuery()
             .Where(t => t.Id == ticketId)
             .Select(ToDetailRow)
@@ -46,7 +46,7 @@ public class TicketRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<UserExportTicketRow>> ListForUserDataExportAsync(Guid userId, int take,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(t => t.CreatedById == userId || t.AssignedToId == userId)
             .OrderByDescending(t => t.CreatedAt)
             .Take(take)
@@ -66,7 +66,7 @@ public class TicketRepository(SentinelContext context)
             .ToListAsync(cancellationToken);
 
     public Task<int> CountOpenUnassignedCriticalAsync(Guid organizationId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .CountAsync(t => t.OrganizationId == organizationId
                 && OpenStatuses.Contains(t.Status)
                 && t.Priority == TicketPriority.Critical
@@ -74,21 +74,21 @@ public class TicketRepository(SentinelContext context)
 
     public Task<bool> ExistsInOrganizationAsync(Guid ticketId, Guid organizationId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AnyAsync(t => t.Id == ticketId && t.OrganizationId == organizationId, cancellationToken);
 
     public Task<int> DeleteInOrganizationAsync(Guid ticketId, Guid organizationId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .Where(t => t.Id == ticketId && t.OrganizationId == organizationId)
             .ExecuteDeleteAsync(cancellationToken);
 
-    public Task<Ticket?> GetOpenForFindingAsync(Guid projectId, FindingKind kind, string findingKey,
+    public Task<Ticket?> GetOrDefaultOpenForFindingAsync(Guid projectId, FindingKind kind, string findingKey,
         CancellationToken cancellationToken)
     {
         List<TicketStatus> openStatuses = [.. TicketStatusRules.Open];
 
-        return Query(QueryTracking.NoTracking)
+        return Query(NoTracking)
             .FirstOrDefaultAsync(t => t.ProjectId == projectId
                 && t.FindingKind == kind
                 && t.FindingKey == findingKey
@@ -97,15 +97,16 @@ public class TicketRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<FindingTicketRow>> ListFindingLinksByProjectAsync(Guid projectId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(t => t.ProjectId == projectId && t.FindingKind != null && t.FindingKey != null)
             .Select(t => new FindingTicketRow(t.FindingKind!.Value, t.FindingKey!, t.Id, t.Number, t.Status,
                 t.CreatedAt))
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<Ticket>> ListFindingLinkedByProjectAsync(Guid projectId, QueryTracking tracking,
+    public async Task<IReadOnlyList<Ticket>> ListFindingLinkedByProjectAsync(Guid projectId,
+        QueryableQueryOptions options,
         CancellationToken cancellationToken) =>
-        await Query(tracking)
+        await Query(options)
             .Where(t => t.ProjectId == projectId && t.FindingKind != null && t.FindingKey != null)
             .ToListAsync(cancellationToken);
 
@@ -147,7 +148,7 @@ public class TicketRepository(SentinelContext context)
     }
 
     private IQueryable<Ticket> FilteredQuery(Guid organizationId) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Where(t => t.OrganizationId == organizationId);
 
     private static IQueryable<Ticket> ApplyFilter(IQueryable<Ticket> query, TicketFilter filter)

@@ -40,7 +40,7 @@ public class AuthResendVerificationService(
         using (systemScope.Enter())
         {
             user = await userRepository.GetOrDefaultByEmailAsync(email,
-                QueryTracking.NoTracking, cancellationToken);
+                new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
             if (user == null || user.IsEmailVerified)
                 return ApiMessageResponse.Create(SuccessCodes.AuthVerificationResent);

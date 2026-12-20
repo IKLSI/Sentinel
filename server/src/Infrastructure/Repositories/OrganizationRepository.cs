@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Infrastructure.Data;
@@ -10,7 +9,7 @@ public class OrganizationRepository(SentinelContext context)
     : CrudEntityWithIdRepository<Organization>(context), IOrganizationRepository
 {
     public Task<bool> ExistsBySlugAsync(string slug, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking).AnyAsync(o => o.Slug == slug, cancellationToken);
+        Query(NoTracking).AnyAsync(o => o.Slug == slug, cancellationToken);
 
     public Task LockForUpdateAsync(Guid organizationId, CancellationToken cancellationToken) =>
         Context.Database.ExecuteSqlAsync(

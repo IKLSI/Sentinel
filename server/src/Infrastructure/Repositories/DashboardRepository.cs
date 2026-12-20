@@ -10,7 +10,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
     private static readonly TicketStatus[] OpenStatuses = TicketStatusRules.Open.ToArray();
     private static readonly TicketStatus[] ClosedStatuses = TicketStatusRules.Closed.ToArray();
 
-    public async Task<IReadOnlyList<UrgentTicketRow>> GetUrgentTicketsAsync(Guid organizationId, int take,
+    public async Task<IReadOnlyList<UrgentTicketRow>> ListUrgentTicketsAsync(Guid organizationId, int take,
         CancellationToken cancellationToken) =>
         await Tickets(organizationId)
             .Where(t => OpenStatuses.Contains(t.Status))
@@ -29,7 +29,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
                 t.Comments.Count))
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<ClosedTicketActivityRow>> GetClosedTicketActivityAsync(Guid organizationId,
+    public async Task<IReadOnlyList<ClosedTicketActivityRow>> ListClosedTicketActivityAsync(Guid organizationId,
         DateTime since, int take, CancellationToken cancellationToken) =>
         await Tickets(organizationId)
             .Where(t => ClosedStatuses.Contains(t.Status) && t.UpdatedAt >= since)
@@ -47,7 +47,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
                 t.CreatedBy != null ? t.CreatedBy.LastName : null))
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<CreatedTicketActivityRow>> GetCreatedTicketActivityAsync(Guid organizationId,
+    public async Task<IReadOnlyList<CreatedTicketActivityRow>> ListCreatedTicketActivityAsync(Guid organizationId,
         DateTime since, int take, CancellationToken cancellationToken) =>
         await Tickets(organizationId)
             .Where(t => t.CreatedAt >= since)
@@ -63,7 +63,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
                 t.CreatedBy != null ? t.CreatedBy.LastName : null))
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<VulnerabilityActivityRow>> GetCriticalVulnerabilityActivityAsync(
+    public async Task<IReadOnlyList<VulnerabilityActivityRow>> ListCriticalVulnerabilityActivityAsync(
         Guid organizationId, DateTime since, CancellationToken cancellationToken) =>
         await Vulnerabilities(organizationId)
             .Where(v => v.Severity == VulnerabilitySeverity.Critical && v.DetectedAt >= since)
@@ -105,7 +105,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
     private static Dictionary<DateTime, int> CountsOf(List<FlowCount> counts, int kind) =>
         counts.Where(count => count.Kind == kind).ToDictionary(count => count.Date, count => count.Count);
 
-    public async Task<IReadOnlyList<ScoreSnapshotRow>> GetScoreSnapshotsAsync(Guid organizationId,
+    public async Task<IReadOnlyList<ScoreSnapshotRow>> ListScoreSnapshotsAsync(Guid organizationId,
         DateOnly windowStart, CancellationToken cancellationToken)
     {
         IQueryable<ProjectHealthSnapshot> snapshots = Snapshots(organizationId);
@@ -146,7 +146,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
                 t.CreatedAt))
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<DashboardProjectRow>> GetProjectsAsync(Guid organizationId,
+    public async Task<IReadOnlyList<DashboardProjectRow>> ListProjectsAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
         await context.Projects.AsNoTracking()
             .Where(p => p.OrganizationId == organizationId)
@@ -162,7 +162,7 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
                 p.InventoryCounts))
             .ToListAsync(cancellationToken);
 
-    public async Task<IReadOnlyList<DashboardRuntimeRow>> GetRuntimesAsync(Guid organizationId,
+    public async Task<IReadOnlyList<DashboardRuntimeRow>> ListRuntimesAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
         await context.Runtimes.AsNoTracking()
             .Where(r => r.OrganizationId == organizationId)

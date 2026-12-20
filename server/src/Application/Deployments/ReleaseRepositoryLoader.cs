@@ -1,7 +1,6 @@
 using Sentinel.Application.Common;
 using Sentinel.Application.Projects;
 using Sentinel.Application.Security;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
@@ -20,7 +19,7 @@ public class ReleaseRepositoryLoader(
         CancellationToken cancellationToken)
     {
         Project? project = await projectRepository.GetOrDefaultInOrganizationAsync(projectId, organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (project == null)
             return Result<ReleaseRepository>.NotFound(ErrorCodes.ProjectNotFound);
@@ -29,7 +28,7 @@ public class ReleaseRepositoryLoader(
             return Result<ReleaseRepository>.NotFound(ErrorCodes.DeploymentRepositoryUnavailable);
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         return new ReleaseRepository(project, location,
             RepositoryAccessFactory.For(project, organization, tokenProtector));

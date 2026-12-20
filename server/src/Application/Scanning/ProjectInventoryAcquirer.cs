@@ -1,7 +1,6 @@
 using Microsoft.Extensions.Logging;
 using Sentinel.Application.Projects;
 using Sentinel.Application.Security;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.Repositories;
@@ -39,7 +38,7 @@ public class ProjectInventoryAcquirer(
         if (string.IsNullOrEmpty(project.RepositoryUrl)) return InventoryAcquisition.NotScanned;
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(project.OrganizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         RepositoryAccess repositoryAccess = RepositoryAccessFactory.For(project, organization, tokenProtector);
         string? headCommitSha = await repositoryScanner.GetHeadCommitAsync(project.RepositoryUrl, repositoryAccess,

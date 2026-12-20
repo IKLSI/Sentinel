@@ -5,6 +5,7 @@ namespace Sentinel.Domain.Repositories;
 
 public interface IProjectHealthSnapshotRepository : ICrudEntityWithIdRepository<ProjectHealthSnapshot>
 {
-    Task<ProjectHealthSnapshot?> GetOrDefaultForDayAsync(Guid projectId, DateOnly day, QueryTracking tracking,
+    Task<ProjectHealthSnapshot?> GetOrDefaultForDayAsync(Guid projectId, DateOnly day,
+        SingleEntityQueryOptions<ProjectHealthSnapshot> options,
         CancellationToken cancellationToken);
 }

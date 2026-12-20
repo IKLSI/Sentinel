@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Infrastructure.Data;
@@ -11,20 +10,20 @@ public class UserInvitationRepository(SentinelContext context)
 {
     public Task<UserInvitation?> GetOrDefaultWithOrganizationAndInviterAsync(Guid invitationId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Include(i => i.Organization)
             .Include(i => i.InvitedBy)
             .FirstOrDefaultAsync(i => i.Id == invitationId, cancellationToken);
 
     public Task<UserInvitation?> GetOrDefaultPendingByTokenHashAsync(string tokenHash,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .FirstOrDefaultAsync(i => i.TokenHash == tokenHash
                 && i.AcceptedAt == null
                 && i.ExpiresAt > DateTime.UtcNow, cancellationToken);
 
     public Task<bool> ExistsPendingAsync(string email, Guid organizationId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AnyAsync(i => i.Email == email.ToLowerInvariant()
                 && i.OrganizationId == organizationId
                 && i.AcceptedAt == null

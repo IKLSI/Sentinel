@@ -36,7 +36,7 @@ public class RemediationRunJob(
         using IDisposable elevation = systemScope.Enter();
 
         VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultAsync(remediationId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (remediation is not { Status: RemediationStatus.Queued }) return;
 
@@ -74,7 +74,7 @@ public class RemediationRunJob(
         using IDisposable elevation = systemScope.Enter();
 
         VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultWithProjectAsync(
-            remediationId, QueryTracking.Tracked, cancellationToken);
+            remediationId, new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (remediation is not { Status: RemediationStatus.Running, RunnerJobId: string runnerJobId }) return;
 
@@ -96,7 +96,7 @@ public class RemediationRunJob(
         using IDisposable elevation = systemScope.Enter();
 
         VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultWithProjectAsync(
-            remediationId, QueryTracking.Tracked, cancellationToken);
+            remediationId, new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (remediation is not { Status: RemediationStatus.Running }) return;
 
@@ -128,7 +128,7 @@ public class RemediationRunJob(
             return null;
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(remediation.OrganizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         RepositoryAccess access = RepositoryAccessFactory.For(remediation.Project, organization, tokenProtector);
 

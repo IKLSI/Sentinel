@@ -32,7 +32,7 @@ public class TeamsWebhookUpdateService(
             return Result<TeamsWebhookStatusDto>.Unauthorized();
 
         Project? project = await projectRepository.GetOrDefaultInOrganizationAsync(projectId, organizationId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (project == null)
             return Result<TeamsWebhookStatusDto>.NotFound(ErrorCodes.ProjectNotFound);

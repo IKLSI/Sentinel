@@ -26,7 +26,7 @@ public class ProjectImportService(
             return Result<List<ProjectDto>>.Unauthorized();
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (organization == null)
             return Result<List<ProjectDto>>.NotFound();

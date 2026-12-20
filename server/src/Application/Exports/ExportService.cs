@@ -60,7 +60,7 @@ public class ExportService(
 
     private async Task<ExportLabels> GetLabelsAsync(Guid currentUserId, CancellationToken cancellationToken)
     {
-        string? lang = await userRepository.GetLanguageOrDefaultAsync(currentUserId, cancellationToken);
+        string? lang = await userRepository.GetOrDefaultLanguageAsync(currentUserId, cancellationToken);
 
         return ExportLabels.For(localizer, lang ?? LanguageValues.Fr);
     }

@@ -12,7 +12,7 @@ public class ApiKeyRepository(SentinelContext context)
     public async Task<IReadOnlyList<ApiKeyListRow>> ListForOrganizationAsync(Guid organizationId,
         ApiKeySortField sortBy, SortDirection sortDirection, CancellationToken cancellationToken)
     {
-        IQueryable<ApiKey> query = Query(QueryTracking.NoTracking)
+        IQueryable<ApiKey> query = Query(NoTracking)
             .Where(k => k.OrganizationId == organizationId)
             .Where(k => !k.IsRevoked);
 
@@ -47,13 +47,14 @@ public class ApiKeyRepository(SentinelContext context)
 
     public Task<ApiKey?> GetOrDefaultActiveInOrganizationAsync(Guid apiKeyId, Guid organizationId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .Where(k => k.OrganizationId == organizationId)
             .FirstOrDefaultAsync(k => k.Id == apiKeyId && !k.IsRevoked, cancellationToken);
 
-    public Task<ApiKey?> GetOrDefaultInOrganizationAsync(Guid apiKeyId, Guid organizationId, QueryTracking tracking,
+    public Task<ApiKey?> GetOrDefaultInOrganizationAsync(Guid apiKeyId, Guid organizationId,
+        SingleEntityQueryOptions<ApiKey> options,
         CancellationToken cancellationToken) =>
-        Query(tracking)
+        Query(options)
             .FirstOrDefaultAsync(k => k.Id == apiKeyId && k.OrganizationId == organizationId, cancellationToken);
 
     public Task<ApiKeyAuthenticationRow?> GetOrDefaultActiveAuthenticationByHashAcrossTenantsAsync(string keyHash,
@@ -82,13 +83,13 @@ public class ApiKeyRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<string>> ListKeyHashesForUserAsync(Guid userId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(k => k.CreatedById == userId)
             .Select(k => k.KeyHash)
             .ToListAsync(cancellationToken);
 
     public Task<int> RevokeAllForUserAsync(Guid userId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .Where(k => k.CreatedById == userId && !k.IsRevoked)
             .ExecuteUpdateAsync(s => s.SetProperty(k => k.IsRevoked, true), cancellationToken);
 }

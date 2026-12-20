@@ -11,37 +11,38 @@ namespace Sentinel.Infrastructure.Repositories;
 public class UserRepository(SentinelContext context)
     : CrudEntityWithIdRepository<User>(context), IUserRepository
 {
-    public Task<User?> GetOrDefaultByEmailAsync(string email, QueryTracking tracking,
+    public Task<User?> GetOrDefaultByEmailAsync(string email, SingleEntityQueryOptions<User> options,
         CancellationToken cancellationToken) =>
-        Query(tracking).FirstOrDefaultAsync(u => u.Email == email.ToLowerInvariant(), cancellationToken);
+        Query(options).FirstOrDefaultAsync(u => u.Email == email.ToLowerInvariant(), cancellationToken);
 
-    public Task<User?> GetOrDefaultActiveByEmailAsync(string email, QueryTracking tracking,
+    public Task<User?> GetOrDefaultActiveByEmailAsync(string email, SingleEntityQueryOptions<User> options,
         CancellationToken cancellationToken) =>
-        Query(tracking).FirstOrDefaultAsync(
+        Query(options).FirstOrDefaultAsync(
             u => u.Email == email.ToLowerInvariant() && u.AccessStatus == UserAccessStatus.Active, cancellationToken);
 
-    public Task<User?> GetOrDefaultActiveAsync(Guid userId, QueryTracking tracking,
+    public Task<User?> GetOrDefaultActiveAsync(Guid userId, SingleEntityQueryOptions<User> options,
         CancellationToken cancellationToken) =>
-        Query(tracking).FirstOrDefaultAsync(u => u.Id == userId && u.AccessStatus == UserAccessStatus.Active, cancellationToken);
+        Query(options).FirstOrDefaultAsync(u => u.Id == userId && u.AccessStatus == UserAccessStatus.Active, cancellationToken);
 
     public Task<User?> GetOrDefaultActiveWithOrganizationAsync(Guid userId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Include(u => u.Organization)
             .FirstOrDefaultAsync(u => u.Id == userId && u.AccessStatus == UserAccessStatus.Active, cancellationToken);
 
     public Task<User?> GetOrDefaultWithOrganizationAsync(Guid userId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Include(u => u.Organization)
             .FirstOrDefaultAsync(u => u.Id == userId, cancellationToken);
 
-    public Task<User?> GetOrDefaultInOrganizationAsync(Guid userId, Guid organizationId, QueryTracking tracking,
+    public Task<User?> GetOrDefaultInOrganizationAsync(Guid userId, Guid organizationId,
+        SingleEntityQueryOptions<User> options,
         CancellationToken cancellationToken) =>
-        Query(tracking)
+        Query(options)
             .FirstOrDefaultAsync(u => u.Id == userId && u.OrganizationId == organizationId, cancellationToken);
 
-    public async Task<IReadOnlyList<User>> ListActiveByEmailAsync(string email, QueryTracking tracking,
+    public async Task<IReadOnlyList<User>> ListActiveByEmailAsync(string email, QueryableQueryOptions options,
         CancellationToken cancellationToken) =>
-        await Query(tracking)
+        await Query(options)
             .Where(u => u.Email == email.ToLowerInvariant() && u.AccessStatus == UserAccessStatus.Active)
             .ToListAsync(cancellationToken);
 
@@ -49,7 +50,7 @@ public class UserRepository(SentinelContext context)
         UserSortField sortBy, SortDirection sortDirection, int page, int pageSize,
         CancellationToken cancellationToken)
     {
-        IQueryable<User> query = Query(QueryTracking.NoTracking)
+        IQueryable<User> query = Query(NoTracking)
             .Where(u => u.OrganizationId == organizationId);
 
         if (filter.Roles.Count > 0)
@@ -108,28 +109,28 @@ public class UserRepository(SentinelContext context)
         u.Theme,
         u.Language);
 
-    public Task<string?> GetLanguageOrDefaultAsync(Guid userId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+    public Task<string?> GetOrDefaultLanguageAsync(Guid userId, CancellationToken cancellationToken) =>
+        Query(NoTracking)
             .Where(u => u.Id == userId)
             .Select(u => u.Language)
             .FirstOrDefaultAsync(cancellationToken);
 
-    public Task<string?> GetFullNameOrDefaultAsync(Guid userId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+    public Task<string?> GetOrDefaultFullNameAsync(Guid userId, CancellationToken cancellationToken) =>
+        Query(NoTracking)
             .Where(u => u.Id == userId)
             .Select(u => PersonName.Format(u.FirstName, u.LastName))
             .FirstOrDefaultAsync(cancellationToken);
 
-    public async Task<IReadOnlyDictionary<Guid, string>> GetFullNamesAsync(IReadOnlyCollection<Guid> userIds,
+    public async Task<IReadOnlyDictionary<Guid, string>> ListFullNamesAsync(IReadOnlyCollection<Guid> userIds,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(u => userIds.Contains(u.Id))
             .Select(u => new { u.Id, u.FirstName, u.LastName })
             .ToDictionaryAsync(u => u.Id, u => PersonName.Format(u.FirstName, u.LastName) ?? string.Empty,
                 cancellationToken);
 
-    public Task<string?> GetLanguageByEmailOrDefaultAsync(string email, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+    public Task<string?> GetOrDefaultLanguageByEmailAsync(string email, CancellationToken cancellationToken) =>
+        Query(NoTracking)
             .IgnoreQueryFilters()
             .Where(u => u.Email == email.ToLowerInvariant())
             .Select(u => u.Language)
@@ -137,7 +138,7 @@ public class UserRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<EmailRecipient>> ListAdminRecipientsAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(u => u.OrganizationId == organizationId)
             .Where(u => u.Role == UserRole.Admin && u.AccessStatus == UserAccessStatus.Active)
             .Select(u => new EmailRecipient(u.Email, u.Language))
@@ -145,7 +146,7 @@ public class UserRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<UserOptionRow>> ListOptionsByNameAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(u => u.OrganizationId == organizationId)
             .OrderBy(u => u.FirstName)
             .ThenBy(u => u.LastName)
@@ -153,31 +154,31 @@ public class UserRepository(SentinelContext context)
             .Select(u => new UserOptionRow(u.Id, u.FirstName, u.LastName, u.Email))
             .ToListAsync(cancellationToken);
 
-    public Task<UserAccountStateRow?> GetAccountStateOrDefaultAsync(Guid userId,
+    public Task<UserAccountStateRow?> GetOrDefaultAccountStateAsync(Guid userId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Where(u => u.Id == userId)
             .Select(u => new UserAccountStateRow(u.AccessStatus, u.TokenVersion))
             .FirstOrDefaultAsync(cancellationToken);
 
     public Task<bool> ExistsInOrganizationAsync(Guid userId, Guid organizationId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AnyAsync(u => u.Id == userId && u.OrganizationId == organizationId, cancellationToken);
 
     public Task<bool> ExistsByEmailInOrganizationAsync(string email, Guid organizationId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AnyAsync(u => u.Email == email.ToLowerInvariant() && u.OrganizationId == organizationId, cancellationToken);
 
     public Task<bool> ExistsByEmailAcrossTenantsAsync(string email, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .IgnoreQueryFilters()
             .AnyAsync(u => u.Email == email.ToLowerInvariant(), cancellationToken);
 
     public Task<int> CountActiveAdminsExcludingAsync(Guid organizationId, Guid excludedUserId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .CountAsync(u => u.OrganizationId == organizationId && u.Role == UserRole.Admin && u.AccessStatus == UserAccessStatus.Active
                 && u.Id != excludedUserId, cancellationToken);
 }

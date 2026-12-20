@@ -11,7 +11,7 @@ public interface IUserSessionRepository : ICrudEntityWithIdRepository<UserSessio
     Task<UserSession?> GetOrDefaultByPreviousRefreshTokenHashAsync(string tokenHash,
         CancellationToken cancellationToken);
 
-    Task<bool> IsActiveAsync(Guid sessionId, Guid userId, DateTime now, CancellationToken cancellationToken);
+    Task<bool> ExistsActiveAsync(Guid sessionId, Guid userId, DateTime now, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<UserSessionRow>> ListActiveByUserAsync(Guid userId, DateTime now,
         CancellationToken cancellationToken);

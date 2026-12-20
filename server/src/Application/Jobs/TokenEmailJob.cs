@@ -25,7 +25,7 @@ public abstract class TokenEmailJob(
 
         using (systemScope.Enter())
         {
-            language = await userRepository.GetLanguageByEmailOrDefaultAsync(email, cancellationToken);
+            language = await userRepository.GetOrDefaultLanguageByEmailAsync(email, cancellationToken);
         }
 
         await SendAsync(emailService, email, rawToken, frontendOptions.Value.BaseUrl, language ?? LanguageValues.Fr,

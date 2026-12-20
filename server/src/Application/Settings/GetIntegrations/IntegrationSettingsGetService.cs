@@ -1,7 +1,6 @@
 using Sentinel.Application.Common;
 using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.SharedKernel.Abstractions;
@@ -19,7 +18,7 @@ public class IntegrationSettingsGetService(
             return Result<IntegrationSettingsDto>.Unauthorized();
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (organization == null)
             return Result<IntegrationSettingsDto>.NotFound();

@@ -29,7 +29,7 @@ public class UserUpdateProfileService(
             return Result<UserDto>.Unauthorized();
 
         User? user = await userRepository.GetOrDefaultInOrganizationAsync(currentUserId, organizationId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (user == null)
             return Result<UserDto>.NotFound(ErrorCodes.UserNotFound);

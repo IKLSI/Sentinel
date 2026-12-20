@@ -21,7 +21,7 @@ public class FindingTicketSyncService(
         try
         {
             IReadOnlyList<Ticket> tickets = await ticketRepository.ListFindingLinkedByProjectAsync(project.Id,
-                QueryTracking.Tracked, cancellationToken);
+                new() { AsNoTracking = false, AsSplitQuery = false }, cancellationToken);
 
             if (tickets.Count == 0) return new FindingTicketSyncResult(tickets, TicketsChanged: false);
 

@@ -9,7 +9,8 @@ namespace Sentinel.Infrastructure.Repositories;
 public class ProjectHealthSnapshotRepository(SentinelContext context)
     : CrudEntityWithIdRepository<ProjectHealthSnapshot>(context), IProjectHealthSnapshotRepository
 {
-    public Task<ProjectHealthSnapshot?> GetOrDefaultForDayAsync(Guid projectId, DateOnly day, QueryTracking tracking,
+    public Task<ProjectHealthSnapshot?> GetOrDefaultForDayAsync(Guid projectId, DateOnly day,
+        SingleEntityQueryOptions<ProjectHealthSnapshot> options,
         CancellationToken cancellationToken) =>
-        Query(tracking).FirstOrDefaultAsync(s => s.ProjectId == projectId && s.Day == day, cancellationToken);
+        Query(options).FirstOrDefaultAsync(s => s.ProjectId == projectId && s.Day == day, cancellationToken);
 }

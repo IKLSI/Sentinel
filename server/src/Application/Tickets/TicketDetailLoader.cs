@@ -17,7 +17,7 @@ public class TicketDetailLoader(ITicketRepository ticketRepository, IUserReposit
 
         IReadOnlyDictionary<Guid, string> userNames = userIds.Count == 0
             ? new Dictionary<Guid, string>()
-            : await userRepository.GetFullNamesAsync(userIds, cancellationToken);
+            : await userRepository.ListFullNamesAsync(userIds, cancellationToken);
 
         return TicketMapper.ToDto(ticket, userNames);
     }

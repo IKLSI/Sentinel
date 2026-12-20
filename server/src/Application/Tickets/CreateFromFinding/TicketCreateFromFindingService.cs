@@ -34,7 +34,7 @@ public class TicketCreateFromFindingService(
 
         string findingKey = model.FindingKey.Trim().ToLowerInvariant();
 
-        Ticket? existing = await ticketRepository.GetOpenForFindingAsync(model.ProjectId, model.Kind, findingKey,
+        Ticket? existing = await ticketRepository.GetOrDefaultOpenForFindingAsync(model.ProjectId, model.Kind, findingKey,
             cancellationToken);
 
         if (existing != null)
@@ -46,7 +46,7 @@ public class TicketCreateFromFindingService(
         if (project == null)
             return Result<TicketDto>.NotFound(ErrorCodes.ProjectNotFound);
 
-        string culture = await userRepository.GetLanguageOrDefaultAsync(userId, cancellationToken)
+        string culture = await userRepository.GetOrDefaultLanguageAsync(userId, cancellationToken)
             ?? LanguageValues.Fr;
 
         FindingTicketDraft? draft = BuildDraft(project, model.Kind, findingKey,
@@ -77,7 +77,7 @@ public class TicketCreateFromFindingService(
         }
         catch (UniqueConstraintViolationException)
         {
-            Ticket? concurrent = await ticketRepository.GetOpenForFindingAsync(model.ProjectId, model.Kind, findingKey,
+            Ticket? concurrent = await ticketRepository.GetOrDefaultOpenForFindingAsync(model.ProjectId, model.Kind, findingKey,
                 cancellationToken);
 
             if (concurrent == null) throw;

@@ -2,7 +2,6 @@ using Sentinel.Application.Common;
 using Sentinel.Application.Scanning;
 using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
@@ -26,7 +25,7 @@ public class ProjectRepositoryOptionsService(
             return Result<ProjectRepositoryOptionsDto>.Unauthorized();
 
         Project? project = await projectRepository.GetOrDefaultInOrganizationAsync(projectId, organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (project == null)
             return Result<ProjectRepositoryOptionsDto>.NotFound(ErrorCodes.ProjectNotFound);
@@ -35,7 +34,7 @@ public class ProjectRepositoryOptionsService(
             return new ProjectRepositoryOptionsDto();
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
         RepositoryAccess access = RepositoryAccessFactory.For(project, organization, tokenProtector);
 
         RepositoryBranchListing? branches = await repositoryHostClient.ListBranchesAsync(location.Host,

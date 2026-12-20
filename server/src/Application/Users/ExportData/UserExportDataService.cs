@@ -1,6 +1,5 @@
 using System.IO.Compression;
 using Sentinel.Application.Common;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
@@ -41,7 +40,7 @@ public class UserExportDataService(
         CancellationToken cancellationToken)
     {
         User? user = await userRepository.GetOrDefaultInOrganizationAsync(currentUserId, organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (user == null)
             return Result<UserDataExportDto>.NotFound(ErrorCodes.UserNotFound);

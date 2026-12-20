@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Infrastructure.Data;
@@ -11,19 +10,19 @@ public class TicketAttachmentRepository(SentinelContext context)
 {
     public Task<TicketAttachment?> GetOrDefaultInTicketAsync(Guid attachmentId, Guid ticketId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .FirstOrDefaultAsync(a => a.Id == attachmentId && a.TicketId == ticketId, cancellationToken);
 
     public async Task<IReadOnlyList<UserExportAttachmentContentRow>> ListContentsForUserAsync(
         IReadOnlyCollection<Guid> attachmentIds, Guid userId, CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(a => attachmentIds.Contains(a.Id) && a.UploadedById == userId && a.Content != null)
             .Select(a => new UserExportAttachmentContentRow(a.Id, a.Content!))
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<UserExportTicketAttachmentRow>> ListForUserDataExportAsync(Guid userId, int take,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(a => a.UploadedById == userId)
             .OrderByDescending(a => a.CreatedAt)
             .Take(take)

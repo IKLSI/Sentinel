@@ -60,9 +60,9 @@ public class DashboardStatsService(
         DateTime windowStartAt = windowStart.ToDateTime(TimeOnly.MinValue, DateTimeKind.Utc);
 
         IReadOnlyList<DashboardProjectRow> projects =
-            await dashboardRepository.GetProjectsAsync(organizationId, cancellationToken);
+            await dashboardRepository.ListProjectsAsync(organizationId, cancellationToken);
         IReadOnlyList<DashboardRuntimeRow> runtimes =
-            await dashboardRepository.GetRuntimesAsync(organizationId, cancellationToken);
+            await dashboardRepository.ListRuntimesAsync(organizationId, cancellationToken);
         List<Guid> priorityIds = ProjectHealthBuilder.SelectPriorityIds(projects, ProjectRowCount);
         IReadOnlyList<OpenTicketRow> unassignedCriticalTickets = await dashboardRepository
             .ListUnassignedCriticalTicketsAsync(organizationId, priorityIds, cancellationToken);
@@ -108,7 +108,7 @@ public class DashboardStatsService(
     private async Task<List<UrgentTicketDto>> BuildUrgentTicketsAsync(Guid organizationId,
         CancellationToken cancellationToken)
     {
-        IReadOnlyList<UrgentTicketRow> rows = await dashboardRepository.GetUrgentTicketsAsync(organizationId,
+        IReadOnlyList<UrgentTicketRow> rows = await dashboardRepository.ListUrgentTicketsAsync(organizationId,
             UrgentTicketCount, cancellationToken);
 
         return rows.Select(row => new UrgentTicketDto
@@ -129,7 +129,7 @@ public class DashboardStatsService(
         IReadOnlyList<DashboardProjectRow> projects, DateOnly windowStart, DateOnly today,
         CancellationToken cancellationToken)
     {
-        IReadOnlyList<ScoreSnapshotRow> stored = await dashboardRepository.GetScoreSnapshotsAsync(organizationId,
+        IReadOnlyList<ScoreSnapshotRow> stored = await dashboardRepository.ListScoreSnapshotsAsync(organizationId,
             windowStart, cancellationToken);
 
         HashSet<Guid> projectIds = projects.Select(p => p.Id).ToHashSet();
@@ -152,7 +152,7 @@ public class DashboardStatsService(
         List<ActivityItemDto> items = [];
 
         IReadOnlyList<ClosedTicketActivityRow> closedTickets = await dashboardRepository
-            .GetClosedTicketActivityAsync(organizationId, since, TicketActivityFetchCount, cancellationToken);
+            .ListClosedTicketActivityAsync(organizationId, since, TicketActivityFetchCount, cancellationToken);
 
         items.AddRange(closedTickets.Select(ticket => TicketActivity(ActivityTypes.Resolved, ActivityColors.Accent, ticket.Id, ticket.Number,
             ticket.UpdatedAt, ticket.ProjectId, ticket.ProjectName,
@@ -160,7 +160,7 @@ public class DashboardStatsService(
                 ?? PersonName.Format(ticket.CreatedByFirstName, ticket.CreatedByLastName))));
 
         IReadOnlyList<CreatedTicketActivityRow> createdTickets = await dashboardRepository
-            .GetCreatedTicketActivityAsync(organizationId, since, TicketActivityFetchCount, cancellationToken);
+            .ListCreatedTicketActivityAsync(organizationId, since, TicketActivityFetchCount, cancellationToken);
 
         items.AddRange(createdTickets.Select(ticket => TicketActivity(ActivityTypes.Created, ActivityColors.Green, ticket.Id, ticket.Number,
             ticket.CreatedAt, ticket.ProjectId, ticket.ProjectName,
@@ -195,7 +195,7 @@ public class DashboardStatsService(
         CancellationToken cancellationToken)
     {
         IReadOnlyList<VulnerabilityActivityRow> recentVulnerabilities = await dashboardRepository
-            .GetCriticalVulnerabilityActivityAsync(organizationId, since, cancellationToken);
+            .ListCriticalVulnerabilityActivityAsync(organizationId, since, cancellationToken);
 
         return recentVulnerabilities
             .GroupBy(v => v.ProjectId)

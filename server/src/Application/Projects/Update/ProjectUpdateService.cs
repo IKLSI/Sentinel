@@ -31,7 +31,7 @@ public class ProjectUpdateService(
             return Result<ProjectScanSettingsDto>.Unauthorized();
 
         Project? project = await projectRepository.GetOrDefaultInOrganizationAsync(projectId, organizationId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (project == null)
             return Result<ProjectScanSettingsDto>.NotFound(ErrorCodes.ProjectNotFound);

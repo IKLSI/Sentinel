@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Infrastructure.Data;
@@ -11,7 +10,7 @@ public class RuntimeRepository(SentinelContext context)
 {
     public async Task<IReadOnlyList<Runtime>> ListTrackedByProjectAsync(Guid projectId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.Tracked)
+        await Query(Tracked)
             .Where(r => r.ProjectId == projectId)
             .ToListAsync(cancellationToken);
 
@@ -19,14 +18,14 @@ public class RuntimeRepository(SentinelContext context)
     {
         if (ids.Count == 0) return 0;
 
-        return await Query(QueryTracking.Tracked)
+        return await Query(Tracked)
             .Where(r => ids.Contains(r.Id))
             .ExecuteDeleteAsync(cancellationToken);
     }
 
     public async Task<IReadOnlyList<RuntimeLifecycleRow>> ListLifecycleByProjectAsync(Guid projectId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(r => r.ProjectId == projectId)
             .Select(r => new RuntimeLifecycleRow(r.Name, r.Version, r.IsEol, r.EolDate))
             .ToListAsync(cancellationToken);

@@ -32,7 +32,7 @@ public class AccountSessionValidator(
 
         using (systemScope.Enter())
         {
-            isActive = await sessionRepository.IsActiveAsync(sessionId, userId, DateTime.UtcNow, cancellationToken);
+            isActive = await sessionRepository.ExistsActiveAsync(sessionId, userId, DateTime.UtcNow, cancellationToken);
         }
 
         if (!isActive) return false;
@@ -57,7 +57,7 @@ public class AccountSessionValidator(
 
         using (systemScope.Enter())
         {
-            account = await userRepository.GetAccountStateOrDefaultAsync(userId, cancellationToken);
+            account = await userRepository.GetOrDefaultAccountStateAsync(userId, cancellationToken);
         }
 
         if (account == null) return null;

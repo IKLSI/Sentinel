@@ -1,5 +1,4 @@
 using Sentinel.Application.Exports;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 
@@ -37,7 +36,8 @@ public class SbomService(
         [DependencyEcosystem.GitHubActions] = "githubactions",
     };
 
-    public async Task<ExportResult?> GenerateAsync(Guid projectId, Guid organizationId, SbomFormat format, CancellationToken cancellationToken)
+    public async Task<ExportResult?> GenerateAsync(Guid projectId, Guid organizationId, SbomFormat format,
+        CancellationToken cancellationToken)
     {
         Project? project = await projectRepository
             .GetOrDefaultInOrganizationWithHealthDetailsAsync(projectId, organizationId, cancellationToken);
@@ -49,7 +49,7 @@ public class SbomService(
             .ToList();
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         string supplier = organization?.Name ?? ToolVendor;
         DateTime timestamp = DateTime.UtcNow;

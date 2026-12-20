@@ -45,7 +45,7 @@ public class AuthResetPasswordService(
                 return Result<ApiMessageResponse>.Error(ErrorCodes.AuthInvalidResetLink);
 
             user = await userRepository.GetOrDefaultActiveAsync(resetToken.UserId,
-                QueryTracking.Tracked, cancellationToken);
+                new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
             if (user == null)
                 return Result<ApiMessageResponse>.Error(ErrorCodes.AuthInvalidResetLink);

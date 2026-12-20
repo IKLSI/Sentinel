@@ -5,7 +5,8 @@ namespace Sentinel.Domain.Repositories;
 
 public interface ITicketCommentRepository : ICrudEntityWithIdRepository<TicketComment>
 {
-    Task<TicketComment?> GetOrDefaultInTicketAsync(Guid commentId, Guid ticketId, QueryTracking tracking,
+    Task<TicketComment?> GetOrDefaultInTicketAsync(Guid commentId, Guid ticketId,
+        SingleEntityQueryOptions<TicketComment> options,
         CancellationToken cancellationToken);
 
     Task<TicketComment?> GetOrDefaultInTicketWithAuthorAsync(Guid commentId, Guid ticketId,

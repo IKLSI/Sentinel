@@ -43,7 +43,7 @@ public class AuthLoginService(
         using (systemScope.Enter())
         {
             IReadOnlyList<User> candidates = await userRepository
-                .ListActiveByEmailAsync(email, QueryTracking.Tracked, cancellationToken);
+                .ListActiveByEmailAsync(email, new() { AsNoTracking = false, AsSplitQuery = false }, cancellationToken);
 
             user = ResolveSingleMatch(candidates, model.Password);
 

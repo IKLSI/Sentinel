@@ -14,7 +14,7 @@ public class ExistingAccountNotifier(
 {
     public async Task NotifyAsync(string email, CancellationToken cancellationToken)
     {
-        string? language = await userRepository.GetLanguageByEmailOrDefaultAsync(email, cancellationToken);
+        string? language = await userRepository.GetOrDefaultLanguageByEmailAsync(email, cancellationToken);
         string frontendBaseUrl = frontendOptions.Value.BaseUrl;
         string culture = language ?? LanguageValues.Fr;
 

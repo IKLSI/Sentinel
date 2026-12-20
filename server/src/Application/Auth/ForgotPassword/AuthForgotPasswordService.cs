@@ -40,7 +40,7 @@ public class AuthForgotPasswordService(
         using (systemScope.Enter())
         {
             user = await userRepository.GetOrDefaultActiveByEmailAsync(email,
-                QueryTracking.NoTracking, cancellationToken);
+                new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
             if (user == null)
                 return ApiMessageResponse.Create(SuccessCodes.AuthPasswordResetRequested);

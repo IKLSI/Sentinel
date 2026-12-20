@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
@@ -12,7 +11,7 @@ public class AuditLogRepository(SentinelContext context)
 {
     public async Task<IReadOnlyList<UserExportAuditLogRow>> ListForUserExportAsync(Guid userId, int take,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(a => a.UserId == userId)
             .OrderByDescending(al => al.CreatedAt)
             .Take(take)
@@ -26,7 +25,7 @@ public class AuditLogRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<ComplianceAuditLogRow>> ListForProjectAsync(Guid projectId, Guid organizationId,
         int take, CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(a => a.EntityType == AuditEntityTypes.Project && a.EntityId == projectId
                 && a.OrganizationId == organizationId)
             .OrderByDescending(a => a.CreatedAt)
@@ -41,7 +40,7 @@ public class AuditLogRepository(SentinelContext context)
             .ToListAsync(cancellationToken);
 
     public Task<int> DetachUserAsync(Guid userId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .Where(a => a.UserId == userId)
             .ExecuteUpdateAsync(s => s.SetProperty(a => a.UserId, (Guid?)null), cancellationToken);
 }

@@ -27,7 +27,7 @@ public class TicketAddCommentService(
             return Result<TicketCommentDto>.Unauthorized();
 
         Ticket? ticket = await ticketRepository.GetOrDefaultAsync(ticketId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (ticket == null)
             return Result<TicketCommentDto>.NotFound(ErrorCodes.TicketNotFound);
@@ -62,7 +62,7 @@ public class TicketAddCommentService(
             entityType: AuditEntityTypes.TicketComment,
             entityId: comment.Id);
 
-        string? authorName = await userRepository.GetFullNameOrDefaultAsync(userId, cancellationToken);
+        string? authorName = await userRepository.GetOrDefaultFullNameAsync(userId, cancellationToken);
 
         return new TicketCommentDto
         {

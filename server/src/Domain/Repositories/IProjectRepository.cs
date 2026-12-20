@@ -5,10 +5,11 @@ namespace Sentinel.Domain.Repositories;
 
 public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
 {
-    Task<Project?> GetOrDefaultInOrganizationAsync(Guid projectId, Guid organizationId, QueryTracking tracking,
+    Task<Project?> GetOrDefaultInOrganizationAsync(Guid projectId, Guid organizationId,
+        SingleEntityQueryOptions<Project> options,
         CancellationToken cancellationToken);
 
-    Task<Project?> GetOrDefaultWithHealthDetailsAsync(Guid projectId, QueryTracking tracking,
+    Task<Project?> GetOrDefaultWithHealthDetailsAsync(Guid projectId, SingleEntityQueryOptions<Project> options,
         CancellationToken cancellationToken);
 
     Task<Project?> GetOrDefaultInOrganizationWithHealthDetailsAsync(Guid projectId, Guid organizationId,

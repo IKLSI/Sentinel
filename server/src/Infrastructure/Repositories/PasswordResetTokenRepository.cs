@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Infrastructure.Data;
@@ -11,17 +10,17 @@ public class PasswordResetTokenRepository(SentinelContext context)
 {
     public Task<PasswordResetToken?> GetOrDefaultValidByTokenHashAsync(string tokenHash,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .FirstOrDefaultAsync(t => t.TokenHash == tokenHash && !t.IsUsed && t.ExpiresAt > DateTime.UtcNow,
                 cancellationToken);
 
     public Task InvalidatePendingAsync(string email, CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .Where(t => t.Email == email.ToLowerInvariant() && !t.IsUsed)
             .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsUsed, true), cancellationToken);
 
     public Task InvalidatePendingForUserAsync(Guid userId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.Tracked)
+        Query(Tracked)
             .Where(t => t.UserId == userId && !t.IsUsed)
             .ExecuteUpdateAsync(s => s.SetProperty(t => t.IsUsed, true), cancellationToken);
 }

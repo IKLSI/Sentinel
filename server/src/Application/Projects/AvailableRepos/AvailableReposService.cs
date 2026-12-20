@@ -4,7 +4,6 @@ using Microsoft.Extensions.Caching.Memory;
 using Sentinel.Application.Common;
 using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
@@ -29,7 +28,7 @@ public class AvailableReposService(
             return Result<AvailableReposResponse>.Unauthorized();
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (organization == null)
             return Result<AvailableReposResponse>.NotFound();

@@ -11,7 +11,8 @@ public interface IApiKeyRepository : ICrudEntityWithIdRepository<ApiKey>
     Task<ApiKey?> GetOrDefaultActiveInOrganizationAsync(Guid apiKeyId, Guid organizationId,
         CancellationToken cancellationToken);
 
-    Task<ApiKey?> GetOrDefaultInOrganizationAsync(Guid apiKeyId, Guid organizationId, QueryTracking tracking,
+    Task<ApiKey?> GetOrDefaultInOrganizationAsync(Guid apiKeyId, Guid organizationId,
+        SingleEntityQueryOptions<ApiKey> options,
         CancellationToken cancellationToken);
 
     Task<ApiKeyAuthenticationRow?> GetOrDefaultActiveAuthenticationByHashAcrossTenantsAsync(string keyHash,

@@ -1,4 +1,3 @@
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
 using Sentinel.Domain.TechHealth;
@@ -16,7 +15,7 @@ public class ProjectHealthHistoryWriter(
         DateOnly day = DateOnly.FromDateTime(scannedAt);
 
         ProjectHealthSnapshot? snapshot = await snapshotRepository.GetOrDefaultForDayAsync(project.Id, day,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (snapshot != null)
         {

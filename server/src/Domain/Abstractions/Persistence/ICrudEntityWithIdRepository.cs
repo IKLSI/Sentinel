@@ -3,7 +3,8 @@ namespace Sentinel.Domain.Abstractions.Persistence;
 public interface ICrudEntityWithIdRepository<TEntity>
     where TEntity : class, IEntityWithId
 {
-    Task<TEntity?> GetOrDefaultAsync(Guid id, QueryTracking tracking, CancellationToken cancellationToken);
+    Task<TEntity?> GetOrDefaultAsync(Guid id, SingleEntityQueryOptions<TEntity> options,
+        CancellationToken cancellationToken);
 
     Task AddAsync(TEntity entity, CancellationToken cancellationToken);
 

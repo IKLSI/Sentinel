@@ -45,7 +45,7 @@ public class StartRemediationService(
             return Result<RemediationDto>.Error(ErrorCodes.RemediationNotEligible);
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (organization == null || !RemediationRules.SupportsHost(project, organization))
             return Result<RemediationDto>.Error(ErrorCodes.RemediationHostUnsupported);
@@ -54,7 +54,7 @@ public class StartRemediationService(
             return Result<RemediationDto>.Error(ErrorCodes.RemediationTokenMissing);
 
         VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultByProjectAsync(projectId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (remediation is { IsInProgress: true } && !RemediationRules.IsStale(remediation, DateTime.UtcNow))
             return Result<RemediationDto>.Conflict(ErrorCodes.RemediationInProgress);
@@ -88,7 +88,8 @@ public class StartRemediationService(
         }
 
         Guid remediationId = remediation.Id;
-        jobs.Enqueue<RemediationRunJob>(JobQueues.Default, job => job.StartAsync(remediationId, CancellationToken.None));
+        jobs.Enqueue<RemediationRunJob>(JobQueues.Default, job => job.StartAsync(remediationId,
+            CancellationToken.None));
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.Project, projectId));

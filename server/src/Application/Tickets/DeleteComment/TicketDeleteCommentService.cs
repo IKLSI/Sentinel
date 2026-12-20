@@ -23,7 +23,7 @@ public class TicketDeleteCommentService(
             return Result.Unauthorized();
 
         TicketComment? comment = await commentRepository.GetOrDefaultInTicketAsync(commentId, ticketId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (comment == null)
             return Result.NotFound(ErrorCodes.TicketCommentNotFound);

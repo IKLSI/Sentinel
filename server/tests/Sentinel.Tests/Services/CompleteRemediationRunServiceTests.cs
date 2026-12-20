@@ -7,7 +7,6 @@ using Sentinel.Application.Jobs;
 using Sentinel.Application.Remediation.CompleteRun;
 using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
@@ -114,7 +113,7 @@ public class CompleteRemediationRunServiceTests
         scope.Context.ChangeTracker.Clear();
 
         return (await new VulnerabilityRemediationRepository(scope.Context).GetOrDefaultAsync(remediationId,
-            QueryTracking.NoTracking, CancellationToken.None))!;
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, CancellationToken.None))!;
     }
 
     private static CompleteRemediationRunService NewService(TestScope scope, string? mergeRequestUrl)

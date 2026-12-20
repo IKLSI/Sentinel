@@ -12,8 +12,8 @@ public class ProjectRepository(SentinelContext context)
     : CrudEntityWithIdRepository<Project>(context), IProjectRepository
 {
     public Task<Project?> GetOrDefaultInOrganizationAsync(Guid projectId, Guid organizationId,
-        QueryTracking tracking, CancellationToken cancellationToken) =>
-        Query(tracking)
+        SingleEntityQueryOptions<Project> options, CancellationToken cancellationToken) =>
+        Query(options)
             .FirstOrDefaultAsync(p => p.Id == projectId && p.OrganizationId == organizationId, cancellationToken);
 
     public Task<ProjectBadgeRow?> GetOrDefaultBadgeByTokenAcrossTenantsAsync(string badgeToken,
@@ -38,14 +38,14 @@ public class ProjectRepository(SentinelContext context)
     {
         string pattern = SearchPattern.Like(nameTerm);
 
-        return OrderByHealthRank(Query(QueryTracking.NoTracking)
+        return OrderByHealthRank(Query(NoTracking)
                 .Where(p => p.OrganizationId == organizationId
                     && (EF.Functions.ILike(p.Name, pattern, SearchPattern.EscapeCharacter) || includedProjectIds.Contains(p.Id))))
             .Select(p => p.Id);
     }
 
     internal IQueryable<ProjectSummaryRow> SummariesByHealthRank(Guid organizationId) =>
-        from project in OrderByHealthRank(Query(QueryTracking.NoTracking)
+        from project in OrderByHealthRank(Query(NoTracking)
             .Where(p => p.OrganizationId == organizationId))
         select new ProjectSummaryRow(
             project.Id,
@@ -75,33 +75,33 @@ public class ProjectRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<string?>> ListRepositoryUrlsAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(p => p.OrganizationId == organizationId)
             .Select(p => p.RepositoryUrl)
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<Guid>> ListIdsByOrganizationAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(p => p.OrganizationId == organizationId)
             .Select(p => p.Id)
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<Guid>> ListIdsDueForScanAsync(ScanFrequency frequency, DateTime threshold,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(p => p.ScanFrequency == frequency && (p.LastScanAt == null || p.LastScanAt < threshold))
             .Select(p => p.Id)
             .ToListAsync(cancellationToken);
 
     public Task<bool> ExistsInOrganizationAsync(Guid projectId, Guid organizationId,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AnyAsync(p => p.Id == projectId && p.OrganizationId == organizationId, cancellationToken);
 
     public async Task<IReadOnlyList<ProjectOptionRow>> ListOptionsByNameAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .Where(p => p.OrganizationId == organizationId)
             .OrderBy(p => p.Name)
             .Select(p => new ProjectOptionRow(p.Id, p.Name))
@@ -109,19 +109,19 @@ public class ProjectRepository(SentinelContext context)
 
     private const string PyPiSeparatorPattern = "[-_.]+";
 
-    public Task<Project?> GetOrDefaultWithHealthDetailsAsync(Guid projectId, QueryTracking tracking,
+    public Task<Project?> GetOrDefaultWithHealthDetailsAsync(Guid projectId, SingleEntityQueryOptions<Project> options,
         CancellationToken cancellationToken) =>
-        WithHealthDetails(Query(tracking).AsSplitQuery())
+        WithHealthDetails(Query(options).AsSplitQuery())
             .FirstOrDefaultAsync(p => p.Id == projectId, cancellationToken);
 
     public Task<Project?> GetOrDefaultInOrganizationWithHealthDetailsAsync(Guid projectId, Guid organizationId,
         CancellationToken cancellationToken) =>
-        WithHealthDetails(Query(QueryTracking.NoTracking).AsSplitQuery())
+        WithHealthDetails(Query(NoTracking).AsSplitQuery())
             .FirstOrDefaultAsync(p => p.Id == projectId && p.OrganizationId == organizationId, cancellationToken);
 
     public Task<Project?> GetOrDefaultInOrganizationWithVulnerableDependenciesAsync(Guid projectId,
         Guid organizationId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AsSplitQuery()
             .Include(p => p.Dependencies.Where(d => d.Vulnerabilities.Any()))
             .ThenInclude(d => d.Vulnerabilities)
@@ -130,7 +130,7 @@ public class ProjectRepository(SentinelContext context)
 
     public Task<Project?> GetOrDefaultInOrganizationWithDependenciesWithoutVulnerabilitiesAsync(Guid projectId,
         Guid organizationId, CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AsSplitQuery()
             .Include(p => p.Dependencies.Where(d => !d.Vulnerabilities.Any()))
             .FirstOrDefaultAsync(p => p.Id == projectId && p.OrganizationId == organizationId, cancellationToken);
@@ -138,7 +138,7 @@ public class ProjectRepository(SentinelContext context)
     public Task<Project?> GetOrDefaultInOrganizationForFindingAsync(Guid projectId, Guid organizationId,
         FindingKind kind, string findingKey, CancellationToken cancellationToken)
     {
-        IQueryable<Project> query = Query(QueryTracking.NoTracking).AsSplitQuery();
+        IQueryable<Project> query = Query(NoTracking).AsSplitQuery();
 
         query = kind switch
         {
@@ -162,7 +162,7 @@ public class ProjectRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<Project>> ListWithHealthDetailsByNameAsync(Guid organizationId, int take,
         CancellationToken cancellationToken) =>
-        await WithHealthDetails(Query(QueryTracking.NoTracking).AsSplitQuery())
+        await WithHealthDetails(Query(NoTracking).AsSplitQuery())
             .Where(p => p.OrganizationId == organizationId)
             .OrderBy(p => p.Name)
             .Take(take)
@@ -170,7 +170,7 @@ public class ProjectRepository(SentinelContext context)
 
     public async Task<IReadOnlyList<Project>> ListScoringGraphsByIdsAsync(Guid organizationId,
         IReadOnlyCollection<Guid> projectIds, CancellationToken cancellationToken) =>
-        await Query(QueryTracking.NoTracking)
+        await Query(NoTracking)
             .AsSplitQuery()
             .Where(p => p.OrganizationId == organizationId && projectIds.Contains(p.Id))
             .Select(p => new Project
@@ -231,7 +231,7 @@ public class ProjectRepository(SentinelContext context)
         await NextActionGraphsByIds(organizationId, projectIds).ToListAsync(cancellationToken);
 
     internal IQueryable<Project> NextActionGraphsByIds(Guid organizationId, IReadOnlyCollection<Guid> projectIds) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .AsSplitQuery()
             .Where(p => p.OrganizationId == organizationId && projectIds.Contains(p.Id))
             .Select(p => new Project
@@ -289,7 +289,7 @@ public class ProjectRepository(SentinelContext context)
 
     public Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, string? errorDetail, DateTime scannedAt,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Where(p => p.Id == projectId)
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(p => p.LastScanAt, scannedAt)
@@ -298,7 +298,7 @@ public class ProjectRepository(SentinelContext context)
 
     public Task<int> UpdateInventoryCountsAsync(Guid projectId, ProjectInventoryCounts inventoryCounts,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Where(p => p.Id == projectId)
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(p => p.InventoryCounts.Dependencies, inventoryCounts.Dependencies)
@@ -317,7 +317,7 @@ public class ProjectRepository(SentinelContext context)
 
     public Task<int> UpdateHealthAsync(Guid projectId, int healthScore, string healthGrade,
         CancellationToken cancellationToken) =>
-        Query(QueryTracking.NoTracking)
+        Query(NoTracking)
             .Where(p => p.Id == projectId)
             .ExecuteUpdateAsync(setters => setters
                 .SetProperty(p => p.HealthScore, healthScore)

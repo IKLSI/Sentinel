@@ -49,7 +49,7 @@ public class UserUpdateService(
             failure = null;
 
             User? tracked = await userRepository.GetOrDefaultInOrganizationAsync(userId, organizationId,
-                QueryTracking.Tracked, token);
+                new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, token);
 
             if (tracked == null)
             {

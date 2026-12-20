@@ -19,7 +19,7 @@ public class ProjectBadgeEnableService(
             return Result<ProjectBadgeDto>.Unauthorized();
 
         Project? project = await projectRepository.GetOrDefaultInOrganizationAsync(projectId, organizationId,
-            QueryTracking.Tracked, cancellationToken);
+            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (project == null)
             return Result<ProjectBadgeDto>.NotFound(ErrorCodes.ProjectNotFound);

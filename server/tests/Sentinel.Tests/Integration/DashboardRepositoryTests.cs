@@ -47,7 +47,7 @@ public class DashboardRepositoryTests
     }
 
     [Fact]
-    public async Task GetScoreSnapshotsAsync_RenvoieLaFenetreEtLeDernierScoreAnterieurParProjet()
+    public async Task ListScoreSnapshotsAsync_RenvoieLaFenetreEtLeDernierScoreAnterieurParProjet()
     {
         _fixture.EnsureAvailable();
 
@@ -63,7 +63,7 @@ public class DashboardRepositoryTests
             NewSnapshot(scope, project, windowStart.AddDays(3), 80));
 
         IReadOnlyList<ScoreSnapshotRow> snapshots = await new DashboardRepository(scope.Context)
-            .GetScoreSnapshotsAsync(scope.OrganizationId, windowStart, TestContext.Current.CancellationToken);
+            .ListScoreSnapshotsAsync(scope.OrganizationId, windowStart, TestContext.Current.CancellationToken);
 
         snapshots.Should().BeEquivalentTo(new[]
         {

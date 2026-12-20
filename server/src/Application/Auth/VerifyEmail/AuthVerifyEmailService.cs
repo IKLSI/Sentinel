@@ -40,7 +40,7 @@ public class AuthVerifyEmailService(
                 return Result<ApiMessageResponse>.Error(ErrorCodes.AuthInvalidVerificationLink);
 
             user = await userRepository.GetOrDefaultAsync(verificationToken.UserId,
-                QueryTracking.Tracked, cancellationToken);
+                new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
             if (user == null)
                 return Result<ApiMessageResponse>.Error(ErrorCodes.AuthInvalidVerificationLink);

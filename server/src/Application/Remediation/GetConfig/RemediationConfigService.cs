@@ -32,7 +32,7 @@ public class RemediationConfigService(
         using IDisposable elevation = systemScope.Enter();
 
         VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultWithProjectAsync(
-            remediationId, QueryTracking.Tracked, cancellationToken);
+            remediationId, new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         if (remediation == null || !AcceptsTicket(remediation, configTicket))
             return Result<JsonObject>.Unauthorized(ErrorCodes.RemediationTicketInvalid);
@@ -55,7 +55,7 @@ public class RemediationConfigService(
             return Result<JsonObject>.Error(ErrorCodes.RemediationNotEligible);
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(remediation.OrganizationId,
-            QueryTracking.NoTracking, cancellationToken);
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
 
         RepositoryAccess access = RepositoryAccessFactory.For(remediation.Project, organization, tokenProtector);
 

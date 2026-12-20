@@ -22,12 +22,12 @@ public interface ITicketRepository : ICrudEntityWithIdRepository<Ticket>
 
     Task<int> DeleteInOrganizationAsync(Guid ticketId, Guid organizationId, CancellationToken cancellationToken);
 
-    Task<Ticket?> GetOpenForFindingAsync(Guid projectId, FindingKind kind, string findingKey,
+    Task<Ticket?> GetOrDefaultOpenForFindingAsync(Guid projectId, FindingKind kind, string findingKey,
         CancellationToken cancellationToken);
 
     Task<IReadOnlyList<FindingTicketRow>> ListFindingLinksByProjectAsync(Guid projectId,
         CancellationToken cancellationToken);
 
-    Task<IReadOnlyList<Ticket>> ListFindingLinkedByProjectAsync(Guid projectId, QueryTracking tracking,
+    Task<IReadOnlyList<Ticket>> ListFindingLinkedByProjectAsync(Guid projectId, QueryableQueryOptions options,
         CancellationToken cancellationToken);
 }

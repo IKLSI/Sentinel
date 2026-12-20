@@ -1,7 +1,6 @@
 using Sentinel.Application.Common;
 using Sentinel.Application.Audit;
 using Sentinel.Domain.Abstractions;
-using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Realtime;
@@ -21,7 +20,8 @@ public class TicketDeleteService(
         if (tenant.OrganizationId is not Guid organizationId)
             return Result.Unauthorized();
 
-        Ticket? ticket = await ticketRepository.GetOrDefaultAsync(ticketId, QueryTracking.NoTracking,
+        Ticket? ticket = await ticketRepository.GetOrDefaultAsync(ticketId,
+            new() { AsNoTracking = true, AsSplitQuery = false, Includes = null },
             cancellationToken);
 
         int deleted = await ticketRepository.DeleteInOrganizationAsync(ticketId, organizationId, cancellationToken);
