@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   latestScanAt,
   scoreAxis,
-} from "@/features/dashboard/pages/DashboardPage/helpers";
+} from "@/components/features/Dashboard/helpers";
 
 describe("scoreAxis", () => {
   it("rounds the domain to tens and lists one tick per ten", () => {

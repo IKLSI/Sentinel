@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   getGrade,
   UNTRACKED_SECTION,
-} from "@/features/projects/pages/ProjectsPage/helpers";
+} from "@/components/features/Projects/projectSections";
 
 describe("getGrade", () => {
   it("returns the grade sent by the API", () => {

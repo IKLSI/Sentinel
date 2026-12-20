@@ -1,7 +1,7 @@
 import { createFileRoute, Navigate } from "@tanstack/react-router";
+import { LandingPage } from "@/components/routes/External/Landing";
 import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";
 import { ROUTES } from "@/constants/routes";
-import { LandingPage } from "@/features/landing/pages/LandingPage";
 import { useAuth } from "@/hooks/useAuth";
 
 const RouteComponent = () => {

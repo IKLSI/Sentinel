@@ -3,7 +3,7 @@ import {
   activityTimeLabel,
   arcPath,
   formatDelta,
-} from "@/features/dashboard/pages/DashboardPage/helpers";
+} from "@/components/features/Dashboard/helpers";
 import { nextActionLabel } from "@/helpers/nextAction";
 import { pluralKey } from "@/helpers/plural";
 

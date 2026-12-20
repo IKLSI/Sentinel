@@ -1,5 +1,5 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { StyleGuidePage } from "@/features/styleGuide/pages/StyleGuidePage";
+import { StyleGuidePage } from "@/components/routes/Dev/StyleGuide";
 
 export const Route = createFileRoute("/style-guide")({
   beforeLoad: () => {

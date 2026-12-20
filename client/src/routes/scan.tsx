@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ScanPage } from "@/features/publicScan/pages/ScanPage";
+import { ScanPage } from "@/components/routes/External/Scan";
 
 type ScanSearch = { repo?: string };
 

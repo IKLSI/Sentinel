@@ -3,7 +3,7 @@ import {
   criterionFromSearch,
   queryFromCriterion,
   searchFromCriterion,
-} from "@/features/users/pages/UsersPage/filterParams";
+} from "@/components/routes/Admin/Users/filterParams";
 
 describe("criterionFromSearch", () => {
   it("lit les valeurs multiples d'un champ", () => {

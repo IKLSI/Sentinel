@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AcceptInvitationPage } from "@/features/auth/pages/AcceptInvitationPage";
+import { AcceptInvitationPage } from "@/components/routes/External/AcceptInvitation";
 
 type AcceptInvitationSearch = { token?: string };
 

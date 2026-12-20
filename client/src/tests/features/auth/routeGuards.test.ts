@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { UserRole } from "@/enums";
 import {
   evaluateAdminGuard,
   evaluateAuthGuard,
   evaluateGuestGuard,
-} from "@/features/auth/routeGuards";
+} from "@/components/features/Auth/routeGuards";
+import { UserRole } from "@/enums";
 
 describe("evaluateAuthGuard", () => {
   it("returns loading while auth is loading", () => {

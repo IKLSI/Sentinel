@@ -1,0 +1,181 @@
+import OpenInNewOutlined from "@mui/icons-material/OpenInNewOutlined";
+import Box from "@mui/material/Box";
+import Link from "@mui/material/Link";
+import type React from "react";
+import { DEPENDENCY_TYPE_PROD } from "@/components/features/Projects/filters";
+import { TonePill } from "@/components/ui/common/TonePill";
+import { VersionChange } from "@/components/ui/common/VersionChange";
+import { NO_VALUE } from "@/constants/display";
+import { ecosystemLabel } from "@/constants/ecosystems";
+import { SEVERITY_LABEL_KEYS, SEVERITY_TONES } from "@/constants/severities";
+import { useT } from "@/contexts/I18nContext";
+import type { TicketFinding } from "@/domains/tickets/types";
+import { formatPercent } from "@/formatters/number";
+
+const GRID_SX = {
+  display: "grid",
+  gridTemplateColumns: { xs: "1fr", sm: "repeat(3, minmax(0, 1fr))" },
+  gap: "1px",
+  background: "var(--border)",
+  border: "1px solid var(--border)",
+  borderRadius: "12px",
+  overflow: "hidden",
+} as const;
+
+const CELL_SX = {
+  background: "var(--s1)",
+  p: "12px 16px",
+  minWidth: 0,
+} as const;
+
+const LABEL_SX = {
+  typography: "overline",
+  color: "var(--muted2)",
+  mb: "6px",
+} as const;
+
+const VALUE_SX = {
+  fontSize: "13px",
+  fontWeight: 600,
+  color: "var(--text)",
+  display: "flex",
+  alignItems: "center",
+  gap: "6px",
+  flexWrap: "wrap",
+  minWidth: 0,
+} as const;
+
+const VERSION_SX = {
+  fontFamily: "var(--font-mono)",
+  fontSize: "12px",
+} as const;
+
+interface Props {
+  finding: TicketFinding;
+}
+
+export const FindingDetails: React.FC<Props> = ({ finding }) => {
+  const t = useT();
+  const targetVersion = finding.fixedVersion ?? finding.latestVersion;
+  const severity = finding.severity;
+
+  const cells: { key: string; label: string; value: React.ReactNode }[] = [
+    {
+      key: "package",
+      label: t("tickets.finding.package"),
+      value: (
+        <>
+          {finding.dependencyName}
+          <Box component="span" sx={{ color: "var(--border2)" }}>
+            ·
+          </Box>
+          <Box
+            component="span"
+            sx={{ fontWeight: 500, color: "var(--muted2)" }}
+          >
+            {ecosystemLabel(finding.ecosystem)}
+          </Box>
+        </>
+      ),
+    },
+    {
+      key: "version",
+      label: t("tickets.finding.version"),
+      value: (
+        <VersionChange
+          sx={[VERSION_SX, { gap: "4px" }]}
+          current={finding.installedVersion}
+          target={targetVersion || undefined}
+          targetColor="var(--green)"
+        />
+      ),
+    },
+    {
+      key: "dependency",
+      label: t("tickets.finding.dependency"),
+      value: t("tickets.finding.dependency_value", {
+        relation: t(
+          finding.isDirect
+            ? "tickets.finding.direct"
+            : "tickets.finding.transitive",
+        ),
+        scope: t(
+          finding.dependencyType === DEPENDENCY_TYPE_PROD
+            ? "tickets.finding.scope_prod"
+            : "tickets.finding.scope_dev",
+        ),
+      }),
+    },
+    ...(severity
+      ? [
+          {
+            key: "severity",
+            label: t("tickets.finding.severity"),
+            value: (
+              <Box
+                component="span"
+                sx={{
+                  color: SEVERITY_TONES[severity],
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
+                {finding.cvssScore !== null
+                  ? finding.cvssScore.toFixed(1)
+                  : t(SEVERITY_LABEL_KEYS[severity])}
+              </Box>
+            ),
+          },
+          {
+            key: "reference",
+            label: t("tickets.finding.reference"),
+            value:
+              finding.reference && finding.referenceUrl ? (
+                <Link
+                  href={finding.referenceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  sx={{
+                    ...VERSION_SX,
+                    color: "var(--cyan)",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                  }}
+                >
+                  {finding.reference}
+                  <OpenInNewOutlined sx={{ fontSize: 13 }} />
+                </Link>
+              ) : (
+                (finding.reference ?? NO_VALUE)
+              ),
+          },
+          {
+            key: "exploitation",
+            label: t("tickets.finding.exploitation"),
+            value: finding.isKnownExploited ? (
+              <TonePill tone="var(--red)" dot>
+                {t("tickets.finding.known_exploited")}
+              </TonePill>
+            ) : finding.epssScore !== null ? (
+              t("tickets.finding.epss", {
+                percent: formatPercent(finding.epssScore),
+              })
+            ) : (
+              NO_VALUE
+            ),
+          },
+        ]
+      : []),
+  ];
+
+  return (
+    <Box sx={GRID_SX}>
+      {cells.map((cell) => (
+        <Box key={cell.key} sx={CELL_SX}>
+          <Box sx={LABEL_SX}>{cell.label}</Box>
+          <Box sx={VALUE_SX}>{cell.value}</Box>
+        </Box>
+      ))}
+    </Box>
+  );
+};

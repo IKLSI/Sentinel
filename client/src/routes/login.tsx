@@ -1,7 +1,7 @@
 import { createFileRoute, Navigate, redirect } from "@tanstack/react-router";
+import { evaluateGuestGuard } from "@/components/features/Auth/routeGuards";
+import { LoginPage } from "@/components/routes/External/Login";
 import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";
-import { LoginPage } from "@/features/auth/pages/LoginPage";
-import { evaluateGuestGuard } from "@/features/auth/routeGuards";
 import { useAuth } from "@/hooks/useAuth";
 
 const RouteComponent = () => {

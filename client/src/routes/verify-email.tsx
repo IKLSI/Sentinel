@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { VerifyEmailPage } from "@/features/auth/pages/VerifyEmailPage";
+import { VerifyEmailPage } from "@/components/routes/External/VerifyEmail";
 
 type VerifyEmailSearch = { token?: string };
 

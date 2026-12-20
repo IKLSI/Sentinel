@@ -1,8 +1,4 @@
 import { describe, expect, it } from "vitest";
-import type {
-  DependencyChange,
-  ReleaseComparison,
-} from "@/domains/deployments/types";
 import {
   dependencyGroups,
   dependencyListRows,
@@ -12,8 +8,12 @@ import {
   releaseNotesHtml,
   releaseNotesText,
   releaseVerdict,
-} from "@/features/deployments/helpers";
-import { sanitizeProjectDetailSearch } from "@/features/projects/pages/ProjectDetailPage/searchParams";
+} from "@/components/features/Deployments/helpers";
+import { sanitizeProjectDetailSearch } from "@/components/routes/App/ProjectDetail/searchParams";
+import type {
+  DependencyChange,
+  ReleaseComparison,
+} from "@/domains/deployments/types";
 
 const translate = (key: string, vars?: Record<string, string | number>) =>
   vars ? `${key}:${Object.values(vars).join(",")}` : key;

@@ -4,7 +4,7 @@ import {
   queryFromCriterion,
   searchFromCriterion,
   UNSET_FILTER_VALUE,
-} from "@/features/tickets/pages/TicketsPage/filterParams";
+} from "@/components/features/Tickets/filterParams";
 
 const ASSIGNEE_ID = "3f1a7c22-9b64-4d1e-8a2f-5c0e7b93d411";
 

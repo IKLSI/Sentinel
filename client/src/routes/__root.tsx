@@ -4,11 +4,11 @@ import {
   useLocation,
 } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
+import { ErrorPage } from "@/components/routes/Error";
 import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";
 import type { RouterContext } from "@/configs/routerContext";
 import { ROUTES } from "@/constants/routes";
 import { useI18n } from "@/contexts/I18nContext";
-import { ErrorPage } from "@/features/errors/pages/ErrorPage";
 
 const ReactQueryDevtools = import.meta.env.DEV
   ? lazy(() =>

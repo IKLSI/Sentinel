@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { DemoLauncher } from "@/components/routes/External/Landing/components/DemoLauncher";
 import apiClient from "@/configs/apiClient";
-import { DemoLauncher } from "@/features/landing/pages/LandingPage/components/DemoLauncher";
 import { render, screen } from "@/tests/test-utils";
 
 class ResizeObserverStub {
@@ -19,14 +19,10 @@ beforeAll(async () => {
     Promise.reject(new Error(`Unmocked HTTP call: ${config.url}`));
   await Promise.all([
     import(
-      "@/features/landing/pages/LandingPage/components/DemoLauncher/components/ProductDemo"
+      "@/components/routes/External/Landing/components/DemoLauncher/components/ProductDemo"
     ),
-    import(
-      "@/features/dashboard/pages/DashboardPage/components/ScoreTrendCard"
-    ),
-    import(
-      "@/features/dashboard/pages/DashboardPage/components/VulnerabilityFlowCard"
-    ),
+    import("@/components/features/Dashboard/ScoreTrendCard"),
+    import("@/components/features/Dashboard/VulnerabilityFlowCard"),
   ]);
 }, LAZY_MODULES_PRELOAD_TIMEOUT_MS);
 

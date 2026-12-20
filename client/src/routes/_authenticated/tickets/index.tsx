@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ticketsQueryOptions } from "@/domains/tickets/queries";
-import { TicketsPage } from "@/features/tickets/pages/TicketsPage";
 import {
   criterionFromSearch,
   initialTicketsListParams,
   sanitizeTicketFiltersSearch,
   type TicketFiltersSearch,
-} from "@/features/tickets/pages/TicketsPage/filterParams";
+} from "@/components/features/Tickets/filterParams";
+import { TicketsPage } from "@/components/routes/App/Tickets";
+import { ticketsQueryOptions } from "@/domains/tickets/queries";
 import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
 
 type TicketsSearch = TicketFiltersSearch & {

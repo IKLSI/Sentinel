@@ -1,10 +1,10 @@
 import { useForm } from "react-hook-form";
 import { describe, expect, it, vi } from "vitest";
+import type { EditTicketFormValues } from "@/components/features/Tickets/schemas";
+import { TicketFormFields } from "@/components/features/Tickets/TicketFormFields";
 import type { ProjectOption } from "@/domains/projects/types";
 import type { UserOption } from "@/domains/users/types";
 import { TicketPriority, TicketStatus, TicketType } from "@/enums";
-import { TicketFormFields } from "@/features/tickets/pages/TicketsPage/components/TicketFormFields";
-import type { EditTicketFormValues } from "@/features/tickets/pages/TicketsPage/schemas";
 import { render, screen } from "@/tests/test-utils";
 
 vi.mock("@/contexts/I18nContext", async (importOriginal) => ({

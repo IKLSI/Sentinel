@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import type { ScoringExampleLine } from "@/domains/publicScan/types";
 import {
   buildTimelineScale,
   describeRuntimeStatus,
@@ -7,7 +6,8 @@ import {
   formatMultiplier,
   formatPoints,
   joinNames,
-} from "@/features/landing/helpers";
+} from "@/components/features/Landing/helpers";
+import type { ScoringExampleLine } from "@/domains/publicScan/types";
 
 const t = (key: string, vars?: Record<string, string | number>) =>
   vars ? `${key}:${JSON.stringify(vars)}` : key;

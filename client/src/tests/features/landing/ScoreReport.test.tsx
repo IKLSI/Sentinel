@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { ScoreReport } from "@/components/routes/External/Landing/components/ScoreReport";
 import apiClient from "@/configs/apiClient";
 import type { ScoringModel } from "@/domains/publicScan/types";
-import { ScoreReport } from "@/features/landing/pages/LandingPage/components/ScoreReport";
 import { render, screen, within } from "@/tests/test-utils";
 
 const TRANSLATIONS = {

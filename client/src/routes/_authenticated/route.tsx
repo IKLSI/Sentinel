@@ -1,8 +1,8 @@
 import { createFileRoute, Navigate, redirect } from "@tanstack/react-router";
+import { evaluateAuthGuard } from "@/components/features/Auth/routeGuards";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";
 import { useRealtimeSync } from "@/domains/realtime/hooks";
-import { evaluateAuthGuard } from "@/features/auth/routeGuards";
 import { useAuth } from "@/hooks/useAuth";
 
 const RouteComponent = () => {

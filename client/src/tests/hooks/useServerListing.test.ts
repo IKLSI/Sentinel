@@ -1,12 +1,12 @@
 import { act, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
-import { SortDirection, TicketSortField } from "@/enums";
 import {
   initialTicketsListParams,
   queryFromCriterion,
   TICKETS_DEFAULT_SORT,
-} from "@/features/tickets/pages/TicketsPage/filterParams";
+} from "@/components/features/Tickets/filterParams";
+import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
+import { SortDirection, TicketSortField } from "@/enums";
 import { useServerListing } from "@/hooks/useServerListing";
 
 const SEARCH_DEBOUNCE_MS = 300;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { getDaysLabel } from "@/components/features/Projects/helpers";
 import type { Runtime } from "@/domains/projects/types";
 import { RuntimeEolStatus } from "@/enums";
-import { getDaysLabel } from "@/features/projects/pages/ProjectDetailPage/helpers";
 
 const t = (key: string, vars?: Record<string, string | number>) =>
   vars ? `${key}:${JSON.stringify(vars)}` : key;

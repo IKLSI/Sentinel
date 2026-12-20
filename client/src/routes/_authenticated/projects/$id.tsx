@@ -1,10 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { projectOverviewQueryOptions } from "@/domains/projects/queries";
-import { ProjectDetailPage } from "@/features/projects/pages/ProjectDetailPage";
+import { ProjectDetailPage } from "@/components/routes/App/ProjectDetail";
 import {
   type ProjectDetailSearch,
   sanitizeProjectDetailSearch,
-} from "@/features/projects/pages/ProjectDetailPage/searchParams";
+} from "@/components/routes/App/ProjectDetail/searchParams";
+import { projectOverviewQueryOptions } from "@/domains/projects/queries";
 import { prefetchIfAuthenticated } from "@/helpers/routePrefetch";
 
 export const Route = createFileRoute("/_authenticated/projects/$id")({

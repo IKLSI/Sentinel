@@ -1,9 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { UsersPage } from "@/features/users/pages/UsersPage";
+import { UsersPage } from "@/components/routes/Admin/Users";
 import {
   sanitizeUserFiltersSearch,
   type UserFiltersSearch,
-} from "@/features/users/pages/UsersPage/filterParams";
+} from "@/components/routes/Admin/Users/filterParams";
 
 export const Route = createFileRoute("/_authenticated/_admin/users")({
   validateSearch: (search: Record<string, unknown>): UserFiltersSearch =>

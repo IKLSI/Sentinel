@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { HISTORY_TONES } from "@/components/routes/App/TicketDetail/constants";
+import { historyPresentation } from "@/components/routes/App/TicketDetail/helpers";
 import type { TicketHistory } from "@/domains/tickets/types";
 import {
   TicketHistoryKind,
@@ -6,8 +8,6 @@ import {
   TicketStatus,
   TicketType,
 } from "@/enums";
-import { HISTORY_TONES } from "@/features/tickets/pages/TicketDetailPage/constants";
-import { historyPresentation } from "@/features/tickets/pages/TicketDetailPage/helpers";
 
 const t = (key: string, vars?: Record<string, string | number>) =>
   vars ? `${key}:${JSON.stringify(vars)}` : key;

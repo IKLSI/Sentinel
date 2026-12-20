@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { RuntimeTimeline } from "@/components/routes/External/Landing/components/RuntimeTimeline";
 import apiClient from "@/configs/apiClient";
 import type { RuntimeLifecycles } from "@/domains/publicScan/types";
-import { RuntimeTimeline } from "@/features/landing/pages/LandingPage/components/RuntimeTimeline";
 import { render, screen } from "@/tests/test-utils";
 
 const TRANSLATIONS = {

@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { DEMO_PROJECT_NAMES } from "@/components/features/Landing/Demo/fixtures/ids";
+import { ProductDemo } from "@/components/routes/External/Landing/components/DemoLauncher/components/ProductDemo";
 import apiClient from "@/configs/apiClient";
-import { DEMO_PROJECT_NAMES } from "@/features/landing/demo/fixtures/ids";
-import { ProductDemo } from "@/features/landing/pages/LandingPage/components/DemoLauncher/components/ProductDemo";
 import { render, screen, waitFor, within } from "@/tests/test-utils";
 
 const findProjectRow = async (name: string) => {

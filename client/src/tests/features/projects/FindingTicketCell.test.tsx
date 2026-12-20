@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { FindingTicketCell } from "@/components/features/Projects/FindingTicketCell";
+import { FindingActionsProvider } from "@/components/features/Projects/findingActions";
 import { FindingKind, TicketStatus } from "@/enums";
-import { FindingTicketCell } from "@/features/projects/pages/ProjectDetailPage/components/FindingTicketCell";
-import { FindingActionsProvider } from "@/features/projects/pages/ProjectDetailPage/findingActions";
 import { render, screen, within } from "@/tests/test-utils";
 
 const navigate = vi.fn();

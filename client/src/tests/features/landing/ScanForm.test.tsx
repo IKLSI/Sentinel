@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ScanForm } from "@/components/routes/External/Landing/components/ScanForm";
 import { ROUTES } from "@/constants/routes";
-import { ScanForm } from "@/features/landing/pages/LandingPage/components/ScanForm";
 import { render, screen } from "@/tests/test-utils";
 
 const navigate = vi.fn();

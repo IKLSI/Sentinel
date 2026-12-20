@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { ProjectSettingsModal } from "@/components/routes/App/Projects/components/ProjectSettingsModal";
 import type { ProjectSummary } from "@/domains/projects/types";
-import { ProjectSettingsModal } from "@/features/projects/pages/ProjectsPage/components/ProjectSettingsModal";
 import { render, screen, waitFor } from "@/tests/test-utils";
 
 const updateSettings = { mutate: vi.fn(), mutateAsync: vi.fn() };
