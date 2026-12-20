@@ -13,7 +13,7 @@ namespace Sentinel.Application.Tickets.UploadAttachment;
 public class TicketUploadAttachmentService(
     ITicketRepository ticketRepository,
     ITicketAttachmentRepository attachmentRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -52,10 +52,10 @@ public class TicketUploadAttachmentService(
             CreatedAt = DateTime.UtcNow
         };
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             await attachmentRepository.AddAsync(attachment, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

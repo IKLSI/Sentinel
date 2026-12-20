@@ -12,7 +12,7 @@ namespace Sentinel.Application.Projects.Delete;
 
 public class ProjectDeleteService(
     IProjectRepository projectRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant) : IService
@@ -28,10 +28,10 @@ public class ProjectDeleteService(
         if (project == null)
             return Result.NotFound(ErrorCodes.ProjectNotFound);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             projectRepository.Remove(project);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

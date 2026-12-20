@@ -13,7 +13,7 @@ namespace Sentinel.Application.ApiKeys.Revoke;
 public class ApiKeyRevokeService(
     IApiKeyRepository apiKeyRepository,
     ApiKeyPrincipalCache principalCache,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant) : IService
@@ -29,10 +29,10 @@ public class ApiKeyRevokeService(
         if (apiKey == null)
             return Result.NotFound();
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             apiKey.IsRevoked = true;
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         principalCache.Invalidate(apiKey.KeyHash);

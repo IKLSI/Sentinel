@@ -17,7 +17,7 @@ public class UserUpdateService(
     LastAdminGuard lastAdminGuard,
     IApiKeyRepository apiKeyRepository,
     IPasswordResetTokenRepository passwordResetTokenRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     IJobScheduler jobs,
@@ -43,7 +43,7 @@ public class UserUpdateService(
         Result<UserDto>? failure = null;
         AccessChange change = default;
 
-        await commitScopeFactory.ExecuteInTransactionAsync(async token =>
+        await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
             updatedUser = null;
             failure = null;

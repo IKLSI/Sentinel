@@ -18,7 +18,7 @@ public class AuthRegisterService(
     IUserRepository userRepository,
     IPasswordHasher passwordHasher,
     IEmailVerificationTokenRepository verificationTokenRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ISystemScope systemScope,
     IJobScheduler jobs,
     IAuditLogService auditLog,
@@ -83,13 +83,13 @@ public class AuthRegisterService(
                 ExpiresAt = now.AddHours(VerificationValidityHours)
             };
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             await organizationRepository.AddAsync(organization, cancellationToken);
             await userRepository.AddAsync(admin, cancellationToken);
             await verificationTokenRepository.AddAsync(verificationToken, cancellationToken);
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         logger.LogInformation("New organization registered {Slug} by user {UserId}", organization.Slug, admin.Id);

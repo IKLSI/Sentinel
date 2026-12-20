@@ -125,7 +125,7 @@ public class TicketUpdateServiceTests
         new TicketHistoryRepository(scope.Context),
         new TicketDetailLoader(scope.Tickets, scope.Users),
         new TicketLinkChecker(scope.Projects, scope.Users),
-        scope.CommitScopeFactory,
+        scope.UnitOfWorkManager,
         new FakeAuditLogService(),
         new NoopRealtimeNotifier(),
         scope.Tenant,

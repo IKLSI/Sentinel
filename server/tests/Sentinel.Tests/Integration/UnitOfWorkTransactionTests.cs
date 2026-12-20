@@ -6,11 +6,11 @@ using Sentinel.Tests.Helpers;
 namespace Sentinel.Tests.Integration;
 
 [Collection(PostgresCollection.Name)]
-public class CommitScopeTransactionTests
+public class UnitOfWorkTransactionTests
 {
     private readonly PostgresFixture _fixture;
 
-    public CommitScopeTransactionTests(PostgresFixture fixture)
+    public UnitOfWorkTransactionTests(PostgresFixture fixture)
     {
         _fixture = fixture;
     }
@@ -26,7 +26,7 @@ public class CommitScopeTransactionTests
         Ticket premier = scope.NewTicket("Premier ticket transactionnel");
         Ticket second = scope.NewTicket("Second ticket transactionnel");
 
-        await scope.CommitScopeFactory.ExecuteInTransactionAsync(async token =>
+        await scope.UnitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
             await scope.Tickets.AddAsync(premier, token);
             await scope.Tickets.AddAsync(second, token);
@@ -49,7 +49,7 @@ public class CommitScopeTransactionTests
 
         Ticket ticket = scope.NewTicket("Ticket abandonné");
 
-        Func<Task> operation = () => scope.CommitScopeFactory.ExecuteInTransactionAsync(async token =>
+        Func<Task> operation = () => scope.UnitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
             await scope.Tickets.AddAsync(ticket, token);
             await scope.Context.SaveChangesAsync(token);

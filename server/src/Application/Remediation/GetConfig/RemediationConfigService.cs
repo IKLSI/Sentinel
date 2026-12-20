@@ -19,7 +19,7 @@ public class RemediationConfigService(
     IVulnerabilitySuppressionRepository suppressionRepository,
     IOrganizationRepository organizationRepository,
     TokenProtector tokenProtector,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ISystemScope systemScope) : IService
 {
     public async Task<Result<JsonObject>> ExecuteAsync(Guid remediationId, string? configTicket,
@@ -36,12 +36,12 @@ public class RemediationConfigService(
         if (remediation == null || !AcceptsTicket(remediation, configTicket))
             return Result<JsonObject>.Unauthorized(ErrorCodes.RemediationTicketInvalid);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             remediation.ConfigTicketHash = null;
             remediation.ConfigTicketExpiresAt = null;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         if (!RepositoryLocation.TryParse(remediation.Project.RepositoryUrl, out RepositoryLocation location))

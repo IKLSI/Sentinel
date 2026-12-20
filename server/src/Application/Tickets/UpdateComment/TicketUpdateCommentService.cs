@@ -13,7 +13,7 @@ namespace Sentinel.Application.Tickets.UpdateComment;
 
 public class TicketUpdateCommentService(
     ITicketCommentRepository commentRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -39,12 +39,12 @@ public class TicketUpdateCommentService(
         if (comment.AuthorId != userId)
             return Result<TicketCommentDto>.Forbidden();
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             comment.Content = model.Content;
             comment.UpdatedAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         if (tenant.OrganizationId is Guid organizationId)

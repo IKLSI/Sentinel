@@ -12,7 +12,7 @@ namespace Sentinel.Application.ApiKeys.Create;
 
 public class ApiKeyCreateService(
     IApiKeyRepository apiKeyRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -40,10 +40,10 @@ public class ApiKeyCreateService(
             ExpiresAt = DateTime.SpecifyKind(model.ExpiresAt!.Value, DateTimeKind.Utc),
         };
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             await apiKeyRepository.AddAsync(apiKey, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

@@ -13,7 +13,7 @@ namespace Sentinel.Application.Projects.Update;
 
 public class ProjectUpdateService(
     IProjectRepository projectRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -38,7 +38,7 @@ public class ProjectUpdateService(
 
         ScanFrequency scanFrequency = Enum.Parse<ScanFrequency>(model.ScanFrequency, ignoreCase: true);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             string? branch = string.IsNullOrWhiteSpace(model.Branch) ? null : model.Branch.Trim();
             string? rootPath = RepositoryScanPaths.NormalizeRootPath(model.RootPath);
@@ -49,7 +49,7 @@ public class ProjectUpdateService(
             project.ScanFrequency = scanFrequency;
             project.Branch = branch;
             project.RootPath = rootPath;
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

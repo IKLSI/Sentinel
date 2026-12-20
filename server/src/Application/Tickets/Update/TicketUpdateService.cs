@@ -15,7 +15,7 @@ public class TicketUpdateService(
     ITicketHistoryRepository ticketHistoryRepository,
     TicketDetailLoader detailLoader,
     TicketLinkChecker linkChecker,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -47,12 +47,12 @@ public class TicketUpdateService(
 
         List<TicketHistory> changes = ApplyChanges(ticket, model, userId);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             if (changes.Count > 0)
                 await ticketHistoryRepository.AddRangeAsync(changes, cancellationToken);
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

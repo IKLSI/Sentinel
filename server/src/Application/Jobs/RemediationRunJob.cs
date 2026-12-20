@@ -19,7 +19,7 @@ public class RemediationRunJob(
     IRemediationRunner runner,
     IRepositoryHostClient repositoryHostClient,
     TokenProtector tokenProtector,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IJobScheduler jobs,
     IRealtimeNotifier realtimeNotifier,
     ISystemScope systemScope,
@@ -42,25 +42,25 @@ public class RemediationRunJob(
         string configTicket = SecureToken.Generate();
         string completionTicket = SecureToken.Generate();
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             remediation.ConfigTicketHash = SecureToken.Hash(configTicket);
             remediation.ConfigTicketExpiresAt = DateTime.UtcNow + ConfigTicketLifetime;
             remediation.CompletionTicketHash = SecureToken.Hash(completionTicket);
             remediation.UpdatedAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         string? runnerJobId = await runner.StartAsync(remediationId, configTicket, completionTicket,
             cancellationToken);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             if (runnerJobId == null) MarkFailed(remediation, ErrorCodes.RemediationStartFailed);
             else MarkRunning(remediation, runnerJobId);
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         if (runnerJobId != null) ScheduleMonitor(remediationId);
@@ -109,12 +109,12 @@ public class RemediationRunJob(
             ? await FindMergeRequestUrlAsync(remediation, cancellationToken)
             : null;
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             if (mergeRequestUrl != null) MarkOpened(remediation, mergeRequestUrl);
             else MarkFailed(remediation, FailureCodeOf(state));
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await NotifyAsync(remediation);

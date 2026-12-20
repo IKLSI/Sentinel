@@ -25,7 +25,7 @@ public class ProjectBadgeTests
         using TestScope scope = new();
         Project project = new() { OrganizationId = scope.OrganizationId, Name = "api" };
         await scope.SeedAsync(scope.NewOrganization(), project);
-        ProjectBadgeEnableService sut = new(scope.Projects, scope.CommitScopeFactory, scope.Tenant);
+        ProjectBadgeEnableService sut = new(scope.Projects, scope.UnitOfWorkManager, scope.Tenant);
 
         Result<ProjectBadgeDto> result = await sut.ExecuteAsync(project.Id, TestContext.Current.CancellationToken);
 
@@ -40,7 +40,7 @@ public class ProjectBadgeTests
         using TestScope scope = new();
         Project project = new() { OrganizationId = scope.OrganizationId, Name = "api", BadgeToken = "jeton-existant-0123456789" };
         await scope.SeedAsync(scope.NewOrganization(), project);
-        ProjectBadgeEnableService sut = new(scope.Projects, scope.CommitScopeFactory, scope.Tenant);
+        ProjectBadgeEnableService sut = new(scope.Projects, scope.UnitOfWorkManager, scope.Tenant);
 
         Result<ProjectBadgeDto> result = await sut.ExecuteAsync(project.Id, TestContext.Current.CancellationToken);
 
@@ -53,7 +53,7 @@ public class ProjectBadgeTests
         using TestScope scope = new();
         Project foreign = new() { OrganizationId = Guid.NewGuid(), Name = "autre" };
         await scope.SeedAsync(foreign);
-        ProjectBadgeEnableService sut = new(scope.Projects, scope.CommitScopeFactory, scope.Tenant);
+        ProjectBadgeEnableService sut = new(scope.Projects, scope.UnitOfWorkManager, scope.Tenant);
 
         Result<ProjectBadgeDto> result = await sut.ExecuteAsync(foreign.Id, TestContext.Current.CancellationToken);
 

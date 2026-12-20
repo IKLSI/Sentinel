@@ -13,7 +13,7 @@ namespace Sentinel.Application.Suppressions.Remove;
 public class RemoveSuppressionService(
     IProjectRepository projectRepository,
     IVulnerabilitySuppressionRepository suppressionRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ProjectHealthRecalculator healthRecalculator,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
@@ -36,10 +36,10 @@ public class RemoveSuppressionService(
         if (suppression == null)
             return Result.NotFound(ErrorCodes.SuppressionNotFound);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             suppressionRepository.Remove(suppression);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await healthRecalculator.RecalculateAsync(organizationId, projectId, cancellationToken);

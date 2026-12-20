@@ -13,7 +13,7 @@ public class TicketCreator(
     ITicketRepository ticketRepository,
     TicketDetailLoader detailLoader,
     IOrganizationRepository organizationRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     ITenantContext tenant)
 {
@@ -24,7 +24,7 @@ public class TicketCreator(
     {
         TicketQueries.RecordCreation(ticket);
 
-        await commitScopeFactory.ExecuteInTransactionAsync(async token =>
+        await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
             ticket.Number = await organizationRepository.AllocateTicketNumbersAsync(ticket.OrganizationId, 1, token);
             await ticketRepository.AddAsync(ticket, token);

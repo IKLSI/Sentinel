@@ -7,7 +7,7 @@ using Sentinel.Tests.Helpers;
 
 namespace Sentinel.Tests.Data;
 
-public class CommitScopeTests
+public class UnitOfWorkTests
 {
     [Fact]
     public void Begin_SurFournisseurRelationnelAvecReessais_NOuvrePasDeTransactionUtilisateur()
@@ -17,9 +17,9 @@ public class CommitScopeTests
         context.Database.IsRelational().Should().BeTrue();
         context.Database.CreateExecutionStrategy().RetriesOnFailure.Should().BeTrue();
 
-        CommitScopeFactory manager = new CommitScopeFactory(context);
+        UnitOfWorkManager manager = new UnitOfWorkManager(context);
 
-        using ICommitScope commitScope = manager.Begin();
+        using IUnitOfWork unitOfWork = manager.NewUnitOfWork();
 
         context.Database.CurrentTransaction.Should().BeNull();
     }
@@ -28,13 +28,13 @@ public class CommitScopeTests
     public async Task CommitAsync_AppeleDeuxFois_Echoue()
     {
         using TestScope scope = new TestScope();
-        CommitScopeFactory manager = new CommitScopeFactory(scope.Context);
+        UnitOfWorkManager manager = new UnitOfWorkManager(scope.Context);
 
-        using ICommitScope commitScope = manager.Begin();
+        using IUnitOfWork unitOfWork = manager.NewUnitOfWork();
 
-        await commitScope.CommitAsync(CancellationToken.None);
+        await unitOfWork.CommitAsync(CancellationToken.None);
 
-        Func<Task> secondCommit = () => commitScope.CommitAsync(CancellationToken.None);
+        Func<Task> secondCommit = () => unitOfWork.CommitAsync(CancellationToken.None);
 
         await secondCommit.Should().ThrowAsync<InvalidOperationException>();
     }
@@ -43,9 +43,9 @@ public class CommitScopeTests
     public void Dispose_SansCommit_AbandonneLesModificationsEnAttente()
     {
         using TestScope scope = new TestScope();
-        CommitScopeFactory manager = new CommitScopeFactory(scope.Context);
+        UnitOfWorkManager manager = new UnitOfWorkManager(scope.Context);
 
-        using (manager.Begin())
+        using (manager.NewUnitOfWork())
         {
             scope.Context.Organizations.Add(scope.NewOrganization());
         }

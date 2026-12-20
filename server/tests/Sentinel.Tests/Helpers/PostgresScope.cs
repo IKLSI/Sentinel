@@ -16,7 +16,7 @@ public sealed class PostgresScope : IAsyncDisposable
         Tenant = new FakeTenantContext { OrganizationId = OrganizationId, UserId = UserId };
         SystemScope = new SystemScope();
         Context = fixture.CreateContext(Tenant, SystemScope);
-        CommitScopeFactory = new CommitScopeFactory(Context);
+        UnitOfWorkManager = new UnitOfWorkManager(Context);
 
         Tickets = new TicketRepository(Context);
         TicketComments = new TicketCommentRepository(Context);
@@ -32,7 +32,7 @@ public sealed class PostgresScope : IAsyncDisposable
     public SentinelContext Context { get; }
     public FakeTenantContext Tenant { get; }
     public SystemScope SystemScope { get; }
-    public CommitScopeFactory CommitScopeFactory { get; }
+    public UnitOfWorkManager UnitOfWorkManager { get; }
 
     public TicketRepository Tickets { get; }
     public TicketCommentRepository TicketComments { get; }

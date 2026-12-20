@@ -12,7 +12,7 @@ namespace Sentinel.Application.Scanning;
 public class FindingTicketSyncService(
     ITicketRepository ticketRepository,
     ITicketHistoryRepository ticketHistoryRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     ILogger<FindingTicketSyncService> logger)
 {
@@ -54,10 +54,10 @@ public class FindingTicketSyncService(
 
             if (changes.Count == 0) return new FindingTicketSyncResult(tickets, TicketsChanged: false);
 
-            using (ICommitScope commitScope = commitScopeFactory.Begin())
+            using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
             {
                 await ticketHistoryRepository.AddRangeAsync(changes, cancellationToken);
-                await commitScope.CommitAsync(cancellationToken);
+                await unitOfWork.CommitAsync(cancellationToken);
             }
 
             foreach (TicketHistory change in changes)

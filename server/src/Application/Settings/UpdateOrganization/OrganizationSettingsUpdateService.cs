@@ -12,7 +12,7 @@ namespace Sentinel.Application.Settings.UpdateOrganization;
 
 public class OrganizationSettingsUpdateService(
     IOrganizationRepository organizationRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -35,14 +35,14 @@ public class OrganizationSettingsUpdateService(
         if (!validationResult.IsSuccess)
             return Result<OrganizationSettingsDto>.From(validationResult);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             organization.Name = model.Name.Trim();
             organization.SecurityAlertsEnabled = model.SecurityAlertsEnabled;
             organization.AlertMinSeverity = model.AlertMinSeverity;
             organization.UpdatedAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

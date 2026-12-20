@@ -14,7 +14,7 @@ public class TicketAddCommentService(
     ITicketRepository ticketRepository,
     ITicketCommentRepository commentRepository,
     IUserRepository userRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -46,12 +46,12 @@ public class TicketAddCommentService(
             UpdatedAt = DateTime.UtcNow
         };
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             await commentRepository.AddAsync(comment, cancellationToken);
             ticket.UpdatedAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

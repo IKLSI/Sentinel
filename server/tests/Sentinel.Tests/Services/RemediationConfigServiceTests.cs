@@ -157,7 +157,7 @@ public class RemediationConfigServiceTests
     private static RemediationConfigService NewService(TestScope scope, TokenProtector tokenProtector) =>
         new(new VulnerabilityRemediationRepository(scope.Context), scope.Projects,
             new VulnerabilitySuppressionRepository(scope.Context), scope.Organizations, tokenProtector,
-            scope.CommitScopeFactory, new FakeSystemScope());
+            scope.UnitOfWorkManager, new FakeSystemScope());
 
     private static TokenProtector NewTokenProtector() =>
         new(new EphemeralDataProtectionProvider(), NullLogger<TokenProtector>.Instance);

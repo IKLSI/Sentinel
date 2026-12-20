@@ -122,7 +122,7 @@ public class CompleteRemediationRunServiceTests
         RemediationRunJob job = new(remediations, scope.Organizations, new UnusedRunner(),
             new MergeRequestHost(mergeRequestUrl),
             new TokenProtector(new EphemeralDataProtectionProvider(), NullLogger<TokenProtector>.Instance),
-            scope.CommitScopeFactory, new NoopJobScheduler(), new NoopRealtimeNotifier(), new FakeSystemScope(),
+            scope.UnitOfWorkManager, new NoopJobScheduler(), new NoopRealtimeNotifier(), new FakeSystemScope(),
             NullLogger<RemediationRunJob>.Instance);
 
         return new CompleteRemediationRunService(remediations, job, new FakeSystemScope());

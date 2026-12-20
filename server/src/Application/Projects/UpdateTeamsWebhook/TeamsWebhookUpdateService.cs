@@ -13,7 +13,7 @@ namespace Sentinel.Application.Projects.UpdateTeamsWebhook;
 
 public class TeamsWebhookUpdateService(
     IProjectRepository projectRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -37,12 +37,12 @@ public class TeamsWebhookUpdateService(
         if (project == null)
             return Result<TeamsWebhookStatusDto>.NotFound(ErrorCodes.ProjectNotFound);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             project.TeamsWebhookUrl = string.IsNullOrWhiteSpace(model.Url)
                 ? null
                 : tokenProtector.Protect(model.Url.Trim());
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

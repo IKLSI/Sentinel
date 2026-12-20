@@ -60,7 +60,7 @@ public class ProjectImportServiceTests
     private static ProjectImportService NewService(TestScope scope) => new(
         scope.Projects,
         scope.Organizations,
-        scope.CommitScopeFactory,
+        scope.UnitOfWorkManager,
         new FakeAuditLogService(),
         new NoopRealtimeNotifier(),
         scope.Tenant,

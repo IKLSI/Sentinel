@@ -17,7 +17,7 @@ namespace Sentinel.Application.Users.Invite;
 public class UserInviteService(
     IUserInvitationRepository invitationRepository,
     IUserRepository userRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IJobScheduler jobs,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
@@ -66,10 +66,10 @@ public class UserInviteService(
             CreatedAt = DateTime.UtcNow
         };
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             await invitationRepository.AddAsync(invitation, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         string protectedToken = tokenProtector.Protect(rawToken);

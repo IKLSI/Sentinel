@@ -15,7 +15,7 @@ namespace Sentinel.Application.Settings.ConnectIntegration;
 public class IntegrationConnectService(
     IOrganizationRepository organizationRepository,
     IProjectRepository projectRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IRepositoryHostClient repositoryHostClient,
     TokenProtector tokenProtector,
     IAuditLogService auditLog,
@@ -54,7 +54,7 @@ public class IntegrationConnectService(
             && await HasProjectsOnOtherGitLabHostAsync(organization, gitLab, cancellationToken))
             return Result.Error(ErrorCodes.SettingsGitlabInstanceInUse);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             string protectedToken = tokenProtector.Protect(model.Token);
 
@@ -68,7 +68,7 @@ public class IntegrationConnectService(
 
             organization.UpdatedAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

@@ -13,7 +13,7 @@ namespace Sentinel.Application.Projects.Import;
 public class ProjectImportService(
     IProjectRepository projectRepository,
     IOrganizationRepository organizationRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -41,10 +41,10 @@ public class ProjectImportService(
             .Select(project => ProjectFactory.Create(organizationId, project))
             .ToList();
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             await projectRepository.AddRangeAsync(projects, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

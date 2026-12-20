@@ -9,7 +9,7 @@ public class ProjectInventoryWriter(
     IDependencyRepository dependencyRepository,
     IVulnerabilityRepository vulnerabilityRepository,
     IRuntimeRepository runtimeRepository,
-    ICommitScopeFactory commitScopeFactory)
+    IUnitOfWorkManager unitOfWorkManager)
 {
     public async Task ReconcileInventoryAsync(Project project, IReadOnlyList<Dependency> dependencies,
         IReadOnlyList<Runtime> runtimes, CancellationToken cancellationToken)
@@ -24,7 +24,7 @@ public class ProjectInventoryWriter(
         InventoryCarryOver.ApplyRuntimeLifecycle(runtimes,
             await runtimeRepository.ListLifecycleByProjectAsync(projectId, cancellationToken));
 
-        await commitScopeFactory.ExecuteInTransactionAsync(async token =>
+        await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
             InventoryChanges<Dependency> dependencyChanges = InventoryReconciliation.ReconcileDependencies(
                 await dependencyRepository.ListTrackedByProjectAsync(projectId, token), dependencies);
@@ -70,8 +70,8 @@ public class ProjectInventoryWriter(
 
     public async Task SaveAsync(CancellationToken cancellationToken)
     {
-        using ICommitScope commitScope = commitScopeFactory.Begin();
+        using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
-        await commitScope.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
     }
 }

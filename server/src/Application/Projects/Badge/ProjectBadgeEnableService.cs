@@ -10,7 +10,7 @@ namespace Sentinel.Application.Projects.Badge;
 
 public class ProjectBadgeEnableService(
     IProjectRepository projectRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ITenantContext tenant) : IService
 {
     public async Task<Result<ProjectBadgeDto>> ExecuteAsync(Guid projectId, CancellationToken cancellationToken)
@@ -26,9 +26,9 @@ public class ProjectBadgeEnableService(
 
         if (project.BadgeToken == null)
         {
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
             project.BadgeToken = ProjectBadgeTokenGenerator.Generate();
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         return Result<ProjectBadgeDto>.Success(new ProjectBadgeDto { Token = project.BadgeToken });

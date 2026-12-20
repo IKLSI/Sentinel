@@ -12,7 +12,7 @@ namespace Sentinel.Application.Settings.DisconnectIntegration;
 
 public class IntegrationDisconnectService(
     IOrganizationRepository organizationRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant) : IService
@@ -31,7 +31,7 @@ public class IntegrationDisconnectService(
         if (string.IsNullOrEmpty(organization.ProtectedTokenFor(platform)))
             return Result.NoContent();
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             if (platform == RepositoryType.GitHub)
                 organization.GithubToken = null;
@@ -40,7 +40,7 @@ public class IntegrationDisconnectService(
 
             organization.UpdatedAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

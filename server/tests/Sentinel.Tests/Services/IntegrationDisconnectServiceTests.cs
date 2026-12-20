@@ -59,6 +59,6 @@ public class IntegrationDisconnectServiceTests
     }
 
     private static IntegrationDisconnectService NewSut(TestScope scope) =>
-        new(scope.Organizations, scope.CommitScopeFactory, new FakeAuditLogService(), new NoopRealtimeNotifier(),
+        new(scope.Organizations, scope.UnitOfWorkManager, new FakeAuditLogService(), new NoopRealtimeNotifier(),
             scope.Tenant);
 }

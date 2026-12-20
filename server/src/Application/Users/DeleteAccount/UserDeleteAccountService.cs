@@ -19,7 +19,7 @@ public class UserDeleteAccountService(
     IApiKeyRepository apiKeyRepository,
     IUserSessionRepository sessionRepository,
     IPasswordResetTokenRepository passwordResetTokenRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     UserSessionCache userSessionCache,
@@ -41,7 +41,7 @@ public class UserDeleteAccountService(
 
         bool lastAdminBlocked = false;
 
-        await commitScopeFactory.ExecuteInTransactionAsync(async token =>
+        await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
             User? tracked = await userRepository.GetOrDefaultInOrganizationAsync(currentUserId, organizationId,
                 QueryTracking.Tracked, token);

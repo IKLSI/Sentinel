@@ -11,7 +11,7 @@ public static class RepositoryServiceCollectionExtensions
 {
     public static IServiceCollection AddRepositories(this IServiceCollection services)
     {
-        services.AddScoped<ICommitScopeFactory, CommitScopeFactory>();
+        services.AddScoped<IUnitOfWorkManager, UnitOfWorkManager>();
         services.AddScoped<IDatabaseConnectionHolder, DatabaseConnectionHolder>();
         services.AddSingleton<IPasswordHasher, BCryptPasswordHasher>();
 

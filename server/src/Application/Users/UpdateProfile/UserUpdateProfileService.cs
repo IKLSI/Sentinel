@@ -12,7 +12,7 @@ namespace Sentinel.Application.Users.UpdateProfile;
 
 public class UserUpdateProfileService(
     IUserRepository userRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant,
@@ -37,9 +37,9 @@ public class UserUpdateProfileService(
         if (!string.IsNullOrEmpty(model.FirstName)) user.FirstName = model.FirstName;
         if (!string.IsNullOrEmpty(model.LastName)) user.LastName = model.LastName;
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

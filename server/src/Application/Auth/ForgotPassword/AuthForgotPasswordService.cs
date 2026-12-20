@@ -15,7 +15,7 @@ namespace Sentinel.Application.Auth.ForgotPassword;
 public class AuthForgotPasswordService(
     IUserRepository userRepository,
     IPasswordResetTokenRepository tokenRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ISystemScope systemScope,
     IJobScheduler jobs,
     IAuditLogService auditLog,
@@ -54,10 +54,10 @@ public class AuthForgotPasswordService(
                 ExpiresAt = DateTime.UtcNow.AddHours(TokenValidityHours)
             };
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             await tokenRepository.AddAsync(resetToken, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         string protectedToken = tokenProtector.Protect(rawToken);

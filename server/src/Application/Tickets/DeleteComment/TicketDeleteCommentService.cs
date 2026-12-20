@@ -12,7 +12,7 @@ namespace Sentinel.Application.Tickets.DeleteComment;
 
 public class TicketDeleteCommentService(
     ITicketCommentRepository commentRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant) : IService
@@ -31,10 +31,10 @@ public class TicketDeleteCommentService(
         if (comment.AuthorId != userId)
             return Result.Forbidden();
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             commentRepository.Remove(comment);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         if (tenant.OrganizationId is Guid organizationId)

@@ -13,7 +13,7 @@ public sealed class TestScope : IDisposable
 
         Tenant = new FakeTenantContext { OrganizationId = OrganizationId, UserId = UserId };
         Context = TestDbContextFactory.CreateInMemory(Tenant);
-        CommitScopeFactory = new CommitScopeFactory(Context);
+        UnitOfWorkManager = new UnitOfWorkManager(Context);
 
         Tickets = new TicketRepository(Context);
         Projects = new ProjectRepository(Context);
@@ -29,7 +29,7 @@ public sealed class TestScope : IDisposable
 
     public SentinelContext Context { get; }
     public FakeTenantContext Tenant { get; }
-    public CommitScopeFactory CommitScopeFactory { get; }
+    public UnitOfWorkManager UnitOfWorkManager { get; }
 
     public TicketRepository Tickets { get; }
     public ProjectRepository Projects { get; }

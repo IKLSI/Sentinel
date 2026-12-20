@@ -16,7 +16,7 @@ public class UserAcceptInvitationService(
     IUserInvitationRepository invitationRepository,
     IUserRepository userRepository,
     IPasswordHasher passwordHasher,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ISystemScope systemScope,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
@@ -62,12 +62,12 @@ public class UserAcceptInvitationService(
                 CreatedAt = DateTime.UtcNow
             };
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             invitation.AcceptedAt = DateTime.UtcNow;
 
             await userRepository.AddAsync(user, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,

@@ -15,7 +15,7 @@ namespace Sentinel.Application.Auth.ResendVerification;
 public class AuthResendVerificationService(
     IUserRepository userRepository,
     IEmailVerificationTokenRepository tokenRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ISystemScope systemScope,
     IJobScheduler jobs,
     IAuditLogService auditLog,
@@ -54,10 +54,10 @@ public class AuthResendVerificationService(
                 ExpiresAt = DateTime.UtcNow.AddHours(VerificationValidityHours)
             };
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             await tokenRepository.AddAsync(verificationToken, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         string protectedToken = tokenProtector.Protect(rawToken);

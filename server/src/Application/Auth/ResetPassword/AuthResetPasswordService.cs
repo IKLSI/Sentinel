@@ -18,7 +18,7 @@ public class AuthResetPasswordService(
     IPasswordResetTokenRepository tokenRepository,
     IApiKeyRepository apiKeyRepository,
     IUserSessionRepository sessionRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ISystemScope systemScope,
     IAuditLogService auditLog,
     UserSessionCache userSessionCache,
@@ -49,7 +49,7 @@ public class AuthResetPasswordService(
             if (user == null)
                 return Result<ApiMessageResponse>.Error(ErrorCodes.AuthInvalidResetLink);
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             user.PasswordHash = passwordHasher.Hash(model.Password);
             user.RevokeSessions();
@@ -58,7 +58,7 @@ public class AuthResetPasswordService(
 
             await apiKeyRepository.RevokeAllForUserAsync(user.Id, cancellationToken);
             await sessionRepository.DeleteAllForUserAsync(user.Id, cancellationToken);
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
 
             await userSessionCache.InvalidateAsync(user.Id, cancellationToken);
         }

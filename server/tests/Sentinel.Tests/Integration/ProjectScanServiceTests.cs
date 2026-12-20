@@ -160,7 +160,7 @@ public class ProjectScanServiceTests
 
             ProjectInventoryWriter inventoryWriter = new ProjectInventoryWriter(
                 new DependencyRepository(scope.Context), vulnerabilities, new RuntimeRepository(scope.Context),
-                scope.CommitScopeFactory);
+                scope.UnitOfWorkManager);
             RepositoryScannerService repositoryScanner = new RepositoryScannerService(Host,
                 new ManifestParserService(), new RegistryMetadataApplier(Registry),
                 NullLogger<RepositoryScannerService>.Instance);
@@ -181,10 +181,10 @@ public class ProjectScanServiceTests
                 new ProjectHealthRecalculator(scope.Projects, new VulnerabilitySuppressionRepository(scope.Context)),
                 new ScanFollowUpService(
                     new FindingTicketSyncService(scope.Tickets, new TicketHistoryRepository(scope.Context),
-                        scope.CommitScopeFactory, new FakeAuditLogService(),
+                        scope.UnitOfWorkManager, new FakeAuditLogService(),
                         NullLogger<FindingTicketSyncService>.Instance),
                     new CriticalVulnerabilityTicketService(scope.Tickets, scope.Organizations, scope.Users,
-                        scope.CommitScopeFactory, TestLocalizer.Create(), new FakeAuditLogService(),
+                        scope.UnitOfWorkManager, TestLocalizer.Create(), new FakeAuditLogService(),
                         NullLogger<CriticalVulnerabilityTicketService>.Instance),
                     new VulnerabilityAlertService(scope.Organizations, scope.Users, new NoopJobScheduler(),
                         Options.Create(new FrontendSettings()), NullLogger<VulnerabilityAlertService>.Instance),

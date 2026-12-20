@@ -10,7 +10,7 @@ namespace Sentinel.Application.Users.UpdatePreferences;
 
 public class UserUpdatePreferencesService(
     IUserRepository userRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ITenantContext tenant,
     UserUpdatePreferencesValidator validator) : IService
 {
@@ -36,9 +36,9 @@ public class UserUpdatePreferencesService(
         if (!string.IsNullOrEmpty(model.Language) && LanguageValues.All.Contains(model.Language))
             user.Language = model.Language;
 
-        using ICommitScope commitScope = commitScopeFactory.Begin();
+        using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
-        await commitScope.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
 
         return Result.NoContent();
     }

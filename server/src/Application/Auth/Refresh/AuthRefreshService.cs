@@ -14,7 +14,7 @@ namespace Sentinel.Application.Auth.Refresh;
 
 public class AuthRefreshService(
     IUserSessionRepository sessionRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     TokenService tokenService,
     SessionTokenIssuer sessionTokenIssuer,
     ISystemScope systemScope,
@@ -49,12 +49,12 @@ public class AuthRefreshService(
                 return Result<LoginResponse>.Unauthorized(ErrorCodes.AuthInvalidRefreshToken);
             }
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             user = session.User;
             (newAccessToken, newRefreshToken) = sessionTokenIssuer.Rotate(session);
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         refreshTokenStore.Write(newRefreshToken);
@@ -82,12 +82,12 @@ public class AuthRefreshService(
 
         User replayUser = replayedSession.User;
 
-        using ICommitScope commitScope = commitScopeFactory.Begin();
+        using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
         await sessionRepository.DeleteAllForUserAsync(replayUser.Id, cancellationToken);
         replayUser.RevokeSessions();
 
-        await commitScope.CommitAsync(cancellationToken);
+        await unitOfWork.CommitAsync(cancellationToken);
 
         cache.Remove(CacheKeys.AuthAccount(replayUser.Id));
 

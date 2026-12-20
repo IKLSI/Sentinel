@@ -116,7 +116,7 @@ public class FindingTicketSyncServiceTests
     private static FindingTicketSyncService BuildSut(TestScope scope) => new(
         scope.Tickets,
         new TicketHistoryRepository(scope.Context),
-        scope.CommitScopeFactory,
+        scope.UnitOfWorkManager,
         new FakeAuditLogService(),
         NullLogger<FindingTicketSyncService>.Instance);
 

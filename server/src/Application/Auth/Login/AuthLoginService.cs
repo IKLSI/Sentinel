@@ -13,7 +13,7 @@ namespace Sentinel.Application.Auth.Login;
 public class AuthLoginService(
     IUserRepository userRepository,
     IPasswordHasher passwordHasher,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     SessionTokenIssuer sessionTokenIssuer,
     ISystemScope systemScope,
     IAuditLogService auditLog,
@@ -68,12 +68,12 @@ public class AuthLoginService(
             if (!user.IsEmailVerified)
                 return Result<LoginResponse>.Forbidden(ErrorCodes.AuthEmailNotVerified);
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             (accessToken, refreshToken) = await sessionTokenIssuer.StartAsync(user, cancellationToken);
             user.LastLoginAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         refreshTokenStore.Write(refreshToken);

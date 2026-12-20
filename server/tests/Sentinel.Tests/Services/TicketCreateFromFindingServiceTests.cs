@@ -107,7 +107,7 @@ public class TicketCreateFromFindingServiceTests
             scope.Tickets,
             new TicketDetailLoader(scope.Tickets, scope.Users),
             scope.Organizations,
-            scope.CommitScopeFactory,
+            scope.UnitOfWorkManager,
             new FakeAuditLogService(),
             scope.Tenant),
         new NoopRealtimeNotifier(),

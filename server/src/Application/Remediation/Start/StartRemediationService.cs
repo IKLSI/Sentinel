@@ -19,7 +19,7 @@ public class StartRemediationService(
     IVulnerabilityRemediationRepository remediationRepository,
     IRemediationRunner runner,
     IJobScheduler jobs,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant) : IService
@@ -59,7 +59,7 @@ public class StartRemediationService(
         if (remediation is { IsInProgress: true } && !RemediationRules.IsStale(remediation, DateTime.UtcNow))
             return Result<RemediationDto>.Conflict(ErrorCodes.RemediationInProgress);
 
-        using (ICommitScope commitScope = commitScopeFactory.Begin())
+        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
         {
             if (remediation == null)
             {
@@ -84,7 +84,7 @@ public class StartRemediationService(
             remediation.CreatedAt = DateTime.UtcNow;
             remediation.UpdatedAt = DateTime.UtcNow;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         Guid remediationId = remediation.Id;

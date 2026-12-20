@@ -15,7 +15,7 @@ namespace Sentinel.Application.Auth.VerifyEmail;
 public class AuthVerifyEmailService(
     IUserRepository userRepository,
     IEmailVerificationTokenRepository tokenRepository,
-    ICommitScopeFactory commitScopeFactory,
+    IUnitOfWorkManager unitOfWorkManager,
     ISystemScope systemScope,
     IAuditLogService auditLog,
     ILogger<AuthVerifyEmailService> logger,
@@ -45,12 +45,12 @@ public class AuthVerifyEmailService(
             if (user == null)
                 return Result<ApiMessageResponse>.Error(ErrorCodes.AuthInvalidVerificationLink);
 
-            using ICommitScope commitScope = commitScopeFactory.Begin();
+            using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             user.IsEmailVerified = true;
             verificationToken.IsUsed = true;
 
-            await commitScope.CommitAsync(cancellationToken);
+            await unitOfWork.CommitAsync(cancellationToken);
         }
 
         logger.LogInformation("Email verified for user {UserId}", user.Id);
