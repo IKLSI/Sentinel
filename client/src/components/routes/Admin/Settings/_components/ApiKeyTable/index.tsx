@@ -112,7 +112,7 @@ export const ApiKeyTable: React.FC<Props> = ({
         >
           {keys.map((apiKey) => (
             <TableRow key={apiKey.id} hover>
-              <TableCell sx={{ fontWeight: 500, color: "var(--text)" }}>
+              <TableCell sx={{ fontWeight: 600, color: "var(--text)" }}>
                 {apiKey.name}
               </TableCell>
               <TableCell>

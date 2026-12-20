@@ -159,6 +159,7 @@ export type SortDirection = (typeof SortDirection)[keyof typeof SortDirection];
 
 export const UserSortField = {
   Member: "Member",
+  Email: "Email",
   Role: "Role",
   Status: "Status",
   LastLogin: "LastLogin",

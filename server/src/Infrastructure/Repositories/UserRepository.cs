@@ -89,6 +89,7 @@ public class UserRepository(SentinelContext context)
 
         return sortBy switch
         {
+            UserSortField.Email => query.OrderBy(u => u.Email, descending),
             UserSortField.Role => query.OrderBy(RoleRank, descending),
             UserSortField.Status => query.OrderBy(u => u.AccessStatus == UserAccessStatus.Active, descending),
             UserSortField.LastLogin => query.OrderBy(u => u.LastLoginAt == null)

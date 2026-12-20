@@ -11,8 +11,8 @@ export const renderMetricCell = (
     <Box
       sx={{
         color: emphasized ? accent : "var(--muted)",
-        fontWeight: emphasized ? 700 : 500,
-        fontSize: "13.5px",
+        fontWeight: emphasized ? 600 : 400,
+        fontSize: "13px",
         lineHeight: 1.25,
         fontVariantNumeric: "tabular-nums",
       }}

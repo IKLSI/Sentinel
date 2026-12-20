@@ -2334,7 +2334,7 @@ export interface components {
       lastUsedAt: string;
     };
     /** @enum {string} */
-    UserSortField: "Member" | "Role" | "Status" | "LastLogin";
+    UserSortField: "Member" | "Email" | "Role" | "Status" | "LastLogin";
     VerifyEmailRequest: {
       token: string;
     };

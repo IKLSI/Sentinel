@@ -31,7 +31,13 @@ export const MembersTable: React.FC<Props> = ({
     {
       key: UserSortField.Member,
       label: t("settings.members.col_member"),
-      width: "50%",
+      width: "26%",
+      sortable: true,
+    },
+    {
+      key: UserSortField.Email,
+      label: t("settings.members.col_email"),
+      width: "26%",
       sortable: true,
     },
     {

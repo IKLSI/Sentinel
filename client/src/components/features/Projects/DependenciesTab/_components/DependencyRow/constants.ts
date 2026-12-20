@@ -19,7 +19,7 @@ export const versionSx = {
 export const vulnCountSx = {
   fontVariantNumeric: "tabular-nums",
   fontSize: "11px",
-  fontWeight: 700,
+  fontWeight: 600,
   color: "var(--red)",
 } as const;
 

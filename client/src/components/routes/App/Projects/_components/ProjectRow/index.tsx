@@ -137,11 +137,10 @@ export const ProjectRow: React.FC<Props> = React.memo(
                   display: "block",
                   textDecoration: "none",
                   fontFamily: "inherit",
-                  fontWeight: 650,
+                  fontWeight: 600,
                   color: "var(--text)",
                   fontSize: "13px",
                   lineHeight: 1.2,
-                  letterSpacing: "-0.02em",
                   ...TEXT_ELLIPSIS_SX,
                   "&:hover": { textDecoration: "none" },
                 }}

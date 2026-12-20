@@ -1,10 +1,13 @@
+import PersonAddAltOutlined from "@mui/icons-material/PersonAddAltOutlined";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
+import ButtonBase from "@mui/material/ButtonBase";
 import type React from "react";
 import { useTranslation } from "react-i18next";
 import { TicketPriorityPill } from "@/components/features/Tickets/TicketPriorityPill";
 import { TicketStatusPill } from "@/components/features/Tickets/TicketStatusPill";
 import {
+  ASSIGN_ME_ICON_SX,
+  ASSIGN_ME_SX,
   emptyValueSx,
   findingKindLabelKeys,
   valueSx,
@@ -60,15 +63,15 @@ export const PropertiesCard: React.FC<Props> = ({ ticket }) => {
       key: "assignee",
       label: t("tickets.detail.field_assignee"),
       value: ticket.assignedToName ?? (
-        <Button
-          size="small"
-          variant="text"
+        <ButtonBase
+          type="button"
           onClick={assignToMe}
           disabled={!user || updateTicket.isPending}
-          sx={{ px: "6px", minWidth: 0, ml: "-6px" }}
+          sx={ASSIGN_ME_SX}
         >
+          <PersonAddAltOutlined sx={ASSIGN_ME_ICON_SX} />
           {t("tickets.detail.assign_to_me")}
-        </Button>
+        </ButtonBase>
       ),
     },
     {

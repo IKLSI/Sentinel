@@ -983,6 +983,7 @@
   "users.search.help.last_name": "last name",
   "users.search.help.email": "email address",
   "settings.members.add_member": "Add a user",
+  "settings.members.col_email": "Email",
   "settings.members.col_last_login": "Last login",
   "settings.members.col_member": "Member",
   "settings.members.col_role": "Role",

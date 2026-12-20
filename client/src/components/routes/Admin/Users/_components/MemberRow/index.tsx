@@ -10,13 +10,13 @@ import type React from "react";
 import { useTranslation } from "react-i18next";
 import {
   CELL_TEXT_SX,
-  EMAIL_SX,
   NAME_SX,
   ROLE_OPTION_SX,
   ROLE_SELECT_SX,
   ROW_SX,
 } from "@/components/routes/Admin/Users/_components/MemberRow/constants";
 import type { Props } from "@/components/routes/Admin/Users/_components/MemberRow/types";
+import { TonePill } from "@/components/ui/common/TonePill";
 import { TruncatedText } from "@/components/ui/common/TruncatedText";
 import { RowActions } from "@/components/ui/common/table/RowActions";
 import { NO_VALUE } from "@/constants/display";
@@ -45,7 +45,11 @@ export const MemberRow: React.FC<Props> = ({
             fontSize="13px"
             strong
           />
-          <Box sx={EMAIL_SX}>{member.email}</Box>
+        </Box>
+      </TableCell>
+      <TableCell>
+        <Box sx={CELL_TEXT_SX}>
+          <TruncatedText text={member.email} fontSize="13px" />
         </Box>
       </TableCell>
       <TableCell>
@@ -76,11 +80,11 @@ export const MemberRow: React.FC<Props> = ({
         )}
       </TableCell>
       <TableCell>
-        <Box sx={CELL_TEXT_SX}>
+        <TonePill tone={isActive ? "var(--green)" : "var(--red)"}>
           {isActive
             ? t("settings.members.status_active")
             : t("settings.members.status_suspended")}
-        </Box>
+        </TonePill>
       </TableCell>
       <TableCell>
         <Box sx={CELL_TEXT_SX}>
