@@ -54,6 +54,7 @@ export const ProjectsSection: React.FC<Props> = ({
           size="compact"
           title={t("dashboard.projects.empty_title")}
           subtitle={t("dashboard.projects.empty_subtitle")}
+          sx={{ flex: 1 }}
         />
       ) : (
         <Box sx={LIST_SX}>
