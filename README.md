@@ -19,7 +19,7 @@ Sentinel lit les manifestes de dépendances de vos dépôts, les croise avec [OS
 ## Fonctionnalités
 
 - **Score de santé A→F** par projet (vulnérabilités, failles exploitées, versions en retard, runtimes en fin de vie), barème public.
-- **Vulnérabilités** OSV avec exceptions et correction automatique par pull/merge request via [Renovate](https://github.com/renovatebot/renovate).
+- **Vulnérabilités** OSV triées par priorité de correction (gravité CVSS, probabilité d'exploitation EPSS, failles exploitées KEV), détail dépliable, exceptions et correction automatique par pull/merge request via [Renovate](https://github.com/renovatebot/renovate).
 - **Inventaire** multi-écosystèmes (npm, Python, JVM, .NET, Go, Ruby, PHP, Dart, Swift…), **runtimes** EOL, **déploiements** (comparaison de deux références).
 - **Tickets**, **conformité**, **SBOM** (CycloneDX, SPDX), exports Excel/PDF, badge, journal d'audit.
 - **Scan public anonyme** et **multi-tenant** (rôles `Admin`/`Developer`, Row Level Security, temps réel SignalR).
@@ -44,7 +44,7 @@ Couches : `Domain` ← `Application` ← `Infrastructure` / `API`. Toute sortie 
 
 ## Prérequis
 
-- [.NET SDK 10](https://dotnet.microsoft.com/download)
+- [.NET SDK 11](https://dotnet.microsoft.com/download)
 - Node.js 26 et pnpm 12 (`corepack enable` ou `npm i -g pnpm`)
 - Une base PostgreSQL accessible (locale ou distante)
 - Docker, uniquement pour lancer les tests d'intégration en local
@@ -124,7 +124,7 @@ Les tests d'intégration démarrent un PostgreSQL via Testcontainers (Docker req
 
 ## Correction automatique
 
-Le bouton « Tout corriger » de la fiche projet ouvre une seule merge/pull request qui monte chaque dépendance directe vulnérable à sa version corrective. Le travail est fait par [Renovate](https://github.com/renovatebot/renovate) (AGPL-3.0, non modifié) dans un run GitHub Actions éphémère (`.github/workflows/renovate-fix.yml`), jamais dans l'API.
+Le bouton « Corriger les N vulnérabilités » de la fiche projet ouvre une seule merge/pull request qui monte chaque dépendance directe vulnérable à sa version corrective. Le travail est fait par [Renovate](https://github.com/renovatebot/renovate) (AGPL-3.0, non modifié) dans un run GitHub Actions éphémère (`.github/workflows/renovate-fix.yml`), jamais dans l'API.
 
 1. Le workflow doit être présent sur la branche par défaut d'un dépôt **privé** dédié qui en reprend une copie : les paramètres et les logs d'un run sont visibles dans l'onglet Actions. L'API vérifie la visibilité du dépôt avant chaque déclenchement et refuse de lancer le run sur un dépôt public.
 2. Créer un token GitHub fine-grained limité à ce dépôt (**Actions : Read and write**) et le renseigner dans `Remediation__GitHubToken`, avec les autres variables `Remediation__*` ci-dessus.
