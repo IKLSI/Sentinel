@@ -8,6 +8,7 @@ public class ProjectHealthSnapshotConfiguration : IEntityTypeConfiguration<Proje
 {
     public void Configure(EntityTypeBuilder<ProjectHealthSnapshot> builder)
     {
+        builder.ToTable(table => table.HasCheckConstraint("CK_ProjectHealthSnapshots_Score", "\"Score\" BETWEEN 0 AND 100"));
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Grade).HasMaxLength(2).IsRequired();
         builder.HasIndex(e => new { e.ProjectId, e.Day }).IsUnique();

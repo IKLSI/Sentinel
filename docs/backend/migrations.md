@@ -17,7 +17,7 @@ dotnet ef migrations add <Nom> --project server/src/Infrastructure --startup-pro
 
 - Lire la migration générée **et** le snapshot du modèle dans `server/src/Infrastructure/Migrations/`.
 - Vérifier l'absence de dérive sans rapport avec la modification.
-- Nouvelle table possédée par une organisation : policy RLS écrite en SQL dans la migration (cf. `InitialCreate`, `AddVulnerabilitySuppressions`) et filtre EF (→ `docs/backend/multi-tenant.md`).
+- Nouvelle table possédée par une organisation : policy RLS écrite en SQL dans la migration (cf. `AddRowLevelSecurityAndIndexes`) et filtre EF (→ `docs/backend/multi-tenant.md`).
 
 ## 4. Règles
 

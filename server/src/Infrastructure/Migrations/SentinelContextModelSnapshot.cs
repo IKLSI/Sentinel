@@ -16,7 +16,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261218161224_AddDependencyNameTrigramIndex";
+    public override string LastMigrationId => "20261226141906_AddRowLevelSecurityAndIndexes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -134,11 +134,9 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CreatedAt");
 
-                b.HasIndex("Jti");
-
                 b.HasIndex("OrganizationId");
 
-                b.HasIndex("UserId");
+                b.HasIndex("UserId", "CreatedAt");
 
                 b.HasIndex("EntityType", "EntityId", "CreatedAt");
 
@@ -256,6 +254,8 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 b.HasIndex("TokenHash")
                     .IsUnique();
 
+                b.HasIndex("UserId");
+
                 b.ToTable("EmailVerificationTokens");
             });
 
@@ -346,6 +346,8 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("TokenHash")
                     .IsUnique();
+
+                b.HasIndex("UserId");
 
                 b.ToTable("PasswordResetTokens");
             });
@@ -439,7 +441,10 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("ScanFrequency", "LastScanAt");
 
-                b.ToTable("Projects");
+                b.ToTable("Projects", t =>
+                    {
+                        t.HasCheckConstraint("CK_Projects_HealthScore", "\"HealthScore\" BETWEEN 0 AND 100");
+                    });
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.ProjectHealthSnapshot", b =>
@@ -472,7 +477,10 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ProjectId", "Day")
                     .IsUnique();
 
-                b.ToTable("ProjectHealthSnapshots");
+                b.ToTable("ProjectHealthSnapshots", t =>
+                    {
+                        t.HasCheckConstraint("CK_ProjectHealthSnapshots_Score", "\"Score\" BETWEEN 0 AND 100");
+                    });
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.Runtime", b =>
@@ -553,7 +561,8 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.Property<string>("Priority")
                     .IsRequired()
-                    .HasColumnType("text");
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)");
 
                 b.Property<int>("PriorityRank")
                     .ValueGeneratedOnAddOrUpdate()
@@ -658,8 +667,6 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("CreatedAt");
-
                 b.HasIndex("TicketId");
 
                 b.HasIndex("UploadedById");
@@ -698,9 +705,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
                 NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
 
-                b.HasIndex("CreatedAt");
-
-                b.HasIndex("TicketId");
+                b.HasIndex("TicketId", "CreatedAt");
 
                 b.ToTable("TicketComments");
             });
@@ -733,11 +738,9 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("CreatedAt");
-
-                b.HasIndex("TicketId");
-
                 b.HasIndex("UserId");
+
+                b.HasIndex("TicketId", "CreatedAt");
 
                 b.ToTable("TicketHistories");
             });
@@ -808,8 +811,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 b.HasIndex("Email")
                     .IsUnique();
 
-                b.HasIndex("OrganizationId", "Email")
-                    .IsUnique();
+                b.HasIndex("OrganizationId");
 
                 b.ToTable("Users");
             });
@@ -980,9 +982,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("OrganizationId", "DetectedAt");
 
-                b.HasIndex("OrganizationId", "Severity");
-
-                b.HasIndex("Severity", "DependencyId");
+                b.HasIndex("OrganizationId", "Severity", "DetectedAt");
 
                 b.ToTable("Vulnerabilities");
             });
@@ -1155,6 +1155,24 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .IsRequired();
 
                 b.Navigation("Project");
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.EmailVerificationToken", b =>
+            {
+                b.HasOne("Sentinel.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.PasswordResetToken", b =>
+            {
+                b.HasOne("Sentinel.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.Project", b =>

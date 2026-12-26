@@ -14,7 +14,6 @@ public class TicketAttachmentConfiguration : IEntityTypeConfiguration<TicketAtta
         builder.Property(e => e.Content).HasColumnType("bytea");
         builder.Property(e => e.ContentType).HasMaxLength(150).IsRequired();
         builder.HasIndex(e => e.TicketId);
-        builder.HasIndex(e => e.CreatedAt);
 
         builder.HasOne(e => e.Ticket)
             .WithMany(t => t.Attachments)

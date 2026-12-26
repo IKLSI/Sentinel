@@ -9,6 +9,7 @@ public class ProjectConfiguration : IEntityTypeConfiguration<Project>
 {
     public void Configure(EntityTypeBuilder<Project> builder)
     {
+        builder.ToTable(table => table.HasCheckConstraint("CK_Projects_HealthScore", "\"HealthScore\" BETWEEN 0 AND 100"));
         builder.HasKey(e => e.Id);
         builder.Property<uint>("xmin").HasColumnName("xmin").HasColumnType("xid").ValueGeneratedOnAddOrUpdate().IsConcurrencyToken();
         builder.Property(e => e.Name).HasMaxLength(FieldLengths.ProjectName).IsRequired();

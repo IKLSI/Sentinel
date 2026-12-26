@@ -21,7 +21,7 @@ public class UserConfiguration : IEntityTypeConfiguration<User>
             v => v.ToString().ToLowerInvariant(),
             v => Enum.Parse<ThemeType>(v, ignoreCase: true)
         ).HasMaxLength(10);
-        builder.HasIndex(e => new { e.OrganizationId, e.Email }).IsUnique();
+        builder.HasIndex(e => e.OrganizationId);
         builder.HasIndex(e => e.Email).IsUnique();
 
         builder.HasOne(e => e.Organization)

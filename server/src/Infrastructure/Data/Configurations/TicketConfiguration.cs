@@ -15,7 +15,7 @@ public class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         builder.HasKey(e => e.Id);
         builder.Property<uint>("xmin").HasColumnName("xmin").HasColumnType("xid").ValueGeneratedOnAddOrUpdate().IsConcurrencyToken();
         builder.Property(e => e.Title).HasMaxLength(FieldLengths.TicketTitle).IsRequired();
-        builder.Property(e => e.Priority).HasConversion<string>();
+        builder.Property(e => e.Priority).HasConversion<string>().HasMaxLength(20);
         builder.Property(e => e.PriorityRank)
             .HasComputedColumnSql(TicketPriorityRankSql, stored: true);
         builder.Property(e => e.Type).HasConversion<string>().HasMaxLength(30);

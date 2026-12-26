@@ -9,8 +9,7 @@ public class TicketCommentConfiguration : IEntityTypeConfiguration<TicketComment
     public void Configure(EntityTypeBuilder<TicketComment> builder)
     {
         builder.HasKey(e => e.Id);
-        builder.HasIndex(e => e.TicketId);
-        builder.HasIndex(e => e.CreatedAt);
+        builder.HasIndex(e => new { e.TicketId, e.CreatedAt });
         builder.HasIndex(e => e.Content).HasMethod("gin").HasOperators("gin_trgm_ops");
 
         builder.HasOne(e => e.Ticket)

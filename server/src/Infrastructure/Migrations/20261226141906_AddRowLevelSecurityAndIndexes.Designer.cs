@@ -12,8 +12,8 @@ using Sentinel.Infrastructure.Data;
 namespace Sentinel.Infrastructure.Migrations;
 
 [DbContext(typeof(SentinelContext))]
-[Migration("20261218161224_AddDependencyNameTrigramIndex")]
-partial class AddDependencyNameTrigramIndex
+[Migration("20261226141906_AddRowLevelSecurityAndIndexes")]
+partial class AddRowLevelSecurityAndIndexes
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -132,11 +132,9 @@ partial class AddDependencyNameTrigramIndex
 
                 b.HasIndex("CreatedAt");
 
-                b.HasIndex("Jti");
-
                 b.HasIndex("OrganizationId");
 
-                b.HasIndex("UserId");
+                b.HasIndex("UserId", "CreatedAt");
 
                 b.HasIndex("EntityType", "EntityId", "CreatedAt");
 
@@ -254,6 +252,8 @@ partial class AddDependencyNameTrigramIndex
                 b.HasIndex("TokenHash")
                     .IsUnique();
 
+                b.HasIndex("UserId");
+
                 b.ToTable("EmailVerificationTokens");
             });
 
@@ -344,6 +344,8 @@ partial class AddDependencyNameTrigramIndex
 
                 b.HasIndex("TokenHash")
                     .IsUnique();
+
+                b.HasIndex("UserId");
 
                 b.ToTable("PasswordResetTokens");
             });
@@ -437,7 +439,10 @@ partial class AddDependencyNameTrigramIndex
 
                 b.HasIndex("ScanFrequency", "LastScanAt");
 
-                b.ToTable("Projects");
+                b.ToTable("Projects", t =>
+                    {
+                        t.HasCheckConstraint("CK_Projects_HealthScore", "\"HealthScore\" BETWEEN 0 AND 100");
+                    });
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.ProjectHealthSnapshot", b =>
@@ -470,7 +475,10 @@ partial class AddDependencyNameTrigramIndex
                 b.HasIndex("ProjectId", "Day")
                     .IsUnique();
 
-                b.ToTable("ProjectHealthSnapshots");
+                b.ToTable("ProjectHealthSnapshots", t =>
+                    {
+                        t.HasCheckConstraint("CK_ProjectHealthSnapshots_Score", "\"Score\" BETWEEN 0 AND 100");
+                    });
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.Runtime", b =>
@@ -551,7 +559,8 @@ partial class AddDependencyNameTrigramIndex
 
                 b.Property<string>("Priority")
                     .IsRequired()
-                    .HasColumnType("text");
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)");
 
                 b.Property<int>("PriorityRank")
                     .ValueGeneratedOnAddOrUpdate()
@@ -656,8 +665,6 @@ partial class AddDependencyNameTrigramIndex
 
                 b.HasKey("Id");
 
-                b.HasIndex("CreatedAt");
-
                 b.HasIndex("TicketId");
 
                 b.HasIndex("UploadedById");
@@ -696,9 +703,7 @@ partial class AddDependencyNameTrigramIndex
                 NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
                 NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
 
-                b.HasIndex("CreatedAt");
-
-                b.HasIndex("TicketId");
+                b.HasIndex("TicketId", "CreatedAt");
 
                 b.ToTable("TicketComments");
             });
@@ -731,11 +736,9 @@ partial class AddDependencyNameTrigramIndex
 
                 b.HasKey("Id");
 
-                b.HasIndex("CreatedAt");
-
-                b.HasIndex("TicketId");
-
                 b.HasIndex("UserId");
+
+                b.HasIndex("TicketId", "CreatedAt");
 
                 b.ToTable("TicketHistories");
             });
@@ -806,8 +809,7 @@ partial class AddDependencyNameTrigramIndex
                 b.HasIndex("Email")
                     .IsUnique();
 
-                b.HasIndex("OrganizationId", "Email")
-                    .IsUnique();
+                b.HasIndex("OrganizationId");
 
                 b.ToTable("Users");
             });
@@ -978,9 +980,7 @@ partial class AddDependencyNameTrigramIndex
 
                 b.HasIndex("OrganizationId", "DetectedAt");
 
-                b.HasIndex("OrganizationId", "Severity");
-
-                b.HasIndex("Severity", "DependencyId");
+                b.HasIndex("OrganizationId", "Severity", "DetectedAt");
 
                 b.ToTable("Vulnerabilities");
             });
@@ -1153,6 +1153,24 @@ partial class AddDependencyNameTrigramIndex
                     .IsRequired();
 
                 b.Navigation("Project");
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.EmailVerificationToken", b =>
+            {
+                b.HasOne("Sentinel.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.PasswordResetToken", b =>
+            {
+                b.HasOne("Sentinel.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.Project", b =>

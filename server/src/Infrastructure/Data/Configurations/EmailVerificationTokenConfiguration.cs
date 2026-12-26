@@ -15,5 +15,11 @@ public class EmailVerificationTokenConfiguration : IEntityTypeConfiguration<Emai
         builder.Property(e => e.TokenHash).HasMaxLength(128).IsRequired();
         builder.HasIndex(e => e.TokenHash).IsUnique();
         builder.HasIndex(e => e.Email);
+        builder.HasIndex(e => e.UserId);
+
+        builder.HasOne<User>()
+            .WithMany()
+            .HasForeignKey(e => e.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 }

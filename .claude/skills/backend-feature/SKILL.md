@@ -24,7 +24,7 @@ Doc : `docs/backend/migrations.md`, `docs/backend/multi-tenant.md` §2.
 
 1. `dotnet ef --version` ; absent → demander via `AskUserQuestion` avant de l'installer. `ConnectionStrings__DefaultConnection` défini (sinon EF vise `localhost`), valeur jamais affichée.
 2. **Une seule** migration pour la feature : `dotnet ef migrations add <Nom> --project server/src/Infrastructure --startup-project server/src/API`.
-3. Table d'organisation : `ENABLE` + `FORCE ROW LEVEL SECURITY` et policy `tenant_isolation` dans `Up()`, retrait dans `Down()`, en copiant `server/src/Infrastructure/Migrations/20261218094345_AddUserSessions.cs`.
+3. Table d'organisation : `ENABLE` + `FORCE ROW LEVEL SECURITY` et policy `tenant_isolation` dans `Up()`, retrait dans `Down()`, sur le modèle de `server/src/Infrastructure/Migrations/20261226141906_AddRowLevelSecurityAndIndexes.cs`.
 4. Relire `Up()`, `Down()` et `SentinelContextModelSnapshot.cs` : aucune dérive sans rapport.
 
 ## 3. Repository (si requête réutilisée ou projection dédiée)

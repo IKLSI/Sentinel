@@ -10,8 +10,7 @@ public class TicketHistoryConfiguration : IEntityTypeConfiguration<TicketHistory
     {
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Field).HasMaxLength(100).IsRequired();
-        builder.HasIndex(e => e.TicketId);
-        builder.HasIndex(e => e.CreatedAt);
+        builder.HasIndex(e => new { e.TicketId, e.CreatedAt });
 
         builder.HasOne(e => e.Ticket)
             .WithMany(t => t.History)

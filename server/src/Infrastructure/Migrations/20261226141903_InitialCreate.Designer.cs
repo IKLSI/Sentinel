@@ -12,8 +12,8 @@ using Sentinel.Infrastructure.Data;
 namespace Sentinel.Infrastructure.Migrations;
 
 [DbContext(typeof(SentinelContext))]
-[Migration("20261218094345_AddUserSessions")]
-partial class AddUserSessions
+[Migration("20261226141903_InitialCreate")]
+partial class InitialCreate
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -132,11 +132,9 @@ partial class AddUserSessions
 
                 b.HasIndex("CreatedAt");
 
-                b.HasIndex("Jti");
-
                 b.HasIndex("OrganizationId");
 
-                b.HasIndex("UserId");
+                b.HasIndex("UserId", "CreatedAt");
 
                 b.HasIndex("EntityType", "EntityId", "CreatedAt");
 
@@ -207,6 +205,11 @@ partial class AddUserSessions
 
                 b.HasKey("Id");
 
+                var index = b.HasIndex("Name");
+
+                NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
+                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
+
                 b.HasIndex("OrganizationId");
 
                 b.HasIndex("ProjectId", "OrganizationId");
@@ -248,6 +251,8 @@ partial class AddUserSessions
 
                 b.HasIndex("TokenHash")
                     .IsUnique();
+
+                b.HasIndex("UserId");
 
                 b.ToTable("EmailVerificationTokens");
             });
@@ -339,6 +344,8 @@ partial class AddUserSessions
 
                 b.HasIndex("TokenHash")
                     .IsUnique();
+
+                b.HasIndex("UserId");
 
                 b.ToTable("PasswordResetTokens");
             });
@@ -432,7 +439,10 @@ partial class AddUserSessions
 
                 b.HasIndex("ScanFrequency", "LastScanAt");
 
-                b.ToTable("Projects");
+                b.ToTable("Projects", t =>
+                    {
+                        t.HasCheckConstraint("CK_Projects_HealthScore", "\"HealthScore\" BETWEEN 0 AND 100");
+                    });
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.ProjectHealthSnapshot", b =>
@@ -465,7 +475,10 @@ partial class AddUserSessions
                 b.HasIndex("ProjectId", "Day")
                     .IsUnique();
 
-                b.ToTable("ProjectHealthSnapshots");
+                b.ToTable("ProjectHealthSnapshots", t =>
+                    {
+                        t.HasCheckConstraint("CK_ProjectHealthSnapshots_Score", "\"Score\" BETWEEN 0 AND 100");
+                    });
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.Runtime", b =>
@@ -546,7 +559,8 @@ partial class AddUserSessions
 
                 b.Property<string>("Priority")
                     .IsRequired()
-                    .HasColumnType("text");
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)");
 
                 b.Property<int>("PriorityRank")
                     .ValueGeneratedOnAddOrUpdate()
@@ -651,8 +665,6 @@ partial class AddUserSessions
 
                 b.HasKey("Id");
 
-                b.HasIndex("CreatedAt");
-
                 b.HasIndex("TicketId");
 
                 b.HasIndex("UploadedById");
@@ -691,9 +703,7 @@ partial class AddUserSessions
                 NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
                 NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
 
-                b.HasIndex("CreatedAt");
-
-                b.HasIndex("TicketId");
+                b.HasIndex("TicketId", "CreatedAt");
 
                 b.ToTable("TicketComments");
             });
@@ -726,11 +736,9 @@ partial class AddUserSessions
 
                 b.HasKey("Id");
 
-                b.HasIndex("CreatedAt");
-
-                b.HasIndex("TicketId");
-
                 b.HasIndex("UserId");
+
+                b.HasIndex("TicketId", "CreatedAt");
 
                 b.ToTable("TicketHistories");
             });
@@ -801,8 +809,7 @@ partial class AddUserSessions
                 b.HasIndex("Email")
                     .IsUnique();
 
-                b.HasIndex("OrganizationId", "Email")
-                    .IsUnique();
+                b.HasIndex("OrganizationId");
 
                 b.ToTable("Users");
             });
@@ -973,9 +980,7 @@ partial class AddUserSessions
 
                 b.HasIndex("OrganizationId", "DetectedAt");
 
-                b.HasIndex("OrganizationId", "Severity");
-
-                b.HasIndex("Severity", "DependencyId");
+                b.HasIndex("OrganizationId", "Severity", "DetectedAt");
 
                 b.ToTable("Vulnerabilities");
             });
@@ -1148,6 +1153,24 @@ partial class AddUserSessions
                     .IsRequired();
 
                 b.Navigation("Project");
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.EmailVerificationToken", b =>
+            {
+                b.HasOne("Sentinel.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("Sentinel.Domain.Entities.PasswordResetToken", b =>
+            {
+                b.HasOne("Sentinel.Domain.Entities.User", null)
+                    .WithMany()
+                    .HasForeignKey("UserId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Sentinel.Domain.Entities.Project", b =>
