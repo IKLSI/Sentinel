@@ -1,9 +1,7 @@
 import {
-  DASHBOARD_ITEM_TITLE_SX,
   DASHBOARD_ROW_SX,
   DASHBOARD_TILE_SIZE,
 } from "@/components/features/Dashboard/constants";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 export const LIST_SX = {
   display: "flex",
@@ -13,15 +11,11 @@ export const LIST_SX = {
 
 export const ROW_SX = {
   ...DASHBOARD_ROW_SX,
+  py: "7px",
   display: "grid",
   gridTemplateColumns: `${DASHBOARD_TILE_SIZE}px minmax(0, 1fr) auto`,
   alignItems: "center",
   columnGap: "12px",
-} as const;
-
-export const TITLE_SX = {
-  ...DASHBOARD_ITEM_TITLE_SX,
-  ...TEXT_ELLIPSIS_SX,
 } as const;
 
 const AVATAR_SX = {

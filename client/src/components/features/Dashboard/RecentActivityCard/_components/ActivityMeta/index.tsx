@@ -9,7 +9,6 @@ import {
   scoreChipSx,
 } from "@/components/features/Dashboard/RecentActivityCard/_components/ActivityMeta/constants";
 import type { Props } from "@/components/features/Dashboard/RecentActivityCard/_components/ActivityMeta/types";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 export const ActivityMeta: React.FC<Props> = ({ item, tone }) => {
   if (item.type === "vuln")
@@ -25,7 +24,7 @@ export const ActivityMeta: React.FC<Props> = ({ item, tone }) => {
             CVSS {item.vulnCvssScore.toFixed(CVSS_DECIMALS)}
           </Box>
         )}
-        <Box component="span" sx={TEXT_ELLIPSIS_SX}>
+        <Box component="span">
           {item.projectName}
           {item.vulnOtherCount ? ` +${item.vulnOtherCount}` : ""}
         </Box>
@@ -42,11 +41,7 @@ export const ActivityMeta: React.FC<Props> = ({ item, tone }) => {
           {item.reference}
         </Box>
       )}
-      {item.detail && (
-        <Box component="span" sx={TEXT_ELLIPSIS_SX}>
-          {item.detail}
-        </Box>
-      )}
+      {item.detail && <Box component="span">{item.detail}</Box>}
     </Box>
   );
 };

@@ -10,6 +10,7 @@ export const scoreChipSx = (tone: string) =>
     display: "inline-flex",
     alignItems: "center",
     borderRadius: "4px",
+    whiteSpace: "nowrap",
     fontSize: "10px",
     fontWeight: 700,
     color: tone,

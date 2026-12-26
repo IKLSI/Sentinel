@@ -14,6 +14,7 @@ import {
 } from "@/components/features/Dashboard/helpers";
 import { ActivityMeta } from "@/components/features/Dashboard/RecentActivityCard/_components/ActivityMeta";
 import {
+  HEADER_SX,
   ICONS,
   ITEM_SX,
   TIME_SX,
@@ -63,17 +64,23 @@ export const RecentActivityCard: React.FC<Props> = ({ activity }) => {
                   <Icon sx={{ fontSize: 17 }} />
                 </Box>
                 <Box sx={{ minWidth: 0 }}>
-                  <Box sx={TITLE_SX}>
-                    {activityEmphasis(t, item)}
-                    {activitySuffix(t, item)}
+                  <Box sx={HEADER_SX}>
+                    <Box sx={TITLE_SX}>
+                      {activityEmphasis(t, item)}
+                      {activitySuffix(t, item)}
+                    </Box>
+                    <AppTooltip title={formatDateTime(item.timestamp, culture)}>
+                      <Box
+                        component="time"
+                        dateTime={item.timestamp}
+                        sx={TIME_SX}
+                      >
+                        {activityTimeLabel(item.timestamp, culture)}
+                      </Box>
+                    </AppTooltip>
                   </Box>
                   <ActivityMeta item={item} tone={tone} />
                 </Box>
-                <AppTooltip title={formatDateTime(item.timestamp, culture)}>
-                  <Box component="time" dateTime={item.timestamp} sx={TIME_SX}>
-                    {activityTimeLabel(item.timestamp, culture)}
-                  </Box>
-                </AppTooltip>
               </ButtonBase>
             );
           })}

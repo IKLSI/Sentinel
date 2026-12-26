@@ -8,6 +8,7 @@ import { useTranslation } from "react-i18next";
 import {
   DASHBOARD_CODE_CHIP_SX,
   DASHBOARD_ITEM_META_SX,
+  DASHBOARD_ITEM_TITLE_SX,
 } from "@/components/features/Dashboard/constants";
 import { DashboardCard } from "@/components/features/Dashboard/DashboardCard";
 import { TicketPriorityIcon } from "@/components/features/Dashboard/UrgentTicketsCard/_components/TicketPriorityIcon";
@@ -15,13 +16,11 @@ import {
   ASSIGNEE_SX,
   LIST_SX,
   ROW_SX,
-  TITLE_SX,
   UNASSIGNED_SX,
 } from "@/components/features/Dashboard/UrgentTicketsCard/constants";
 import type { Props } from "@/components/features/Dashboard/UrgentTicketsCard/types";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { EmptyState } from "@/components/ui/common/feedback/EmptyState";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 import { TYPE_LABEL_KEYS } from "@/constants/tickets";
 import { initialsFromName } from "@/formatters/initials";
 
@@ -51,14 +50,12 @@ export const UrgentTicketsCard: React.FC<Props> = ({ tickets }) => {
             >
               <TicketPriorityIcon priority={ticket.priority} />
               <Box sx={{ minWidth: 0 }}>
-                <Box sx={TITLE_SX} title={ticket.title}>
-                  {ticket.title}
-                </Box>
+                <Box sx={DASHBOARD_ITEM_TITLE_SX}>{ticket.title}</Box>
                 <Box sx={DASHBOARD_ITEM_META_SX}>
                   <Box component="span" sx={DASHBOARD_CODE_CHIP_SX}>
                     {ticket.reference}
                   </Box>
-                  <Box component="span" sx={TEXT_ELLIPSIS_SX}>
+                  <Box component="span">
                     {[ticket.projectName, t(TYPE_LABEL_KEYS[ticket.type])]
                       .filter(Boolean)
                       .join(" · ")}

@@ -106,6 +106,7 @@ export const DASHBOARD_CODE_CHIP_SX = {
   alignItems: "center",
   borderRadius: "4px",
   fontFamily: "var(--font-mono)",
+  whiteSpace: "nowrap",
   fontSize: "10px",
   fontWeight: 600,
   color: "var(--text-secondary)",
@@ -133,17 +134,21 @@ export const DASHBOARD_ITEM_TITLE_SX = {
   fontWeight: 600,
   lineHeight: "17px",
   letterSpacing: "-0.01em",
+  overflowWrap: "anywhere",
   color: "var(--text)",
 } as const;
 
 export const DASHBOARD_ITEM_META_SX = {
   mt: "3px",
-  height: "14px",
+  minHeight: "14px",
   display: "flex",
+  flexWrap: "wrap",
   alignItems: "center",
-  gap: "6px",
+  columnGap: "6px",
+  rowGap: "3px",
   minWidth: 0,
   fontSize: "11.5px",
+  lineHeight: "14px",
+  overflowWrap: "anywhere",
   color: "var(--muted2)",
-  whiteSpace: "nowrap",
 } as const;

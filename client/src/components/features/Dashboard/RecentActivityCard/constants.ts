@@ -6,7 +6,6 @@ import {
   DASHBOARD_ROW_SX,
   DASHBOARD_TILE_SIZE,
 } from "@/components/features/Dashboard/constants";
-import { TEXT_ELLIPSIS_SX } from "@/constants/display";
 
 export const TONE_COLORS: Record<string, string> = {
   red: "var(--red)",
@@ -25,20 +24,26 @@ export const ITEM_SX = {
   minHeight: 48,
   py: "7px",
   display: "grid",
-  gridTemplateColumns: `${DASHBOARD_TILE_SIZE}px minmax(0, 1fr) auto`,
+  gridTemplateColumns: `${DASHBOARD_TILE_SIZE}px minmax(0, 1fr)`,
   alignItems: "center",
   columnGap: "12px",
   "&.Mui-disabled": { opacity: 1 },
 } as const;
 
+export const HEADER_SX = {
+  display: "flex",
+  justifyContent: "space-between",
+  alignItems: "baseline",
+  gap: "8px",
+} as const;
+
 export const TITLE_SX = {
   ...DASHBOARD_ITEM_TITLE_SX,
-  ...TEXT_ELLIPSIS_SX,
+  minWidth: 0,
 } as const;
 
 export const TIME_SX = {
-  alignSelf: "end",
-  lineHeight: "14px",
+  flexShrink: 0,
   fontSize: "11.5px",
   color: "var(--muted)",
   whiteSpace: "nowrap",
