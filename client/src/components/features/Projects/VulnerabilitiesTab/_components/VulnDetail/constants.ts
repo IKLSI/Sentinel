@@ -1,8 +1,6 @@
 import { PANEL_SX } from "@/helpers/cardSx";
 import { fadeInUp, REDUCED_MOTION } from "@/styles/keyframes";
 
-export const CVSS_SEGMENTS = Array.from({ length: 10 }, (_, index) => index);
-
 export const cellSx = {
   p: "4px 16px 16px",
   background: "var(--s2)",
@@ -77,19 +75,6 @@ export const reasonSx = (color: string) =>
       background: color,
     },
   }) as const;
-
-export const gaugeSx = {
-  display: "flex",
-  gap: "3px",
-  mt: "auto",
-} as const;
-
-export const gaugeSegmentStyle = (filledColor: string | null) => ({
-  flex: 1,
-  height: 6,
-  borderRadius: 2,
-  background: filledColor ?? "var(--s3)",
-});
 
 export const statusLineSx = (color: string) =>
   ({

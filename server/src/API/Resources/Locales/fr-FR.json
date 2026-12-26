@@ -1336,7 +1336,6 @@
   "tech_health.vuln_detail.description": "Description",
   "tech_health.vuln_detail.advisory": "Consulter l'avis de sécurité",
   "tech_health.vuln_detail.risk": "Évaluation du risque",
-  "tech_health.vuln_detail.epss_percentile": "Plus exploitable que {value} des vulnérabilités connues",
   "tech_health.vuln_detail.fix": "Correction",
   "tech_health.vuln_detail.fix_action": "Mettre à jour {name} vers {version}",
   "tech_health.vuln_detail.no_fix": "Aucun correctif publié pour l'instant",

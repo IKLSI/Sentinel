@@ -4,7 +4,6 @@ import TableCell from "@mui/material/TableCell";
 import TableRow from "@mui/material/TableRow";
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
-import { SEV_CONFIG } from "@/components/features/Projects/constants";
 import {
   riskConfigOf,
   vulnerabilityReferenceUrl,
@@ -13,14 +12,11 @@ import {
   advisoryLinkSx,
   boxSx,
   boxTitleSx,
-  CVSS_SEGMENTS,
   captionSx,
   cellSx,
   descriptionSx,
   EXTERNAL_ICON_SX,
   fixVersionSx,
-  gaugeSegmentStyle,
-  gaugeSx,
   gridSx,
   reasonSx,
   reasonsSx,
@@ -29,13 +25,10 @@ import {
 import type { Props } from "@/components/features/Projects/VulnerabilitiesTab/_components/VulnDetail/types";
 import { riskDetails } from "@/components/features/Projects/VulnerabilitiesTab/formatters";
 import { VersionChange } from "@/components/ui/common/VersionChange";
-import { formatPercent } from "@/formatters/number";
 
 export const VulnDetail = memo<Props>(({ vuln, columnCount }) => {
   const { t } = useTranslation();
   const risk = riskConfigOf(vuln);
-  const severity = SEV_CONFIG[vuln.severity];
-  const filledSegments = Math.round(vuln.cvssScore);
 
   return (
     <TableRow>
@@ -73,30 +66,6 @@ export const VulnDetail = memo<Props>(({ vuln, columnCount }) => {
                 </Box>
               ))}
             </Box>
-            {vuln.cvssScore > 0 && (
-              <>
-                <Box aria-hidden sx={gaugeSx}>
-                  {CVSS_SEGMENTS.map((segment) => (
-                    <span
-                      key={segment}
-                      style={gaugeSegmentStyle(
-                        segment < filledSegments ? severity.color : null,
-                      )}
-                    />
-                  ))}
-                </Box>
-                <Box component="span" sx={captionSx}>
-                  {`${t("tech_health.risk.cvss", { score: vuln.cvssScore.toFixed(1) })} · ${t(severity.labelKey)}`}
-                </Box>
-              </>
-            )}
-            {vuln.epssPercentile != null && (
-              <Box component="span" sx={captionSx}>
-                {t("tech_health.vuln_detail.epss_percentile", {
-                  value: formatPercent(vuln.epssPercentile),
-                })}
-              </Box>
-            )}
           </Box>
 
           <Box component="section" sx={boxSx}>

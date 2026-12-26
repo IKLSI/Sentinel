@@ -1,15 +1,9 @@
 import { tint } from "@/helpers/tint";
 
-export const riskCellSx = (color: string) =>
-  ({
-    display: "inline-flex",
-    alignItems: "center",
-    gap: "8px",
-    fontSize: "12.5px",
-    fontWeight: 600,
-    whiteSpace: "nowrap",
-    color,
-  }) as const;
+export const riskCellSx = {
+  display: "inline-flex",
+  alignItems: "center",
+} as const;
 
 export const titleSx = {
   minWidth: 0,
@@ -77,7 +71,6 @@ export const alertFlagIconSx = { fontSize: 13 } as const;
 
 export const devFlagSx = {
   ...metaItemSx,
-  fontWeight: 600,
   color: "var(--muted2)",
 } as const;
 

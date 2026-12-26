@@ -1336,7 +1336,6 @@
   "tech_health.vuln_detail.description": "Description",
   "tech_health.vuln_detail.advisory": "View security advisory",
   "tech_health.vuln_detail.risk": "Risk assessment",
-  "tech_health.vuln_detail.epss_percentile": "More likely to be exploited than {value} of known vulnerabilities",
   "tech_health.vuln_detail.fix": "Fix",
   "tech_health.vuln_detail.fix_action": "Upgrade {name} to {version}",
   "tech_health.vuln_detail.no_fix": "No fix published yet",

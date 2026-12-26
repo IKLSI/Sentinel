@@ -77,15 +77,20 @@ export const VulnRow = memo<Props>(
             <AppTooltip
               title={
                 <Box sx={tooltipLinesSx}>
+                  <strong>{t(labelKey)}</strong>
                   {riskDetails(vuln, t).map((line) => (
                     <span key={String(line)}>{line}</span>
                   ))}
                 </Box>
               }
             >
-              <Box component="span" sx={riskCellSx(color)}>
+              <Box
+                component="span"
+                role="img"
+                aria-label={t(labelKey)}
+                sx={riskCellSx}
+              >
                 <RiskBars weight={weight} color={color} />
-                {t(labelKey)}
               </Box>
             </AppTooltip>
           </TD>
@@ -132,9 +137,8 @@ export const VulnRow = memo<Props>(
               )}
               {vuln.dependencyType !== DEPENDENCY_TYPE_PROD && (
                 <AppTooltip title={t("tech_health.risk.dev_dependency")}>
-                  <Box component="span" sx={devFlagSx}>
+                  <Box component="span" role="img" sx={devFlagSx}>
                     <CodeRounded sx={metaIconSx} />
-                    {t("tech_health.dep.type_dev")}
                   </Box>
                 </AppTooltip>
               )}

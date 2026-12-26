@@ -38,13 +38,13 @@ export const buildVulnerabilityColumns = (
   {
     key: COLUMN_KEYS.risk,
     label: t("tech_health.table.vuln.risk"),
-    width: "14%",
+    width: "7%",
     sortable: true,
   },
   {
     key: COLUMN_KEYS.description,
     label: t("tech_health.table.vuln.vulnerability"),
-    width: "35%",
+    width: "42%",
     sortable: true,
   },
   {
