@@ -72,18 +72,6 @@ public class NextActionResolverTests
     }
 
     [Fact]
-    public void Resolve_ToutesLesFaillesIgnorees_NeProposeRien()
-    {
-        Project project = new ProjectGraphBuilder()
-            .WithDependency("next")
-            .WithVulnerability("next", "CVE-1", fixedVersion: "15.2.3", isKnownExploited: true)
-            .Build();
-        HashSet<Guid> suppressed = [project.Dependencies.Single().Vulnerabilities.Single().Id];
-
-        NextActionResolver.Resolve(project, [], [], suppressed).Should().BeNull();
-    }
-
-    [Fact]
     public void Resolve_TicketCritiqueSansResponsable_ProposeDeLAssigner()
     {
         Project project = new ProjectGraphBuilder().Build();

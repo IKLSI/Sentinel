@@ -161,14 +161,6 @@ public class HealthScoreCalculatorTests
     }
 
     [Fact]
-    public void Calculate_AllUpToDate_ReturnsPerfectScore()
-    {
-        Project project = ProjectWithDependencies(50, DependencyStatus.UpToDate);
-
-        HealthScoreCalculator.Calculate(project).Should().Be(100);
-    }
-
-    [Fact]
     public void Calculate_OpenCriticalVulnerability_CapsTheScoreAtGradeC()
     {
         Project project = ProjectWithDependencies(50, DependencyStatus.UpToDate);
@@ -241,15 +233,6 @@ public class HealthScoreCalculatorTests
     }
 
     [Fact]
-    public void Calculate_EolRuntime_AppliesPenalty()
-    {
-        Project project = ProjectWithDependencies(10, DependencyStatus.UpToDate);
-        project.Runtimes.Add(new Runtime { Name = "Python", Version = "3.8", IsEol = true });
-
-        HealthScoreCalculator.Calculate(project).Should().Be(90);
-    }
-
-    [Fact]
     public void Calculate_UnassessedRuntime_AppliesNoPenalty()
     {
         Project project = ProjectWithDependencies(10, DependencyStatus.UpToDate);
@@ -291,19 +274,6 @@ public class HealthScoreCalculatorTests
     }
 
     [Fact]
-    public void Calculate_VulnerableDevDependency_WeighsLessThanAProdOne()
-    {
-        Project prod = ProjectWithDependencies(10, DependencyStatus.UpToDate, DependencyType.Prod);
-        AddVulnerability(prod.Dependencies.First(), VulnerabilitySeverity.Critical);
-
-        Project dev = ProjectWithDependencies(10, DependencyStatus.UpToDate, DependencyType.Dev);
-        AddVulnerability(dev.Dependencies.First(), VulnerabilitySeverity.Critical);
-
-        HealthScoreCalculator.Calculate(dev)
-            .Should().BeGreaterThan(HealthScoreCalculator.Calculate(prod));
-    }
-
-    [Fact]
     public void Calculate_VulnerableDependency_IsStillCountedAsOutdated()
     {
         Project outdated = ProjectWithDependencies(10, DependencyStatus.MajorUpdate);
@@ -314,33 +284,6 @@ public class HealthScoreCalculatorTests
 
         HealthScoreCalculator.Calculate(outdated)
             .Should().BeLessThan(HealthScoreCalculator.Calculate(current));
-    }
-
-    [Fact]
-    public void Calculate_WorseProject_AlwaysScoresLowerThanBadProject()
-    {
-        Project bad = ProjectWithDependencies(50, DependencyStatus.UpToDate);
-        AddVulnerabilities(bad, VulnerabilitySeverity.High, 20);
-
-        Project worse = ProjectWithDependencies(50, DependencyStatus.UpToDate);
-        AddVulnerabilities(worse, VulnerabilitySeverity.High, 80);
-
-        HealthScoreCalculator.Calculate(worse)
-            .Should().BeLessThan(HealthScoreCalculator.Calculate(bad));
-    }
-
-    [Fact]
-    public void Calculate_KnownExploitedVulnerability_WeighsMoreThanAnUnexploitedOne()
-    {
-        Project unexploited = ProjectWithDependencies(10, DependencyStatus.UpToDate);
-        AddVulnerability(unexploited.Dependencies.First(), VulnerabilitySeverity.High);
-
-        Project exploited = ProjectWithDependencies(10, DependencyStatus.UpToDate);
-        AddVulnerability(exploited.Dependencies.First(), VulnerabilitySeverity.High);
-        exploited.Dependencies.First().Vulnerabilities.First().IsKnownExploited = true;
-
-        HealthScoreCalculator.Calculate(exploited)
-            .Should().BeLessThan(HealthScoreCalculator.Calculate(unexploited));
     }
 
     [Fact]

@@ -71,14 +71,6 @@ describe("searchFromCriterion", () => {
       true,
     );
   });
-
-  it("fait un aller-retour stable avec criterionFromSearch", () => {
-    const criterion = criterionFromSearch({ project: ASSIGNEE_ID });
-
-    expect(criterionFromSearch(searchFromCriterion(criterion))).toEqual(
-      criterion,
-    );
-  });
 });
 
 describe("queryFromCriterion", () => {

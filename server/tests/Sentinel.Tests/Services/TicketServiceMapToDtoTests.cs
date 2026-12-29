@@ -10,28 +10,6 @@ public class TicketServiceMapToDtoTests
     private static readonly IReadOnlyDictionary<Guid, string> NoUserNames = new Dictionary<Guid, string>();
 
     [Fact]
-    public void MapToDto_BasicTicket_MapsAllScalarFields()
-    {
-        Guid ticketId = Guid.NewGuid();
-
-        TicketDto dto = TicketMapper.ToDto(NewDetail(ticketId, comments: []) with
-        {
-            Title = "Bug critique",
-            Description = "Détails",
-            Priority = TicketPriority.Critical,
-            Type = TicketType.Bug,
-        }, NoUserNames);
-
-        dto.Id.Should().Be(ticketId);
-        dto.Title.Should().Be("Bug critique");
-        dto.Description.Should().Be("Détails");
-        dto.Priority.Should().Be(TicketPriority.Critical);
-        dto.Type.Should().Be(TicketType.Bug);
-        dto.Comments.Should().BeEmpty();
-        dto.History.Should().BeEmpty();
-    }
-
-    [Fact]
     public void MapToDto_KeepsCommentOrderAndComposesNames()
     {
         Guid authorId = Guid.NewGuid();

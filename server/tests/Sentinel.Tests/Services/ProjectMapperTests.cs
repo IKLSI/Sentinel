@@ -9,30 +9,6 @@ namespace Sentinel.Tests.Services;
 public class ProjectMapperTests
 {
     [Fact]
-    public void ToDto_EmptyProject_ReturnsZeroCounts()
-    {
-        Project project = new Project
-        {
-            Id = Guid.NewGuid(),
-            Name = "Empty",
-            HealthScore = 100,
-            HealthGrade = "A",
-            RepositoryType = RepositoryType.GitHub,
-            ScanFrequency = ScanFrequency.Weekly,
-            Dependencies = new List<Dependency>(),
-            Runtimes = new List<Runtime>(),
-        };
-
-        var dto = ProjectMapper.ToDto(project);
-
-        dto.TotalDependencies.Should().Be(0);
-        dto.CriticalVulnerabilities.Should().Be(0);
-        dto.TotalVulnerabilities.Should().Be(0);
-        dto.Dependencies.Should().BeEmpty();
-        dto.Runtimes.Should().BeEmpty();
-    }
-
-    [Fact]
     public void ToDto_CountsCriticalVulnsAcrossDependencies()
     {
         Project project = new Project

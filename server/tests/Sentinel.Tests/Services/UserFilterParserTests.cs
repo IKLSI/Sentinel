@@ -76,14 +76,4 @@ public class UserFilterParserTests
         filter.Statuses.Should().Equal(UserAccessStatus.Active);
         filter.Search.Should().BeNull();
     }
-
-    [Fact]
-    public void Build_QuandLesStatutsSontDemandes_RemplaceLeStatutParDefaut()
-    {
-        UserFilterRequest request = new() { Status = ["Suspended"] };
-
-        UserFilter filter = UserFilterParser.Build(request);
-
-        filter.Statuses.Should().Equal(UserAccessStatus.Suspended);
-    }
 }

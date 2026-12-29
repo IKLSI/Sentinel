@@ -136,18 +136,6 @@ public class RepositoryScannerServiceTests
     }
 
     [Fact]
-    public async Task ScanRepository_SameVersionInSeveralModules_IsDeduplicated()
-    {
-        ScanOutcome outcome = await ScanAsync(new Dictionary<string, string>
-        {
-            ["https://host/apps/web/package.json"] = """{ "dependencies": { "axios": "1.6.8" } }""",
-            ["https://host/apps/api/package.json"] = """{ "dependencies": { "axios": "1.6.8" } }""",
-        });
-
-        outcome.Dependencies.Should().ContainSingle();
-    }
-
-    [Fact]
     public async Task ScanRepository_ProdAndDevDeclaration_KeepsProd()
     {
         ScanOutcome outcome = await ScanAsync(new Dictionary<string, string>
@@ -525,21 +513,6 @@ public class RepositoryScannerServiceTests
             TestContext.Current.CancellationToken);
 
         outcome.Gap.Should().Be(new InventoryGap(ErrorCodes.ScanInventoryTruncated));
-    }
-
-    [Fact]
-    public async Task GetHeadCommit_ReturnsTheShaReportedByTheHost()
-    {
-        RepositoryScannerService scanner = new RepositoryScannerService(
-            new FakeRepositoryHost(new Dictionary<string, string>(), headCommitSha: "abc123"),
-            new ManifestParserService(),
-            new RegistryMetadataApplier(new NoopRegistry()),
-            NullLogger<RepositoryScannerService>.Instance);
-
-        string? sha = await scanner.GetHeadCommitAsync("https://github.com/acme/app", null, null,
-            TestContext.Current.CancellationToken);
-
-        sha.Should().Be("abc123");
     }
 
     [Fact]

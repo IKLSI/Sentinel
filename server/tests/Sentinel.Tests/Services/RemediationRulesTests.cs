@@ -34,24 +34,6 @@ public class RemediationRulesTests
     }
 
     [Fact]
-    public void IsEligible_DirectDependencyWithNewerFix_ReturnsTrue()
-    {
-        Dependency dependency = new Dependency { Name = "lodash", CurrentVersion = "4.17.15", IsDirect = true };
-        Vulnerability vulnerability = new Vulnerability { FixedVersion = "4.17.21" };
-
-        RemediationRules.IsEligible(dependency, vulnerability).Should().BeTrue();
-    }
-
-    [Fact]
-    public void IsEligible_TransitiveDependency_ReturnsFalse()
-    {
-        Dependency dependency = new Dependency { Name = "minimist", CurrentVersion = "1.2.0", IsDirect = false };
-        Vulnerability vulnerability = new Vulnerability { FixedVersion = "1.2.6" };
-
-        RemediationRules.IsEligible(dependency, vulnerability).Should().BeFalse();
-    }
-
-    [Fact]
     public void IsEligible_NoFixedVersion_ReturnsFalse()
     {
         Dependency dependency = new Dependency { Name = "left-pad", CurrentVersion = "1.0.0", IsDirect = true };

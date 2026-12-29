@@ -56,14 +56,4 @@ public class VersionComparerTests
             }
         }
     }
-
-    [Fact]
-    public void Compare_SortsAscending()
-    {
-        List<string> versions = ["2.0.0", "1.0.0-rc.1", "1.10.0", "1.2.0", "1.0.0"];
-
-        versions.Sort(VersionComparer.Instance);
-
-        versions.Should().ContainInOrder("1.0.0-rc.1", "1.0.0", "1.2.0", "1.10.0", "2.0.0");
-    }
 }

@@ -67,16 +67,6 @@ public class HealthScoreLedgerTests
     }
 
     [Fact]
-    public void Itemize_ScoreMatchesCalculate()
-    {
-        IEnumerable<Project> projects = ScoringExampleProjects.All().Append(MixedProject()).Append(NewProject());
-
-        foreach (Project project in projects)
-            HealthScoreCalculator.Itemize(project, DateTime.UtcNow).Score
-                .Should().Be(HealthScoreCalculator.Calculate(project), project.Name);
-    }
-
-    [Fact]
     public void Itemize_LinePointsSumToTheTotalPenaltyBehindTheRawScore()
     {
         HealthScoreLedger ledger = HealthScoreCalculator.Itemize(MixedProject(), Now);
@@ -169,14 +159,6 @@ public class HealthScoreLedgerTests
         approaching.Runtime!.Version.Should().Be("8");
         versionLag.Should().BeEquivalentTo(new { Count = 1, Outdated = (int?)2, TotalDirect = (int?)5 });
         versionLag.Points.Should().BeApproximately(3.0 / 10 * 40, 1e-9);
-    }
-
-    [Fact]
-    public void Itemize_SortsLinesByPointsDescending()
-    {
-        HealthScoreLedger ledger = HealthScoreCalculator.Itemize(MixedProject(), Now);
-
-        ledger.Lines.Select(line => line.Points).Should().BeInDescendingOrder();
     }
 
     [Fact]

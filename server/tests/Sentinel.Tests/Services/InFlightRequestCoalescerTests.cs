@@ -45,11 +45,14 @@ public class InFlightRequestCoalescerTests
     public async Task RunAsync_DifferentKeys_AreNotShared()
     {
         InFlightRequestCoalescer sut = new InFlightRequestCoalescer();
+        TaskCompletionSource<string> gate = new TaskCompletionSource<string>();
 
-        string first = await sut.RunAsync("a", () => Task.FromResult("A"), TestContext.Current.CancellationToken);
-        string second = await sut.RunAsync("b", () => Task.FromResult("B"), TestContext.Current.CancellationToken);
+        Task<string> running = sut.RunAsync("a", () => gate.Task, TestContext.Current.CancellationToken);
+        Task<string> other = sut.RunAsync("b", () => Task.FromResult("B"), TestContext.Current.CancellationToken);
 
-        (first, second).Should().Be(("A", "B"));
+        gate.SetResult("A");
+
+        (await running, await other).Should().Be(("A", "B"));
     }
 
     [Fact]

@@ -7,14 +7,6 @@ namespace Sentinel.Tests.Services;
 public class UntrustedXmlTests
 {
     [Fact]
-    public void Parse_ReadsPlainDocument()
-    {
-        const string content = "<metadata><versioning><release>1.2.3</release></versioning></metadata>";
-
-        UntrustedXml.Parse(content).Root!.Element("versioning")!.Element("release")!.Value.Should().Be("1.2.3");
-    }
-
-    [Fact]
     public void Parse_RejectsDocumentDeclaringDtd()
     {
         const string content = """

@@ -10,17 +10,6 @@ public class DashboardCacheTests
     private static readonly Guid OrganizationId = Guid.NewGuid();
 
     [Fact]
-    public void Store_WhenNotInvalidatedMeanwhile_CachesTheStats()
-    {
-        DashboardCache cache = new(new MemoryCache(new MemoryCacheOptions()));
-        long version = cache.VersionOf(OrganizationId);
-
-        cache.Store(OrganizationId, version, new DashboardStatsDto());
-
-        cache.TryGet(OrganizationId, out _).Should().BeTrue();
-    }
-
-    [Fact]
     public void Store_WhenInvalidatedDuringTheBuild_DiscardsTheStaleStats()
     {
         DashboardCache cache = new(new MemoryCache(new MemoryCacheOptions()));

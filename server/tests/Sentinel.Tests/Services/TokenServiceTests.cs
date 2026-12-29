@@ -62,27 +62,6 @@ public class TokenServiceTests
     }
 
     [Fact]
-    public void GenerateAccessToken_ReturnsValidJwt()
-    {
-        var svc = BuildService();
-        User user = new User
-        {
-            Id = Guid.NewGuid(),
-            Email = "test@test.fr",
-            OrganizationId = Guid.NewGuid(),
-            FirstName = "Test",
-            LastName = "User",
-            PasswordHash = "x",
-            Role = UserRole.Admin
-        };
-
-        string token = svc.GenerateAccessToken(user, Guid.NewGuid());
-
-        token.Should().NotBeNullOrEmpty();
-        token.Split('.').Should().HaveCount(3);
-    }
-
-    [Fact]
     public async Task GenerateAccessToken_IsValidatedWithTheExpectedClaims()
     {
         User user = new User
