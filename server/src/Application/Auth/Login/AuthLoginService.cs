@@ -1,6 +1,7 @@
 using Microsoft.Extensions.Logging;
 using Sentinel.Application.Common;
 using Sentinel.Application.Audit;
+using Sentinel.Application.Security;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Abstractions.Persistence;
 using Sentinel.Domain.Constants;
@@ -31,9 +32,9 @@ public class AuthLoginService(
             return Result<LoginResponse>.From(validationResult);
 
         string email = model.Email.Trim();
-        string attemptKey = $"{email}|{clientAddress.Current}";
+        string attemptKey = $"{email}|{ClientNetwork.KeyOf(clientAddress.Current)}";
 
-        if (loginAttempts.IsLockedOut(attemptKey))
+        if (loginAttempts.IsLockedOut(attemptKey) || loginAttempts.IsLockedOut(email))
             return Result<LoginResponse>.Unauthorized(ErrorCodes.AuthTooManyAttempts);
 
         User? user;
@@ -49,7 +50,8 @@ public class AuthLoginService(
 
             if (user == null)
             {
-                bool lockedOut = loginAttempts.RecordFailure(attemptKey);
+                bool networkLockedOut = loginAttempts.RecordFailure(attemptKey);
+                bool accountLockedOut = loginAttempts.RecordFailure(email, LoginAttemptTracker.MaxAccountFailures);
 
                 auditLog.Log(
                     AuditAction.LoginFailed,
@@ -58,7 +60,7 @@ public class AuthLoginService(
                     userId: candidates.Count == 1 ? candidates[0].Id : null,
                     entityId: candidates.Count == 1 ? candidates[0].Id : null);
 
-                return Result<LoginResponse>.Unauthorized(lockedOut
+                return Result<LoginResponse>.Unauthorized(networkLockedOut || accountLockedOut
                     ? ErrorCodes.AuthTooManyAttempts
                     : ErrorCodes.AuthInvalidCredentials);
             }

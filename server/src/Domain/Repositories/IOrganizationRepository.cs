@@ -10,4 +10,7 @@ public interface IOrganizationRepository : ICrudEntityWithIdRepository<Organizat
     Task LockForUpdateAsync(Guid organizationId, CancellationToken cancellationToken);
 
     Task<int> AllocateTicketNumbersAsync(Guid organizationId, int count, CancellationToken cancellationToken);
+
+    Task<bool> TryConsumeRemediationAsync(Guid organizationId, DateOnly month, int monthlyLimit,
+        CancellationToken cancellationToken);
 }

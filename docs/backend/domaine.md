@@ -28,3 +28,8 @@
 
 - Un seul process en prod. Rate limiting, `IMemoryCache` (état de compte auth, dashboard, clés API, flux externes) et diffusion SignalR sont in-process.
 - La persistance en base (key ring Data Protection, storage Hangfire) sert la survie au redémarrage, pas le partage entre nœuds : ne pas la retirer, ne pas introduire de backplane.
+
+## 6. Limites par organisation
+
+- `Domain/Constants/OrganizationLimits.cs` : 500 projets, 30 corrections automatiques par mois calendaire (UTC).
+- Compteur de corrections dans `Organization.RemediationQuotaMonth` / `RemediationQuotaUsed`, consommé atomiquement par `IOrganizationRepository.TryConsumeRemediationAsync`. Un run qui échoue reste décompté.

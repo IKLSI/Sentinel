@@ -15,6 +15,8 @@ public class Organization : IEntityWithId
     public string? GitlabBaseUrl { get; set; }
 
     public int TicketCounter { get; set; }
+    public DateOnly? RemediationQuotaMonth { get; set; }
+    public int RemediationQuotaUsed { get; set; }
 
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
     public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;

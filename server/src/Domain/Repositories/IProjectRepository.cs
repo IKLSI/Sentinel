@@ -42,6 +42,8 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
 
     Task<IReadOnlyList<string?>> ListRepositoryUrlsAsync(Guid organizationId, CancellationToken cancellationToken);
 
+    Task<int> CountByOrganizationAsync(Guid organizationId, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<Guid>> ListIdsByOrganizationAsync(Guid organizationId, CancellationToken cancellationToken);
 
     Task<IReadOnlyList<Guid>> ListIdsDueForScanAsync(ScanFrequency frequency, DateTime threshold,

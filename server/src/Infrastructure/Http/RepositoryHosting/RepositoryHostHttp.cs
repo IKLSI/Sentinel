@@ -195,7 +195,7 @@ internal sealed class RepositoryHostHttp(ILogger logger)
         await using Stream stream = await response.Content.ReadAsStreamAsync(cancellationToken);
         using MemoryStream buffer = new MemoryStream();
 
-        if (!await CopyWithinLimitAsync(stream, buffer, cancellationToken))
+        if (!await CopyWithinLimitAsync(stream, buffer, MaxFileBytes, cancellationToken))
         {
             logger.LogWarning("File {Url} skipped: exceeds the {Limit} bytes limit", url, MaxFileBytes);
             return null;
@@ -204,7 +204,7 @@ internal sealed class RepositoryHostHttp(ILogger logger)
         return DecodeUtf8WithoutBom(buffer);
     }
 
-    private static async Task<bool> CopyWithinLimitAsync(Stream source, MemoryStream destination,
+    public static async Task<bool> CopyWithinLimitAsync(Stream source, MemoryStream destination, long maxBytes,
         CancellationToken cancellationToken)
     {
         byte[] chunk = ArrayPool<byte>.Shared.Rent(81920);
@@ -215,7 +215,7 @@ internal sealed class RepositoryHostHttp(ILogger logger)
 
             while ((read = await source.ReadAsync(chunk, cancellationToken)) > 0)
             {
-                if (destination.Length + read > MaxFileBytes) return false;
+                if (destination.Length + read > maxBytes) return false;
 
                 destination.Write(chunk, 0, read);
             }

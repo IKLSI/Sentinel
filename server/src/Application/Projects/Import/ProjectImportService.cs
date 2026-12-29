@@ -37,6 +37,12 @@ public class ProjectImportService(
         if (!validationResult.IsSuccess)
             return Result<List<ProjectDto>>.From(validationResult);
 
+        int existingProjects = await projectRepository.CountByOrganizationAsync(organizationId, cancellationToken);
+
+        if (existingProjects + model.Projects.Count > OrganizationLimits.MaxProjects)
+            return Result<List<ProjectDto>>.Error(ErrorCodes.ProjectLimitReached,
+                new Dictionary<string, string> { ["maxProjects"] = OrganizationLimits.MaxProjects.ToString() });
+
         List<Project> projects = model.Projects
             .Select(project => ProjectFactory.Create(organizationId, project))
             .ToList();

@@ -17,6 +17,8 @@ public static class RateLimitPolicies
     public const string PublicRuntimeLifecycles = "public-runtime-lifecycles";
     public const string Export = "export";
     public const string DeploymentComparison = "deployment-comparison";
+    public const string ProjectImport = "project-import";
+    public const string RemediationStart = "remediation-start";
     public const string RemediationConfig = "remediation-config";
     public const string RemediationCompletion = "remediation-completion";
 }

@@ -11,6 +11,7 @@ using Sentinel.API.Contracts;
 using Sentinel.API.Options;
 using Sentinel.Application.Auth.AccountState;
 using Sentinel.Application.Options;
+using Sentinel.Application.Security;
 using Sentinel.Domain.Constants;
 
 namespace Sentinel.API.Extensions;
@@ -210,6 +211,10 @@ public static partial class ServiceCollectionExtensions
                 .AddFixedWindowPolicy(RateLimitPolicies.PublicScan, 5, TimeSpan.FromMinutes(10))
                 .AddFixedWindowPolicy(RateLimitPolicies.PublicBadge, 120, TimeSpan.FromMinutes(1))
                 .AddFixedWindowPolicy(RateLimitPolicies.PublicRuntimeLifecycles, 60, TimeSpan.FromMinutes(1))
+                .AddFixedWindowPolicy(RateLimitPolicies.ProjectImport, 10, TimeSpan.FromMinutes(15),
+                    ResolveUserOrClientKey)
+                .AddFixedWindowPolicy(RateLimitPolicies.RemediationStart, 10, TimeSpan.FromMinutes(1),
+                    ResolveUserOrClientKey)
                 .AddFixedWindowPolicy(RateLimitPolicies.RemediationConfig, 30, TimeSpan.FromMinutes(1))
                 .AddFixedWindowPolicy(RateLimitPolicies.RemediationCompletion, 30, TimeSpan.FromMinutes(1))
                 .AddFixedWindowPolicy(RateLimitPolicies.Export, 5, TimeSpan.FromMinutes(1), ResolveUserOrClientKey)
@@ -247,7 +252,7 @@ public static partial class ServiceCollectionExtensions
                 }));
 
     private static string ResolveClientKey(HttpContext httpContext)
-        => httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        => ClientNetwork.KeyOf(httpContext.Connection.RemoteIpAddress?.ToString());
 
     private static string ResolveUserOrClientKey(HttpContext httpContext)
         => httpContext.User.FindFirst(ClaimNames.UserId)?.Value ?? ResolveClientKey(httpContext);

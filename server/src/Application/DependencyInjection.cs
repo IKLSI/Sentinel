@@ -80,6 +80,7 @@ public static class DependencyInjection
         services.AddTransient<DataRetentionJob>();
         services.AddTransient<SuppressionExpiryJob>();
         services.AddTransient<SendInvitationEmailJob>();
+        services.AddTransient<PasswordResetRequestJob>();
         services.AddTransient<SendPasswordResetEmailJob>();
         services.AddTransient<SendEmailVerificationJob>();
         services.AddTransient<SendAccountSuspendedEmailJob>();

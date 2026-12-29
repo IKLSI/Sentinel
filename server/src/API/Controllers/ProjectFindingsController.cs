@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using Sentinel.API.Attributes;
+using Sentinel.API.Constants;
 using Sentinel.Application.Remediation;
 using Sentinel.Application.Remediation.Start;
 using Sentinel.Application.Suppressions;
@@ -34,6 +36,7 @@ public class ProjectFindingsController : BaseController
 
     [SkipConnectionScope]
     [HttpPost("projects/{id:guid}/remediations")]
+    [EnableRateLimiting(RateLimitPolicies.RemediationStart)]
     public async Task<ActionResult<RemediationDto>> StartRemediation(
         Guid id,
         [FromServices] StartRemediationService service,

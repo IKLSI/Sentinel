@@ -30,4 +30,23 @@ public class OrganizationRepository(SentinelContext context)
 
         return lastNumbers.Single() - count + 1;
     }
+
+    public async Task<bool> TryConsumeRemediationAsync(Guid organizationId, DateOnly month, int monthlyLimit,
+        CancellationToken cancellationToken)
+    {
+        int updatedRows = await Context.Database.ExecuteSqlAsync(
+            $"""
+             UPDATE "Organizations"
+             SET "RemediationQuotaUsed" = CASE
+                     WHEN "RemediationQuotaMonth" = {month} THEN "RemediationQuotaUsed" + 1
+                     ELSE 1
+                 END,
+                 "RemediationQuotaMonth" = {month}
+             WHERE "Id" = {organizationId}
+               AND ("RemediationQuotaMonth" IS DISTINCT FROM {month} OR "RemediationQuotaUsed" < {monthlyLimit})
+             """,
+            cancellationToken);
+
+        return updatedRows == 1;
+    }
 }

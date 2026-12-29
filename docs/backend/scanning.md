@@ -36,4 +36,5 @@ Feature `Application/Scanning/` : scan, parseurs, déclenchement (`Trigger/`), a
 - Elle voyage avec le token dans `RepositoryAccess` (`Domain/Git/RepositoryAccess.cs`) et sert de base au client HTTP nommé `GitLab` (`Infrastructure/Http/HttpClientNames.cs`).
 - Pas de CA personnalisée : l'instance doit présenter un certificat reconnu par le magasin système.
 - Hôtes acceptés à la création de projet : `RepositoryHosts.IsSupported` (`Domain/Constants/RepositoryHosts.cs`) = GitHub + hôte GitLab de l'organisation.
+- L'instance n'est pas de confiance : arborescence bornée (500 pages, 2 Mo par page, 32 Mo au total) dans `GitLabRepositoryHost`, lecture du dépôt bornée à 5 minutes dans `RepositoryScannerService`.
 - Changer d'instance est refusé (`errors.settings.gitlab_instance_in_use`) tant que des projets pointent vers l'ancien hôte.

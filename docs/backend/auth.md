@@ -9,7 +9,8 @@
 
 - 64 octets aléatoires, stocké en hash SHA256.
 - Transporté par cookie HttpOnly : `IRefreshTokenStore` (`Domain/Abstractions/`) → `API/Services/RefreshTokenCookie.cs`.
-- Le logout ne supprime que la session courante.
+- Le logout ne supprime que la session courante. La suspension d'un compte supprime toutes ses sessions.
+- `UserSession` porte un jeton de concurrence `xmin` : de deux rotations simultanées, une seule réussit, l'autre reçoit un 409 sans que le cookie soit touché.
 
 ## 3. Révocation et validation
 
@@ -27,7 +28,13 @@
 - `localStorage` ne garde que l'indicateur `session-active`, qui déclenche un `/auth/refresh` silencieux au chargement. Sa réponse porte le profil : pas de `/auth/me` en plus.
 - `client/src/configs/apiClient.ts` : l'intercepteur 401 fait un seul refresh mis en file, uniquement pour les requêtes qui portaient un Bearer. Logout : vide le cache React Query et recharge.
 
-## 6. Token GitHub serveur
+## 6. Limitation des tentatives
+
+- Rate limiting et verrouillage de connexion indexés par `Application/Security/ClientNetwork.cs` : IPv4 exacte, préfixe /64 en IPv6.
+- `LoginAttemptTracker` : verrou de 15 minutes après 5 échecs par compte et par réseau, ou 50 échecs par compte tous réseaux confondus.
+- Mot de passe oublié : la requête ne fait qu'enfiler `PasswordResetRequestJob`, qui cherche le compte. Ne jamais remettre cette recherche dans la requête : le temps de réponse révélerait l'existence du compte.
+
+## 7. Token GitHub serveur
 
 - `RepositoryHosts__GitHubToken` sert **uniquement** à lever le quota sur les dépôts **publics**.
 - Sans token d'organisation, `GitHubRepositoryHost.ResolveTokenAsync` vérifie d'abord `private == false` (cache 10 min) avant de l'envoyer ; sinon la requête part anonyme.

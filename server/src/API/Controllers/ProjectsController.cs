@@ -109,6 +109,7 @@ public class ProjectsController : BaseController
         ToActionResult(await service.ExecuteAsync(id, cancellationToken));
 
     [HttpPost("projects/import")]
+    [EnableRateLimiting(RateLimitPolicies.ProjectImport)]
     public async Task<ActionResult<List<ProjectDto>>> ImportProjects(
         [FromBody] ImportProjectsDto dto,
         [FromServices] ProjectImportService service,

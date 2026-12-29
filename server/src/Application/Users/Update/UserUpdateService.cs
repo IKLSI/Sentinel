@@ -16,6 +16,7 @@ public class UserUpdateService(
     IUserRepository userRepository,
     LastAdminGuard lastAdminGuard,
     IApiKeyRepository apiKeyRepository,
+    IUserSessionRepository sessionRepository,
     IPasswordResetTokenRepository passwordResetTokenRepository,
     IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
@@ -82,6 +83,7 @@ public class UserUpdateService(
             {
                 await apiKeyRepository.RevokeAllForUserAsync(userId, token);
                 await passwordResetTokenRepository.InvalidatePendingForUserAsync(userId, token);
+                await sessionRepository.DeleteAllForUserAsync(userId, token);
             }
 
             updatedUser = tracked;

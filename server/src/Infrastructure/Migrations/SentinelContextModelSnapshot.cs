@@ -16,7 +16,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261226141906_AddRowLevelSecurityAndIndexes";
+    public override string LastMigrationId => "20261229140606_AddRemediationQuotaAndSessionConcurrency";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -289,6 +289,12 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(200)
                     .HasColumnType("character varying(200)");
+
+                b.Property<DateOnly?>("RemediationQuotaMonth")
+                    .HasColumnType("date");
+
+                b.Property<int>("RemediationQuotaUsed")
+                    .HasColumnType("integer");
 
                 b.Property<bool>("SecurityAlertsEnabled")
                     .HasColumnType("boolean");
@@ -903,6 +909,12 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.Property<Guid>("UserId")
                     .HasColumnType("uuid");
+
+                b.Property<uint>("xmin")
+                    .IsConcurrencyToken()
+                    .ValueGeneratedOnAddOrUpdate()
+                    .HasColumnType("xid")
+                    .HasColumnName("xmin");
 
                 b.HasKey("Id");
 

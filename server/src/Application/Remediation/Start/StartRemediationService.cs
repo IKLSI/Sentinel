@@ -53,39 +53,58 @@ public class StartRemediationService(
         if (string.IsNullOrEmpty(organization.ProtectedTokenFor(project.RepositoryType)))
             return Result<RemediationDto>.Error(ErrorCodes.RemediationTokenMissing);
 
-        VulnerabilityRemediation? remediation = await remediationRepository.GetOrDefaultByProjectAsync(projectId,
-            new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, cancellationToken);
+        VulnerabilityRemediation? remediation = null;
+        Result<RemediationDto>? failure = null;
 
-        if (remediation is { IsInProgress: true } && !RemediationRules.IsStale(remediation, DateTime.UtcNow))
-            return Result<RemediationDto>.Conflict(ErrorCodes.RemediationInProgress);
-
-        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
+        await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
-            if (remediation == null)
+            remediation = null;
+            failure = null;
+
+            DateTime now = DateTime.UtcNow;
+
+            await organizationRepository.LockForUpdateAsync(organizationId, token);
+
+            VulnerabilityRemediation? current = await remediationRepository.GetOrDefaultByProjectAsync(projectId,
+                new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, token);
+
+            if (current is { IsInProgress: true } && !RemediationRules.IsStale(current, now))
             {
-                remediation = new VulnerabilityRemediation
+                failure = Result<RemediationDto>.Conflict(ErrorCodes.RemediationInProgress);
+                return;
+            }
+
+            if (!await organizationRepository.TryConsumeRemediationAsync(organizationId,
+                    new DateOnly(now.Year, now.Month, 1), OrganizationLimits.MaxRemediationsPerMonth, token))
+            {
+                failure = Result<RemediationDto>.Error(ErrorCodes.RemediationQuotaReached,
+                    new Dictionary<string, string>
+                    {
+                        ["maxRemediations"] = OrganizationLimits.MaxRemediationsPerMonth.ToString()
+                    });
+                return;
+            }
+
+            if (current == null)
+            {
+                current = new VulnerabilityRemediation
                 {
                     OrganizationId = organizationId,
                     ProjectId = projectId
                 };
 
-                await remediationRepository.AddAsync(remediation, cancellationToken);
+                await remediationRepository.AddAsync(current, token);
             }
 
-            remediation.BranchName = RemediationRules.BranchName;
-            remediation.Status = RemediationStatus.Queued;
-            remediation.RunnerJobId = null;
-            remediation.MergeRequestUrl = null;
-            remediation.FailureCode = null;
-            remediation.ConfigTicketHash = null;
-            remediation.ConfigTicketExpiresAt = null;
-            remediation.CompletionTicketHash = null;
-            remediation.RequestedById = tenant.UserId;
-            remediation.CreatedAt = DateTime.UtcNow;
-            remediation.UpdatedAt = DateTime.UtcNow;
+            Requeue(current, now);
+            remediation = current;
+        }, cancellationToken);
 
-            await unitOfWork.CommitAsync(cancellationToken);
-        }
+        if (failure != null)
+            return failure;
+
+        if (remediation == null)
+            return Result<RemediationDto>.Error(ErrorCodes.RemediationStartFailed);
 
         Guid remediationId = remediation.Id;
         jobs.Enqueue<RemediationRunJob>(JobQueues.Default, job => job.StartAsync(remediationId,
@@ -100,5 +119,20 @@ public class StartRemediationService(
             entityId: projectId);
 
         return RemediationMapper.ToDto(remediation);
+    }
+
+    private void Requeue(VulnerabilityRemediation remediation, DateTime now)
+    {
+        remediation.BranchName = RemediationRules.BranchName;
+        remediation.Status = RemediationStatus.Queued;
+        remediation.RunnerJobId = null;
+        remediation.MergeRequestUrl = null;
+        remediation.FailureCode = null;
+        remediation.ConfigTicketHash = null;
+        remediation.ConfigTicketExpiresAt = null;
+        remediation.CompletionTicketHash = null;
+        remediation.RequestedById = tenant.UserId;
+        remediation.CreatedAt = now;
+        remediation.UpdatedAt = now;
     }
 }

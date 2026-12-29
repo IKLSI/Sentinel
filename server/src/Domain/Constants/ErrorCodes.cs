@@ -53,6 +53,8 @@ public static class ErrorCodes
     public const string RemediationRunFailed = "errors.remediation.run_failed";
     public const string RemediationNoMergeRequest = "errors.remediation.no_merge_request";
     public const string RemediationTimedOut = "errors.remediation.timed_out";
+    public const string RemediationQuotaReached = "errors.remediation.quota_reached";
+    public const string ProjectLimitReached = "errors.projects.limit_reached";
     public const string ProjectInvalidRepositoryUrl = "errors.projects.invalid_repository_url";
 
     public const string SettingsInvalidGithubToken = "errors.settings.invalid_github_token";

@@ -81,6 +81,9 @@ public class ProjectRepository(SentinelContext context)
             .Select(p => p.RepositoryUrl)
             .ToListAsync(cancellationToken);
 
+    public Task<int> CountByOrganizationAsync(Guid organizationId, CancellationToken cancellationToken) =>
+        Query(NoTracking).CountAsync(p => p.OrganizationId == organizationId, cancellationToken);
+
     public async Task<IReadOnlyList<Guid>> ListIdsByOrganizationAsync(Guid organizationId,
         CancellationToken cancellationToken) =>
         await Query(NoTracking)

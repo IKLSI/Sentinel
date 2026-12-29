@@ -100,7 +100,7 @@ Maison, ni FluentValidation ni DataAnnotations.
 | `IRemediationRunner` | `GitHubActionsRemediationRunner` | runs GitHub Actions (Renovate) |
 
 - Helpers partagés des hôtes dans `RepositoryHosting/RepositoryHostHttp.cs` : pagination, téléchargement borné à 5 Mo.
-- Token GitHub serveur → `docs/backend/auth.md` §6. GitLab par organisation → `docs/backend/scanning.md` §5.
+- Token GitHub serveur → `docs/backend/auth.md` §7. GitLab par organisation → `docs/backend/scanning.md` §5.
 
 ## 12. Exception assumée : rendu de documents
 

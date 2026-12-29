@@ -16,6 +16,9 @@ internal sealed class GitLabRepositoryHost(
     private const int TreePageSize = 100;
     private const int TreePageLimit = 500;
     private const int MaxConcurrentTreeRequests = 4;
+    private const long MaxTreePageBytes = 2 * 1024 * 1024;
+    private const long MaxTreeBytes = 32 * 1024 * 1024;
+    private static readonly TimeSpan MaxTreePageDuration = TimeSpan.FromSeconds(30);
 
     public Task<RepositoryListing> ListUserRepositoriesAsync(string token, GitLabInstance gitLab,
         CancellationToken cancellationToken) =>
@@ -163,44 +166,28 @@ internal sealed class GitLabRepositoryHost(
     public async Task<RepositoryFileListing> ListFilesAsync(string owner, string repo, string reference,
         RepositoryAccess access, CancellationToken cancellationToken)
     {
-        HttpClient client = CreateClient();
-        List<(string Name, string Url, string Path)> result = new List<(string, string, string)>();
-        string projectApiUrl = ProjectApiUrl(access, owner, repo);
+        TreeSource source = new TreeSource(CreateClient(), ProjectApiUrl(access, owner, repo), reference, access.Token);
 
-        TreePage? firstPage = await FetchTreePageAsync(client, projectApiUrl, reference, access, 1, cancellationToken);
-        if (firstPage == null) return new RepositoryFileListing(result, false);
+        TreePage? firstPage = await FetchTreePageAsync(source, 1, cancellationToken);
+        if (firstPage == null) return new RepositoryFileListing([], false);
 
-        List<List<JsonElement>> pages = [firstPage.Items];
+        List<(string Name, string Url, string Path)> files = [.. firstPage.Files];
         bool truncated = false;
 
-        if (firstPage.Items.Count >= TreePageSize)
+        if (firstPage.IsFull)
         {
             truncated = firstPage.TotalPages is int totalPages
-                ? await AppendKnownTreePagesAsync(client, projectApiUrl, reference, access, totalPages, pages,
-                    cancellationToken)
-                : await AppendSequentialTreePagesAsync(client, projectApiUrl, reference, access, pages,
-                    cancellationToken);
+                ? await AppendKnownTreePagesAsync(source, totalPages, files, cancellationToken)
+                : await AppendSequentialTreePagesAsync(source, files, cancellationToken);
         }
 
         if (truncated)
         {
-            logger.LogWarning("GitLab tree for {Owner}/{Repo} truncated after {PageLimit} pages: some manifests are not analyzed",
-                owner, repo, TreePageLimit);
+            logger.LogWarning("GitLab tree for {Owner}/{Repo} truncated after {FileCount} files: some manifests are not analyzed",
+                owner, repo, files.Count);
         }
 
-        foreach (JsonElement item in pages.SelectMany(page => page))
-        {
-            string name = item.StringProperty("name") ?? "";
-            string type = item.StringProperty("type") ?? "";
-            string path = item.StringProperty("path") ?? name;
-
-            if (type != "blob") continue;
-            if (IsInSkippedDirectory(path)) continue;
-
-            result.Add((name, RawFileUrl(projectApiUrl, reference, path), path));
-        }
-
-        return new RepositoryFileListing(result, truncated);
+        return new RepositoryFileListing(files, truncated);
     }
 
     public async Task<string?> FetchTextAsync(string url, RepositoryAccess access, CancellationToken cancellationToken)
@@ -232,9 +219,8 @@ internal sealed class GitLabRepositoryHost(
         }
     }
 
-    private static async Task<bool> AppendKnownTreePagesAsync(HttpClient client, string projectApiUrl,
-        string reference, RepositoryAccess access, int totalPages, List<List<JsonElement>> pages,
-        CancellationToken cancellationToken)
+    private static async Task<bool> AppendKnownTreePagesAsync(TreeSource source, int totalPages,
+        List<(string Name, string Url, string Path)> files, CancellationToken cancellationToken)
     {
         int lastPage = Math.Min(totalPages, TreePageLimit);
         TreePage?[] fetched = new TreePage?[Math.Max(0, lastPage - 1)];
@@ -245,60 +231,97 @@ internal sealed class GitLabRepositoryHost(
                 MaxDegreeOfParallelism = MaxConcurrentTreeRequests,
                 CancellationToken = cancellationToken
             },
-            async (page, token) => fetched[page - 2] =
-                await FetchTreePageAsync(client, projectApiUrl, reference, access, page, token));
+            async (page, token) => fetched[page - 2] = await FetchTreePageAsync(source, page, token));
 
         foreach (TreePage? page in fetched)
         {
             if (page == null) return true;
-            pages.Add(page.Items);
+            files.AddRange(page.Files);
         }
 
         return totalPages > TreePageLimit;
     }
 
-    private static async Task<bool> AppendSequentialTreePagesAsync(HttpClient client, string projectApiUrl,
-        string reference, RepositoryAccess access, List<List<JsonElement>> pages, CancellationToken cancellationToken)
+    private static async Task<bool> AppendSequentialTreePagesAsync(TreeSource source,
+        List<(string Name, string Url, string Path)> files, CancellationToken cancellationToken)
     {
         for (int page = 2; page <= TreePageLimit; page++)
         {
-            TreePage? fetched = await FetchTreePageAsync(client, projectApiUrl, reference, access, page,
-                cancellationToken);
+            TreePage? fetched = await FetchTreePageAsync(source, page, cancellationToken);
             if (fetched == null) return true;
 
-            pages.Add(fetched.Items);
+            files.AddRange(fetched.Files);
 
-            if (fetched.Items.Count < TreePageSize) return false;
+            if (!fetched.IsFull) return false;
         }
 
         return true;
     }
 
-    private static async Task<TreePage?> FetchTreePageAsync(HttpClient client, string projectApiUrl,
-        string reference, RepositoryAccess access, int page, CancellationToken cancellationToken)
+    private static async Task<TreePage?> FetchTreePageAsync(TreeSource source, int page,
+        CancellationToken cancellationToken)
+    {
+        if (source.IsClosed) return null;
+
+        TreePage? fetched = await DownloadTreePageAsync(source, page, cancellationToken);
+        if (fetched == null) source.Close();
+
+        return fetched;
+    }
+
+    private static async Task<TreePage?> DownloadTreePageAsync(TreeSource source, int page,
+        CancellationToken cancellationToken)
     {
         try
         {
+            using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+            timeout.CancelAfter(MaxTreePageDuration);
+
             using HttpRequestMessage request = BuildRequest(
-                $"{projectApiUrl}/repository/tree?recursive=true&per_page={TreePageSize}&page={page}&ref={Uri.EscapeDataString(reference)}",
-                access.Token);
-            using HttpResponseMessage response = await client.SendAsync(request, cancellationToken);
+                $"{source.ProjectApiUrl}/repository/tree?recursive=true&per_page={TreePageSize}&page={page}&ref={Uri.EscapeDataString(source.Reference)}",
+                source.Token);
+            using HttpResponseMessage response = await source.Client.SendAsync(request,
+                HttpCompletionOption.ResponseHeadersRead, timeout.Token);
             if (!response.IsSuccessStatusCode) return null;
 
-            List<JsonElement>? items = await response.Content.ReadFromJsonAsync<List<JsonElement>>(cancellationToken);
-            if (items == null) return null;
+            await using Stream stream = await response.Content.ReadAsStreamAsync(timeout.Token);
+            using MemoryStream body = new MemoryStream();
+            if (!await CopyWithinLimitAsync(stream, body, MaxTreePageBytes, timeout.Token)) return null;
+            if (!source.TryReserve(body.Length)) return null;
+
+            body.Position = 0;
+            List<TreeItem>? items = await JsonSerializer.DeserializeAsync<List<TreeItem>>(body,
+                JsonSerializerOptions.Web, timeout.Token);
+            if (items == null || items.Count > TreePageSize) return null;
 
             int? totalPages = response.Headers.TryGetValues("X-Total-Pages", out IEnumerable<string>? values)
                 && int.TryParse(values.FirstOrDefault(), out int parsed)
                     ? parsed
                     : null;
 
-            return new TreePage(items, totalPages);
+            return new TreePage(ReadFiles(items, source), items.Count == TreePageSize, totalPages);
         }
         catch (Exception) when (!cancellationToken.IsCancellationRequested)
         {
             return null;
         }
+    }
+
+    private static List<(string Name, string Url, string Path)> ReadFiles(List<TreeItem> items, TreeSource source)
+    {
+        List<(string Name, string Url, string Path)> files = [];
+
+        foreach (TreeItem item in items)
+        {
+            string name = item.Name ?? "";
+            string path = item.Path ?? name;
+
+            if (item.Type != "blob" || IsInSkippedDirectory(path)) continue;
+
+            files.Add((name, RawFileUrl(source.ProjectApiUrl, source.Reference, path), path));
+        }
+
+        return files;
     }
 
     private static HttpRequestMessage BuildRequest(string url, string? token)
@@ -322,5 +345,23 @@ internal sealed class GitLabRepositoryHost(
 
     private HttpClient CreateClient() => httpClientFactory.CreateClient(HttpClientNames.GitLab);
 
-    private sealed record TreePage(List<JsonElement> Items, int? TotalPages);
+    private sealed record TreeItem(string? Name, string? Type, string? Path);
+
+    private sealed record TreePage(List<(string Name, string Url, string Path)> Files, bool IsFull, int? TotalPages);
+
+    private sealed class TreeSource(HttpClient client, string projectApiUrl, string reference, string? token)
+    {
+        private long _downloadedBytes;
+        private volatile bool _closed;
+
+        public HttpClient Client { get; } = client;
+        public string ProjectApiUrl { get; } = projectApiUrl;
+        public string Reference { get; } = reference;
+        public string? Token { get; } = token;
+        public bool IsClosed => _closed;
+
+        public bool TryReserve(long bytes) => Interlocked.Add(ref _downloadedBytes, bytes) <= MaxTreeBytes;
+
+        public void Close() => _closed = true;
+    }
 }

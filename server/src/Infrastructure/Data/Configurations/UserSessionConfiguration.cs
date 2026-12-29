@@ -9,6 +9,7 @@ public class UserSessionConfiguration : IEntityTypeConfiguration<UserSession>
     public void Configure(EntityTypeBuilder<UserSession> builder)
     {
         builder.HasKey(e => e.Id);
+        builder.Property<uint>("xmin").HasColumnName("xmin").HasColumnType("xid").ValueGeneratedOnAddOrUpdate().IsConcurrencyToken();
         builder.Property(e => e.RefreshTokenHash).HasMaxLength(128).IsRequired();
         builder.Property(e => e.PreviousRefreshTokenHash).HasMaxLength(128);
         builder.Property(e => e.UserAgent).HasMaxLength(512);

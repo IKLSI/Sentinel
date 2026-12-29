@@ -132,7 +132,7 @@ Le bouton « Corriger les N vulnérabilités » de la fiche projet ouvre une seu
 
 Déroulé : l'API déclenche le workflow (`workflow_dispatch`), le run récupère sa configuration Renovate via un ticket à usage unique valable 15 minutes, puis Renovate ouvre la MR sur la branche `sentinel/fix-vulnerabilities` (paquets, montées de version, CVE corrigées, montées majeures signalées). Une seule correction à la fois par projet. En fin de run, le workflow notifie l'API ; sans notification, un job Hangfire vérifie l'état toutes les 2 minutes. Compter 3 à 5 minutes.
 
-Limites : GitHub et gitlab.com uniquement (pas d'instance GitLab auto-hébergée), dépendances directes avec version corrective connue, pas de registries privés ; les minutes GitHub Actions gratuites (2 000/mois sur un dépôt privé) sont partagées par toutes les organisations.
+Limites : GitHub et gitlab.com uniquement (pas d'instance GitLab auto-hébergée), dépendances directes avec version corrective connue, pas de registries privés ; les minutes GitHub Actions gratuites (2 000/mois sur un dépôt privé) sont partagées par toutes les organisations, chacune étant limitée à 30 corrections par mois.
 
 ## Notifications Teams
 

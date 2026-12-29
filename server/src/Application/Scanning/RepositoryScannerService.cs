@@ -34,6 +34,7 @@ public class RepositoryScannerService(
 {
     private const int MaxConcurrentDownloads = 10;
     private const int MaxManifestFiles = 200;
+    private static readonly TimeSpan MaxRepositoryReadDuration = TimeSpan.FromMinutes(5);
 
     private sealed record ManifestFile(string Name, string Url, string Path);
 
@@ -66,6 +67,10 @@ public class RepositoryScannerService(
         RepositoryScanScope effectiveScope = scope ?? RepositoryScanScope.Default;
         string? rootPath = RepositoryScanPaths.NormalizeRootPath(effectiveScope.RootPath);
 
+        using CancellationTokenSource repositoryRead =
+            CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        repositoryRead.CancelAfter(MaxRepositoryReadDuration);
+
         try
         {
             if (!RepositoryLocation.TryParse(repoUrl, out RepositoryLocation location))
@@ -73,14 +78,14 @@ public class RepositoryScannerService(
 
             string? reference = string.IsNullOrEmpty(commitSha) ? effectiveScope.Branch : commitSha;
             RepositoryFileListing listing = await hostClient.ListFilesAsync(location.Host, location.Owner,
-                location.Repository, access, reference, cancellationToken);
+                location.Repository, access, reference, repositoryRead.Token);
 
             if (listing.Files.Count == 0) return FailedScan(ErrorCodes.ScanNoAccessibleFiles);
 
             progress?.Report(ScanStage.Manifests);
 
             ScanOutcome inventory = await ReadInventoryAsync(projectId, repoUrl, location.Host, listing, rootPath,
-                access, cancellationToken);
+                access, repositoryRead.Token);
 
             progress?.Report(ScanStage.Registries);
             await registryMetadata.ApplyAsync(RegistryCandidates(inventory.Dependencies), cancellationToken);
@@ -89,6 +94,13 @@ public class RepositoryScannerService(
                 dep.Status = DependencyStatusCalculator.For(dep);
 
             return inventory;
+        }
+        catch (OperationCanceledException) when (repositoryRead.IsCancellationRequested
+            && !cancellationToken.IsCancellationRequested)
+        {
+            logger.LogWarning("Repository {RepoUrl} scan stopped: reading it took more than {Limit}", repoUrl,
+                MaxRepositoryReadDuration);
+            return FailedScan(ErrorCodes.ScanFailed, ErrorCodes.ScanFailureTimeout);
         }
         catch (Exception ex) when (!cancellationToken.IsCancellationRequested)
         {
