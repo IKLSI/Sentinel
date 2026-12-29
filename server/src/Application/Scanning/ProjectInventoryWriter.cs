@@ -11,10 +11,12 @@ public class ProjectInventoryWriter(
     IRuntimeRepository runtimeRepository,
     IUnitOfWorkManager unitOfWorkManager)
 {
-    public async Task ReconcileInventoryAsync(Project project, IReadOnlyList<Dependency> dependencies,
-        IReadOnlyList<Runtime> runtimes, CancellationToken cancellationToken)
+    public async Task ReconcileInventoryAsync(Project project, ScanOutcome outcome,
+        CancellationToken cancellationToken)
     {
         Guid projectId = project.Id;
+        IReadOnlyList<Dependency> dependencies = outcome.Dependencies;
+        IReadOnlyList<Runtime> runtimes = outcome.Runtimes;
 
         foreach (Dependency dependency in dependencies) dependency.OrganizationId = project.OrganizationId;
         foreach (Runtime runtime in runtimes) runtime.OrganizationId = project.OrganizationId;
@@ -26,10 +28,18 @@ public class ProjectInventoryWriter(
 
         await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
+            IReadOnlyList<Dependency> existingDependencies =
+                await dependencyRepository.ListTrackedByProjectAsync(projectId, token);
+            IReadOnlyList<Runtime> existingRuntimes = await runtimeRepository.ListTrackedByProjectAsync(projectId, token);
+
             InventoryChanges<Dependency> dependencyChanges = InventoryReconciliation.ReconcileDependencies(
-                await dependencyRepository.ListTrackedByProjectAsync(projectId, token), dependencies);
+                existingDependencies, outcome.Manifests is { } manifests
+                    ? InventoryRetention.CompleteDependencies(existingDependencies, dependencies, manifests)
+                    : dependencies);
             InventoryChanges<Runtime> runtimeChanges = InventoryReconciliation.ReconcileRuntimes(
-                await runtimeRepository.ListTrackedByProjectAsync(projectId, token), runtimes);
+                existingRuntimes, outcome.Manifests is { } runtimeManifests
+                    ? InventoryRetention.CompleteRuntimes(existingRuntimes, runtimes, runtimeManifests)
+                    : runtimes);
 
             await dependencyRepository.DeleteByIdsAsync(dependencyChanges.RemovedIds, token);
             await runtimeRepository.DeleteByIdsAsync(runtimeChanges.RemovedIds, token);

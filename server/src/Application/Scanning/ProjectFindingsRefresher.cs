@@ -10,7 +10,8 @@ public class ProjectFindingsRefresher(
     ProjectInventoryWriter inventoryWriter)
 {
     public async Task<bool> RefreshAsync(Project project, InventoryAcquisition acquisition,
-        IReadOnlyDictionary<string, DateTime> previousDetections, CancellationToken cancellationToken,
+        IReadOnlyDictionary<string, DateTime> previousDetections,
+        IReadOnlyDictionary<string, DateTime> previousExploitations, CancellationToken cancellationToken,
         IProgress<ScanStage>? progress = null)
     {
         if (acquisition.ReusesExistingInventory)
@@ -18,9 +19,11 @@ public class ProjectFindingsRefresher(
             progress?.Report(ScanStage.Registries);
             await repositoryScanner.RefreshVersionsAsync(project.Dependencies.ToList(), cancellationToken);
         }
-        else if (acquisition.InventoryReplaced)
+
+        if (acquisition.InventoryReplaced)
         {
             project.LastScannedCommitSha = acquisition.ScannedCommitSha;
+            project.LastScannedParserVersion = ManifestParserService.Version;
         }
 
         progress?.Report(ScanStage.Advisories);
@@ -36,7 +39,8 @@ public class ProjectFindingsRefresher(
 
         await inventoryWriter.StageVulnerabilityChangesAsync(vulnerabilityOutcome.Results, cancellationToken);
         ProjectInventoryWriter.StageRuntimeChanges(await runtimeScan);
-        await exploitSignalEnricher.EnrichAsync(project.Dependencies.ToList(), cancellationToken);
+        await exploitSignalEnricher.EnrichAsync(project.Dependencies.ToList(), previousExploitations,
+            cancellationToken);
 
         return vulnerabilityOutcome.IsComplete;
     }

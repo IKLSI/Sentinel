@@ -18,7 +18,8 @@ Référence à copier : `server/src/Application/Scanning/Parsers/ElixirManifestP
 3. **Classification** : `Parsers/ManifestFileKinds.cs` — `ManifestFileNames`, `LockFileNames`, et `LockFilesReportingDirectness` si le lockfile distingue dépendances directes et transitives.
 4. **Helpers** : `ManifestEntries` (construction d'entrées, runtimes contraints), `TomlManifest`, `Domain/Versioning/VersionText` (nettoyage, épinglage) ; normalisation des noms dans `Domain/TechHealth/PackageNameNormalizer.cs` si l'écosystème l'exige.
 5. **Nouvel écosystème, points de branchement** : registry (`Infrastructure/Http/DependencyRegistryClient.cs`), OSV (`Infrastructure/Http/OsvVulnerabilityFeedClient.cs`), SBOM (`Application/Sbom/SbomService.cs`), Renovate (`Application/Remediation/RenovateConfigBuilder.cs`), front (`client/src/constants/ecosystems.ts`, logos landing `components/features/Landing/ecosystemLogos.ts`).
-6. **Vérifier** : `dotnet build server/Sentinel.slnx -c Release` puis les tests backend.
+6. **Version** : incrémenter `ManifestParserService.Version`, sinon les dépôts au commit inchangé ne sont pas relus.
+7. **Vérifier** : `dotnet build server/Sentinel.slnx -c Release` puis les tests backend.
 
 ## Règles
 

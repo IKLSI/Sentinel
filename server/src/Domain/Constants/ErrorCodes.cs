@@ -90,6 +90,7 @@ public static class ErrorCodes
     public const string ScanInventoryTruncated = "errors.scan.inventory_truncated";
     public const string ScanInventoryManifestCap = "errors.scan.inventory_manifest_cap";
     public const string ScanInventoryUnreadableFile = "errors.scan.inventory_unreadable_file";
+    public const string ScanInventoryMalformedFile = "errors.scan.inventory_malformed_file";
     public const string ScanNoDependencies = "errors.scan.no_dependencies";
     public const string ScanNotCancellable = "errors.scan.not_cancellable";
     public const string PublicScanBusy = "errors.scan.busy";

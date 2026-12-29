@@ -17,11 +17,16 @@ public class ComplianceScanAssessmentTests
         ComplianceScanAssessment.Of(project, Now).Should().Be(ScanReliability.Missing);
     }
 
-    [Fact]
-    public void Of_IncompleteInventory_IsReported()
+    [Theory]
+    [InlineData(ErrorCodes.ScanInventoryIncomplete)]
+    [InlineData(ErrorCodes.ScanInventoryTruncated)]
+    [InlineData(ErrorCodes.ScanInventoryManifestCap)]
+    [InlineData(ErrorCodes.ScanInventoryUnreadableFile)]
+    [InlineData(ErrorCodes.ScanInventoryMalformedFile)]
+    public void Of_IncompleteInventory_IsReported(string errorCode)
     {
         Project project = Scanned(Now.AddHours(-2));
-        project.LastScanError = ErrorCodes.ScanInventoryIncomplete;
+        project.LastScanError = errorCode;
 
         ComplianceScanAssessment.Of(project, Now).Should().Be(ScanReliability.InventoryIncomplete);
     }

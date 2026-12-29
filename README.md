@@ -34,7 +34,7 @@ flowchart LR
     Jobs --> DB
     API --> Hosts["GitHub / GitLab"]
     API --> OSV["OSV"]
-    API --> Reg["Registries<br/>npm, PyPI, NuGet…"]
+    API --> Reg["Registries<br/>npm, PyPI, NuGet, deps.dev…"]
     API --> EOL["endoflife.date"]
 ```
 

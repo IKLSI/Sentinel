@@ -11,6 +11,7 @@ public class Runtime : IEntityWithId
     public DateTime? EolDate { get; set; }
     public bool? IsEol { get; set; }
     public bool IsMinimumConstraint { get; set; }
+    public string? ManifestPath { get; set; }
 
     public Project Project { get; set; } = null!;
 }

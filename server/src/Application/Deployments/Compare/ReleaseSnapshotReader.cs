@@ -103,8 +103,21 @@ public class ReleaseSnapshotReader(IRepositoryHostClient repositoryHostClient, R
 
     private Task<string?[]> ReadTextsAsync(ReleaseRepository repository, List<string> paths, string sha,
         CancellationToken cancellationToken) =>
-        Task.WhenAll(paths.Select(path => repositoryHostClient.FetchTextAsync(repository.Location.Host,
-            UrlOf(repository, path, sha), repository.Access, cancellationToken)));
+        Task.WhenAll(paths.Select(path => ReadTextAsync(repository, path, sha, cancellationToken)));
+
+    private async Task<string?> ReadTextAsync(ReleaseRepository repository, string path, string sha,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            return await repositoryHostClient.FetchTextAsync(repository.Location.Host, UrlOf(repository, path, sha),
+                repository.Access, cancellationToken);
+        }
+        catch (RepositoryFileTooLargeException)
+        {
+            return null;
+        }
+    }
 
     private string UrlOf(ReleaseRepository repository, string path, string sha) =>
         repositoryHostClient.FileUrl(repository.Location.Host, repository.Location.Owner,

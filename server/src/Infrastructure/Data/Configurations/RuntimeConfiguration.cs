@@ -11,6 +11,7 @@ public class RuntimeConfiguration : IEntityTypeConfiguration<Runtime>
         builder.HasKey(e => e.Id);
         builder.Property(e => e.Name).HasMaxLength(100).IsRequired();
         builder.Property(e => e.Version).HasMaxLength(50).IsRequired();
+        builder.Property(e => e.ManifestPath).HasMaxLength(1000);
         builder.HasIndex(e => e.OrganizationId);
 
         builder.HasOne(e => e.Project)

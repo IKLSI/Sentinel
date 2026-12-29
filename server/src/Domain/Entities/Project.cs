@@ -40,6 +40,7 @@ public class Project : IEntityWithId
     public string? LastScanErrorDetail { get; set; }
     public DateTime? LastReliableScanAt { get; set; }
     public string? LastScannedCommitSha { get; set; }
+    public int LastScannedParserVersion { get; set; }
     public int? HealthScore { get; set; }
     public string? HealthGrade { get; set; }
     public ScanCoverage Coverage { get; set; } = ScanCoverage.NotScanned;

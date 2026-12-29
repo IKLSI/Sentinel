@@ -3,6 +3,7 @@ using FluentAssertions;
 using Microsoft.Extensions.Logging.Abstractions;
 using Sentinel.Application.Scanning;
 using Sentinel.Domain.Abstractions;
+using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Tests.Helpers;
 
@@ -13,6 +14,7 @@ public class DueProjectScanServiceTests
     private sealed class RecordingJobScheduler : IJobScheduler
     {
         public List<(Guid ProjectId, TimeSpan Delay)> Scheduled { get; } = new();
+        public List<string> Queues { get; } = new();
 
         public void Enqueue<TJob>(string queue, Expression<Func<TJob, Task>> methodCall) =>
             Schedule(queue, methodCall, TimeSpan.Zero);
@@ -23,6 +25,7 @@ public class DueProjectScanServiceTests
             Guid projectId = (Guid)Expression.Lambda(call.Arguments[0]).Compile().DynamicInvoke()!;
 
             Scheduled.Add((projectId, delay));
+            Queues.Add(queue);
         }
     }
 
@@ -119,6 +122,49 @@ public class DueProjectScanServiceTests
         await Build(scope, jobs).ScheduleAllForOrganizationAsync(Guid.NewGuid(), CancellationToken.None);
 
         jobs.Scheduled.Should().BeEmpty();
+    }
+
+    [Fact]
+    public async Task ScheduleAllDueAsync_TransientErrorYesterday_IsRetriedUnlessManual()
+    {
+        using TestScope scope = new TestScope();
+        DateTime yesterday = DateTime.UtcNow.AddDays(-1);
+        Project failed = NewFailedProject(scope, ScanFrequency.Monthly, yesterday, ErrorCodes.ScanFailed);
+        await scope.SeedAsync(
+            scope.NewOrganization(),
+            failed,
+            NewFailedProject(scope, ScanFrequency.Monthly, DateTime.UtcNow.AddHours(-2), ErrorCodes.ScanFailed),
+            NewFailedProject(scope, ScanFrequency.Monthly, yesterday, ErrorCodes.ScanInventoryMalformedFile),
+            NewFailedProject(scope, ScanFrequency.Manual, yesterday, ErrorCodes.ScanFailed));
+
+        RecordingJobScheduler jobs = new RecordingJobScheduler();
+
+        await Build(scope, jobs).ScheduleAllDueAsync(CancellationToken.None);
+
+        jobs.Scheduled.Select(job => job.ProjectId).Should().ContainSingle().Which.Should().Be(failed.Id);
+    }
+
+    [Fact]
+    public async Task Schedule_BulkScans_NeverUseTheSingleScanQueue()
+    {
+        using TestScope scope = new TestScope();
+        await scope.SeedAsync(scope.NewOrganization(), NewProject(scope, ScanFrequency.Daily, null));
+
+        RecordingJobScheduler jobs = new RecordingJobScheduler();
+
+        await Build(scope, jobs).ScheduleAllDueAsync(CancellationToken.None);
+        await Build(scope, jobs).ScheduleAllForOrganizationAsync(scope.OrganizationId, CancellationToken.None);
+
+        jobs.Queues.Should().Equal(JobQueues.BulkScans, JobQueues.BulkScans);
+    }
+
+    private static Project NewFailedProject(TestScope scope, ScanFrequency frequency, DateTime lastScanAt,
+        string errorCode)
+    {
+        Project project = NewProject(scope, frequency, lastScanAt);
+        project.LastScanError = errorCode;
+
+        return project;
     }
 
     private static DueProjectScanService Build(TestScope scope, IJobScheduler jobs) =>

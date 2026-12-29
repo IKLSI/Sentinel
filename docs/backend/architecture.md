@@ -93,14 +93,14 @@ Maison, ni FluentValidation ni DataAnnotations.
 
 | Port | Implémentation (`Infrastructure/Http/`) | Cible |
 | --- | --- | --- |
-| `IDependencyRegistryClient` | `DependencyRegistryClient` | registries publics |
+| `IDependencyRegistryClient` | `DependencyRegistryClient` | registries publics, deps.dev (licences) |
 | `IVulnerabilityFeedClient` | `OsvVulnerabilityFeedClient` | OSV |
 | `IRuntimeLifecycleClient` | `EndOfLifeRuntimeLifecycleClient` | endoflife.date |
 | `IRepositoryHostClient` | façade `RepositoryHostClient` → `RepositoryHosting/GitHubRepositoryHost`, `GitLabRepositoryHost` | dépôts |
 | `IRemediationRunner` | `GitHubActionsRemediationRunner` | runs GitHub Actions (Renovate) |
 
 - Helpers partagés des hôtes dans `RepositoryHosting/RepositoryHostHttp.cs` : pagination, téléchargement borné à 5 Mo.
-- Token GitHub serveur → `docs/backend/auth.md` §7. GitLab par organisation → `docs/backend/scanning.md` §5.
+- Token GitHub serveur → `docs/backend/auth.md` §7. GitLab par organisation → `docs/backend/scanning.md` §6.
 
 ## 12. Exception assumée : rendu de documents
 

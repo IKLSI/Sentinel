@@ -7,7 +7,7 @@
 **Contraintes non négociables** :
 
 - RLS PostgreSQL jamais contournée, accès transverse uniquement via `ISystemScope` → `docs/backend/multi-tenant.md`
-- Noms et namespaces des types ciblés par Hangfire figés (persistés en base) → `docs/backend/jobs.md` §4
+- Noms et namespaces des types ciblés par Hangfire figés (persistés en base) → `docs/backend/jobs.md` §5
 - Codes et messages d'erreur d'API **en anglais** : override assumé de la règle française du CLAUDE.md global ; traduction via `server/src/API/Resources/Locales/{en-US,fr-FR}.json`
 - Contrat temps réel généré (`contract.gen.ts`) régénéré et committé dès que `Domain/Constants/Realtime{Constants,Resources}.cs` bouge, sinon la CI échoue → `docs/backend/realtime.md`
 - Mono-instance : caches, rate limiting et SignalR in-process, pas de backplane → `docs/backend/domaine.md` §5

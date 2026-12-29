@@ -32,6 +32,8 @@ public sealed record LockGraph(Dictionary<string, List<string>> Edges)
 
 public class ManifestParserService
 {
+    public const int Version = 1;
+
     public const string WorkflowFileName = GitHubWorkflowParser.FileName;
 
     private static readonly IManifestFileParser[] Parsers =

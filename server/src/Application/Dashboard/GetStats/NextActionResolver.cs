@@ -14,7 +14,7 @@ public static class NextActionResolver
         coverage == ScanCoverage.Failed
         || (lastScanError != null
             && lastScanError != ErrorCodes.ScanVulnerabilityDataIncomplete
-            && lastScanError != ErrorCodes.ScanInventoryIncomplete);
+            && !ScanErrorRules.IsInventoryGap(lastScanError));
 
     public static NextActionDto? Resolve(Project project, IReadOnlyList<OpenTicketRow> projectTickets,
         IReadOnlyList<RuntimeDeadline> deadlines, IReadOnlySet<Guid> suppressedVulnerabilityIds)

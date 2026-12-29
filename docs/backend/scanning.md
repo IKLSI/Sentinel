@@ -1,6 +1,6 @@
 # Backend — Scan et inventaire
 
-Feature `Application/Scanning/` : scan, parseurs, déclenchement (`Trigger/`), annulation (`Cancel/`), progression (`GetProgress/`). Cible Hangfire des scans : `Application/TechHealth/Scan/ProjectScanService.cs` (nom figé → `docs/backend/jobs.md` §4).
+Feature `Application/Scanning/` : scan, parseurs, déclenchement (`Trigger/`), annulation (`Cancel/`), progression (`GetProgress/`). Cible Hangfire des scans : `Application/TechHealth/Scan/ProjectScanService.cs` (nom figé → `docs/backend/jobs.md` §5).
 
 ## 1. Parseurs de manifestes
 
@@ -16,6 +16,11 @@ Feature `Application/Scanning/` : scan, parseurs, déclenchement (`Trigger/`), a
 - Lecture : `Application/Scanning/RepositoryScannerService.cs`. Fusion manifestes/lockfiles : `Application/Scanning/InventoryMerger.cs`.
 - **Une seule clé d'identité** `(écosystème, nom normalisé PyPI, minuscules)` pour typage, directness, verrouillage et dédoublonnage (`Domain/TechHealth/DependencyIdentity.cs`, `PackageNameNormalizer.cs`).
 - Un lockfile sans manifeste de son écosystème marque ses entrées transitives, sauf les formats qui portent la directness (`ManifestParserService.ReportsDirectness` : package-lock v2+, packages.lock.json, Gemfile.lock, pubspec.lock, Podfile.lock, Package.resolved).
+- Lecture partielle (`ManifestReadReport`, `InventoryRetention`) :
+  - **passagère** (fichier non téléchargé) : tout l'inventaire précédent est conservé, aucune alerte ni résolution, nouvel essai le lendemain ;
+  - **durable** (fichier malformé ou de plus de 5 Mo, listing tronqué, plus de 200 manifestes) : l'inventaire est remplacé, seules les entrées des fichiers non lus sont conservées, d'après leur `ManifestPath`. Le scan reste fiable (alertes, tickets, résolutions).
+- `ScanErrorRules` (`Domain/TechHealth/`) est la seule liste des codes d'inventaire partiel et des erreurs passagères.
+- **Modifier un parseur ou `InventoryMerger` impose d'incrémenter `ManifestParserService.Version`** : sans cela, un dépôt au commit inchangé n'est pas relu.
 - Alias npm résolus vers le vrai paquet. `devOptional` = dev.
 
 ## 3. Versions
@@ -24,13 +29,20 @@ Feature `Application/Scanning/` : scan, parseurs, déclenchement (`Trigger/`), a
 - Une dépendance non épinglée est interrogée sur OSV avec sa borne basse déclarée.
 - En 0.x, un saut de mineure (ou de patch en 0.0.x) compte comme majeur.
 
+- Licences NuGet, Maven et Go lues sur deps.dev pour la dernière version (`DependencyRegistryClient`), délai de 5 s ; en cas de panne, la licence connue est conservée.
+
 ## 4. Compteurs d'inventaire
 
 - `Project.InventoryCounts` : type possédé, colonnes `InventoryCounts_*`, recalculé par `ProjectInventoryCounts.Of` (`Domain/Entities/ProjectInventoryCounts.cs`) en fin de scan **et** sur échec de scan.
 - La liste des projets et le dashboard lisent ces compteurs au lieu d'agréger dépendances et failles.
 - Détail projet côté SPA : `projects/{id}/overview` (en-tête + dépendances vulnérables), puis `projects/{id}/dependencies/without-vulnerabilities` chargé à l'ouverture de l'onglet et fusionné côté front avec les vulnérables de l'overview.
 
-## 5. GitLab par organisation
+## 5. Planification et alertes
+
+- Un projet planifié dont le dernier scan porte une erreur passagère est relancé le lendemain, quelle que soit sa fréquence ; jamais en fréquence `Manual`.
+- Une alerte couvre les vulnérabilités détectées **ou devenues exploitées** (KEV, `Vulnerability.KnownExploitedAt`) depuis le dernier scan fiable.
+
+## 6. GitLab par organisation
 
 - Instance paramétrée dans l'UI (Paramètres → Intégrations) : `Organization.GitlabBaseUrl` (null = gitlab.com).
 - Elle voyage avec le token dans `RepositoryAccess` (`Domain/Git/RepositoryAccess.cs`) et sert de base au client HTTP nommé `GitLab` (`Infrastructure/Http/HttpClientNames.cs`).

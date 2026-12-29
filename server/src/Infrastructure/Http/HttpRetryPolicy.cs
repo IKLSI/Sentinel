@@ -66,7 +66,10 @@ public static class HttpRetryPolicy
         && (response.Headers.RetryAfter != null || HeaderValue(response, RateLimitRemainingHeader) == "0");
 
     private static TimeSpan? ServerRequestedDelay(HttpResponseMessage? response) =>
-        response == null ? null : RetryAfter(response) ?? RateLimitReset(response);
+        response == null ? null : RetryAfter(response) ?? (IsQuotaExhausted(response) ? RateLimitReset(response) : null);
+
+    private static bool IsQuotaExhausted(HttpResponseMessage response) =>
+        response.StatusCode == HttpStatusCode.TooManyRequests || IsRateLimited(response);
 
     private static TimeSpan? RateLimitReset(HttpResponseMessage response)
     {

@@ -98,6 +98,16 @@ public class ProjectRepository(SentinelContext context)
             .Select(p => p.Id)
             .ToListAsync(cancellationToken);
 
+    public async Task<IReadOnlyList<Guid>> ListIdsToRetryAsync(IReadOnlyCollection<string> errorCodes,
+        DateTime threshold, CancellationToken cancellationToken) =>
+        await Query(NoTracking)
+            .Where(p => p.ScanFrequency != ScanFrequency.Manual
+                && p.LastScanAt < threshold
+                && p.LastScanError != null
+                && errorCodes.Contains(p.LastScanError))
+            .Select(p => p.Id)
+            .ToListAsync(cancellationToken);
+
     public Task<bool> ExistsInOrganizationAsync(Guid projectId, Guid organizationId,
         CancellationToken cancellationToken) =>
         Query(NoTracking)

@@ -410,7 +410,7 @@ public class RepositoryScannerServiceTests
             ["https://host/package.json"] = "{ not json",
         });
 
-        outcome.Gap.Should().Be(new InventoryGap(ErrorCodes.ScanInventoryUnreadableFile, "package.json"));
+        outcome.Gap.Should().Be(new InventoryGap(ErrorCodes.ScanInventoryMalformedFile, "package.json"));
     }
 
     [Fact]

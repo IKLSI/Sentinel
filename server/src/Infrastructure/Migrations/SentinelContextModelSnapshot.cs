@@ -16,7 +16,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229140606_AddRemediationQuotaAndSessionConcurrency";
+    public override string LastMigrationId => "20261229142715_TrackExploitationAndParserVersion";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -401,6 +401,9 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(64)
                     .HasColumnType("character varying(64)");
 
+                b.Property<int>("LastScannedParserVersion")
+                    .HasColumnType("integer");
+
                 b.Property<string>("Name")
                     .IsRequired()
                     .HasMaxLength(200)
@@ -503,6 +506,10 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.Property<bool>("IsMinimumConstraint")
                     .HasColumnType("boolean");
+
+                b.Property<string>("ManifestPath")
+                    .HasMaxLength(1000)
+                    .HasColumnType("character varying(1000)");
 
                 b.Property<string>("Name")
                     .IsRequired()
@@ -974,6 +981,9 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.Property<bool>("IsKnownExploited")
                     .HasColumnType("boolean");
+
+                b.Property<DateTime?>("KnownExploitedAt")
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<Guid>("OrganizationId")
                     .HasColumnType("uuid");

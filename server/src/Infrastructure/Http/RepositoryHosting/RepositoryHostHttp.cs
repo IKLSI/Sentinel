@@ -131,7 +131,11 @@ internal sealed class RepositoryHostHttp(ILogger logger)
 
             return await ReadBoundedTextAsync(response, url, timeout.Token);
         }
-        catch (Exception) when (!cancellationToken.IsCancellationRequested) { return null; }
+        catch (Exception exception) when (exception is not RepositoryFileTooLargeException
+            && !cancellationToken.IsCancellationRequested)
+        {
+            return null;
+        }
     }
 
     private async Task<RepositoryPage> FetchRepositoryPageAsync(HttpClient client, HttpRequestMessage request,
@@ -189,7 +193,7 @@ internal sealed class RepositoryHostHttp(ILogger logger)
         {
             logger.LogWarning("File {Url} skipped: {Size} bytes exceed the {Limit} bytes limit",
                 url, declaredLength, MaxFileBytes);
-            return null;
+            throw new RepositoryFileTooLargeException(url, MaxFileBytes);
         }
 
         await using Stream stream = await response.Content.ReadAsStreamAsync(cancellationToken);
@@ -198,7 +202,7 @@ internal sealed class RepositoryHostHttp(ILogger logger)
         if (!await CopyWithinLimitAsync(stream, buffer, MaxFileBytes, cancellationToken))
         {
             logger.LogWarning("File {Url} skipped: exceeds the {Limit} bytes limit", url, MaxFileBytes);
-            return null;
+            throw new RepositoryFileTooLargeException(url, MaxFileBytes);
         }
 
         return DecodeUtf8WithoutBom(buffer);

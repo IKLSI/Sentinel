@@ -1,5 +1,5 @@
-using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
+using Sentinel.Domain.TechHealth;
 
 namespace Sentinel.Application.Compliance;
 
@@ -27,7 +27,7 @@ public static class ComplianceScanAssessment
         if (project.LastScanAt is not DateTime lastScanAt || project.Coverage != ScanCoverage.Covered)
             return ScanReliability.Missing;
 
-        if (project.LastScanError == ErrorCodes.ScanInventoryIncomplete)
+        if (ScanErrorRules.IsInventoryGap(project.LastScanError))
             return ScanReliability.InventoryIncomplete;
 
         if (project.LastScanError != null)

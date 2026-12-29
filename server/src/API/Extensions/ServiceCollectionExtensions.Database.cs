@@ -20,7 +20,8 @@ public static partial class ServiceCollectionExtensions
     private const int HangfireMaxPoolSize = 8;
     private const int HangfireKeepAliveSeconds = 30;
     private const int HangfireConnectionIdleLifetimeSeconds = 60;
-    private const int HangfireScanWorkerCount = 2;
+    private const int HangfireSingleScanWorkerCount = 1;
+    private const int HangfireSharedScanWorkerCount = 1;
     private const int HangfireGeneralWorkerCount = 1;
     private static readonly TimeSpan HangfireSchedulePollingInterval = TimeSpan.FromMinutes(1);
 
@@ -48,7 +49,9 @@ public static partial class ServiceCollectionExtensions
         });
 
         AddHangfireWorkerServer(services, "general", [JobQueues.Emails, JobQueues.Default], HangfireGeneralWorkerCount);
-        AddHangfireWorkerServer(services, "scans", [JobQueues.Scans], HangfireScanWorkerCount);
+        AddHangfireWorkerServer(services, "scans", [JobQueues.Scans], HangfireSingleScanWorkerCount);
+        AddHangfireWorkerServer(services, "scans-shared", [JobQueues.Scans, JobQueues.BulkScans],
+            HangfireSharedScanWorkerCount);
 
         return services;
     }

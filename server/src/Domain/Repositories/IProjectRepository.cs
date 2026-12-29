@@ -49,6 +49,9 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
     Task<IReadOnlyList<Guid>> ListIdsDueForScanAsync(ScanFrequency frequency, DateTime threshold,
         CancellationToken cancellationToken);
 
+    Task<IReadOnlyList<Guid>> ListIdsToRetryAsync(IReadOnlyCollection<string> errorCodes, DateTime threshold,
+        CancellationToken cancellationToken);
+
     Task<bool> ExistsInOrganizationAsync(Guid projectId, Guid organizationId, CancellationToken cancellationToken);
 
     Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, string? errorDetail, DateTime scannedAt,

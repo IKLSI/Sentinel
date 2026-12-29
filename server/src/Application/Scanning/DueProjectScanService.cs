@@ -4,6 +4,7 @@ using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Repositories;
+using Sentinel.Domain.TechHealth;
 
 namespace Sentinel.Application.Scanning;
 
@@ -14,6 +15,7 @@ public class DueProjectScanService(
     ScanProgressTracker scanProgress,
     ILogger<DueProjectScanService> logger)
 {
+    private const int RetryDelayDays = 1;
     private static readonly TimeSpan DueMargin = TimeSpan.FromHours(6);
     private static readonly TimeSpan ScanSpacing = TimeSpan.FromSeconds(30);
     private static readonly TimeSpan ScanWindow = TimeSpan.FromHours(2);
@@ -35,7 +37,7 @@ public class DueProjectScanService(
 
             scanProgress.Report(projectId, organizationId, ScanStage.Queued);
             if (queueing == ScanQueueing.NewJob)
-                jobs.Enqueue<ProjectScanService>(JobQueues.Scans, service => service.ScanProjectAsync(projectId,
+                jobs.Enqueue<ProjectScanService>(JobQueues.BulkScans, service => service.ScanProjectAsync(projectId,
                     CancellationToken.None));
 
             queuedCount++;
@@ -53,7 +55,10 @@ public class DueProjectScanService(
         IReadOnlyList<Guid> weekly = await ListDueAsync(ScanFrequency.Weekly, 7, cancellationToken);
         IReadOnlyList<Guid> monthly = await ListDueAsync(ScanFrequency.Monthly, 30, cancellationToken);
 
-        List<Guid> dueProjectIds = daily.Concat(weekly).Concat(monthly)
+        IReadOnlyList<Guid> failed = await projectRepository.ListIdsToRetryAsync(ScanErrorRules.TransientCodes,
+            DueThreshold(RetryDelayDays), cancellationToken);
+
+        List<Guid> dueProjectIds = daily.Concat(weekly).Concat(monthly).Concat(failed)
             .Where(projectId => scanGate.Queue(projectId) == ScanQueueing.NewJob)
             .ToList();
 
@@ -62,7 +67,7 @@ public class DueProjectScanService(
         for (int index = 0; index < dueProjectIds.Count; index++)
         {
             Guid projectId = dueProjectIds[index];
-            jobs.Schedule<ProjectScanService>(JobQueues.Scans, service => service.ScanProjectAsync(projectId, CancellationToken.None),
+            jobs.Schedule<ProjectScanService>(JobQueues.BulkScans, service => service.ScanProjectAsync(projectId, CancellationToken.None),
                 spacing * index);
         }
 
@@ -75,10 +80,8 @@ public class DueProjectScanService(
         count <= 1 ? ScanSpacing : TimeSpan.FromTicks(Math.Min(ScanSpacing.Ticks, ScanWindow.Ticks / (count - 1)));
 
     private Task<IReadOnlyList<Guid>> ListDueAsync(ScanFrequency frequency, int elapsedDays,
-        CancellationToken cancellationToken)
-    {
-        DateTime threshold = DateTime.UtcNow.AddDays(-elapsedDays).Add(DueMargin);
+        CancellationToken cancellationToken) =>
+        projectRepository.ListIdsDueForScanAsync(frequency, DueThreshold(elapsedDays), cancellationToken);
 
-        return projectRepository.ListIdsDueForScanAsync(frequency, threshold, cancellationToken);
-    }
+    private static DateTime DueThreshold(int elapsedDays) => DateTime.UtcNow.AddDays(-elapsedDays).Add(DueMargin);
 }

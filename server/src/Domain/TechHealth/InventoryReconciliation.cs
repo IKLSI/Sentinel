@@ -58,7 +58,7 @@ public static class InventoryReconciliation
         kept.Name = scanned.Name;
         kept.LatestVersion = scanned.LatestVersion;
         kept.Publisher = scanned.Publisher;
-        kept.License = scanned.License;
+        kept.License = scanned.License ?? kept.License;
         kept.IsDeprecated = scanned.IsDeprecated;
         kept.IsVersionPinned = scanned.IsVersionPinned;
         kept.ManifestPath = scanned.ManifestPath;
@@ -72,6 +72,7 @@ public static class InventoryReconciliation
     {
         kept.Name = scanned.Name;
         kept.Version = scanned.Version;
+        kept.ManifestPath = scanned.ManifestPath;
         kept.IsMinimumConstraint = scanned.IsMinimumConstraint;
         kept.IsEol = scanned.IsEol;
         kept.EolDate = scanned.EolDate;

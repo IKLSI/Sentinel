@@ -109,7 +109,8 @@ public class PublicScanService(
 
         ProjectInventoryWriter.StageRuntimeChanges(eolResults);
 
-        await exploitSignalEnricher.EnrichAsync(outcome.Dependencies, cancellationToken);
+        await exploitSignalEnricher.EnrichAsync(outcome.Dependencies, new Dictionary<string, DateTime>(),
+            cancellationToken);
 
         Project project = new() { Dependencies = outcome.Dependencies, Runtimes = outcome.Runtimes };
 

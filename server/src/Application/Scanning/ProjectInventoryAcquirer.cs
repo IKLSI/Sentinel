@@ -20,9 +20,9 @@ public sealed record InventoryAcquisition(
 {
     public static readonly InventoryAcquisition NotScanned = new(false, null, 0, false, false, null, false, null);
 
-    public bool InventoryComplete => Gap == null;
+    public bool InventoryReliable => Gap == null || (InventoryReplaced && !Gap.IsTransient);
 
-    public bool ReusesExistingInventory => RepositoryUnchanged || KeepExistingInventory;
+    public bool ReusesExistingInventory => RepositoryUnchanged || KeepExistingInventory || (InventoryReplaced && Gap != null);
 }
 
 public class ProjectInventoryAcquirer(
@@ -46,6 +46,7 @@ public class ProjectInventoryAcquirer(
 
         bool repositoryUnchanged = headCommitSha != null
             && headCommitSha == project.LastScannedCommitSha
+            && project.LastScannedParserVersion == ManifestParserService.Version
             && project.Coverage == ScanCoverage.Covered;
 
         if (repositoryUnchanged)
@@ -60,16 +61,15 @@ public class ProjectInventoryAcquirer(
             repositoryAccess, headCommitSha, new RepositoryScanScope(project.Branch, project.RootPath),
             cancellationToken, progress);
 
-        bool keepExistingInventory = !outcome.IsComplete && project.Coverage == ScanCoverage.Covered;
+        bool keepExistingInventory = outcome.Gap is { IsTransient: true } && project.Coverage == ScanCoverage.Covered;
 
         if (keepExistingInventory)
         {
             logger.LogWarning("Scan of {Url}: inventory incomplete, existing data kept", project.RepositoryUrl);
         }
-        else if (outcome.Dependencies.Count > 0 || outcome.Runtimes.Count > 0)
+        else if (outcome.Dependencies.Count > 0 || outcome.Runtimes.Count > 0 || outcome.Gap != null)
         {
-            await inventoryWriter.ReconcileInventoryAsync(project, outcome.Dependencies, outcome.Runtimes,
-                cancellationToken);
+            await inventoryWriter.ReconcileInventoryAsync(project, outcome, cancellationToken);
 
             return new InventoryAcquisition(true, outcome.Error, outcome.ManifestsRead, false, true,
                 outcome.Gap, false, outcome.IsComplete ? headCommitSha : null, outcome.ErrorDetail);

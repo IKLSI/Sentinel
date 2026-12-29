@@ -95,6 +95,9 @@ public class ProjectScanService(
         Dictionary<string, DateTime> previousDetections =
             await vulnerabilityRepository.ListFirstDetectionsByProjectAsync(projectId, cancellationToken);
 
+        Dictionary<string, DateTime> previousExploitations =
+            await vulnerabilityRepository.ListFirstKnownExploitationsByProjectAsync(projectId, cancellationToken);
+
         InventoryAcquisition acquisition = await inventoryAcquirer.AcquireAsync(project, cancellationToken, progress);
 
         Project? reloadedProject = await projectRepository
@@ -106,7 +109,7 @@ public class ProjectScanService(
         project = reloadedProject;
 
         bool vulnerabilityDataComplete = await findingsRefresher.RefreshAsync(project, acquisition,
-            previousDetections, cancellationToken, progress);
+            previousDetections, previousExploitations, cancellationToken, progress);
 
         progress.Report(ScanStage.Scoring);
         scanGate.Seal(projectId);
@@ -120,7 +123,7 @@ public class ProjectScanService(
 
         bool findingsReliable = project.Coverage == ScanCoverage.Covered
             && vulnerabilityDataComplete
-            && acquisition.InventoryComplete;
+            && acquisition.InventoryReliable;
 
         if (!vulnerabilityDataComplete)
             logger.LogWarning("Project {ProjectId}: vulnerability data incomplete for this scan", projectId);

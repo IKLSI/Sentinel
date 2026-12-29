@@ -34,7 +34,7 @@ public class RegistryMetadataApplier(IDependencyRegistryClient registry)
     {
         dependency.LatestVersion = package.LatestVersion;
         dependency.Publisher = Truncate(package.Publisher ?? NamespacePublisher(dependency), PublisherMaxLength);
-        dependency.License = Truncate(package.License, LicenseMaxLength);
+        dependency.License = Truncate(package.License, LicenseMaxLength) ?? dependency.License;
         dependency.IsDeprecated = package.IsDeprecated;
     }
 

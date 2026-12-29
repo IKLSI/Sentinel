@@ -12,7 +12,8 @@ using Sentinel.Domain.Parsing;
 namespace Sentinel.Infrastructure.Http;
 
 public sealed record RegistryPackage(string? LatestVersion, string? Publisher, string? License = null,
-    bool IsFailure = false, bool IsDeprecated = false)
+    bool IsFailure = false, bool IsDeprecated = false,
+    bool IsLicenseUnavailable = false)
 {
     public static readonly RegistryPackage Unresolved = new(null, null, null);
 
@@ -25,6 +26,8 @@ public partial class DependencyRegistryClient(
     InFlightRequestCoalescer coalescer) : IDependencyRegistryClient
 {
     private const int MaxConcurrentRegistryRequests = 10;
+    private const string UnrecognizedLicense = "non-standard";
+    private static readonly TimeSpan LicenseLookupTimeout = TimeSpan.FromSeconds(5);
 
     public async Task<IReadOnlyDictionary<RegistryPackageQuery, RegistryPackageMetadata>> GetMetadataAsync(
         IReadOnlyCollection<RegistryPackageQuery> packages, CancellationToken cancellationToken)
@@ -71,7 +74,7 @@ public partial class DependencyRegistryClient(
             ? null
             : new MemoryCacheEntryOptions
             {
-                AbsoluteExpirationRelativeToNow = package.LatestVersion == null
+                AbsoluteExpirationRelativeToNow = package.LatestVersion == null || package.IsLicenseUnavailable
                     ? CacheKeys.LatestVersionUnresolvedTtl
                     : CacheKeys.LatestVersionTtl,
                 Size = 1
@@ -84,10 +87,10 @@ public partial class DependencyRegistryClient(
             return dep.Ecosystem switch
             {
                 DependencyEcosystem.Npm => await FetchNpmAsync(client, dep.Name),
-                DependencyEcosystem.NuGet => await FetchNuGetAsync(client, dep.Name),
+                DependencyEcosystem.NuGet => await WithLicenseAsync(client, "nuget", dep.Name, await FetchNuGetAsync(client, dep.Name)),
                 DependencyEcosystem.PyPI => await FetchPyPIAsync(client, dep.Name),
-                DependencyEcosystem.Maven => await FetchMavenAsync(client, dep.Name),
-                DependencyEcosystem.Go => await FetchGoAsync(client, dep.Name),
+                DependencyEcosystem.Maven => await WithLicenseAsync(client, "maven", dep.Name, await FetchMavenAsync(client, dep.Name)),
+                DependencyEcosystem.Go => await WithLicenseAsync(client, "go", dep.Name, await FetchGoAsync(client, dep.Name), "v"),
                 DependencyEcosystem.Composer => await FetchPackagistAsync(client, dep.Name),
                 DependencyEcosystem.Gem => await FetchRubyGemsAsync(client, dep.Name),
                 DependencyEcosystem.Cargo => await FetchCratesAsync(client, dep.Name),
@@ -98,6 +101,44 @@ public partial class DependencyRegistryClient(
         }
         catch { return RegistryPackage.Failure; }
     }
+
+    private static async Task<RegistryPackage> WithLicenseAsync(HttpClient client, string system, string name,
+        RegistryPackage package, string versionPrefix = "")
+    {
+        if (package.IsFailure || package.LatestVersion == null) return package;
+
+        string url = $"https://api.deps.dev/v3/systems/{system}/packages/{Uri.EscapeDataString(name)}"
+            + $"/versions/{Uri.EscapeDataString(versionPrefix + package.LatestVersion)}";
+        using CancellationTokenSource timeout = new(LicenseLookupTimeout);
+
+        try
+        {
+            using HttpResponseMessage response = await client.GetAsync(url, timeout.Token);
+            if (!response.IsSuccessStatusCode)
+                return package with { IsLicenseUnavailable = Unsuccessful(response).IsFailure };
+
+            using JsonDocument document = await ParseJsonAsync(response);
+
+            return package with { License = RecognizedLicenses(document.RootElement) };
+        }
+        catch
+        {
+            return package with { IsLicenseUnavailable = true };
+        }
+    }
+
+    private static string? RecognizedLicenses(JsonElement version)
+    {
+        if (!version.TryGetProperty("licenses", out JsonElement licenses) || licenses.ValueKind != JsonValueKind.Array)
+            return null;
+
+        return Trim(string.Join(", ", licenses.EnumerateArray()
+            .Where(license => license.ValueKind == JsonValueKind.String)
+            .Select(license => license.GetString())
+            .Where(license => license != UnrecognizedLicense)));
+    }
+
+    private static string? WithoutBuildMetadata(string? version) => version?.Split('+')[0];
 
     private static RegistryPackage Unsuccessful(HttpResponseMessage response) =>
         response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.Gone
@@ -187,13 +228,13 @@ public partial class DependencyRegistryClient(
 
     private static Task<RegistryPackage> FetchNuGetAsync(HttpClient client, string package) =>
         FetchJsonAsync(client,
-            $"https://azuresearch-usnc.nuget.org/query?q=packageid:{Uri.EscapeDataString(package)}&prerelease=false&take=1", root =>
+            $"https://azuresearch-usnc.nuget.org/query?q=packageid:{Uri.EscapeDataString(package)}&prerelease=false&semVerLevel=2.0.0&take=1", root =>
         {
             if (!root.TryGetProperty("data", out JsonElement data)) return RegistryPackage.Unresolved;
             List<JsonElement> items = data.EnumerateArray().ToList();
             if (items.Count == 0) return RegistryPackage.Unresolved;
 
-            return new RegistryPackage(Text(items[0], "version"), StringOrFirst(items[0], "authors"));
+            return new RegistryPackage(WithoutBuildMetadata(Text(items[0], "version")), StringOrFirst(items[0], "authors"));
         });
 
     private static Task<RegistryPackage> FetchPyPIAsync(HttpClient client, string package) =>

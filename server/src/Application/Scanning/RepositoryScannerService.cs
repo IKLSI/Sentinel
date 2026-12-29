@@ -1,4 +1,3 @@
-using System.Collections.Concurrent;
 using System.Globalization;
 using Microsoft.Extensions.Logging;
 using Sentinel.Domain.Abstractions;
@@ -10,10 +9,13 @@ using Sentinel.Domain.Versioning;
 
 namespace Sentinel.Application.Scanning;
 
-public sealed record InventoryGap(string Code, string? Detail = null);
+public sealed record InventoryGap(string Code, string? Detail = null)
+{
+    public bool IsTransient => Code == ErrorCodes.ScanInventoryUnreadableFile;
+}
 
 public record ScanOutcome(List<Dependency> Dependencies, List<Runtime> Runtimes, string? Error, int ManifestsRead = 0,
-    InventoryGap? Gap = null, string? ErrorDetail = null)
+    InventoryGap? Gap = null, string? ErrorDetail = null, ManifestReadReport? Manifests = null)
 {
     public bool IsComplete => Gap == null;
 }
@@ -113,17 +115,17 @@ public class RepositoryScannerService(
         RepositoryFileListing listing, string? rootPath, RepositoryAccess? access,
         CancellationToken cancellationToken)
     {
-        (List<ParsedManifest> parsed, InventoryGap? gap) = await ParseRepositoryManifestsAsync(projectId,
-            repoUrl, host, listing, RepositoryScanPaths.NormalizeRootPath(rootPath), access, cancellationToken);
+        (List<ParsedManifest> parsed, InventoryGap? gap, ManifestReadReport manifests) =
+            await ParseRepositoryManifestsAsync(projectId, repoUrl, host, listing, RepositoryScanPaths.NormalizeRootPath(rootPath), access, cancellationToken);
 
         (List<Dependency> dependencies, List<Runtime> runtimes) = InventoryMerger.Merge(parsed);
 
-        return new ScanOutcome(dependencies, runtimes, null, parsed.Count, gap);
+        return new ScanOutcome(dependencies, runtimes, null, parsed.Count, gap, Manifests: manifests);
     }
 
-    private async Task<(List<ParsedManifest> Parsed, InventoryGap? Gap)> ParseRepositoryManifestsAsync(
-        Guid projectId, string repoUrl, string host, RepositoryFileListing listing, string? rootPath,
-        RepositoryAccess? access, CancellationToken cancellationToken)
+    private async Task<(List<ParsedManifest> Parsed, InventoryGap? Gap, ManifestReadReport Manifests)>
+        ParseRepositoryManifestsAsync(Guid projectId, string repoUrl, string host, RepositoryFileListing listing,
+            string? rootPath, RepositoryAccess? access, CancellationToken cancellationToken)
     {
         List<ManifestFile> discoveredManifests = DiscoverManifests(listing, rootPath);
         if (discoveredManifests.Count > MaxManifestFiles)
@@ -134,13 +136,15 @@ public class RepositoryScannerService(
         }
 
         using SemaphoreSlim throttle = new SemaphoreSlim(MaxConcurrentDownloads);
-        ConcurrentQueue<string> unreadableFiles = new();
+        ManifestReadReport report = new(rootPath, listing.Truncated);
+
+        foreach (ManifestFile skipped in discoveredManifests.Skip(MaxManifestFiles)) report.MarkSkipped(skipped.Path);
 
         ParsedManifest?[] parsedManifests = await Task.WhenAll(discoveredManifests.Take(MaxManifestFiles)
-            .Select(file => ParseManifestAsync(projectId, host, file, access, throttle, unreadableFiles,
+            .Select(file => ParseManifestAsync(projectId, host, file, access, throttle, report,
                 cancellationToken)));
 
-        InventoryGap? gap = InventoryGapOf(listing.Truncated, discoveredManifests.Count, unreadableFiles);
+        InventoryGap? gap = InventoryGapOf(report, discoveredManifests.Count);
         if (gap != null)
         {
             logger.LogWarning(
@@ -148,7 +152,7 @@ public class RepositoryScannerService(
                 repoUrl);
         }
 
-        return (parsedManifests.OfType<ParsedManifest>().ToList(), gap);
+        return (parsedManifests.OfType<ParsedManifest>().ToList(), gap, report);
     }
 
     private static ScanOutcome FailedScan(string errorCode, string? errorDetail = null) =>
@@ -165,18 +169,23 @@ public class RepositoryScannerService(
             .ToList();
 
     private async Task<ParsedManifest?> ParseManifestAsync(Guid projectId, string host, ManifestFile file,
-        RepositoryAccess? access, SemaphoreSlim throttle, ConcurrentQueue<string> unreadableFiles,
+        RepositoryAccess? access, SemaphoreSlim throttle, ManifestReadReport report,
         CancellationToken cancellationToken)
     {
         string? content;
 
         await throttle.WaitAsync(cancellationToken);
         try { content = await hostClient.FetchTextAsync(host, file.Url, access, cancellationToken); }
+        catch (RepositoryFileTooLargeException)
+        {
+            report.MarkMalformed(file.Path);
+            return null;
+        }
         finally { throttle.Release(); }
 
         if (content == null)
         {
-            unreadableFiles.Enqueue(file.Path);
+            report.MarkUnreachable(file.Path);
             return null;
         }
 
@@ -184,21 +193,26 @@ public class RepositoryScannerService(
         {
             ManifestParseOutcome outcome = parser.ParseReportingFailure(projectId, file.Name, content);
 
-            if (outcome.Failure != null)
+            if (outcome.Failure == null)
             {
-                unreadableFiles.Enqueue(file.Path);
+                report.MarkRead(file.Path);
+            }
+            else
+            {
+                report.MarkMalformed(file.Path);
                 logger.LogWarning(outcome.Failure, "Manifest {Path} is malformed, only its readable part is kept",
                     file.Path);
             }
 
             foreach (Dependency dependency in outcome.Dependencies) dependency.ManifestPath = file.Path;
+            foreach (Runtime runtime in outcome.Runtimes) runtime.ManifestPath = file.Path;
 
             return new ParsedManifest(file.Name, RepositoryScanPaths.DirectoryOf(file.Path),
                 ManifestParserService.IsLockFile(file.Name), outcome.Dependencies, outcome.Runtimes, outcome.Graph);
         }
         catch (Exception ex)
         {
-            unreadableFiles.Enqueue(file.Path);
+            report.MarkMalformed(file.Path);
             logger.LogWarning(ex, "Manifest {File} could not be parsed and is ignored", file.Name);
             return null;
         }
@@ -209,20 +223,31 @@ public class RepositoryScannerService(
 
     private const int MaxGapPathLength = 300;
 
-    private static InventoryGap? InventoryGapOf(bool listingTruncated, int discoveredManifests,
-        IReadOnlyCollection<string> unreadableFiles)
+    private static InventoryGap? InventoryGapOf(ManifestReadReport report, int discoveredManifests)
     {
-        if (listingTruncated) return new InventoryGap(ErrorCodes.ScanInventoryTruncated);
+        IReadOnlyCollection<string> unreachable = report.Unreachable;
+        IReadOnlyCollection<string> malformed = report.Malformed;
+
+        if (unreachable.Count > 0)
+            return new InventoryGap(ErrorCodes.ScanInventoryUnreadableFile,
+                FileDetail(unreachable, unreachable.Count + malformed.Count));
+
+        if (report.ListingTruncated) return new InventoryGap(ErrorCodes.ScanInventoryTruncated);
 
         if (discoveredManifests > MaxManifestFiles)
             return new InventoryGap(ErrorCodes.ScanInventoryManifestCap,
                 discoveredManifests.ToString(CultureInfo.InvariantCulture));
 
-        if (unreadableFiles.Count == 0) return null;
+        return malformed.Count == 0
+            ? null
+            : new InventoryGap(ErrorCodes.ScanInventoryMalformedFile, FileDetail(malformed, malformed.Count));
+    }
 
-        string firstFile = unreadableFiles.Order(StringComparer.Ordinal).First();
+    private static string FileDetail(IReadOnlyCollection<string> files, int total)
+    {
+        string firstFile = files.Order(StringComparer.Ordinal).First();
         if (firstFile.Length > MaxGapPathLength) firstFile = $"…{firstFile[^MaxGapPathLength..]}";
-        string detail = unreadableFiles.Count == 1 ? firstFile : $"{firstFile} (+{unreadableFiles.Count - 1})";
-        return new InventoryGap(ErrorCodes.ScanInventoryUnreadableFile, detail);
+
+        return total == 1 ? firstFile : $"{firstFile} (+{total - 1})";
     }
 }

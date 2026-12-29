@@ -22,7 +22,7 @@ dotnet ef migrations add <Nom> --project server/src/Infrastructure --startup-pro
 ## 4. Règles
 
 1. **Ne jamais rééditer une migration déjà appliquée** : en ajouter une nouvelle.
-2. Ne jamais renommer ni changer le namespace d'un type ciblé par Hangfire (→ `docs/backend/jobs.md` §4).
+2. Ne jamais renommer ni changer le namespace d'un type ciblé par Hangfire (→ `docs/backend/jobs.md` §5).
 3. Mapping dans `Infrastructure/Data/Configurations/{Entité}Configuration.cs`, pas dans `SentinelContext`.
 
 ## 5. Appliquer
