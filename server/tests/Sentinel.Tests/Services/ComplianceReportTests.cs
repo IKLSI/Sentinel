@@ -3,6 +3,7 @@ using Sentinel.Application.Compliance;
 using Sentinel.Application.Exports;
 using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Entities;
+using Sentinel.Infrastructure.Repositories;
 using Sentinel.Tests.Helpers;
 
 namespace Sentinel.Tests.Services;
@@ -34,7 +35,7 @@ public class ComplianceReportTests
     {
         ComplianceReportLabels labels = new(BuildLocalizer(), LanguageValues.Fr);
 
-        labels.SectionVulnerabilities(4).Should().Be("Vulnérabilités détectées (4)");
+        labels.SectionVulnerabilities(4).Should().Be("Vulnérabilités ouvertes (4)");
         labels.VulnerabilitiesHidden(7).Should().Contain("7");
     }
 
@@ -71,7 +72,7 @@ public class ComplianceReportTests
         await scope.SeedAsync(project);
 
         ComplianceReportService sut = new(scope.Projects, scope.Organizations, scope.Users, scope.AuditLogs,
-            BuildLocalizer());
+            new VulnerabilitySuppressionRepository(scope.Context), BuildLocalizer());
 
         ExportResult? result = await sut.GenerateAsync(project.Id, scope.OrganizationId, scope.UserId,
             CancellationToken.None);
@@ -86,13 +87,21 @@ public class ComplianceReportTests
     {
         using TestScope scope = new TestScope();
 
-        await scope.SeedAsync(scope.NewOrganization());
+        Guid otherOrganizationId = Guid.NewGuid();
+        Project foreignProject = new()
+        {
+            Id = Guid.NewGuid(),
+            OrganizationId = otherOrganizationId,
+            Name = "Projet d'une autre organisation"
+        };
+
+        await scope.SeedAsync(scope.NewOrganization(), scope.NewOrganization(otherOrganizationId), foreignProject);
         await scope.SeedAsync(NewUser(scope.OrganizationId, scope.UserId, LanguageValues.Fr));
 
         ComplianceReportService sut = new(scope.Projects, scope.Organizations, scope.Users, scope.AuditLogs,
-            BuildLocalizer());
+            new VulnerabilitySuppressionRepository(scope.Context), BuildLocalizer());
 
-        ExportResult? result = await sut.GenerateAsync(Guid.NewGuid(), scope.OrganizationId, scope.UserId,
+        ExportResult? result = await sut.GenerateAsync(foreignProject.Id, scope.OrganizationId, scope.UserId,
             CancellationToken.None);
 
         result.Should().BeNull();

@@ -32,7 +32,7 @@ public class DueProjectScanService(
 
         foreach (Guid projectId in projectIds)
         {
-            ScanQueueing queueing = scanGate.Queue(projectId);
+            ScanQueueing queueing = scanGate.Queue(projectId, ScanPriority.Bulk);
             if (queueing == ScanQueueing.AlreadyPending) continue;
 
             scanProgress.Report(projectId, organizationId, ScanStage.Queued);
@@ -59,7 +59,7 @@ public class DueProjectScanService(
             DueThreshold(RetryDelayDays), cancellationToken);
 
         List<Guid> dueProjectIds = daily.Concat(weekly).Concat(monthly).Concat(failed)
-            .Where(projectId => scanGate.Queue(projectId) == ScanQueueing.NewJob)
+            .Where(projectId => scanGate.Queue(projectId, ScanPriority.Bulk) == ScanQueueing.NewJob)
             .ToList();
 
         TimeSpan spacing = SpacingFor(dueProjectIds.Count);

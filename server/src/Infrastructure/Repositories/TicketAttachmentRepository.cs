@@ -13,6 +13,11 @@ public class TicketAttachmentRepository(SentinelContext context)
         Query(NoTracking)
             .FirstOrDefaultAsync(a => a.Id == attachmentId && a.TicketId == ticketId, cancellationToken);
 
+    public Task<long> SumContentLengthAsync(Guid organizationId, CancellationToken cancellationToken) =>
+        Query(NoTracking)
+            .Where(a => a.Ticket.OrganizationId == organizationId)
+            .SumAsync(a => a.ContentLength, cancellationToken);
+
     public async Task<IReadOnlyList<UserExportAttachmentContentRow>> ListContentsForUserAsync(
         IReadOnlyCollection<Guid> attachmentIds, Guid userId, CancellationToken cancellationToken) =>
         await Query(NoTracking)

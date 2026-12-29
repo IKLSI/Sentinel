@@ -234,7 +234,11 @@ public partial class DependencyRegistryClient(
             List<JsonElement> items = data.EnumerateArray().ToList();
             if (items.Count == 0) return RegistryPackage.Unresolved;
 
-            return new RegistryPackage(WithoutBuildMetadata(Text(items[0], "version")), StringOrFirst(items[0], "authors"));
+            bool isDeprecated = items[0].TryGetProperty("deprecation", out JsonElement deprecation)
+                && deprecation.ValueKind == JsonValueKind.Object;
+
+            return new RegistryPackage(WithoutBuildMetadata(Text(items[0], "version")),
+                StringOrFirst(items[0], "authors"), IsDeprecated: isDeprecated);
         });
 
     private static Task<RegistryPackage> FetchPyPIAsync(HttpClient client, string package) =>
@@ -242,7 +246,7 @@ public partial class DependencyRegistryClient(
         {
             if (!root.TryGetProperty("info", out JsonElement info)) return RegistryPackage.Unresolved;
 
-            string? license = Text(info, "license") ?? ClassifierLicense(info);
+            string? license = Text(info, "license_expression") ?? Text(info, "license") ?? ClassifierLicense(info);
 
             return new RegistryPackage(Text(info, "version"), Text(info, "author") ?? Text(info, "maintainer"), license);
         });

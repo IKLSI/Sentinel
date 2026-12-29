@@ -57,6 +57,8 @@ public interface IProjectRepository : ICrudEntityWithIdRepository<Project>
     Task<int> MarkScanFailedAsync(Guid projectId, string errorCode, string? errorDetail, DateTime scannedAt,
         CancellationToken cancellationToken);
 
+    Task<int> MarkAlertedAsync(Guid projectId, DateTime alertedScanAt, CancellationToken cancellationToken);
+
     Task<int> UpdateInventoryCountsAsync(Guid projectId, ProjectInventoryCounts inventoryCounts,
         CancellationToken cancellationToken);
 

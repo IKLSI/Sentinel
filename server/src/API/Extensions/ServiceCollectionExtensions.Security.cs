@@ -198,7 +198,7 @@ public static partial class ServiceCollectionExtensions
         services.AddRateLimiter(options =>
         {
             options
-                .AddFixedWindowPolicy(RateLimitPolicies.Login, 5, TimeSpan.FromMinutes(15))
+                .AddFixedWindowPolicy(RateLimitPolicies.Login, 30, TimeSpan.FromMinutes(15))
                 .AddFixedWindowPolicy(RateLimitPolicies.Refresh, 120, TimeSpan.FromMinutes(15))
                 .AddFixedWindowPolicy(RateLimitPolicies.PasswordReset, 10, TimeSpan.FromMinutes(60))
                 .AddFixedWindowPolicy(RateLimitPolicies.ForgotPassword, 5, TimeSpan.FromMinutes(60))
@@ -218,6 +218,8 @@ public static partial class ServiceCollectionExtensions
                 .AddFixedWindowPolicy(RateLimitPolicies.RemediationConfig, 30, TimeSpan.FromMinutes(1))
                 .AddFixedWindowPolicy(RateLimitPolicies.RemediationCompletion, 30, TimeSpan.FromMinutes(1))
                 .AddFixedWindowPolicy(RateLimitPolicies.Export, 5, TimeSpan.FromMinutes(1), ResolveUserOrClientKey)
+                .AddFixedWindowPolicy(RateLimitPolicies.AttachmentUpload, 20, TimeSpan.FromMinutes(1),
+                    ResolveUserOrClientKey)
                 .AddFixedWindowPolicy(RateLimitPolicies.DeploymentComparison, 10, TimeSpan.FromMinutes(1),
                     ResolveUserOrClientKey);
 

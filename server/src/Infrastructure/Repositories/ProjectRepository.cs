@@ -310,6 +310,12 @@ public class ProjectRepository(SentinelContext context)
                 .SetProperty(p => p.LastScanError, errorCode)
                 .SetProperty(p => p.LastScanErrorDetail, errorDetail), cancellationToken);
 
+    public Task<int> MarkAlertedAsync(Guid projectId, DateTime alertedScanAt, CancellationToken cancellationToken) =>
+        Query(NoTracking)
+            .Where(p => p.Id == projectId)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(p => p.LastAlertedScanAt, alertedScanAt),
+                cancellationToken);
+
     public Task<int> UpdateInventoryCountsAsync(Guid projectId, ProjectInventoryCounts inventoryCounts,
         CancellationToken cancellationToken) =>
         Query(NoTracking)

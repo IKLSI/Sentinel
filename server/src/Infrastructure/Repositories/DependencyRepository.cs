@@ -21,12 +21,23 @@ public class DependencyRepository(SentinelContext context)
             .Where(d => d.ProjectId == projectId)
             .Select(d => new Dependency
             {
+                Ecosystem = d.Ecosystem,
+                CurrentVersion = d.CurrentVersion,
+                LatestVersion = d.LatestVersion,
+                IsVersionPinned = d.IsVersionPinned,
                 Status = d.Status,
                 IsDeprecated = d.IsDeprecated,
                 IsDirect = d.IsDirect,
                 Type = d.Type,
                 Vulnerabilities = d.Vulnerabilities
-                    .Select(v => new Vulnerability { Severity = v.Severity, IsKnownExploited = v.IsKnownExploited })
+                    .Select(v => new Vulnerability
+                    {
+                        Id = v.Id,
+                        PackageName = v.PackageName,
+                        CveId = v.CveId,
+                        Severity = v.Severity,
+                        IsKnownExploited = v.IsKnownExploited
+                    })
                     .ToList()
             })
             .ToListAsync(cancellationToken);

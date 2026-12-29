@@ -1,6 +1,10 @@
-using System.Collections.Concurrent;
-
 namespace Sentinel.Application.Scanning;
+
+public enum ScanPriority
+{
+    Bulk,
+    Individual
+}
 
 public enum ScanQueueing
 {
@@ -20,54 +24,69 @@ public sealed class ProjectScanGate
 {
     private static readonly TimeSpan QueueExpiry = TimeSpan.FromHours(3);
 
-    private readonly ConcurrentDictionary<Guid, DateTime> _queued = new();
-    private readonly ConcurrentDictionary<Guid, DateTime> _withdrawn = new();
-    private readonly ConcurrentDictionary<Guid, RunningScan> _running = new();
+    private readonly Lock _lock = new();
+    private readonly Dictionary<Guid, PendingScan> _queued = new();
+    private readonly Dictionary<Guid, PendingScan> _withdrawn = new();
+    private readonly Dictionary<Guid, int> _supersededJobs = new();
+    private readonly Dictionary<Guid, RunningScan> _running = new();
 
-    public ScanQueueing Queue(Guid projectId)
+    public ScanQueueing Queue(Guid projectId, ScanPriority priority)
     {
-        if (_running.ContainsKey(projectId)) return ScanQueueing.AlreadyPending;
-
-        DateTime now = DateTime.UtcNow;
-
-        if (_withdrawn.TryRemove(projectId, out DateTime withdrawnAt) && now - withdrawnAt < QueueExpiry)
+        lock (_lock)
         {
-            _queued[projectId] = now;
-            return ScanQueueing.Revived;
+            if (_running.ContainsKey(projectId)) return ScanQueueing.AlreadyPending;
+
+            DateTime now = DateTime.UtcNow;
+            PendingScan requested = new(now, priority);
+
+            if (_withdrawn.Remove(projectId, out PendingScan? withdrawn) && !withdrawn.IsExpired(now))
+            {
+                if (requested.Outranks(withdrawn)) return Supersede(projectId, requested);
+
+                _queued[projectId] = withdrawn with { QueuedAt = now };
+                return ScanQueueing.Revived;
+            }
+
+            if (_queued.TryGetValue(projectId, out PendingScan? queued) && !queued.IsExpired(now))
+                return requested.Outranks(queued)
+                    ? Supersede(projectId, requested)
+                    : ScanQueueing.AlreadyPending;
+
+            _queued[projectId] = requested;
+            return ScanQueueing.NewJob;
         }
-
-        if (_queued.TryAdd(projectId, now)) return ScanQueueing.NewJob;
-
-        if (!_queued.TryGetValue(projectId, out DateTime queuedAt) || now - queuedAt < QueueExpiry)
-            return ScanQueueing.AlreadyPending;
-
-        return _queued.TryUpdate(projectId, now, queuedAt) ? ScanQueueing.NewJob : ScanQueueing.AlreadyPending;
     }
 
     public CancellationTokenSource? TryStart(Guid projectId, CancellationToken jobToken)
     {
-        if (_withdrawn.TryRemove(projectId, out _)) return null;
+        lock (_lock)
+        {
+            if (_withdrawn.Remove(projectId)) return null;
+            if (!_queued.Remove(projectId) && TrySkipSuperseded(projectId)) return null;
+            if (_running.ContainsKey(projectId)) return null;
 
-        _queued.TryRemove(projectId, out _);
+            CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(jobToken);
+            _running[projectId] = new RunningScan(cancellation);
 
-        CancellationTokenSource cancellation = CancellationTokenSource.CreateLinkedTokenSource(jobToken);
-
-        if (_running.TryAdd(projectId, new RunningScan(cancellation))) return cancellation;
-
-        cancellation.Dispose();
-        return null;
+            return cancellation;
+        }
     }
 
     public ScanCancellation TryCancel(Guid projectId)
     {
-        if (_queued.TryRemove(projectId, out _))
-        {
-            _withdrawn[projectId] = DateTime.UtcNow;
-            return ScanCancellation.Withdrawn;
-        }
+        RunningScan? scan;
 
-        if (!_running.TryGetValue(projectId, out RunningScan? scan) || scan.Sealed)
-            return ScanCancellation.NotCancellable;
+        lock (_lock)
+        {
+            if (_queued.Remove(projectId, out PendingScan? queued))
+            {
+                _withdrawn[projectId] = queued with { QueuedAt = DateTime.UtcNow };
+                return ScanCancellation.Withdrawn;
+            }
+
+            if (!_running.TryGetValue(projectId, out scan) || scan.Sealed)
+                return ScanCancellation.NotCancellable;
+        }
 
         try
         {
@@ -82,10 +101,41 @@ public sealed class ProjectScanGate
 
     public void Seal(Guid projectId)
     {
-        if (_running.TryGetValue(projectId, out RunningScan? scan)) scan.Sealed = true;
+        lock (_lock)
+        {
+            if (_running.TryGetValue(projectId, out RunningScan? scan)) scan.Sealed = true;
+        }
     }
 
-    public void Complete(Guid projectId) => _running.TryRemove(projectId, out _);
+    public void Complete(Guid projectId)
+    {
+        lock (_lock) _running.Remove(projectId);
+    }
+
+    private ScanQueueing Supersede(Guid projectId, PendingScan requested)
+    {
+        _supersededJobs[projectId] = _supersededJobs.GetValueOrDefault(projectId) + 1;
+        _queued[projectId] = requested;
+
+        return ScanQueueing.NewJob;
+    }
+
+    private bool TrySkipSuperseded(Guid projectId)
+    {
+        if (!_supersededJobs.TryGetValue(projectId, out int remaining)) return false;
+
+        if (remaining > 1) _supersededJobs[projectId] = remaining - 1;
+        else _supersededJobs.Remove(projectId);
+
+        return true;
+    }
+
+    private sealed record PendingScan(DateTime QueuedAt, ScanPriority Priority)
+    {
+        public bool IsExpired(DateTime now) => now - QueuedAt >= QueueExpiry;
+
+        public bool Outranks(PendingScan other) => Priority > other.Priority;
+    }
 
     private sealed class RunningScan(CancellationTokenSource cancellation)
     {

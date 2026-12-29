@@ -14,7 +14,7 @@ public sealed record UrgentTicketRow(
 public sealed record ClosedTicketActivityRow(
     Guid Id,
     int Number,
-    DateTime UpdatedAt,
+    DateTime ClosedAt,
     Guid? ProjectId,
     string? ProjectName,
     string? AssigneeFirstName,

@@ -29,18 +29,21 @@ Feature `Application/Scanning/` : scan, parseurs, déclenchement (`Trigger/`), a
 - Une dépendance non épinglée est interrogée sur OSV avec sa borne basse déclarée.
 - En 0.x, un saut de mineure (ou de patch en 0.0.x) compte comme majeur.
 
+- Licence PyPI : `license_expression` (PEP 639), puis `license`, puis les classifiers.
+- Dépréciation NuGet : objet `deprecation` de l'API de recherche.
 - Licences NuGet, Maven et Go lues sur deps.dev pour la dernière version (`DependencyRegistryClient`), délai de 5 s ; en cas de panne, la licence connue est conservée.
 
 ## 4. Compteurs d'inventaire
 
-- `Project.InventoryCounts` : type possédé, colonnes `InventoryCounts_*`, recalculé par `ProjectInventoryCounts.Of` (`Domain/Entities/ProjectInventoryCounts.cs`) en fin de scan **et** sur échec de scan.
+- `Project.InventoryCounts` : type possédé, colonnes `InventoryCounts_*`, recalculé par `ProjectInventoryCounts.Of` (`Domain/Entities/ProjectInventoryCounts.cs`) en fin de scan, sur échec de scan **et** à chaque ajout, retrait ou expiration d'exception (`ProjectHealthRecalculator`).
+- Les vulnérabilités sous exception active sont exclues. Une dépendance dont toutes les failles sont sous exception est comptée selon son statut de mise à jour.
 - La liste des projets et le dashboard lisent ces compteurs au lieu d'agréger dépendances et failles.
 - Détail projet côté SPA : `projects/{id}/overview` (en-tête + dépendances vulnérables), puis `projects/{id}/dependencies/without-vulnerabilities` chargé à l'ouverture de l'onglet et fusionné côté front avec les vulnérables de l'overview.
 
 ## 5. Planification et alertes
 
 - Un projet planifié dont le dernier scan porte une erreur passagère est relancé le lendemain, quelle que soit sa fréquence ; jamais en fréquence `Manual`.
-- Une alerte couvre les vulnérabilités détectées **ou devenues exploitées** (KEV, `Vulnerability.KnownExploitedAt`) depuis le dernier scan fiable.
+- Une alerte couvre les vulnérabilités détectées **ou devenues exploitées** (KEV, `Vulnerability.KnownExploitedAt`) depuis le dernier scan fiable dont l'alerte a été traitée (`Project.LastAlertedScanAt`). Ce repère n'avance qu'après la mise en file des envois : une alerte en échec est reprise au scan suivant.
 
 ## 6. GitLab par organisation
 

@@ -134,12 +134,19 @@ public class ProjectScanServiceTests
             Task.FromResult<IReadOnlyDictionary<string, ExploitSignal>>(new Dictionary<string, ExploitSignal>());
     }
 
-    private sealed class NoopJobScheduler : IJobScheduler
+    private sealed class FakeJobScheduler : IJobScheduler
     {
-        public void Enqueue<TJob>(string queue, Expression<Func<TJob, Task>> methodCall) { }
+        public bool IsUnavailable { get; set; }
+        public int EnqueuedJobs { get; private set; }
+
+        public void Enqueue<TJob>(string queue, Expression<Func<TJob, Task>> methodCall)
+        {
+            if (IsUnavailable) throw new InvalidOperationException("Job storage unavailable");
+
+            EnqueuedJobs++;
+        }
 
         public void Schedule<TJob>(string queue, Expression<Func<TJob, Task>> methodCall, TimeSpan delay) { }
-
     }
 
     private sealed class NoopNotifier : IRealtimeNotifier
@@ -186,8 +193,9 @@ public class ProjectScanServiceTests
                     new CriticalVulnerabilityTicketService(scope.Tickets, scope.Organizations, scope.Users,
                         scope.UnitOfWorkManager, TestLocalizer.Create(), new FakeAuditLogService(),
                         NullLogger<CriticalVulnerabilityTicketService>.Instance),
-                    new VulnerabilityAlertService(scope.Organizations, scope.Users, new NoopJobScheduler(),
+                    new VulnerabilityAlertService(scope.Organizations, scope.Users, Jobs,
                         Options.Create(new FrontendSettings()), NullLogger<VulnerabilityAlertService>.Instance),
+                    scope.Projects,
                     new FakeAuditLogService(),
                     new NoopNotifier()),
                 new NoopNotifier(),
@@ -202,6 +210,7 @@ public class ProjectScanServiceTests
         public FakeHost Host { get; } = new();
         public FakeRegistry Registry { get; } = new();
         public FakeFeed Feed { get; } = new();
+        public FakeJobScheduler Jobs { get; } = new();
         public ProjectScanService Service { get; }
         public Project Project { get; private set; } = null!;
 
@@ -221,8 +230,12 @@ public class ProjectScanServiceTests
             return harness;
         }
 
-        public Task ScanAsync() =>
-            Service.ScanProjectAsync(Project.Id, TestContext.Current.CancellationToken);
+        public Task ScanAsync()
+        {
+            Scope.Context.ChangeTracker.Clear();
+
+            return Service.ScanProjectAsync(Project.Id, TestContext.Current.CancellationToken);
+        }
 
         public async Task<Project> ReloadAsync()
         {
@@ -416,6 +429,34 @@ public class ProjectScanServiceTests
         snapshot.Grade.Should().Be(scanned.HealthGrade);
         snapshot.Day.Should().Be(DateOnly.FromDateTime(DateTime.UtcNow));
         snapshot.OrganizationId.Should().Be(scanned.OrganizationId);
+    }
+
+    [Fact]
+    public async Task Scan_AlerteEnEchec_EstRepriseAuScanSuivantPuisNonRepetee()
+    {
+        _fixture.EnsureAvailable();
+
+        await using Harness harness = await Harness.CreateAsync(_fixture);
+        User admin = harness.Scope.NewUser();
+        admin.Role = UserRole.Admin;
+        await harness.Scope.SeedAsync(admin);
+
+        harness.Feed.ReportedIds = ["GHSA-1"];
+        harness.Feed.Advisories["GHSA-1"] = new VulnerabilityAdvisory("GHSA-1", 9.8m,
+            VulnerabilitySeverity.Critical, "boom",
+            new Dictionary<string, string> { ["axios"] = "1.6.8" });
+
+        harness.Jobs.IsUnavailable = true;
+        await harness.ScanAsync();
+        (await harness.ReloadAsync()).LastAlertedScanAt.Should().BeNull("the alert could not be queued");
+
+        harness.Jobs.IsUnavailable = false;
+        await harness.ScanAsync();
+        harness.Jobs.EnqueuedJobs.Should().Be(1);
+        (await harness.ReloadAsync()).LastAlertedScanAt.Should().NotBeNull();
+
+        await harness.ScanAsync();
+        harness.Jobs.EnqueuedJobs.Should().Be(1, "an alert already sent must not be repeated");
     }
 
     [Fact]

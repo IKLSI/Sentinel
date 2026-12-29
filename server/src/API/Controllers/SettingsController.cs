@@ -23,6 +23,7 @@ public class SettingsController : BaseController
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(cancellationToken));
 
+    [SkipConnectionScope]
     [HttpPost("integrations/github")]
     public async Task<IActionResult> ConnectGithub(
         [FromBody] ConnectIntegrationDto dto,
@@ -30,6 +31,7 @@ public class SettingsController : BaseController
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(dto, RepositoryType.GitHub, cancellationToken));
 
+    [SkipConnectionScope]
     [HttpPost("integrations/gitlab")]
     public async Task<IActionResult> ConnectGitlab(
         [FromBody] ConnectIntegrationDto dto,

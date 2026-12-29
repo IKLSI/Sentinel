@@ -48,6 +48,9 @@ internal static class ComplianceReportDocument
                 column.Item().Element(vulns => ComposeVulnerabilities(vulns, data));
             }
 
+            if (data.AcceptedRisks.Count > 0)
+                column.Item().Element(risks => ComposeAcceptedRisks(risks, data));
+
             if (data.EolRuntimes.Count > 0)
                 column.Item().Element(eol => ComposeEolRuntimes(eol, data));
 
@@ -185,14 +188,44 @@ internal static class ComplianceReportDocument
                     table.Cell().Padding(6).Text(vulnerability.FixedVersion ?? "—").FontSize(8).FontColor(Muted);
                 }
             },
-            column =>
-            {
-                if (!data.VulnerabilitiesTruncated) return;
+            column => ComposeHiddenRows(column, data.TotalVulnerabilities - data.Vulnerabilities.Count, data.Labels));
 
-                column.Item().PaddingTop(4)
-                    .Text(data.Labels.VulnerabilitiesHidden(data.TotalVulnerabilities - data.Vulnerabilities.Count))
-                    .FontSize(7.5f).FontColor(Muted);
-            });
+    private static void ComposeAcceptedRisks(IContainer container, ComplianceReportData data) =>
+        ComposeTableSection(container, data.Labels.SectionAcceptedRisks(data.AcceptedRiskCount),
+            columns =>
+            {
+                columns.RelativeColumn(1.6f);
+                columns.RelativeColumn(1.8f);
+                columns.ConstantColumn(60);
+                columns.RelativeColumn(1.8f);
+                columns.ConstantColumn(80);
+            },
+            [data.Labels.HeaderComponent, data.Labels.HeaderReference, data.Labels.HeaderSeverity,
+                data.Labels.HeaderReason, data.Labels.HeaderExpires],
+            table =>
+            {
+                foreach (ComplianceAcceptedRisk risk in data.AcceptedRisks)
+                {
+                    table.Cell().Padding(6).Text(risk.Vulnerability.PackageName).FontSize(8.5f).FontColor(Ink);
+                    table.Cell().Padding(6).Text(risk.Vulnerability.CveId).FontSize(8).FontColor(Muted);
+                    table.Cell().Padding(6).Text(SeverityLabel(risk.Vulnerability.Severity, data.Labels))
+                        .FontSize(8).Bold().FontColor(SeverityColor(risk.Vulnerability.Severity));
+                    table.Cell().Padding(6).Text(data.Labels.SuppressionReasonLabel(risk.Reason))
+                        .FontSize(8).FontColor(Ink);
+                    table.Cell().Padding(6)
+                        .Text(risk.ExpiresAt?.ToString(data.Labels.DateFormat) ?? data.Labels.AcceptedRiskUnlimited)
+                        .FontSize(8).FontColor(Muted);
+                }
+            },
+            column => ComposeHiddenRows(column, data.AcceptedRiskCount - data.AcceptedRisks.Count, data.Labels));
+
+    private static void ComposeHiddenRows(ColumnDescriptor column, int hiddenCount, ComplianceReportLabels labels)
+    {
+        if (hiddenCount <= 0) return;
+
+        column.Item().PaddingTop(4).Text(labels.VulnerabilitiesHidden(hiddenCount))
+            .FontSize(7.5f).FontColor(Muted);
+    }
 
     private static void ComposeEolRuntimes(IContainer container, ComplianceReportData data) =>
         ComposeTableSection(container, data.Labels.SectionEolRuntimes(data.EolRuntimeCount),

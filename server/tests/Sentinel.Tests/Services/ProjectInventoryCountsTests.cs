@@ -32,6 +32,31 @@ public class ProjectInventoryCountsTests
     }
 
     [Fact]
+    public void Of_ExclutLesFaillesIgnoreesEtRendSonStatutDeMiseAJourALaDependance()
+    {
+        Dependency fullySuppressed = NewDependency(DependencyStatus.Vulnerable);
+        fullySuppressed.LatestVersion = "2.0.0";
+        fullySuppressed.IsVersionPinned = true;
+        Vulnerability suppressed = NewVulnerability(VulnerabilitySeverity.Critical, knownExploited: true);
+        fullySuppressed.Vulnerabilities.Add(suppressed);
+        Dependency partlySuppressed = NewDependency(DependencyStatus.Vulnerable);
+        Vulnerability alsoSuppressed = NewVulnerability(VulnerabilitySeverity.High, knownExploited: false);
+        partlySuppressed.Vulnerabilities.Add(alsoSuppressed);
+        partlySuppressed.Vulnerabilities.Add(NewVulnerability(VulnerabilitySeverity.Low, knownExploited: false));
+
+        ProjectInventoryCounts counts = ProjectInventoryCounts.Of([fullySuppressed, partlySuppressed],
+            new HashSet<Guid> { suppressed.Id, alsoSuppressed.Id });
+
+        counts.Dependencies.Should().Be(2);
+        counts.VulnerableDependencies.Should().Be(1);
+        counts.MajorUpdates.Should().Be(1);
+        counts.MajorUpdatesInProduction.Should().Be(1);
+        counts.Vulnerabilities.Should().Be(1);
+        counts.CriticalVulnerabilities.Should().Be(0);
+        counts.KnownExploitedVulnerabilities.Should().Be(0);
+    }
+
+    [Fact]
     public void Sum_AdditionneLesCompteursDeChaqueProjet()
     {
         ProjectInventoryCounts total = ProjectInventoryCounts.Sum(

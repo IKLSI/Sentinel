@@ -90,7 +90,7 @@ public class ProjectScanService(
         IProgress<ScanStage> progress = scanProgress.For(projectId, project.OrganizationId);
         progress.Report(ScanStage.Repository);
 
-        DateTime? alertBaseline = project.LastReliableScanAt;
+        DateTime? alertBaseline = project.LastAlertedScanAt;
 
         Dictionary<string, DateTime> previousDetections =
             await vulnerabilityRepository.ListFirstDetectionsByProjectAsync(projectId, cancellationToken);
@@ -117,7 +117,8 @@ public class ProjectScanService(
         await using IAsyncDisposable connection = await connectionHolder.HoldOpenAsync(cancellationToken);
 
         HashSet<Guid> suppressedIds =
-            await healthRecalculator.SuppressedVulnerabilityIdsAsync(project, cancellationToken);
+            await healthRecalculator.SuppressedVulnerabilityIdsAsync(projectId, project.Dependencies,
+                cancellationToken);
 
         DateTime scannedAt = ApplyScanResult(project, acquisition, vulnerabilityDataComplete, suppressedIds);
 
@@ -128,19 +129,17 @@ public class ProjectScanService(
         if (!vulnerabilityDataComplete)
             logger.LogWarning("Project {ProjectId}: vulnerability data incomplete for this scan", projectId);
 
-        if (findingsReliable) project.LastReliableScanAt = scannedAt;
-
         await healthHistoryWriter.StageSnapshotAsync(project, scannedAt, cancellationToken);
 
         if (findingsReliable)
             await healthHistoryWriter.StageResolutionsAsync(project, previousDetections, scannedAt, cancellationToken);
 
-        project.InventoryCounts = ProjectInventoryCounts.Of(project.Dependencies);
+        project.InventoryCounts = ProjectInventoryCounts.Of(project.Dependencies, suppressedIds);
 
         await inventoryWriter.SaveAsync(cancellationToken);
 
         await followUps.RunAsync(project,
-            new ScanFindingsContext(findingsReliable, alertBaseline, suppressedIds),
+            new ScanFindingsContext(findingsReliable, scannedAt, alertBaseline, suppressedIds),
             cancellationToken);
     }
 
@@ -186,8 +185,11 @@ public class ProjectScanService(
             IReadOnlyList<Dependency> inventory =
                 await dependencyRepository.ListCountableByProjectAsync(projectId, CancellationToken.None);
 
-            await projectRepository.UpdateInventoryCountsAsync(projectId, ProjectInventoryCounts.Of(inventory),
-                CancellationToken.None);
+            HashSet<Guid> suppressedIds = await healthRecalculator.SuppressedVulnerabilityIdsAsync(projectId,
+                inventory, CancellationToken.None);
+
+            await projectRepository.UpdateInventoryCountsAsync(projectId,
+                ProjectInventoryCounts.Of(inventory, suppressedIds), CancellationToken.None);
         }
         catch (Exception exception)
         {

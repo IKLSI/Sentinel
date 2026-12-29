@@ -31,8 +31,6 @@ public class TicketConfiguration : IEntityTypeConfiguration<Ticket>
         builder.HasIndex(e => new { e.OrganizationId, e.Priority, e.Status });
         builder.HasIndex(e => new { e.OrganizationId, e.Status, e.PriorityRank, e.CreatedAt });
         builder.HasIndex(e => new { e.OrganizationId, e.PriorityRank, e.CreatedAt });
-        builder.HasIndex(e => e.Title).HasMethod("gin").HasOperators("gin_trgm_ops");
-        builder.HasIndex(e => e.Description).HasMethod("gin").HasOperators("gin_trgm_ops");
         builder.HasIndex(e => new { e.ProjectId, e.FindingKind, e.FindingKey })
             .IsUnique()
             .HasFilter("\"FindingKey\" IS NOT NULL AND \"Status\" IN ('New', 'InProgress', 'Testing')");

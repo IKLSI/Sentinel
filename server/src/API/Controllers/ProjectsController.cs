@@ -134,6 +134,7 @@ public class ProjectsController : BaseController
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(id, dto, cancellationToken));
 
+    [SkipConnectionScope]
     [HttpPost("projects/{id:guid}/teams-webhook/test")]
     [AuthorizeRoles(UserRole.Admin)]
     public async Task<ActionResult> TestTeamsWebhook(

@@ -3,11 +3,13 @@ using Sentinel.Domain.Abstractions;
 using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Realtime;
+using Sentinel.Domain.Repositories;
 
 namespace Sentinel.Application.Scanning;
 
 public sealed record ScanFindingsContext(
     bool FindingsReliable,
+    DateTime ScannedAt,
     DateTime? AlertBaseline,
     HashSet<Guid> SuppressedVulnerabilityIds);
 
@@ -15,6 +17,7 @@ public class ScanFollowUpService(
     FindingTicketSyncService findingTicketSync,
     CriticalVulnerabilityTicketService criticalVulnerabilityTickets,
     VulnerabilityAlertService vulnerabilityAlerts,
+    IProjectRepository projectRepository,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier)
 {
@@ -45,8 +48,12 @@ public class ScanFollowUpService(
         await realtimeNotifier.NotifyOrganizationAsync(project.OrganizationId,
             new RealtimeEvent(RealtimeResources.Project, project.Id));
 
-        if (findings.FindingsReliable)
-            await vulnerabilityAlerts.TrySendAsync(project, findings.AlertBaseline,
-                findings.SuppressedVulnerabilityIds, cancellationToken);
+        if (!findings.FindingsReliable) return;
+
+        bool alertsHandled = await vulnerabilityAlerts.TrySendAsync(project, findings.AlertBaseline,
+            findings.SuppressedVulnerabilityIds, cancellationToken);
+
+        if (alertsHandled)
+            await projectRepository.MarkAlertedAsync(project.Id, findings.ScannedAt, cancellationToken);
     }
 }

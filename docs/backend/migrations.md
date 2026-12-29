@@ -23,7 +23,8 @@ dotnet ef migrations add <Nom> --project server/src/Infrastructure --startup-pro
 
 1. **Ne jamais rééditer une migration déjà appliquée** : en ajouter une nouvelle.
 2. Ne jamais renommer ni changer le namespace d'un type ciblé par Hangfire (→ `docs/backend/jobs.md` §5).
-3. Mapping dans `Infrastructure/Data/Configurations/{Entité}Configuration.cs`, pas dans `SentinelContext`.
+3. Pas d'index trigram (`gin_trgm_ops`) sur une table sous RLS : `ILIKE` n'est pas `LEAKPROOF`, PostgreSQL refuse donc l'index sous le rôle applicatif (vérifié par `EXPLAIN`).
+4. Mapping dans `Infrastructure/Data/Configurations/{Entité}Configuration.cs`, pas dans `SentinelContext`.
 
 ## 5. Appliquer
 

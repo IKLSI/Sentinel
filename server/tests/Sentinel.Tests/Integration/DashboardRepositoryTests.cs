@@ -72,6 +72,47 @@ public class DashboardRepositoryTests
         });
     }
 
+    [Fact]
+    public async Task ListClosedTicketActivityAsync_DateLaClotureDepuisLHistoriqueEtNonLaDerniereModification()
+    {
+        _fixture.EnsureAvailable();
+
+        await using PostgresScope scope = new PostgresScope(_fixture);
+        Ticket closedRecently = NewClosedTicket(scope, "Clos dans la fenêtre");
+        Ticket closedLongAgo = NewClosedTicket(scope, "Clos avant, modifié depuis");
+        DateTime closedAt = WindowStart.AddDays(2);
+
+        await scope.SeedAsync(scope.NewOrganization(), scope.NewUser(), closedRecently, closedLongAgo,
+            NewHistory(closedRecently, TicketHistoryFields.Status, nameof(TicketStatus.Resolved), closedAt),
+            NewHistory(closedRecently, TicketHistoryFields.Priority, nameof(TicketPriority.High), closedAt.AddDays(3)),
+            NewHistory(closedLongAgo, TicketHistoryFields.Status, nameof(TicketStatus.Resolved),
+                WindowStart.AddDays(-30)));
+
+        IReadOnlyList<ClosedTicketActivityRow> rows = await new DashboardRepository(scope.Context)
+            .ListClosedTicketActivityAsync(scope.OrganizationId, WindowStart, 10,
+                TestContext.Current.CancellationToken);
+
+        ClosedTicketActivityRow row = rows.Should().ContainSingle().Subject;
+        row.Id.Should().Be(closedRecently.Id);
+        row.ClosedAt.Should().Be(closedAt);
+    }
+
+    private static Ticket NewClosedTicket(PostgresScope scope, string title)
+    {
+        Ticket ticket = scope.NewTicket(title);
+        ticket.Status = TicketStatus.Resolved;
+
+        return ticket;
+    }
+
+    private static TicketHistory NewHistory(Ticket ticket, string field, string newValue, DateTime createdAt) => new()
+    {
+        TicketId = ticket.Id,
+        Field = field,
+        NewValue = newValue,
+        CreatedAt = createdAt
+    };
+
     private static VulnerabilityResolution NewResolution(PostgresScope scope, Project project, DateTime detectedAt,
         DateTime resolvedAt) => new()
     {

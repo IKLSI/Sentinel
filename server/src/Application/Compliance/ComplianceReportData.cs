@@ -13,6 +13,9 @@ internal enum ComplianceControlStatus
 internal sealed record ComplianceControl(string Requirement, string Framework, ComplianceControlStatus Status,
     string Detail);
 
+internal sealed record ComplianceAcceptedRisk(Vulnerability Vulnerability, SuppressionReason Reason,
+    DateTime? ExpiresAt);
+
 internal sealed class ComplianceReportData
 {
     public required ComplianceReportLabels Labels { get; init; }
@@ -29,7 +32,8 @@ internal sealed class ComplianceReportData
     public int TotalVulnerabilities { get; init; }
     public int EolRuntimeCount { get; init; }
     public List<Vulnerability> Vulnerabilities { get; init; } = new();
-    public bool VulnerabilitiesTruncated { get; init; }
+    public int AcceptedRiskCount { get; init; }
+    public List<ComplianceAcceptedRisk> AcceptedRisks { get; init; } = new();
     public List<Runtime> EolRuntimes { get; init; } = new();
     public List<ComplianceAuditLogRow> AuditTrail { get; init; } = new();
     public bool AuditTrailTruncated { get; init; }

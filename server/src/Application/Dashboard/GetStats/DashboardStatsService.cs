@@ -153,7 +153,7 @@ public class DashboardStatsService(
             .ListClosedTicketActivityAsync(organizationId, since, TicketActivityFetchCount, cancellationToken);
 
         items.AddRange(closedTickets.Select(ticket => TicketActivity(ActivityTypes.Resolved, ActivityColors.Accent, ticket.Id, ticket.Number,
-            ticket.UpdatedAt, ticket.ProjectId, ticket.ProjectName,
+            ticket.ClosedAt, ticket.ProjectId, ticket.ProjectName,
             PersonName.Format(ticket.AssigneeFirstName, ticket.AssigneeLastName)
                 ?? PersonName.Format(ticket.CreatedByFirstName, ticket.CreatedByLastName))));
 

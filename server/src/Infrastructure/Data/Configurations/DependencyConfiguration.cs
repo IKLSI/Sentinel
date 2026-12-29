@@ -19,7 +19,6 @@ public class DependencyConfiguration : IEntityTypeConfiguration<Dependency>
         builder.Property(e => e.Ecosystem).HasConversion<string>().HasMaxLength(30);
         builder.Property(e => e.Status).HasConversion<string>().HasMaxLength(30);
         builder.HasIndex(e => e.OrganizationId);
-        builder.HasIndex(e => e.Name).HasMethod("gin").HasOperators("gin_trgm_ops");
         builder.HasAlternateKey(e => new { e.Id, e.OrganizationId });
 
         builder.HasOne(e => e.Project)

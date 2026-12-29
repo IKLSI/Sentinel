@@ -1,4 +1,4 @@
-using Sentinel.Domain.TechHealth;
+using Sentinel.Domain.Versioning;
 
 namespace Sentinel.Domain.Entities;
 
@@ -18,20 +18,27 @@ public class ProjectInventoryCounts
     public int LowVulnerabilities { get; set; }
     public int KnownExploitedVulnerabilities { get; set; }
 
-    public static ProjectInventoryCounts Of(IEnumerable<Dependency> dependencies)
+    public static ProjectInventoryCounts Of(IEnumerable<Dependency> dependencies,
+        IReadOnlySet<Guid>? suppressedVulnerabilityIds = null)
     {
         List<Dependency> inventory = dependencies.ToList();
-        List<Vulnerability> vulnerabilities = inventory.SelectMany(d => d.Vulnerabilities).ToList();
+        List<Vulnerability> vulnerabilities = inventory
+            .SelectMany(d => d.Vulnerabilities)
+            .Where(v => !IsSuppressed(v, suppressedVulnerabilityIds))
+            .ToList();
+        ILookup<DependencyStatus, Dependency> byStatus =
+            inventory.ToLookup(d => EffectiveStatusOf(d, suppressedVulnerabilityIds));
 
         return new ProjectInventoryCounts
         {
             Dependencies = inventory.Count,
-            UpToDateDependencies = inventory.Count(d => d.Status == DependencyStatus.UpToDate),
-            MinorUpdates = inventory.Count(d => d.Status == DependencyStatus.MinorUpdate),
-            MajorUpdates = inventory.Count(d => d.Status == DependencyStatus.MajorUpdate),
-            MajorUpdatesInProduction = inventory.Count(FindingRules.IsMajorUpdateInProduction),
+            UpToDateDependencies = byStatus[DependencyStatus.UpToDate].Count(),
+            MinorUpdates = byStatus[DependencyStatus.MinorUpdate].Count(),
+            MajorUpdates = byStatus[DependencyStatus.MajorUpdate].Count(),
+            MajorUpdatesInProduction = byStatus[DependencyStatus.MajorUpdate]
+                .Count(d => d.IsDirect && d.Type == DependencyType.Prod),
             DeprecatedDependencies = inventory.Count(d => d.IsDeprecated),
-            VulnerableDependencies = inventory.Count(d => d.Status == DependencyStatus.Vulnerable),
+            VulnerableDependencies = byStatus[DependencyStatus.Vulnerable].Count(),
             Vulnerabilities = vulnerabilities.Count,
             CriticalVulnerabilities = vulnerabilities.Count(v => v.Severity == VulnerabilitySeverity.Critical),
             HighVulnerabilities = vulnerabilities.Count(v => v.Severity == VulnerabilitySeverity.High),
@@ -62,4 +69,17 @@ public class ProjectInventoryCounts
             KnownExploitedVulnerabilities = all.Sum(c => c.KnownExploitedVulnerabilities)
         };
     }
+
+    private static DependencyStatus EffectiveStatusOf(Dependency dependency,
+        IReadOnlySet<Guid>? suppressedVulnerabilityIds)
+    {
+        bool fullySuppressed = dependency.Status == DependencyStatus.Vulnerable
+            && dependency.Vulnerabilities.Count > 0
+            && dependency.Vulnerabilities.All(v => IsSuppressed(v, suppressedVulnerabilityIds));
+
+        return fullySuppressed ? DependencyStatusCalculator.For(dependency) : dependency.Status;
+    }
+
+    private static bool IsSuppressed(Vulnerability vulnerability, IReadOnlySet<Guid>? suppressedVulnerabilityIds) =>
+        suppressedVulnerabilityIds?.Contains(vulnerability.Id) == true;
 }

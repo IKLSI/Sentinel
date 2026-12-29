@@ -19,7 +19,7 @@ public static class ProjectMapper
         IReadOnlyDictionary<(FindingKind, string), FindingTicketDto> links = IndexLinks(context.FindingTickets);
         IReadOnlyDictionary<string, SuppressionDto> suppressionsByKey = IndexSuppressions(context.Suppressions);
         ProjectDto dto = ToHeaderDto<ProjectDto>(project, links, suppressionsByKey, context,
-            ProjectInventoryCounts.Of(project.Dependencies));
+            OpenCounts(project, suppressionsByKey));
 
         dto.Dependencies = ToDependencyDtos(project.Dependencies, links, suppressionsByKey);
 
@@ -30,7 +30,7 @@ public static class ProjectMapper
     {
         IReadOnlyDictionary<(FindingKind, string), FindingTicketDto> links = IndexLinks(context.FindingTickets);
         IReadOnlyDictionary<string, SuppressionDto> suppressionsByKey = IndexSuppressions(context.Suppressions);
-        ProjectInventoryCounts counts = ProjectInventoryCounts.Of(project.Dependencies);
+        ProjectInventoryCounts counts = OpenCounts(project, suppressionsByKey);
         counts.Dependencies = project.InventoryCounts.Dependencies;
         ProjectOverviewDto dto = ToHeaderDto<ProjectOverviewDto>(project, links, suppressionsByKey, context, counts);
 
@@ -42,6 +42,11 @@ public static class ProjectMapper
     public static List<DependencyDto> ToDependencyDtos(IEnumerable<Dependency> dependencies,
         IReadOnlyList<FindingTicketRow> findingTickets) =>
         ToDependencyDtos(dependencies, IndexLinks(findingTickets), IndexSuppressions([]));
+
+    private static ProjectInventoryCounts OpenCounts(Project project,
+        IReadOnlyDictionary<string, SuppressionDto> suppressionsByKey) =>
+        ProjectInventoryCounts.Of(project.Dependencies,
+            SuppressedVulnerabilities.IdsIn(project, suppressionsByKey.Keys.ToHashSet()));
 
     private static TDto ToHeaderDto<TDto>(Project project,
         IReadOnlyDictionary<(FindingKind, string), FindingTicketDto> links,

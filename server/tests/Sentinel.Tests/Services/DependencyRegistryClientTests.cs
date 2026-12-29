@@ -118,6 +118,31 @@ public class DependencyRegistryClientTests
         dependency.Publisher.Should().Be("Pallets");
     }
 
+    [Theory]
+    [InlineData("""{ "info": { "version": "2.0.0", "license_expression": "BSD-3-Clause", "license": null } }""", "BSD-3-Clause")]
+    [InlineData("""{ "info": { "version": "2.0.0", "license_expression": "MIT", "license": "Ancien texte" } }""", "MIT")]
+    [InlineData("""{ "info": { "version": "2.0.0", "license": "MIT" } }""", "MIT")]
+    public async Task FetchRegistryMetadataAsync_SurPyPI_PrefereLExpressionDeLicence(string payload, string expected)
+    {
+        Dependency dependency = New("numpy", DependencyEcosystem.PyPI);
+
+        await Fetch(dependency, payload);
+
+        dependency.License.Should().Be(expected);
+    }
+
+    [Theory]
+    [InlineData("""{ "data": [ { "version": "11.2.3", "deprecation": { "reasons": [ "Legacy" ] } } ] }""", true)]
+    [InlineData("""{ "data": [ { "version": "11.2.3" } ] }""", false)]
+    public async Task FetchRegistryMetadataAsync_SurNuGet_LitLaDepreciation(string payload, bool expected)
+    {
+        Dependency dependency = New("Microsoft.Azure.Storage.Blob", DependencyEcosystem.NuGet);
+
+        await Fetch(dependency, payload);
+
+        dependency.IsDeprecated.Should().Be(expected);
+    }
+
     [Fact]
     public async Task FetchRegistryMetadataAsync_SansAuteurPublie_RetombeSurLeNamespaceDuPaquet()
     {

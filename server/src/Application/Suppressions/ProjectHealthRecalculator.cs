@@ -8,13 +8,13 @@ public class ProjectHealthRecalculator(
     IProjectRepository projectRepository,
     IVulnerabilitySuppressionRepository suppressionRepository)
 {
-    public async Task<HashSet<Guid>> SuppressedVulnerabilityIdsAsync(Project project,
-        CancellationToken cancellationToken)
+    public async Task<HashSet<Guid>> SuppressedVulnerabilityIdsAsync(Guid projectId,
+        IEnumerable<Dependency> dependencies, CancellationToken cancellationToken)
     {
         IReadOnlySet<string> suppressedKeys = await suppressionRepository
-            .ListActiveFindingKeysAsync(project.Id, DateTime.UtcNow, cancellationToken);
+            .ListActiveFindingKeysAsync(projectId, DateTime.UtcNow, cancellationToken);
 
-        return SuppressedVulnerabilities.IdsIn(project, suppressedKeys);
+        return SuppressedVulnerabilities.IdsIn(dependencies, suppressedKeys);
     }
 
     public async Task RecalculateAsync(Guid organizationId, Guid projectId, CancellationToken cancellationToken)
@@ -22,9 +22,15 @@ public class ProjectHealthRecalculator(
         Project? project = (await projectRepository.ListScoringGraphsByIdsAsync(organizationId, [projectId],
             cancellationToken)).FirstOrDefault();
 
-        if (project == null || project.Coverage != ScanCoverage.Covered) return;
+        if (project == null) return;
 
-        HashSet<Guid> suppressedIds = await SuppressedVulnerabilityIdsAsync(project, cancellationToken);
+        HashSet<Guid> suppressedIds = await SuppressedVulnerabilityIdsAsync(projectId, project.Dependencies,
+            cancellationToken);
+
+        await projectRepository.UpdateInventoryCountsAsync(projectId,
+            ProjectInventoryCounts.Of(project.Dependencies, suppressedIds), cancellationToken);
+
+        if (project.Coverage != ScanCoverage.Covered) return;
 
         int healthScore = HealthScoreCalculator.Calculate(project, v => suppressedIds.Contains(v.Id));
 

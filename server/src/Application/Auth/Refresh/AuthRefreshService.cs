@@ -38,12 +38,23 @@ public class AuthRefreshService(
 
         using (systemScope.Enter())
         {
+            DateTime now = DateTime.UtcNow;
+
             UserSession? session = await sessionRepository.GetOrDefaultActiveByRefreshTokenHashAsync(tokenHash,
-                DateTime.UtcNow, cancellationToken);
+                now, cancellationToken);
+
+            UserSession? supersededSession = session == null
+                ? await sessionRepository.GetOrDefaultByPreviousRefreshTokenHashAsync(tokenHash, cancellationToken)
+                : null;
+
+            bool rotationUndelivered = supersededSession != null
+                && SessionTokenIssuer.IsWithinRotationGrace(supersededSession, now);
+
+            if (rotationUndelivered) session = supersededSession;
 
             if (session == null)
             {
-                await RevokeOnReplayAsync(tokenHash, cancellationToken);
+                if (supersededSession != null) await RevokeOnReplayAsync(supersededSession, cancellationToken);
                 refreshTokenStore.Clear();
 
                 return Result<LoginResponse>.Unauthorized(ErrorCodes.AuthInvalidRefreshToken);
@@ -52,7 +63,9 @@ public class AuthRefreshService(
             using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();
 
             user = session.User;
-            (newAccessToken, newRefreshToken) = sessionTokenIssuer.Rotate(session);
+            (newAccessToken, newRefreshToken) = rotationUndelivered
+                ? sessionTokenIssuer.ReplaceUndelivered(session)
+                : sessionTokenIssuer.Rotate(session);
 
             await unitOfWork.CommitAsync(cancellationToken);
         }
@@ -73,13 +86,8 @@ public class AuthRefreshService(
         };
     }
 
-    private async Task RevokeOnReplayAsync(string tokenHash, CancellationToken cancellationToken)
+    private async Task RevokeOnReplayAsync(UserSession replayedSession, CancellationToken cancellationToken)
     {
-        UserSession? replayedSession = await sessionRepository
-            .GetOrDefaultByPreviousRefreshTokenHashAsync(tokenHash, cancellationToken);
-
-        if (replayedSession == null) return;
-
         User replayUser = replayedSession.User;
 
         using IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork();

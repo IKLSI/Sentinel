@@ -28,7 +28,7 @@ public class ProjectScanTriggerService(
         if (!belongs)
             return Result.NotFound(ErrorCodes.ProjectNotFound);
 
-        ScanQueueing queueing = scanGate.Queue(projectId);
+        ScanQueueing queueing = scanGate.Queue(projectId, ScanPriority.Individual);
 
         if (queueing != ScanQueueing.AlreadyPending)
             scanProgress.Report(projectId, organizationId, ScanStage.Queued);

@@ -16,7 +16,7 @@
    - écritures : aller-retour séparé, car Npgsql lit les lignes affectées par index d'instruction.
 2. `TenantConnectionInterceptor`, `TenantTransactionInterceptor` et `TenantSessionState` suivent l'état de session de la connexion.
 3. `ISystemScope.Enter()` (`Domain/Abstractions/ISystemScope.cs`, implémentation `Infrastructure/Data/SystemScope.cs`) bascule sur `system` hors requête : migrations, jobs, seed.
-4. `API/Middleware/DatabaseConnectionScopeMiddleware.cs` garde la connexion ouverte si `Database:KeepConnectionOpenPerRequest` ; sinon le `set_config` ne survit pas d'une commande à l'autre.
+4. `API/Middleware/DatabaseConnectionScopeMiddleware.cs` garde la connexion ouverte si `Database:KeepConnectionOpenPerRequest` ; sinon le `set_config` ne survit pas d'une commande à l'autre. Placé après l'autorisation ; `[SkipConnectionScope]` sur toute action qui attend un service externe.
 5. `API/Extensions/DatabaseRoleGuard.cs` refuse le démarrage hors Development si le rôle Postgres est superuser ou `BYPASSRLS` : la RLS serait silencieusement inopérante.
 6. `ConnectionStrings__Migrations` (optionnel) : propriétaire du schéma distinct du rôle applicatif.
 

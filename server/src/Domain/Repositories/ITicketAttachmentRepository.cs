@@ -8,6 +8,8 @@ public interface ITicketAttachmentRepository : ICrudEntityWithIdRepository<Ticke
     Task<TicketAttachment?> GetOrDefaultInTicketAsync(Guid attachmentId, Guid ticketId,
         CancellationToken cancellationToken);
 
+    Task<long> SumContentLengthAsync(Guid organizationId, CancellationToken cancellationToken);
+
     Task<IReadOnlyList<UserExportTicketAttachmentRow>> ListForUserDataExportAsync(Guid userId, int take,
         CancellationToken cancellationToken);
 

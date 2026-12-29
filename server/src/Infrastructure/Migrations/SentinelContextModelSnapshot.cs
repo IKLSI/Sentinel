@@ -16,7 +16,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261229142715_TrackExploitationAndParserVersion";
+    public override string LastMigrationId => "20261229145618_TrackAlertedScanAndRefreshRotation";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -207,11 +207,6 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                var index = b.HasIndex("Name");
-
-                NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
-                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
-
                 b.HasIndex("OrganizationId");
 
                 b.HasIndex("ProjectId", "OrganizationId");
@@ -384,7 +379,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 b.Property<int?>("HealthScore")
                     .HasColumnType("integer");
 
-                b.Property<DateTime?>("LastReliableScanAt")
+                b.Property<DateTime?>("LastAlertedScanAt")
                     .HasColumnType("timestamp with time zone");
 
                 b.Property<DateTime?>("LastScanAt")
@@ -615,17 +610,7 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("CreatedById");
 
-                var index = b.HasIndex("Description");
-
-                NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
-                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
-
                 b.HasIndex("ProjectId");
-
-                var index0 = b.HasIndex("Title");
-
-                NpgsqlIndexBuilderExtensions.HasMethod(index0, "gin");
-                NpgsqlIndexBuilderExtensions.HasOperators(index0, new[] { "gin_trgm_ops" });
 
                 b.HasIndex("OrganizationId", "CreatedAt");
 
@@ -712,11 +697,6 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                 b.HasKey("Id");
 
                 b.HasIndex("AuthorId");
-
-                var index = b.HasIndex("Content");
-
-                NpgsqlIndexBuilderExtensions.HasMethod(index, "gin");
-                NpgsqlIndexBuilderExtensions.HasOperators(index, new[] { "gin_trgm_ops" });
 
                 b.HasIndex("TicketId", "CreatedAt");
 
@@ -909,6 +889,9 @@ partial class SentinelContextModelSnapshot : ModelSnapshot
                     .IsRequired()
                     .HasMaxLength(128)
                     .HasColumnType("character varying(128)");
+
+                b.Property<DateTime?>("RefreshTokenRotatedAt")
+                    .HasColumnType("timestamp with time zone");
 
                 b.Property<string>("UserAgent")
                     .HasMaxLength(512)

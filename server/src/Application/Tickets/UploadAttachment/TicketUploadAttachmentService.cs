@@ -13,6 +13,7 @@ namespace Sentinel.Application.Tickets.UploadAttachment;
 public class TicketUploadAttachmentService(
     ITicketRepository ticketRepository,
     ITicketAttachmentRepository attachmentRepository,
+    IOrganizationRepository organizationRepository,
     IUnitOfWorkManager unitOfWorkManager,
     IAuditLogService auditLog,
     IRealtimeNotifier realtimeNotifier,
@@ -52,11 +53,24 @@ public class TicketUploadAttachmentService(
             CreatedAt = DateTime.UtcNow
         };
 
-        using (IUnitOfWork unitOfWork = unitOfWorkManager.NewUnitOfWork())
+        bool quotaReached = false;
+
+        await unitOfWorkManager.ExecuteInTransactionAsync(async token =>
         {
-            await attachmentRepository.AddAsync(attachment, cancellationToken);
-            await unitOfWork.CommitAsync(cancellationToken);
-        }
+            await organizationRepository.LockForUpdateAsync(organizationId, token);
+
+            long storedBytes = await attachmentRepository.SumContentLengthAsync(organizationId, token);
+            quotaReached = storedBytes + attachment.ContentLength > OrganizationLimits.MaxAttachmentBytes;
+
+            if (!quotaReached) await attachmentRepository.AddAsync(attachment, token);
+        }, cancellationToken);
+
+        if (quotaReached)
+            return Result<TicketAttachmentDto>.Error(ErrorCodes.TicketAttachmentQuotaReached,
+                new Dictionary<string, string>
+                {
+                    ["maxMegabytes"] = OrganizationLimits.MaxAttachmentMegabytes.ToString()
+                });
 
         await realtimeNotifier.NotifyOrganizationAsync(organizationId,
             new RealtimeEvent(RealtimeResources.TicketActivity, ticketId));

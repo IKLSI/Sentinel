@@ -27,6 +27,8 @@ internal sealed class ComplianceReportLabels(ILocalizer localizer, string cultur
     public string HeaderReference => Text("exports.compliance.header.reference");
     public string HeaderSeverity => Text("exports.header.vulnerability.severity");
     public string HeaderFix => Text("exports.compliance.header.fix");
+    public string HeaderReason => Text("exports.compliance.header.reason");
+    public string HeaderExpires => Text("exports.compliance.header.expires");
     public string HeaderRuntime => Text("exports.header.runtime.runtime");
     public string HeaderVersion => Text("exports.header.runtime.version");
     public string HeaderSupportEnds => Text("exports.header.runtime.support_ends");
@@ -56,6 +58,7 @@ internal sealed class ComplianceReportLabels(ILocalizer localizer, string cultur
     public string ControlPatchingDetailOk => Text("exports.compliance.control.patching.detail_ok");
     public string ControlPatchingDetailWarn => Text("exports.compliance.control.patching.detail_warn");
 
+    public string AcceptedRiskUnlimited => Text("exports.compliance.accepted_risks.unlimited");
     public string EolReached => Text("exports.compliance.eol.reached");
     public string AttestationTitle => Text("exports.compliance.attestation.title");
     public string AttestationIntro => Text("exports.compliance.attestation.intro");
@@ -81,6 +84,9 @@ internal sealed class ComplianceReportLabels(ILocalizer localizer, string cultur
     public string SectionVulnerabilities(int count) =>
         Count("exports.compliance.section.vulnerabilities", count);
 
+    public string SectionAcceptedRisks(int count) =>
+        Count("exports.compliance.section.accepted_risks", count);
+
     public string SectionEolRuntimes(int count) =>
         Count("exports.compliance.section.eol_runtimes", count);
 
@@ -101,6 +107,9 @@ internal sealed class ComplianceReportLabels(ILocalizer localizer, string cultur
     public string ReportId(string id) =>
         localizer.Get(culture, "exports.compliance.footer.report_id",
             new Dictionary<string, string> { ["id"] = id });
+
+    public string SuppressionReasonLabel(SuppressionReason reason) =>
+        Text($"tech_health.suppression.reason.{reason}");
 
     public string AuditActionLabel(string action) => action switch
     {

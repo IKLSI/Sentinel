@@ -20,7 +20,8 @@
 
 - Files dans `Domain/Constants/JobQueues.cs`, serveurs dans `API/Extensions/ServiceCollectionExtensions.Database.cs`.
 - `scans` : scan demandé pour un seul projet. `scans-bulk` : scans planifiés et « tout scanner » d'une organisation.
-- Un worker est réservé à `scans`, l'autre sert `scans` et `scans-bulk` : un scan de masse n'empêche jamais un scan individuel de partir.
+- Un worker est réservé à `scans`, deux autres servent `scans` et `scans-bulk` : un scan de masse n'empêche jamais un scan individuel de partir.
+- `ProjectScanGate` retient la priorité du scan en attente (`ScanPriority`) : une demande individuelle sur un projet déjà en attente dans `scans-bulk` enfile un second job dans `scans`. Le premier des deux jobs qui démarre fait le scan, l'autre est ignoré.
 
 ## 5. Noms de types persistés
 

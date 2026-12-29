@@ -14,6 +14,7 @@ public class ComplianceReportService(
     IOrganizationRepository organizationRepository,
     IUserRepository userRepository,
     IAuditLogRepository auditLogRepository,
+    IVulnerabilitySuppressionRepository suppressionRepository,
     ILocalizer localizer)
 {
     private const int FingerprintLength = 16;
@@ -39,7 +40,10 @@ public class ComplianceReportService(
         IReadOnlyList<ComplianceAuditLogRow> auditTrail = await auditLogRepository.ListForProjectAsync(projectId,
             organizationId, ExportLimits.MaxComplianceAuditLogRows + 1, cancellationToken);
 
-        ComplianceReportData data = BuildData(project,
+        IReadOnlyList<VulnerabilitySuppression> suppressions = await suppressionRepository
+            .ListActiveByProjectAsync(projectId, DateTime.UtcNow, cancellationToken);
+
+        ComplianceReportData data = BuildData(project, suppressions,
             organization?.Name ?? labels.OrganizationFallback, currentUser, auditTrail, labels);
         byte[] pdf = ComplianceReportDocument.Compose(data).GeneratePdf();
         string slug = ExportFileName.Slugify(project.Name);
@@ -47,15 +51,29 @@ public class ComplianceReportService(
         return new ExportResult(pdf, $"{labels.Slug}-{slug}.pdf");
     }
 
-    private static ComplianceReportData BuildData(Project project, string organizationName, User? currentUser,
+    private static ComplianceReportData BuildData(Project project,
+        IReadOnlyList<VulnerabilitySuppression> suppressions, string organizationName, User? currentUser,
         IReadOnlyList<ComplianceAuditLogRow> auditTrail, ComplianceReportLabels labels)
     {
-        List<Vulnerability> vulnerabilities = project.Dependencies
-            .SelectMany(d => d.Vulnerabilities)
-            .GroupBy(v => (v.CveId, PackageName: v.PackageName.ToLowerInvariant()))
-            .Select(g => g.OrderBy(v => v.Severity).ThenByDescending(v => v.CvssScore).First())
-            .OrderBy(v => v.Severity)
-            .ThenByDescending(v => v.CvssScore)
+        Dictionary<string, VulnerabilitySuppression> suppressionsByKey =
+            suppressions.ToDictionary(suppression => suppression.FindingKey);
+
+        ILookup<VulnerabilitySuppression?, Vulnerability> findings = project.Dependencies
+            .SelectMany(dependency => dependency.Vulnerabilities.Select(vulnerability => (
+                Suppression: suppressionsByKey.GetValueOrDefault(
+                    FindingKeys.ForVulnerability(dependency, vulnerability)),
+                Vulnerability: vulnerability)))
+            .ToLookup(finding => finding.Suppression, finding => finding.Vulnerability);
+
+        List<Vulnerability> vulnerabilities = DistinctByRisk(findings[null]);
+
+        List<ComplianceAcceptedRisk> acceptedRisks = findings
+            .Where(group => group.Key != null)
+            .SelectMany(group => DistinctByRisk(group)
+                .Select(vulnerability => new ComplianceAcceptedRisk(vulnerability, group.Key!.Reason,
+                    group.Key.ExpiresAt)))
+            .OrderBy(risk => risk.Vulnerability.Severity)
+            .ThenByDescending(risk => risk.Vulnerability.CvssScore)
             .ToList();
 
         List<Runtime> eolRuntimes = RuntimeGrouping.ByName(project.Runtimes)
@@ -63,8 +81,11 @@ public class ComplianceReportService(
             .Select(group => group.MostAtRisk)
             .ToList();
 
-        (List<Vulnerability> renderedVulnerabilities, bool vulnerabilitiesTruncated) =
+        (List<Vulnerability> renderedVulnerabilities, _) =
             ExportLimits.Cap(vulnerabilities, ExportLimits.MaxComplianceVulnerabilityRows);
+
+        (List<ComplianceAcceptedRisk> renderedAcceptedRisks, _) =
+            ExportLimits.Cap(acceptedRisks, ExportLimits.MaxComplianceVulnerabilityRows);
 
         (List<ComplianceAuditLogRow> renderedAuditTrail, bool auditTrailTruncated) =
             ExportLimits.Cap(auditTrail, ExportLimits.MaxComplianceAuditLogRows);
@@ -72,7 +93,7 @@ public class ComplianceReportService(
         Guid reportId = Guid.CreateVersion7();
         DateTime generatedAt = DateTime.UtcNow;
         string fingerprintSource = string.Join('|', project.OrganizationId, project.Id, generatedAt.ToString("O"),
-            project.HealthScore, vulnerabilities.Count, eolRuntimes.Count, reportId);
+            project.HealthScore, vulnerabilities.Count, acceptedRisks.Count, eolRuntimes.Count, reportId);
         string fingerprint = SecureToken.Hash(fingerprintSource)[..FingerprintLength];
 
         return new ComplianceReportData
@@ -91,7 +112,8 @@ public class ComplianceReportService(
             TotalVulnerabilities = vulnerabilities.Count,
             EolRuntimeCount = eolRuntimes.Count,
             Vulnerabilities = renderedVulnerabilities,
-            VulnerabilitiesTruncated = vulnerabilitiesTruncated,
+            AcceptedRiskCount = acceptedRisks.Count,
+            AcceptedRisks = renderedAcceptedRisks,
             EolRuntimes = eolRuntimes,
             AuditTrail = renderedAuditTrail,
             AuditTrailTruncated = auditTrailTruncated,
@@ -103,6 +125,14 @@ public class ComplianceReportService(
                 renderedAuditTrail, labels)
         };
     }
+
+    private static List<Vulnerability> DistinctByRisk(IEnumerable<Vulnerability> vulnerabilities) =>
+        vulnerabilities
+            .GroupBy(v => (v.CveId, PackageName: v.PackageName.ToLowerInvariant()))
+            .Select(g => g.OrderBy(v => v.Severity).ThenByDescending(v => v.CvssScore).First())
+            .OrderBy(v => v.Severity)
+            .ThenByDescending(v => v.CvssScore)
+            .ToList();
 
     private static List<ComplianceControl> EvaluateControls(Project project, DateTime generatedAt,
         List<Vulnerability> vulnerabilities, List<Runtime> eolRuntimes,

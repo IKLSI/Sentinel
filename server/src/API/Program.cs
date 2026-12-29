@@ -83,8 +83,8 @@ public static class Program
         app.UseAuthentication();
         app.UseMiddleware<ApiKeyMiddleware>();
         app.UseRateLimiter();
-        app.UseMiddleware<DatabaseConnectionScopeMiddleware>();
         app.UseAuthorization();
+        app.UseMiddleware<DatabaseConnectionScopeMiddleware>();
         app.ConfigureHangfire();
 
         MapEndpoints(app);

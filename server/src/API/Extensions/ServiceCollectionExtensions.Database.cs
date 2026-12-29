@@ -21,7 +21,7 @@ public static partial class ServiceCollectionExtensions
     private const int HangfireKeepAliveSeconds = 30;
     private const int HangfireConnectionIdleLifetimeSeconds = 60;
     private const int HangfireSingleScanWorkerCount = 1;
-    private const int HangfireSharedScanWorkerCount = 1;
+    private const int HangfireSharedScanWorkerCount = 2;
     private const int HangfireGeneralWorkerCount = 1;
     private static readonly TimeSpan HangfireSchedulePollingInterval = TimeSpan.FromMinutes(1);
 

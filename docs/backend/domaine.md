@@ -31,5 +31,6 @@
 
 ## 6. Limites par organisation
 
-- `Domain/Constants/OrganizationLimits.cs` : 500 projets, 30 corrections automatiques par mois calendaire (UTC).
+- `Domain/Constants/OrganizationLimits.cs` : 500 projets, 30 corrections automatiques par mois calendaire (UTC), 500 Mo de pièces jointes.
+- Quota de pièces jointes : somme des `ContentLength` vérifiée sous verrou de l'organisation (`LockForUpdateAsync`) dans `TicketUploadAttachmentService`.
 - Compteur de corrections dans `Organization.RemediationQuotaMonth` / `RemediationQuotaUsed`, consommé atomiquement par `IOrganizationRepository.TryConsumeRemediationAsync`. Un run qui échoue reste décompté.

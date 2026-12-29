@@ -9,6 +9,8 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
 {
     private static readonly TicketStatus[] OpenStatuses = TicketStatusRules.Open.ToArray();
     private static readonly TicketStatus[] ClosedStatuses = TicketStatusRules.Closed.ToArray();
+    private static readonly string?[] ClosedStatusNames =
+        TicketStatusRules.Closed.Select(status => status.ToString()).ToArray();
 
     public async Task<IReadOnlyList<UrgentTicketRow>> ListUrgentTicketsAsync(Guid organizationId, int take,
         CancellationToken cancellationToken) =>
@@ -31,18 +33,26 @@ public class DashboardRepository(SentinelContext context) : IDashboardRepository
         DateTime since, int take, CancellationToken cancellationToken) =>
         await Tickets(organizationId)
             .Where(t => ClosedStatuses.Contains(t.Status) && t.UpdatedAt >= since)
-            .OrderByDescending(t => t.UpdatedAt)
+            .Select(t => new
+            {
+                Ticket = t,
+                ClosedAt = t.History
+                    .Where(h => h.Field == TicketHistoryFields.Status && ClosedStatusNames.Contains(h.NewValue))
+                    .Max(h => (DateTime?)h.CreatedAt)
+            })
+            .Where(closed => closed.ClosedAt >= since)
+            .OrderByDescending(closed => closed.ClosedAt)
             .Take(take)
-            .Select(t => new ClosedTicketActivityRow(
-                t.Id,
-                t.Number,
-                t.UpdatedAt,
-                t.ProjectId,
-                t.Project != null ? t.Project.Name : null,
-                t.AssignedTo != null ? t.AssignedTo.FirstName : null,
-                t.AssignedTo != null ? t.AssignedTo.LastName : null,
-                t.CreatedBy != null ? t.CreatedBy.FirstName : null,
-                t.CreatedBy != null ? t.CreatedBy.LastName : null))
+            .Select(closed => new ClosedTicketActivityRow(
+                closed.Ticket.Id,
+                closed.Ticket.Number,
+                closed.ClosedAt!.Value,
+                closed.Ticket.ProjectId,
+                closed.Ticket.Project != null ? closed.Ticket.Project.Name : null,
+                closed.Ticket.AssignedTo != null ? closed.Ticket.AssignedTo.FirstName : null,
+                closed.Ticket.AssignedTo != null ? closed.Ticket.AssignedTo.LastName : null,
+                closed.Ticket.CreatedBy != null ? closed.Ticket.CreatedBy.FirstName : null,
+                closed.Ticket.CreatedBy != null ? closed.Ticket.CreatedBy.LastName : null))
             .ToListAsync(cancellationToken);
 
     public async Task<IReadOnlyList<CreatedTicketActivityRow>> ListCreatedTicketActivityAsync(Guid organizationId,

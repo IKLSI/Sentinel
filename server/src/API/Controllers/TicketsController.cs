@@ -125,6 +125,7 @@ public class TicketsController : BaseController
         CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(id, commentId, cancellationToken));
 
+    [EnableRateLimiting(RateLimitPolicies.AttachmentUpload)]
     [HttpPost("{id:guid}/attachments")]
     [RequestSizeLimit(AttachmentRequestSizeLimitBytes)]
     [RequestFormLimits(MultipartBodyLengthLimit = AttachmentRequestSizeLimitBytes)]

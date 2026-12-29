@@ -16,6 +16,7 @@ public class SessionTokenIssuer(
 {
     private const int UserAgentMaxLength = 512;
     private const int IpAddressMaxLength = 64;
+    private static readonly TimeSpan RotationGrace = TimeSpan.FromSeconds(30);
 
     public async Task<(string AccessToken, string RefreshToken)> StartAsync(User user,
         CancellationToken cancellationToken)
@@ -39,9 +40,25 @@ public class SessionTokenIssuer(
 
     public (string AccessToken, string RefreshToken) Rotate(UserSession session)
     {
+        DateTime now = DateTime.UtcNow;
+        session.RefreshTokenRotatedAt = now;
+
+        return Reissue(session, now);
+    }
+
+    public (string AccessToken, string RefreshToken) ReplaceUndelivered(UserSession session) =>
+        Reissue(session, DateTime.UtcNow);
+
+    public static bool IsWithinRotationGrace(UserSession session, DateTime now) =>
+        session.RefreshTokenRotatedAt is DateTime rotatedAt
+        && now - rotatedAt <= RotationGrace
+        && session.ExpiresAt > now;
+
+    private (string AccessToken, string RefreshToken) Reissue(UserSession session, DateTime now)
+    {
         session.PreviousRefreshTokenHash = session.RefreshTokenHash;
 
-        string refreshToken = Renew(session, DateTime.UtcNow);
+        string refreshToken = Renew(session, now);
 
         return (tokenService.GenerateAccessToken(session.User, session.Id), refreshToken);
     }

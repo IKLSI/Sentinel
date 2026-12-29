@@ -38,7 +38,7 @@ public class Project : IEntityWithId
     public DateTime? LastScanAt { get; set; }
     public string? LastScanError { get; set; }
     public string? LastScanErrorDetail { get; set; }
-    public DateTime? LastReliableScanAt { get; set; }
+    public DateTime? LastAlertedScanAt { get; set; }
     public string? LastScannedCommitSha { get; set; }
     public int LastScannedParserVersion { get; set; }
     public int? HealthScore { get; set; }
