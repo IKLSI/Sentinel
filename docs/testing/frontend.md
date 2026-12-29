@@ -8,7 +8,7 @@ Vitest + React Testing Library + `@testing-library/user-event` + `@testing-libra
 
 ## 2. Emplacement
 
-**RÈGLE ABSOLUE** : tests uniquement sous `client/src/tests/**` (`include` de `client/vite.config.ts`). Un test posé à côté du composant ne tourne jamais.
+**RÈGLE ABSOLUE** : tests uniquement sous `client/src/tests/**` (`TEST_FILES` de `client/vite.config.ts`). Un test posé à côté du composant ne tourne jamais.
 
 Arborescence miroir : `tests/components/`, `tests/features/<feature>/`, `tests/hooks/`, `tests/domains/`, `tests/configs/`, `tests/formatters/`, `tests/utils/`, `tests/constants/`.
 
@@ -27,6 +27,7 @@ Arborescence miroir : `tests/components/`, `tests/features/<feature>/`, `tests/h
   }));
   ```
 - Ne pas mocker ce que le test vérifie.
+- `client/vite.config.ts` répartit les fichiers en deux projets Vitest : `isolated` pour ceux qui contiennent `vi.mock` ou `vi.mocked` (détection automatique), `shared` pour les autres, qui réutilisent le même worker (`isolate: false`). Un test de `shared` ne doit donc laisser aucun état derrière lui (singleton modifié, timer factice, variable globale) : le restaurer en `afterEach`.
 
 ## 5. Quand tester
 

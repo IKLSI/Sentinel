@@ -2,6 +2,7 @@ import { loadEnv, searchForWorkspaceRoot, type Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
+import { globSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -24,6 +25,15 @@ const preconnectToApi = (apiUrl: string | undefined): Plugin => ({
         ]
       : [],
 });
+
+const TEST_FILES = "src/tests/**/*.{test,spec}.{ts,tsx}";
+
+const testFilesMockingModules = () =>
+  globSync(TEST_FILES, { cwd: __dirname })
+    .filter((file) =>
+      readFileSync(path.join(__dirname, file), "utf8").includes("vi.mock"),
+    )
+    .map((file) => file.replaceAll("\\", "/"));
 
 const PRELOADED_FONTS = [
   /bricolage-grotesque-latin-opsz-normal-.+\.woff2$/,
@@ -108,7 +118,19 @@ export default defineConfig(({ mode }) => ({
     globals: true,
     setupFiles: ["./src/tests/setup.ts"],
     css: false,
-    include: ["src/tests/**/*.{test,spec}.{ts,tsx}"],
+    projects: [
+      {
+        test: {
+          name: "shared",
+          isolate: false,
+          include: [TEST_FILES],
+          exclude: testFilesMockingModules(),
+        },
+      },
+      {
+        test: { name: "isolated", include: testFilesMockingModules() },
+      },
+    ],
     coverage: {
       provider: "v8",
       reporter: ["text", "html", "lcov"],
