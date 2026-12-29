@@ -1,6 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useCallback } from "react";
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { getQueryOptions, useGetQuery } from "@/domains/helpers";
+import { useHiddenDeletions } from "@/domains/pendingDeletions";
 import { projectKeys } from "@/domains/projects/constants";
 import type {
   AvailableRepos,
@@ -25,7 +27,17 @@ export const projectOverviewQueryOptions = (id: string) =>
     { id },
   );
 
-export const useProjectsQuery = () => useQuery(projectsQueryOptions);
+export const useProjectsQuery = () => {
+  const hiddenIds = useHiddenDeletions();
+  return useQuery({
+    ...projectsQueryOptions,
+    select: useCallback(
+      (projects: ProjectSummary[]) =>
+        projects.filter((project) => !hiddenIds.has(project.id)),
+      [hiddenIds],
+    ),
+  });
+};
 
 export const useProjectSearchQuery = (query: string) =>
   useGetQuery<ProjectSearchMatch[]>(

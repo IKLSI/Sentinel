@@ -5,7 +5,7 @@ import { SnackbarActionKind, SnackbarSeverity } from "@/enums";
 
 interface UndoSnackbarOptions {
   severity?: SnackbarSeverity;
-  onExpire?: () => void;
+  onExpire?: () => Promise<void>;
 }
 
 export function useUndoSnackbar() {

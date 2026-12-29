@@ -1,6 +1,8 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { useCallback } from "react";
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { getQueryOptions } from "@/domains/helpers";
+import { useHiddenDeletions } from "@/domains/pendingDeletions";
 import { ticketKeys } from "@/domains/tickets/constants";
 import type {
   Ticket,
@@ -17,12 +19,30 @@ export const ticketsQueryOptions = (filters: TicketFilters) =>
     filters,
   );
 
-export const useTicketsQuery = (filters: TicketFilters, enabled = true) =>
-  useQuery({
+const withoutHidden = (
+  page: TicketPagedResult,
+  hiddenIds: ReadonlySet<string>,
+): TicketPagedResult => {
+  const items = page.items.filter((ticket) => !hiddenIds.has(ticket.id));
+  return {
+    ...page,
+    items,
+    totalCount: page.totalCount - (page.items.length - items.length),
+  };
+};
+
+export const useTicketsQuery = (filters: TicketFilters, enabled = true) => {
+  const hiddenIds = useHiddenDeletions();
+  return useQuery({
     ...ticketsQueryOptions(filters),
     enabled,
     placeholderData: keepPreviousData,
+    select: useCallback(
+      (page: TicketPagedResult) => withoutHidden(page, hiddenIds),
+      [hiddenIds],
+    ),
   });
+};
 
 export const ticketQueryOptions = (id: string) =>
   getQueryOptions<Ticket>(

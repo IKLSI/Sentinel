@@ -64,6 +64,8 @@ Formulaires : `useForm({ resolver: zodResolver(schema) })`, pas de wrapper de fo
 
 - `configs/apiClient.ts` (axios) et `configs/session.ts` (token en mémoire) → `docs/backend/auth.md` §5.
 - Notifications : `useSnackbar()` depuis `@/contexts/SnackbarContext` (`popSnackbar(message, severity?, action?)`, `closeSnackbar`), ou `useApiErrorSnackbar` / `useQueryErrorSnackbar` / `useUndoSnackbar`.
+- Suppression annulable : `useDeleteDialog(…, { undoable: true })`. L'identifiant est masqué par `domains/pendingDeletions.ts`, filtré dans la query ; le DELETE part à la fin du délai, à la déconnexion ou au départ de la page (`SURVIVES_PAGE_LEAVE`, `fetch` keepalive).
+- Erreur de rendu ou de chargement d'une route : `RouteErrorPage` (`defaultErrorComponent` du routeur).
 - Imports triés par Biome (`organizeImports`).
 
 ## 7. i18n

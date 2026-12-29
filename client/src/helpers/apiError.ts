@@ -21,7 +21,11 @@ type AxiosLikeError = {
   };
 };
 
+const HTTP_UNAUTHORIZED = 401;
 const HTTP_NOT_FOUND = 404;
+
+export const isUnauthorizedError = (err: unknown): boolean =>
+  (err as AxiosLikeError)?.response?.status === HTTP_UNAUTHORIZED;
 
 export const isNotFoundError = (err: unknown): boolean =>
   (err as AxiosLikeError)?.response?.status === HTTP_NOT_FOUND;

@@ -36,7 +36,7 @@ export const ProjectsSection: React.FC<Props> = ({
   items,
   collapsed,
   onToggleCollapsed,
-  scanningIds,
+  startingIds,
   matchesById,
   progressById,
   onEdit,
@@ -207,7 +207,7 @@ export const ProjectsSection: React.FC<Props> = ({
                   onScan={onScan}
                   onCancelScan={onCancelScan}
                   isScanning={
-                    scanningIds.has(project.id) || progressById.has(project.id)
+                    startingIds.has(project.id) || progressById.has(project.id)
                   }
                   dependencyMatch={matchesById?.get(project.id)}
                   scanProgress={progressById.get(project.id)}

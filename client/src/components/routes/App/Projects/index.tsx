@@ -64,7 +64,7 @@ export const ProjectsPage: React.FC = () => {
   } = useProjectsQuery();
   const exportProjectsMutation = useExportProjectsExcelMutation();
   const {
-    scanningIds,
+    startingIds,
     startScan: handleScan,
     cancelScan: handleCancelScan,
   } = useScanFeedback(projects);
@@ -168,7 +168,7 @@ export const ProjectsPage: React.FC = () => {
                 items={grouped[grade]}
                 collapsed={collapsedSections[grade]}
                 onToggleCollapsed={() => toggleSection(grade)}
-                scanningIds={scanningIds}
+                startingIds={startingIds}
                 matchesById={matchesById}
                 progressById={progressById}
                 onEdit={setEditTarget}

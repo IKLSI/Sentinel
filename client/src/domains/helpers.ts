@@ -31,6 +31,11 @@ async function apiRequest<TResponse>(
   return response.data;
 }
 
+export const SURVIVES_PAGE_LEAVE: AxiosRequestConfig = {
+  adapter: "fetch",
+  fetchOptions: { keepalive: true },
+};
+
 export function invalidateKeys(keys: QueryKey[] = []): void {
   for (const queryKey of keys) queryClient.invalidateQueries({ queryKey });
 }

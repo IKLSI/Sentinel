@@ -1,14 +1,15 @@
-import { createFileRoute, Navigate, redirect } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
+import { PostLoginRedirect } from "@/components/features/Auth/PostLoginRedirect";
 import { evaluateGuestGuard } from "@/components/features/Auth/routeGuards";
+import { SessionPending } from "@/components/features/Auth/SessionPending";
 import { LoginPage } from "@/components/routes/External/Login";
-import { FullScreenLoader } from "@/components/ui/common/feedback/FullScreenLoader";
 import { useAuth } from "@/hooks/useAuth";
 
 const RouteComponent = () => {
   const { isAuthenticated, loading } = useAuth();
   const result = evaluateGuestGuard({ isAuthenticated, loading });
-  if (result.status === "loading") return <FullScreenLoader />;
-  if (result.status === "redirect") return <Navigate to={result.to} replace />;
+  if (result.status === "loading") return <SessionPending />;
+  if (result.status === "redirect") return <PostLoginRedirect />;
   return <LoginPage />;
 };
 

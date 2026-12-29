@@ -22,9 +22,8 @@ import {
 } from "@/domains/auth/mutations";
 import type { AuthUser } from "@/domains/auth/types";
 import { Language } from "@/enums";
+import { isUnauthorizedError } from "@/helpers/apiError";
 import { useLanguage } from "@/hooks/useLanguage";
-
-const HTTP_UNAUTHORIZED = 401;
 
 const SUPPORTED_LANGUAGES: string[] = Object.values(Language);
 
@@ -32,6 +31,8 @@ export const AuthContext = createContext<AuthContextValue>({
   user: null,
   isAuthenticated: false,
   loading: true,
+  restoreFailed: false,
+  retryRestore: () => {},
   login: async () => {
     throw new Error();
   },
@@ -45,6 +46,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
 }) => {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
+  const [restoreFailed, setRestoreFailed] = useState(false);
   const { setLanguage } = useLanguage();
   const queryClient = useQueryClient();
   const meMutation = useMeMutation();
@@ -64,25 +66,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
     [setLanguage],
   );
 
-  useEffect(() => {
+  const restoreSession = useCallback(() => {
     if (!hasPersistedSession()) {
       setLoading(false);
       return;
     }
 
+    setRestoreFailed(false);
     refreshSession(null)
       .then(({ user: renewedUser }) => renewedUser ?? fetchMe({}))
       .then(applyUser)
+      .then(() => setLoading(false))
       .catch((error: unknown) => {
-        if (
-          (error as { response?: { status?: number } })?.response?.status ===
-          HTTP_UNAUTHORIZED
-        )
-          markSessionExpired();
+        if (!isUnauthorizedError(error)) {
+          setRestoreFailed(true);
+          return;
+        }
+        markSessionExpired();
         endSession();
-      })
-      .finally(() => setLoading(false));
+        setLoading(false);
+      });
   }, [fetchMe, applyUser]);
+
+  useEffect(() => restoreSession(), [restoreSession]);
 
   const refreshUser = useCallback(
     () => runMe({}, { onSuccess: applyUser }),
@@ -114,12 +120,14 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({
       user,
       isAuthenticated: !!user,
       loading,
+      restoreFailed,
+      retryRestore: restoreSession,
       login,
       logout,
       setUser,
       refreshUser,
     }),
-    [user, loading, login, logout, refreshUser],
+    [user, loading, restoreFailed, restoreSession, login, logout, refreshUser],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

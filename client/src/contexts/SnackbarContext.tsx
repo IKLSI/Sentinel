@@ -1,5 +1,6 @@
 import type React from "react";
 import { createContext, lazy, Suspense, useContext } from "react";
+import { ErrorBoundary } from "@/components/ui/common/feedback/ErrorBoundary";
 import type { SnackbarContextValue } from "@/contexts/types";
 import { useSnackbarState } from "@/hooks/useSnackbarState";
 
@@ -11,7 +12,7 @@ const SnackbarViewport = lazy(() =>
 
 const SnackbarContext = createContext<SnackbarContextValue>({
   popSnackbar: () => {},
-  closeSnackbar: () => {},
+  closeSnackbar: async () => {},
 });
 
 export const SnackbarProvider: React.FC<{ children: React.ReactNode }> = ({
@@ -22,13 +23,15 @@ export const SnackbarProvider: React.FC<{ children: React.ReactNode }> = ({
   return (
     <SnackbarContext.Provider value={actions}>
       {children}
-      <Suspense fallback={null}>
-        <SnackbarViewport
-          snackbar={snackbar}
-          closeSnackbar={actions.closeSnackbar}
-          runAction={runAction}
-        />
-      </Suspense>
+      <ErrorBoundary fallback={null}>
+        <Suspense fallback={null}>
+          <SnackbarViewport
+            snackbar={snackbar}
+            closeSnackbar={actions.closeSnackbar}
+            runAction={runAction}
+          />
+        </Suspense>
+      </ErrorBoundary>
     </SnackbarContext.Provider>
   );
 };

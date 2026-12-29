@@ -20,6 +20,7 @@ import { isItemActive } from "@/components/layout/Sidebar/helpers";
 import { AppTooltip } from "@/components/ui/common/AppTooltip";
 import { ROUTES } from "@/constants/routes";
 import { useSidebar } from "@/contexts/SidebarContext";
+import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useAuth } from "@/hooks/useAuth";
 import { useIsAdmin } from "@/hooks/useIsAdmin";
 
@@ -28,6 +29,7 @@ export const Sidebar: React.FC = () => {
   const { isOpen, isMobile, isCollapsed, close, toggleCollapse } = useSidebar();
   const navigate = useNavigate();
   const { logout } = useAuth();
+  const { closeSnackbar } = useSnackbar();
   const { t } = useTranslation();
 
   const collapsed = isCollapsed && !isMobile;
@@ -54,6 +56,7 @@ export const Sidebar: React.FC = () => {
   }, [isMobile, isOpen]);
 
   const handleLogout = async () => {
+    await closeSnackbar();
     await logout().catch(() => undefined);
     window.location.assign(ROUTES.LOGIN);
   };

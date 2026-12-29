@@ -15,6 +15,7 @@ import {
 import { bearerToken, CONTENT_TYPES, HTTP_HEADERS } from "@/constants/http";
 import { ROUTES } from "@/constants/routes";
 import type { AuthUser, LoginResponse } from "@/domains/auth/types";
+import { isUnauthorizedError } from "@/helpers/apiError";
 
 const apiClient: AxiosInstance = axios.create({
   baseURL: API_BASE_URL,
@@ -109,13 +110,16 @@ apiClient.interceptors.response.use(
       try {
         const accessToken = await refreshAccessToken(sentToken);
         originalRequest.headers.Authorization = bearerToken(accessToken);
-        return apiClient(originalRequest);
       } catch (refreshError) {
+        if (!isUnauthorizedError(refreshError))
+          return Promise.reject(refreshError);
         markSessionExpired();
         endSession();
         window.location.href = ROUTES.LOGIN;
         return Promise.reject(refreshError);
       }
+
+      return apiClient(originalRequest);
     }
 
     return Promise.reject(error);

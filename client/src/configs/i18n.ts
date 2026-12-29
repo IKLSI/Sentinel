@@ -24,6 +24,9 @@ export const detectInitialLanguage = (): Language =>
 
 export function createI18n(language: Language): i18n {
   const instance = i18next.createInstance();
+  instance.on("languageChanged", (activeLanguage) => {
+    document.documentElement.lang = activeLanguage;
+  });
   void instance
     .use(
       createTranslationsBackend((refreshedLanguage, translations) =>

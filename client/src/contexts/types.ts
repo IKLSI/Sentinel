@@ -5,7 +5,7 @@ export interface SnackbarAction {
   label: string;
   onClick: () => void;
   kind?: SnackbarActionKind;
-  onExpire?: () => void;
+  onExpire?: () => Promise<void>;
 }
 
 export interface SnackbarState {
@@ -22,13 +22,15 @@ export interface SnackbarContextValue {
     severity?: SnackbarSeverity,
     action?: SnackbarAction,
   ) => void;
-  closeSnackbar: () => void;
+  closeSnackbar: () => Promise<void>;
 }
 
 export interface AuthContextValue {
   user: AuthUser | null;
   isAuthenticated: boolean;
   loading: boolean;
+  restoreFailed: boolean;
+  retryRestore: () => void;
   login: (email: string, password: string) => Promise<AuthUser>;
   logout: () => Promise<void>;
   setUser: (user: AuthUser) => void;

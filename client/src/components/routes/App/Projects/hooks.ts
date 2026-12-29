@@ -7,10 +7,7 @@ import {
   UNTRACKED_SECTION,
 } from "@/components/features/Projects/projectSections";
 import { useSnackbar } from "@/contexts/SnackbarContext";
-import { invalidateKeys } from "@/domains/helpers";
-import { projectKeys } from "@/domains/projects/constants";
 import {
-  hideCachedProject,
   useCancelProjectScanMutation,
   useDeleteProjectMutation,
   useScanProjectMutation,
@@ -35,9 +32,10 @@ export function useScanFeedback(projects: ProjectSummary[]) {
   const onCancelError = useApiErrorSnackbar("projects.toast.scan_cancel_error");
   const { mutate: scanProject } = useScanProjectMutation();
   const { mutate: cancelProjectScan } = useCancelProjectScanMutation();
-  const [scanningIds, setScanningIds] = useState<ReadonlySet<string>>(
+  const [startingIds, setStartingIds] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
+  const startingRef = useRef(new Set<string>());
   const baselinesRef = useRef(new Map<string, string | null>());
   const projectsRef = useRef(projects);
 
@@ -52,19 +50,20 @@ export function useScanFeedback(projects: ProjectSummary[]) {
 
   const stopTracking = useCallback((id: string) => {
     baselinesRef.current.delete(id);
-    setScanningIds((current) => {
-      const next = new Set(current);
-      next.delete(id);
-      return next;
-    });
+  }, []);
+
+  const endStarting = useCallback((id: string) => {
+    startingRef.current.delete(id);
+    setStartingIds(new Set(startingRef.current));
   }, []);
 
   const startScan = useCallback(
     (id: string) => {
-      if (baselinesRef.current.has(id)) return;
+      if (startingRef.current.has(id)) return;
       const project = findProject(id);
       baselinesRef.current.set(id, project?.lastScanAt ?? null);
-      setScanningIds((current) => new Set(current).add(id));
+      startingRef.current.add(id);
+      setStartingIds(new Set(startingRef.current));
 
       scanProject(
         { id },
@@ -78,10 +77,19 @@ export function useScanFeedback(projects: ProjectSummary[]) {
             onScanError(err);
             stopTracking(id);
           },
+          onSettled: () => endStarting(id),
         },
       );
     },
-    [findProject, popSnackbar, t, scanProject, onScanError, stopTracking],
+    [
+      findProject,
+      popSnackbar,
+      t,
+      scanProject,
+      onScanError,
+      stopTracking,
+      endStarting,
+    ],
   );
 
   const cancelScan = useCallback(
@@ -133,7 +141,7 @@ export function useScanFeedback(projects: ProjectSummary[]) {
     }
   }, [projects, stopTracking, popSnackbar, t]);
 
-  return { scanningIds, startScan, cancelScan };
+  return { startingIds, startScan, cancelScan };
 }
 
 const SEARCH_DEBOUNCE_MS = 250;
@@ -223,9 +231,6 @@ export function useDeleteProjectDialog() {
     useDeleteProjectMutation(),
     "projects.toast.delete_error",
     ({ name }) => t("projects.toast.delete_success", { name }),
-    {
-      hide: ({ id }) => hideCachedProject(id),
-      restore: () => invalidateKeys([projectKeys.list()]),
-    },
+    { undoable: true },
   );
 }

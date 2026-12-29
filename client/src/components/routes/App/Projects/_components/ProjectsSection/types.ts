@@ -11,7 +11,7 @@ export interface Props {
   items: ProjectSummary[];
   collapsed: boolean;
   onToggleCollapsed: () => void;
-  scanningIds: ReadonlySet<string>;
+  startingIds: ReadonlySet<string>;
   matchesById?: Map<string, ProjectSearchMatch>;
   progressById: Map<string, ScanProgress>;
   onEdit: (project: ProjectSummary) => void;

@@ -1,19 +1,19 @@
 import type { UseMutationResult } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { useSnackbar } from "@/contexts/SnackbarContext";
+import { hideDeleted, restoreDeleted } from "@/domains/pendingDeletions";
 import { useApiErrorSnackbar } from "@/hooks/useApiErrorSnackbar";
 import { useUndoSnackbar } from "@/hooks/useUndoSnackbar";
 
-interface DeferredDeletion<T> {
-  hide: (target: T) => void;
-  restore: () => void;
+interface DeleteDialogOptions {
+  undoable?: boolean;
 }
 
 export function useDeleteDialog<T extends { id: string }>(
   mutation: UseMutationResult<void, Error, { id: string }>,
   errorKey: string,
   successMessage: (target: T) => string,
-  deferred?: DeferredDeletion<T>,
+  { undoable = false }: DeleteDialogOptions = {},
 ) {
   const { popSnackbar } = useSnackbar();
   const popUndoSnackbar = useUndoSnackbar();
@@ -25,13 +25,14 @@ export function useDeleteDialog<T extends { id: string }>(
   const confirm = () => {
     if (!target) return;
     const deleted = target;
-    if (deferred) {
+    if (undoable) {
+      const restore = () => restoreDeleted(deleted.id);
       setTarget(null);
-      deferred.hide(deleted);
-      popUndoSnackbar(successMessage(deleted), deferred.restore, {
+      hideDeleted(deleted.id);
+      popUndoSnackbar(successMessage(deleted), restore, {
         onExpire: () =>
           mutation.mutateAsync({ id: deleted.id }).catch((err) => {
-            deferred.restore();
+            restore();
             onError(err);
           }),
       });

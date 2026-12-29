@@ -2,6 +2,7 @@ import { ROUTES_API } from "@/configs/api-routes.gen";
 import { queryClient } from "@/configs/queryClient";
 import { CONTENT_TYPES, HTTP_HEADERS } from "@/constants/http";
 import {
+  SURVIVES_PAGE_LEAVE,
   useDeleteMutation,
   usePostMutation,
   usePutMutation,
@@ -14,7 +15,6 @@ import type {
   Ticket,
   TicketAttachment,
   TicketComment,
-  TicketPagedResult,
   UpdateTicket,
 } from "@/domains/tickets/types";
 
@@ -26,17 +26,6 @@ const updateCachedComments = (
     previous
       ? { ...previous, comments: update(previous.comments ?? []) }
       : previous,
-  );
-
-export const hideCachedTicket = (id: string) =>
-  queryClient.setQueriesData<TicketPagedResult>(
-    { queryKey: ticketKeys.lists() },
-    (previous) =>
-      previous && {
-        ...previous,
-        items: previous.items.filter((ticket) => ticket.id !== id),
-        totalCount: previous.totalCount - 1,
-      },
   );
 
 export const useCreateTicketMutation = () =>
@@ -61,6 +50,7 @@ export const useUpdateTicketMutation = () =>
 export const useDeleteTicketMutation = () =>
   useDeleteMutation<void, void, { id: string }>(
     ROUTES_API.api.tickets[":id"].__path,
+    { axiosOptions: SURVIVES_PAGE_LEAVE },
   );
 
 export const useAddCommentMutation = (ticketId: string) =>

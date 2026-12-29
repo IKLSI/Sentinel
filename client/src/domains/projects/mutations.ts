@@ -1,6 +1,7 @@
 import { ROUTES_API } from "@/configs/api-routes.gen";
 import { queryClient } from "@/configs/queryClient";
 import {
+  SURVIVES_PAGE_LEAVE,
   useDeleteMutation,
   usePatchMutation,
   usePostMutation,
@@ -29,11 +30,6 @@ const updateCachedProjects = (
     update(previous ?? []),
   );
 
-export const hideCachedProject = (id: string) =>
-  updateCachedProjects((projects) =>
-    projects.filter((project) => project.id !== id),
-  );
-
 export const useImportProjectsMutation = () =>
   usePostMutation<Project[], Project[], { data: ImportProjects }>(
     ROUTES_API.api.techHealth.projects.import.__path,
@@ -42,19 +38,22 @@ export const useImportProjectsMutation = () =>
 export const useDeleteProjectMutation = () =>
   useDeleteMutation<void, void, { id: string }>(
     ROUTES_API.api.techHealth.projects[":id"].__path,
-    {
-      onSuccess: (_result, { id }) => hideCachedProject(id),
-    },
+    { axiosOptions: SURVIVES_PAGE_LEAVE },
   );
+
+const refreshScanProgress = () =>
+  queryClient.invalidateQueries({ queryKey: projectKeys.scanProgress() });
 
 export const useScanProjectMutation = () =>
   usePostMutation<void, void, { id: string }>(
     ROUTES_API.api.techHealth.projects[":id"].scan.__path,
+    { onSuccess: refreshScanProgress },
   );
 
 export const useCancelProjectScanMutation = () =>
   useDeleteMutation<void, void, { id: string }>(
     ROUTES_API.api.techHealth.projects[":id"].scan.__path,
+    { onSuccess: refreshScanProgress },
   );
 
 export const useUpdateProjectSettingsMutation = () =>

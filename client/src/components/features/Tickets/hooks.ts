@@ -17,11 +17,8 @@ import {
 } from "@/components/features/Tickets/schemas";
 import type { FilterCriterion } from "@/components/ui/forms/FilterBuilder/types";
 import { useSnackbar } from "@/contexts/SnackbarContext";
-import { invalidateKeys } from "@/domains/helpers";
-import { ticketKeys } from "@/domains/tickets/constants";
 import { useExportTicketsExcelMutation } from "@/domains/tickets/downloads";
 import {
-  hideCachedTicket,
   useCreateTicketMutation,
   useDeleteTicketMutation,
   useUpdateTicketMutation,
@@ -79,10 +76,7 @@ export const useDeleteTicketDialog = () => {
     useDeleteTicketMutation(),
     "tickets.list.delete_error",
     ({ reference }) => t("tickets.list.delete_success", { reference }),
-    {
-      hide: ({ id }) => hideCachedTicket(id),
-      restore: () => invalidateKeys([ticketKeys.lists()]),
-    },
+    { undoable: true },
   );
   const { setTarget } = dialog;
 

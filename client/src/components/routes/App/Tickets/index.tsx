@@ -115,7 +115,7 @@ export const TicketsPage: React.FC = () => {
             retrying={ticketsQuery.isFetching}
           />
         ) : (
-          <ListPanel dimmed={loading && !initialLoading}>
+          <ListPanel dimmed={ticketsQuery.isPlaceholderData}>
             <TicketsTable
               tickets={tickets?.items ?? []}
               sort={listing.sort}

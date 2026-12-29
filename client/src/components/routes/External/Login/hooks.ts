@@ -1,5 +1,4 @@
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { type UseFormRegisterReturn, useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -7,8 +6,6 @@ import {
   type LoginFormValues,
   loginSchema,
 } from "@/components/features/Auth/schemas";
-import { clearExpiredSession, expiredSessionReturnTo } from "@/configs/session";
-import { ROUTES } from "@/constants/routes";
 import { useSnackbar } from "@/contexts/SnackbarContext";
 import { useResendVerificationMutation } from "@/domains/auth/mutations";
 import { useApiError } from "@/hooks/useApiError";
@@ -21,7 +18,6 @@ export function useLoginForm() {
   const { login } = useAuth();
   const resendVerificationMutation = useResendVerificationMutation();
   const { popSnackbar } = useSnackbar();
-  const navigate = useNavigate();
   const { t } = useTranslation();
   const apiError = useApiError();
   const onResendError = useApiErrorSnackbar("auth.login.invalid_credentials");
@@ -59,10 +55,6 @@ export function useLoginForm() {
     setLoading(true);
     try {
       await login(data.email, data.password);
-      const returnTo = expiredSessionReturnTo();
-      clearExpiredSession();
-      if (returnTo && returnTo !== ROUTES.LOGIN) navigate({ href: returnTo });
-      else navigate({ to: ROUTES.DASHBOARD });
     } catch (err) {
       const status = (err as { response?: { status?: number } })?.response
         ?.status;

@@ -17,17 +17,18 @@ export function useSnackbarState(): {
     message: "",
     severity: SnackbarSeverity.Info,
   });
-  const pendingExpireRef = useRef<(() => void) | null>(null);
+  const pendingExpireRef = useRef<SnackbarAction["onExpire"] | null>(null);
 
   const flushPendingExpire = useCallback(() => {
     const expire = pendingExpireRef.current;
     pendingExpireRef.current = null;
-    expire?.();
+    return expire?.() ?? Promise.resolve();
   }, []);
 
   useEffect(() => {
-    window.addEventListener("pagehide", flushPendingExpire);
-    return () => window.removeEventListener("pagehide", flushPendingExpire);
+    const flushOnLeave = () => void flushPendingExpire();
+    window.addEventListener("pagehide", flushOnLeave);
+    return () => window.removeEventListener("pagehide", flushOnLeave);
   }, [flushPendingExpire]);
 
   const popSnackbar = useCallback(
@@ -36,7 +37,7 @@ export function useSnackbarState(): {
       severity: SnackbarSeverity = SnackbarSeverity.Info,
       action?: SnackbarAction,
     ) => {
-      flushPendingExpire();
+      void flushPendingExpire();
       pendingExpireRef.current = action?.onExpire ?? null;
       setSnackbar((previous) => ({
         id: previous.id + 1,
@@ -50,8 +51,8 @@ export function useSnackbarState(): {
   );
 
   const closeSnackbar = useCallback(() => {
-    flushPendingExpire();
     setSnackbar((prev) => ({ ...prev, open: false }));
+    return flushPendingExpire();
   }, [flushPendingExpire]);
 
   const runAction = useCallback(() => {

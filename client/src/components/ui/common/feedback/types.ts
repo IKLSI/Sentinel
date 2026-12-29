@@ -17,6 +17,11 @@ export interface EmptyStateProps {
   sx?: SxProps<Theme>;
 }
 
+export interface ErrorBoundaryProps {
+  children: React.ReactNode;
+  fallback?: React.ReactNode;
+}
+
 export interface State {
   hasError: boolean;
 }
