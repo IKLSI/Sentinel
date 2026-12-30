@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Sentinel.API.Attributes;
 using Sentinel.API.Constants;
 using Sentinel.Application.Remediation;
+using Sentinel.Application.Remediation.LibraryUpdates;
 using Sentinel.Application.Remediation.Start;
 using Sentinel.Application.Suppressions;
 using Sentinel.Application.Suppressions.Remove;
@@ -41,5 +42,22 @@ public class ProjectFindingsController : BaseController
         Guid id,
         [FromServices] StartRemediationService service,
         CancellationToken cancellationToken) =>
+        ToActionResult(await service.ExecuteAsync(id, RemediationKind.Vulnerabilities, [], cancellationToken));
+
+    [HttpGet("projects/{id:guid}/library-updates")]
+    public async Task<ActionResult<LibraryUpdatesDto>> GetLibraryUpdates(
+        Guid id,
+        [FromServices] LibraryUpdatesGetService service,
+        CancellationToken cancellationToken) =>
         ToActionResult(await service.ExecuteAsync(id, cancellationToken));
+
+    [SkipConnectionScope]
+    [HttpPost("projects/{id:guid}/library-updates")]
+    [EnableRateLimiting(RateLimitPolicies.RemediationStart)]
+    public async Task<ActionResult<RemediationDto>> StartLibraryUpdate(
+        Guid id,
+        [FromBody] StartLibraryUpdateDto dto,
+        [FromServices] StartRemediationService service,
+        CancellationToken cancellationToken) =>
+        ToActionResult(await service.ExecuteAsync(id, RemediationKind.Libraries, dto.MajorUpdates, cancellationToken));
 }

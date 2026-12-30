@@ -11,4 +11,7 @@ public sealed record RemediationTarget(
     IReadOnlyList<string> CurrentVersions,
     IReadOnlyList<RemediationAdvisory> Advisories,
     IReadOnlyList<string?> ManifestPaths,
-    bool IsMajorUpgrade);
+    bool IsMajorUpgrade)
+{
+    public string Key => FindingKeys.ForDependency(Ecosystem, PackageName);
+}

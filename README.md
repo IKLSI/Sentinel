@@ -130,9 +130,11 @@ Le bouton « Corriger les N vulnérabilités » de la fiche projet ouvre une seu
 2. Créer un token GitHub fine-grained limité à ce dépôt (**Actions : Read and write**) et le renseigner dans `Remediation__GitHubToken`, avec les autres variables `Remediation__*` ci-dessus.
 3. Les organisations doivent fournir un token **en écriture** : scope `api` sur GitLab, `Contents` et `Pull requests` en écriture sur GitHub.
 
-Déroulé : l'API déclenche le workflow (`workflow_dispatch`), le run récupère sa configuration Renovate via un ticket à usage unique valable 15 minutes, puis Renovate ouvre la MR sur la branche `sentinel/fix-vulnerabilities` (paquets, montées de version, CVE corrigées, montées majeures signalées). Une seule correction à la fois par projet. En fin de run, le workflow notifie l'API ; sans notification, un job Hangfire vérifie l'état toutes les 2 minutes. Compter 3 à 5 minutes.
+Le bouton « Mettre à jour les librairies » de l'onglet Dépendances suit le même circuit sur la branche `sentinel/update-libraries` : toutes les versions mineures et correctives, plus les versions majeures cochées. Une librairie dont la dernière version est majeure et qui n'est pas cochée n'est pas mise à jour.
 
-Limites : GitHub et gitlab.com uniquement (pas d'instance GitLab auto-hébergée), dépendances directes avec version corrective connue, pas de registries privés ; les minutes GitHub Actions gratuites (2 000/mois sur un dépôt privé) sont partagées par toutes les organisations, chacune étant limitée à 30 corrections par mois.
+Déroulé : l'API déclenche le workflow (`workflow_dispatch`), le run récupère sa configuration Renovate via un ticket à usage unique valable 15 minutes, puis Renovate ouvre la MR sur la branche `sentinel/fix-vulnerabilities` (paquets, montées de version, CVE corrigées, montées majeures signalées). Une seule correction à la fois par projet, et une seule mise à jour des librairies. En fin de run, le workflow notifie l'API ; sans notification, un job Hangfire vérifie l'état toutes les 2 minutes. Compter 3 à 5 minutes.
+
+Limites : GitHub et gitlab.com uniquement (pas d'instance GitLab auto-hébergée), dépendances directes avec version corrective connue, pas de registries privés ; les minutes GitHub Actions gratuites (2 000/mois sur un dépôt privé) sont partagées par toutes les organisations, chacune étant limitée à 30 corrections et mises à jour par mois.
 
 ## Notifications Teams
 

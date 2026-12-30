@@ -14,6 +14,7 @@ import { ProjectHeaderCard } from "@/components/features/Projects/ProjectHeaderC
 import { RuntimesTab } from "@/components/features/Projects/RuntimesTab";
 import { VulnerabilitiesTab } from "@/components/features/Projects/VulnerabilitiesTab";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { LibraryUpdateAction } from "@/components/routes/App/ProjectDetail/_components/LibraryUpdateAction";
 import { ProjectActions } from "@/components/routes/App/ProjectDetail/_components/ProjectActions";
 import { ProjectDependencies } from "@/components/routes/App/ProjectDetail/_components/ProjectDependencies";
 import { ProjectDetailSkeleton } from "@/components/routes/App/ProjectDetail/_components/ProjectDetailSkeleton";
@@ -150,10 +151,13 @@ export const ProjectDetailPage: React.FC = () => {
             />
           )}
           {activeTab === ProjectTab.Dependencies && (
-            <ProjectDependencies
-              projectId={project.id}
-              vulnerableDependencies={project.vulnerableDependencies}
-            />
+            <>
+              <LibraryUpdateAction projectId={project.id} />
+              <ProjectDependencies
+                projectId={project.id}
+                vulnerableDependencies={project.vulnerableDependencies}
+              />
+            </>
           )}
           {activeTab === ProjectTab.Runtimes && (
             <RuntimesTab runtimes={project.runtimes} />

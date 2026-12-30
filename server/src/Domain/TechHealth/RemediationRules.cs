@@ -10,9 +10,15 @@ public static class RemediationRules
     public const string GroupName = "vulnerabilities flagged by Sentinel";
     public const string GroupSlug = "fix-vulnerabilities";
     public const string BranchName = BranchPrefix + GroupSlug;
+    public const string LibrariesGroupName = "libraries selected in Sentinel";
+    public const string LibrariesGroupSlug = "update-libraries";
+    public const string LibrariesBranchName = BranchPrefix + LibrariesGroupSlug;
     private static readonly TimeSpan StaleMargin = TimeSpan.FromMinutes(15);
 
     public static readonly TimeSpan MaxRunDuration = TimeSpan.FromMinutes(45);
+
+    public static string BranchNameFor(RemediationKind kind) =>
+        kind == RemediationKind.Libraries ? LibrariesBranchName : BranchName;
 
     public static bool SupportsHost(Project project, Organization organization) =>
         project.RepositoryType == RepositoryType.GitHub
@@ -47,6 +53,36 @@ public static class RemediationRules
             .Select(group => TargetOf(group.Key.Ecosystem, group.Key.Name, group.ToList()))
             .OrderBy(target => target.PackageName, StringComparer.Ordinal)
             .ToList();
+
+    public static IReadOnlyList<RemediationTarget> LibraryUpdates(IEnumerable<Dependency> dependencies) =>
+        dependencies
+            .Where(dependency => dependency.IsDirect
+                && FindingRules.UpdateStatusOf(dependency) != DependencyStatus.UpToDate)
+            .GroupBy(dependency => (dependency.Ecosystem, dependency.Name))
+            .Select(group => LibraryUpdateOf(group.Key.Ecosystem, group.Key.Name, group.ToList()))
+            .OrderBy(target => target.PackageName, StringComparer.Ordinal)
+            .ToList();
+
+    public static IReadOnlyList<RemediationTarget> SelectedLibraryUpdates(IEnumerable<Dependency> dependencies,
+        IReadOnlyCollection<string> selectedMajorUpdates) =>
+        LibraryUpdates(dependencies)
+            .Where(target => !target.IsMajorUpgrade || selectedMajorUpdates.Contains(target.Key))
+            .ToList();
+
+    private static RemediationTarget LibraryUpdateOf(DependencyEcosystem ecosystem, string packageName,
+        IReadOnlyList<Dependency> dependencies) =>
+        new(
+            ecosystem,
+            packageName,
+            dependencies.Select(dependency => dependency.LatestVersion!).Max(VersionComparer.Instance)!,
+            dependencies
+                .Select(dependency => dependency.CurrentVersion)
+                .Distinct()
+                .Order(VersionComparer.Instance)
+                .ToList(),
+            [],
+            dependencies.Select(dependency => dependency.ManifestPath).Distinct().ToList(),
+            dependencies.Any(dependency => FindingRules.UpdateStatusOf(dependency) == DependencyStatus.MajorUpdate));
 
     private static RemediationTarget TargetOf(DependencyEcosystem ecosystem, string packageName,
         IReadOnlyList<(Dependency Dependency, Vulnerability Vulnerability)> findings)

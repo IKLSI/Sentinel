@@ -7,6 +7,7 @@ import { projectKeys } from "@/domains/projects/constants";
 import type {
   AvailableRepos,
   Dependency,
+  LibraryUpdates,
   ProjectOption,
   ProjectOverview,
   ProjectRepositoryOptions,
@@ -75,6 +76,13 @@ export const useDependenciesWithoutVulnerabilitiesQuery = (id: string) =>
       .withoutVulnerabilities.__path,
     { id },
     { queryKey: projectKeys.dependencies(id) },
+  );
+
+export const useLibraryUpdatesQuery = (id: string) =>
+  useGetQuery<LibraryUpdates>(
+    ROUTES_API.api.techHealth.projects[":id"].libraryUpdates.__path,
+    { id },
+    { queryKey: projectKeys.libraryUpdates(id) },
   );
 
 export const useAvailableReposQuery = () =>

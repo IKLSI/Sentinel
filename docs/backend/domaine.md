@@ -34,3 +34,9 @@
 - `Domain/Constants/OrganizationLimits.cs` : 500 projets, 30 corrections automatiques par mois calendaire (UTC), 500 Mo de pièces jointes.
 - Quota de pièces jointes : somme des `ContentLength` vérifiée sous verrou de l'organisation (`LockForUpdateAsync`) dans `TicketUploadAttachmentService`.
 - Compteur de corrections dans `Organization.RemediationQuotaMonth` / `RemediationQuotaUsed`, consommé atomiquement par `IOrganizationRepository.TryConsumeRemediationAsync`. Un run qui échoue reste décompté.
+
+## 7. Corrections et mises à jour par Renovate
+
+- `VulnerabilityRemediation.Kind` : `Vulnerabilities` (onglet Vulnérabilités) ou `Libraries` (onglet Dépendances). Une ligne et une branche par projet et par type, quota mensuel commun.
+- Cibles dans `Domain/TechHealth/RemediationRules.cs`, chargées par `Application/Remediation/RemediationTargetLoader.cs`. `Libraries` prend toutes les mises à jour mineures des dépendances directes, plus les majeures cochées (`SelectedMajorUpdates`, clés `FindingKeys.ForDependency`).
+- `pruneStaleBranches: false` dans `RenovateConfigBuilder` est obligatoire : les deux types partagent le préfixe `sentinel/`, et sans lui le run de l'un fermerait la merge request de l'autre.

@@ -10,6 +10,9 @@ export const projectKeys = {
   detail: (id: string) => [...projectKeys.details(), id] as const,
   dependencyLists: () => [...projectKeys.all, "dependencies"] as const,
   dependencies: (id: string) => [...projectKeys.dependencyLists(), id] as const,
+  libraryUpdateLists: () => [...projectKeys.all, "library-updates"] as const,
+  libraryUpdates: (id: string) =>
+    [...projectKeys.libraryUpdateLists(), id] as const,
   repositoryOptions: (id: string, branch: string | null) =>
     [...projectKeys.all, "repository-options", id, branch] as const,
 };

@@ -630,6 +630,49 @@ export interface paths {
       };
     };
   };
+  "/api/tech-health/projects/{id}/library-updates": {
+    get: {
+      parameters: {
+        path: {
+          id: string;
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          content: {
+            "application/json": components["schemas"]["LibraryUpdatesDto"];
+            "text/json": components["schemas"]["LibraryUpdatesDto"];
+            "text/plain": components["schemas"]["LibraryUpdatesDto"];
+          };
+        };
+      };
+    };
+    post: {
+      parameters: {
+        path: {
+          id: string;
+        };
+      };
+      requestBody?: {
+        content: {
+          "application/*+json": components["schemas"]["StartLibraryUpdateDto"];
+          "application/json": components["schemas"]["StartLibraryUpdateDto"];
+          "text/json": components["schemas"]["StartLibraryUpdateDto"];
+        };
+      };
+      responses: {
+        /** @description OK */
+        200: {
+          content: {
+            "application/json": components["schemas"]["RemediationDto"];
+            "text/json": components["schemas"]["RemediationDto"];
+            "text/plain": components["schemas"]["RemediationDto"];
+          };
+        };
+      };
+    };
+  };
   "/api/tech-health/projects/{id}/overview": {
     get: {
       parameters: {
@@ -1629,6 +1672,18 @@ export interface components {
     };
     /** @enum {string} */
     JobSortField: "Job" | "LastRun" | "Status" | "NextRun";
+    LibraryUpdateDto: {
+      currentVersion: string;
+      key: string;
+      name: string;
+      targetVersion: string;
+    };
+    LibraryUpdatesDto: {
+      available: boolean;
+      major: components["schemas"]["LibraryUpdateDto"][];
+      minor: components["schemas"]["LibraryUpdateDto"][];
+      remediation: components["schemas"]["RemediationDto"];
+    };
     LoginRequest: {
       email: string;
       password: string;
@@ -2072,6 +2127,9 @@ export interface components {
     };
     /** @enum {string} */
     SortDirection: "Asc" | "Desc";
+    StartLibraryUpdateDto: {
+      majorUpdates: string[];
+    };
     SuppressionDto: {
       /** Format: date-time */
       createdAt: string;

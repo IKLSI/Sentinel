@@ -8,15 +8,13 @@ using Sentinel.Domain.Constants;
 using Sentinel.Domain.Entities;
 using Sentinel.Domain.Git;
 using Sentinel.Domain.Repositories;
-using Sentinel.Domain.TechHealth;
 using Sentinel.Application.Abstractions;
 
 namespace Sentinel.Application.Remediation.GetConfig;
 
 public class RemediationConfigService(
     IVulnerabilityRemediationRepository remediationRepository,
-    IProjectRepository projectRepository,
-    IVulnerabilitySuppressionRepository suppressionRepository,
+    RemediationTargetLoader targetLoader,
     IOrganizationRepository organizationRepository,
     TokenProtector tokenProtector,
     IUnitOfWorkManager unitOfWorkManager,
@@ -47,11 +45,10 @@ public class RemediationConfigService(
         if (!RepositoryLocation.TryParse(remediation.Project.RepositoryUrl, out RepositoryLocation location))
             return Result<JsonObject>.Error(ErrorCodes.ProjectInvalidRepositoryUrl);
 
-        IReadOnlyList<RemediationTarget> targets = await TargetsOfAsync(remediation.ProjectId,
-            remediation.OrganizationId, cancellationToken);
-
-        if (targets.Count == 0)
-            return Result<JsonObject>.Error(ErrorCodes.RemediationNotEligible);
+        if (await targetLoader.LoadOrDefaultAsync(remediation.ProjectId, remediation.OrganizationId,
+                remediation.Kind, remediation.SelectedMajorUpdates, cancellationToken) is not var (_, targets)
+            || targets.Count == 0)
+            return Result<JsonObject>.Error(RemediationFailures.NothingToDo(remediation.Kind));
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(remediation.OrganizationId,
             new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
@@ -61,21 +58,7 @@ public class RemediationConfigService(
         if (string.IsNullOrEmpty(access.Token))
             return Result<JsonObject>.Error(ErrorCodes.RemediationTokenMissing);
 
-        return RenovateConfigBuilder.Build(targets, remediation.Project, location, access);
-    }
-
-    private async Task<IReadOnlyList<RemediationTarget>> TargetsOfAsync(Guid projectId, Guid organizationId,
-        CancellationToken cancellationToken)
-    {
-        Project? project = await projectRepository.GetOrDefaultInOrganizationWithVulnerableDependenciesAsync(
-            projectId, organizationId, cancellationToken);
-
-        if (project == null) return [];
-
-        IReadOnlySet<string> suppressedKeys =
-            await suppressionRepository.ListActiveFindingKeysAsync(projectId, DateTime.UtcNow, cancellationToken);
-
-        return RemediationRules.TargetsFor(RemediationRules.RemediableFindings(project.Dependencies, suppressedKeys));
+        return RenovateConfigBuilder.Build(targets, remediation.Project, location, access, remediation.Kind);
     }
 
     private static bool AcceptsTicket(VulnerabilityRemediation remediation, string configTicket) =>

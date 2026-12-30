@@ -148,6 +148,9 @@ export const ROUTES_API = {
               __path: "/api/tech-health/projects/:id/deployments/refs",
             },
           },
+          libraryUpdates: {
+            __path: "/api/tech-health/projects/:id/library-updates",
+          },
           overview: {
             __path: "/api/tech-health/projects/:id/overview",
           },

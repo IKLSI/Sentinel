@@ -45,6 +45,7 @@ public static class ErrorCodes
     public const string SuppressionNotFound = "errors.projects.suppression_not_found";
     public const string RemediationUnavailable = "errors.remediation.unavailable";
     public const string RemediationNotEligible = "errors.remediation.not_eligible";
+    public const string RemediationNoLibraryUpdate = "errors.remediation.no_library_update";
     public const string RemediationTokenMissing = "errors.remediation.token_missing";
     public const string RemediationHostUnsupported = "errors.remediation.host_unsupported";
     public const string RemediationInProgress = "errors.remediation.in_progress";

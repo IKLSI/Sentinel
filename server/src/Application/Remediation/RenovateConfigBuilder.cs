@@ -12,6 +12,7 @@ public static class RenovateConfigBuilder
     private const string GitHubEndpoint = "https://api.github.com/";
     private const string PyPiSeparatorPattern = "[-_.]+";
     private const string CommitMessageAction = "Fix";
+    private const string LibrariesCommitMessageAction = "Update";
     private const string AnyPath = "**";
 
     private static readonly IReadOnlyDictionary<DependencyEcosystem, string[]> ManagersByEcosystem =
@@ -37,7 +38,8 @@ public static class RenovateConfigBuilder
         [DependencyEcosystem.Maven];
 
     public static JsonObject Build(IReadOnlyList<RemediationTarget> targets, Project project,
-        RepositoryLocation location, RepositoryAccess access)
+        RepositoryLocation location, RepositoryAccess access,
+        RemediationKind kind = RemediationKind.Vulnerabilities)
     {
         JsonArray packageRules = new(new JsonObject
         {
@@ -46,7 +48,7 @@ public static class RenovateConfigBuilder
         });
 
         foreach (RemediationTarget target in targets)
-            packageRules.Add(TargetRule(target));
+            packageRules.Add(TargetRule(target, kind));
 
         bool isGitLab = project.RepositoryType == RepositoryType.GitLab;
 
@@ -63,6 +65,7 @@ public static class RenovateConfigBuilder
             ["prConcurrentLimit"] = 0,
             ["branchConcurrentLimit"] = 0,
             ["branchPrefix"] = RemediationRules.BranchPrefix,
+            ["pruneStaleBranches"] = false,
             ["lockFileMaintenance"] = new JsonObject { ["enabled"] = false },
             ["vulnerabilityAlerts"] = new JsonObject { ["enabled"] = false },
             ["osvVulnerabilityAlerts"] = false,
@@ -70,7 +73,7 @@ public static class RenovateConfigBuilder
                 .SelectMany(target => ManagersByEcosystem[target.Ecosystem])
                 .Distinct()
                 .Order(StringComparer.Ordinal)),
-            ["prHeader"] = PrHeader(targets),
+            ["prHeader"] = kind == RemediationKind.Libraries ? LibrariesPrHeader(targets) : PrHeader(targets),
             ["packageRules"] = packageRules
         };
 
@@ -124,21 +127,45 @@ public static class RenovateConfigBuilder
 
         foreach (RemediationTarget target in targets)
         {
-            string update = $"{string.Join(", ", target.CurrentVersions)} → {target.TargetVersion}"
-                + (target.IsMajorUpgrade ? " ⚠️ major" : string.Empty);
             string advisoryList = string.Join(", ",
                 target.Advisories.Select(advisory => $"{advisory.CveId} ({advisory.Severity})"));
 
-            header.AppendLine($"| `{target.PackageName}` | {update} | {advisoryList} |");
+            header.AppendLine($"| `{target.PackageName}` | {UpdateOf(target)} | {advisoryList} |");
         }
 
-        if (targets.Any(target => target.IsMajorUpgrade))
-        {
-            header.AppendLine();
-            header.AppendLine("> ⚠️ Major upgrades may contain breaking changes: review them before merging.");
-        }
+        AppendMajorWarning(header, targets);
 
         return header.ToString().TrimEnd();
+    }
+
+    private static string LibrariesPrHeader(IReadOnlyList<RemediationTarget> targets)
+    {
+        StringBuilder header = new();
+
+        header.AppendLine($"Sentinel updates {targets.Count} direct "
+            + $"{Plural(targets.Count, "dependency", "dependencies")}.");
+        header.AppendLine();
+        header.AppendLine("| Package | Update |");
+        header.AppendLine("|---|---|");
+
+        foreach (RemediationTarget target in targets)
+            header.AppendLine($"| `{target.PackageName}` | {UpdateOf(target)} |");
+
+        AppendMajorWarning(header, targets);
+
+        return header.ToString().TrimEnd();
+    }
+
+    private static string UpdateOf(RemediationTarget target) =>
+        $"{string.Join(", ", target.CurrentVersions)} → {target.TargetVersion}"
+        + (target.IsMajorUpgrade ? " ⚠️ major" : string.Empty);
+
+    private static void AppendMajorWarning(StringBuilder header, IReadOnlyList<RemediationTarget> targets)
+    {
+        if (!targets.Any(target => target.IsMajorUpgrade)) return;
+
+        header.AppendLine();
+        header.AppendLine("> ⚠️ Major upgrades may contain breaking changes: review them before merging.");
     }
 
     private static string Plural(int count, string singular, string plural) => count > 1 ? plural : singular;
@@ -146,7 +173,7 @@ public static class RenovateConfigBuilder
     private static JsonArray ToJsonArray(IEnumerable<string> values) =>
         new(values.Select(value => (JsonNode?)JsonValue.Create(value)).ToArray());
 
-    private static JsonObject TargetRule(RemediationTarget target) => new()
+    private static JsonObject TargetRule(RemediationTarget target, RemediationKind kind) => new()
     {
         ["matchManagers"] = ToJsonArray(ManagersByEcosystem[target.Ecosystem]),
         ["matchPackageNames"] = new JsonArray(PackagePattern(target)),
@@ -157,9 +184,16 @@ public static class RenovateConfigBuilder
         ["ignoreUnstable"] = false,
         ["separateMajorMinor"] = false,
         ["additionalBranchPrefix"] = string.Empty,
-        ["groupName"] = RemediationRules.GroupName,
-        ["groupSlug"] = RemediationRules.GroupSlug,
-        ["commitMessageAction"] = CommitMessageAction
+        ["groupName"] = kind == RemediationKind.Libraries
+            ? RemediationRules.LibrariesGroupName
+            : RemediationRules.GroupName,
+        ["groupSlug"] = kind == RemediationKind.Libraries
+            ? RemediationRules.LibrariesGroupSlug
+            : RemediationRules.GroupSlug,
+        ["commitMessageAction"] = kind == RemediationKind.Libraries
+            ? LibrariesCommitMessageAction
+            : CommitMessageAction,
+        ["recreateWhen"] = kind == RemediationKind.Libraries ? "always" : "auto"
     };
 
     private static string PackagePattern(RemediationTarget target) =>

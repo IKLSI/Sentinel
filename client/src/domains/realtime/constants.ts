@@ -44,6 +44,7 @@ export const resolveInvalidatedKeys = ({
         projectKeys.list(),
         projectKeys.details(),
         projectKeys.dependencyLists(),
+        projectKeys.libraryUpdateLists(),
         ticketKeys.unassignedCriticalCount(),
         DASHBOARD_QUERY_KEY,
         projectKeys.availableRepos(),
@@ -56,7 +57,13 @@ export const resolveInvalidatedKeys = ({
         DASHBOARD_QUERY_KEY,
         projectKeys.options(),
         projectKeys.searches(),
-        ...(id ? [projectKeys.detail(id), projectKeys.dependencies(id)] : []),
+        ...(id
+          ? [
+              projectKeys.detail(id),
+              projectKeys.dependencies(id),
+              projectKeys.libraryUpdates(id),
+            ]
+          : []),
       ];
     case REALTIME_RESOURCES.Tickets:
       return [

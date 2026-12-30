@@ -13,9 +13,8 @@ using Sentinel.Application.Abstractions;
 namespace Sentinel.Application.Remediation.Start;
 
 public class StartRemediationService(
-    IProjectRepository projectRepository,
+    RemediationTargetLoader targetLoader,
     IOrganizationRepository organizationRepository,
-    IVulnerabilitySuppressionRepository suppressionRepository,
     IVulnerabilityRemediationRepository remediationRepository,
     IRemediationRunner runner,
     IJobScheduler jobs,
@@ -24,7 +23,8 @@ public class StartRemediationService(
     IRealtimeNotifier realtimeNotifier,
     ITenantContext tenant) : IService
 {
-    public async Task<Result<RemediationDto>> ExecuteAsync(Guid projectId, CancellationToken cancellationToken)
+    public async Task<Result<RemediationDto>> ExecuteAsync(Guid projectId, RemediationKind kind,
+        IReadOnlyCollection<string> selectedMajorUpdates, CancellationToken cancellationToken)
     {
         if (tenant.OrganizationId is not Guid organizationId)
             return Result<RemediationDto>.Unauthorized();
@@ -32,17 +32,12 @@ public class StartRemediationService(
         if (!runner.IsConfigured)
             return Result<RemediationDto>.Error(ErrorCodes.RemediationUnavailable);
 
-        Project? project = await projectRepository.GetOrDefaultInOrganizationWithVulnerableDependenciesAsync(
-            projectId, organizationId, cancellationToken);
-
-        if (project == null)
+        if (await targetLoader.LoadOrDefaultAsync(projectId, organizationId, kind, selectedMajorUpdates,
+                cancellationToken) is not var (project, targets))
             return Result<RemediationDto>.NotFound(ErrorCodes.ProjectNotFound);
 
-        IReadOnlySet<string> suppressedKeys =
-            await suppressionRepository.ListActiveFindingKeysAsync(projectId, DateTime.UtcNow, cancellationToken);
-
-        if (RemediationRules.RemediableFindings(project.Dependencies, suppressedKeys).Count == 0)
-            return Result<RemediationDto>.Error(ErrorCodes.RemediationNotEligible);
+        if (targets.Count == 0)
+            return Result<RemediationDto>.Error(RemediationFailures.NothingToDo(kind));
 
         Organization? organization = await organizationRepository.GetOrDefaultAsync(organizationId,
             new() { AsNoTracking = true, AsSplitQuery = false, Includes = null }, cancellationToken);
@@ -65,7 +60,7 @@ public class StartRemediationService(
 
             await organizationRepository.LockForUpdateAsync(organizationId, token);
 
-            VulnerabilityRemediation? current = await remediationRepository.GetOrDefaultByProjectAsync(projectId,
+            VulnerabilityRemediation? current = await remediationRepository.GetOrDefaultByProjectAsync(projectId, kind,
                 new() { AsNoTracking = false, AsSplitQuery = false, Includes = null }, token);
 
             if (current is { IsInProgress: true } && !RemediationRules.IsStale(current, now))
@@ -90,12 +85,14 @@ public class StartRemediationService(
                 current = new VulnerabilityRemediation
                 {
                     OrganizationId = organizationId,
-                    ProjectId = projectId
+                    ProjectId = projectId,
+                    Kind = kind
                 };
 
                 await remediationRepository.AddAsync(current, token);
             }
 
+            current.SelectedMajorUpdates = MajorUpdatesIn(kind, targets);
             Requeue(current, now);
             remediation = current;
         }, cancellationToken);
@@ -114,16 +111,23 @@ public class StartRemediationService(
             new RealtimeEvent(RealtimeResources.Project, projectId));
 
         auditLog.LogForTenant(
-            AuditAction.VulnerabilityRemediationRequested,
+            kind == RemediationKind.Libraries
+                ? AuditAction.LibraryUpdateRequested
+                : AuditAction.VulnerabilityRemediationRequested,
             entityType: AuditEntityTypes.Project,
             entityId: projectId);
 
         return RemediationMapper.ToDto(remediation);
     }
 
+    private static List<string> MajorUpdatesIn(RemediationKind kind, IReadOnlyList<RemediationTarget> targets) =>
+        kind == RemediationKind.Libraries
+            ? targets.Where(target => target.IsMajorUpgrade).Select(target => target.Key).ToList()
+            : [];
+
     private void Requeue(VulnerabilityRemediation remediation, DateTime now)
     {
-        remediation.BranchName = RemediationRules.BranchName;
+        remediation.BranchName = RemediationRules.BranchNameFor(remediation.Kind);
         remediation.Status = RemediationStatus.Queued;
         remediation.RunnerJobId = null;
         remediation.MergeRequestUrl = null;

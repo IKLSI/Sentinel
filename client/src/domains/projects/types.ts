@@ -48,3 +48,9 @@ export type ProjectRepositoryOptions =
 export type ProjectBadge = components["schemas"]["ProjectBadgeDto"];
 
 export type Remediation = components["schemas"]["RemediationDto"];
+
+export type LibraryUpdate = components["schemas"]["LibraryUpdateDto"];
+
+export type LibraryUpdates = components["schemas"]["LibraryUpdatesDto"];
+
+export type StartLibraryUpdate = components["schemas"]["StartLibraryUpdateDto"];

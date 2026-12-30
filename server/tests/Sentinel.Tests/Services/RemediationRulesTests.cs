@@ -99,6 +99,54 @@ public class RemediationRulesTests
             .Single().IsMajorUpgrade.Should().BeTrue();
     }
 
+    [Fact]
+    public void LibraryUpdates_SkipsTransitiveAndUpToDateDependencies()
+    {
+        RemediationRules.LibraryUpdates(
+            [
+                LibraryWith("axios", "1.6.0", "1.7.4"),
+                LibraryWith("minimist", "1.2.0", "1.2.6", isDirect: false),
+                LibraryWith("lodash", "4.17.21", "4.17.21")
+            ])
+            .Select(target => target.PackageName)
+            .Should().Equal("axios");
+    }
+
+    [Fact]
+    public void LibraryUpdates_PackageInSeveralManifests_IsMajorAsSoonAsOneVersionIs()
+    {
+        RemediationTarget target = RemediationRules.LibraryUpdates(
+            [LibraryWith("jest", "7.0.1", "8.0.0"), LibraryWith("jest", "8.0.0-rc.1", "8.0.0")]).Single();
+
+        target.CurrentVersions.Should().Equal("7.0.1", "8.0.0-rc.1");
+        target.TargetVersion.Should().Be("8.0.0");
+        target.IsMajorUpgrade.Should().BeTrue();
+    }
+
+    [Fact]
+    public void SelectedLibraryUpdates_NothingSelected_KeepsOnlyMinorUpdates()
+    {
+        RemediationRules.SelectedLibraryUpdates(
+            [LibraryWith("axios", "1.6.0", "1.7.4"), LibraryWith("express", "4.18.0", "5.0.1")], [])
+            .Select(target => target.PackageName)
+            .Should().Equal("axios");
+    }
+
+    [Fact]
+    public void SelectedLibraryUpdates_MajorSelected_AddsOnlyThatMajorToTheMinorUpdates()
+    {
+        string expressKey = FindingKeys.ForDependency(DependencyEcosystem.Npm, "express");
+
+        RemediationRules.SelectedLibraryUpdates(
+            [
+                LibraryWith("axios", "1.6.0", "1.7.4"),
+                LibraryWith("express", "4.18.0", "5.0.1"),
+                LibraryWith("react", "18.3.0", "19.2.0")
+            ], [expressKey])
+            .Select(target => target.PackageName)
+            .Should().Equal("axios", "express");
+    }
+
     [Theory]
     [InlineData(RemediationStatus.Running, 120, true)]
     [InlineData(RemediationStatus.Queued, 120, true)]
@@ -117,6 +165,16 @@ public class RemediationRulesTests
 
         RemediationRules.IsStale(remediation, now).Should().Be(expected);
     }
+
+    private static Dependency LibraryWith(string name, string currentVersion, string latestVersion,
+        bool isDirect = true) => new()
+    {
+        Name = name,
+        CurrentVersion = currentVersion,
+        LatestVersion = latestVersion,
+        IsDirect = isDirect,
+        IsVersionPinned = true
+    };
 
     private static Dependency DependencyWith(string name, string currentVersion, bool isDirect,
         params (string CveId, string FixedVersion)[] vulnerabilities) => new()

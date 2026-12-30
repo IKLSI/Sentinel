@@ -15,6 +15,7 @@ import type {
   ProjectScanSettings,
   ProjectSummary,
   Remediation,
+  StartLibraryUpdate,
   SuppressVulnerability,
   TeamsWebhookStatus,
   UpdateProject,
@@ -115,6 +116,13 @@ export const useStartRemediationMutation = () =>
   usePostMutation<Remediation, Remediation, { id: string }>(
     ROUTES_API.api.techHealth.projects[":id"].remediations.__path,
   );
+
+export const useStartLibraryUpdateMutation = () =>
+  usePostMutation<
+    Remediation,
+    Remediation,
+    { id: string; data: StartLibraryUpdate }
+  >(ROUTES_API.api.techHealth.projects[":id"].libraryUpdates.__path);
 
 export const useEnableProjectBadgeMutation = () =>
   usePostMutation<ProjectBadge, ProjectBadge, { id: string }>(

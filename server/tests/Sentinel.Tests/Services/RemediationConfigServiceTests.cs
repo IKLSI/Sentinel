@@ -3,6 +3,7 @@ using FluentAssertions;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.Extensions.Logging.Abstractions;
 using Sentinel.Application.Common;
+using Sentinel.Application.Remediation;
 using Sentinel.Application.Remediation.GetConfig;
 using Sentinel.Application.Security;
 using Sentinel.Domain.Constants;
@@ -155,9 +156,9 @@ public class RemediationConfigServiceTests
     };
 
     private static RemediationConfigService NewService(TestScope scope, TokenProtector tokenProtector) =>
-        new(new VulnerabilityRemediationRepository(scope.Context), scope.Projects,
-            new VulnerabilitySuppressionRepository(scope.Context), scope.Organizations, tokenProtector,
-            scope.UnitOfWorkManager, new FakeSystemScope());
+        new(new VulnerabilityRemediationRepository(scope.Context), 
+            new RemediationTargetLoader(scope.Projects, new VulnerabilitySuppressionRepository(scope.Context)),
+            scope.Organizations, tokenProtector, scope.UnitOfWorkManager, new FakeSystemScope());
 
     private static TokenProtector NewTokenProtector() =>
         new(new EphemeralDataProtectionProvider(), NullLogger<TokenProtector>.Instance);

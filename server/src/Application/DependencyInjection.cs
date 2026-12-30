@@ -1,5 +1,6 @@
 using System.Reflection;
 using Microsoft.Extensions.DependencyInjection;
+using Sentinel.Application.Remediation;
 using Sentinel.Application.ApiKeys;
 using Sentinel.Application.Audit;
 using Sentinel.Application.Auth;
@@ -71,6 +72,8 @@ public static class DependencyInjection
         services.AddScoped<ComplianceReportService>();
         services.AddScoped<ProjectHealthRecalculator>();
         services.AddScoped<ProjectDetailContextLoader>();
+        services.AddScoped<RemediationAvailability>();
+        services.AddScoped<RemediationTargetLoader>();
         services.AddScoped<ProjectNextActionLoader>();
         services.AddScoped<ReleaseRepositoryLoader>();
         services.AddScoped<ReleaseSnapshotReader>();
