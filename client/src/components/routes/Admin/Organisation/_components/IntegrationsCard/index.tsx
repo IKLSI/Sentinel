@@ -186,7 +186,7 @@ export const IntegrationsCard: React.FC = () => {
           isConnected={integrations.hasGitlabToken}
           connectedLabel={t("settings.integrations.gitlab_token_set")}
           helpInstructions={t("settings.integrations.gitlab_help_instructions")}
-          helpScopes={["read_api", "read_repository"]}
+          helpScopes={["api"]}
           placeholder={t("settings.integrations.gitlab_placeholder")}
           tokenLabel={t("settings.integrations.gitlab_token_label")}
           token={gitlabForm.watch("token")}

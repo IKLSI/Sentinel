@@ -68,7 +68,7 @@ describe("RemediateAllAction", () => {
     expect(screen.getByRole("button")).toBeDisabled();
   });
 
-  it("n'affiche pas de lien vers la merge request ouverte", () => {
+  it("affiche un lien vers la merge request ouverte", () => {
     renderAction({
       remediation: remediationWith({
         status: "Opened",
@@ -76,7 +76,7 @@ describe("RemediateAllAction", () => {
       }),
     });
 
-    expect(screen.queryByRole("link")).not.toBeInTheDocument();
+    expect(screen.getByRole("link")).toHaveAttribute("href", MERGE_REQUEST_URL);
     expect(screen.getByRole("button")).toBeEnabled();
   });
 

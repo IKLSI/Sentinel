@@ -1710,6 +1710,7 @@
   "tech_health.remediation.banner_title_other": "{count} vulnérabilités corrigeables automatiquement",
   "tech_health.remediation.banner_title_one": "1 vulnérabilité corrigeable automatiquement",
   "tech_health.remediation.update_mr": "Mettre à jour la MR",
+  "tech_health.remediation.view_merge_request": "Voir la merge request",
   "errors.remediation.no_library_update": "Aucune librairie à mettre à jour dans cette sélection",
   "tech_health.library_update.banner_title_other": "{count} librairies peuvent être mises à jour",
   "tech_health.library_update.banner_title_one": "1 librairie peut être mise à jour",

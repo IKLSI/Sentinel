@@ -1710,6 +1710,7 @@
   "tech_health.remediation.banner_title_other": "{count} vulnerabilities can be fixed automatically",
   "tech_health.remediation.banner_title_one": "1 vulnerability can be fixed automatically",
   "tech_health.remediation.update_mr": "Update the MR",
+  "tech_health.remediation.view_merge_request": "View the merge request",
   "errors.remediation.no_library_update": "No library to update in this selection",
   "tech_health.library_update.banner_title_other": "{count} libraries can be updated",
   "tech_health.library_update.banner_title_one": "1 library can be updated",

@@ -54,6 +54,17 @@ export const RemediationBanner: React.FC<Props> = ({
           {hint}
         </Box>
       </Box>
+      {mergeRequestUrl && (
+        <Button
+          size="small"
+          color="inherit"
+          href={mergeRequestUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("tech_health.remediation.view_merge_request")}
+        </Button>
+      )}
       {inProgress ? (
         <Button
           variant="contained"
